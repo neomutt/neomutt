@@ -27,6 +27,8 @@
  */
 
 #include "config.h"
+#include <errno.h>
+#include <limits.h>
 #include <stddef.h>
 #include "mutt/lib.h"
 #include "email/lib.h"
@@ -140,6 +142,48 @@ done:
   return rc;
 }
 
+char *subject_sanitizer(const char *subject, size_t n)
+{
+  struct Buffer *buf = buf_pool_get();
+  wchar_t wc = 0;
+  size_t k = 0;
+  char scratch[MB_LEN_MAX] = { 0 };
+  mbstate_t mbstate1 = { 0 };
+  mbstate_t mbstate2 = { 0 };
+
+  for (; (n > 0) && (k = mbrtowc(&wc, subject, n, &mbstate1)); subject += k, n -= k)
+  {
+    if ((k == ICONV_ILLEGAL_SEQ) || (k == ICONV_BUF_TOO_SMALL))
+    {
+      if ((k == ICONV_ILLEGAL_SEQ) && (errno == EILSEQ))
+        memset(&mbstate1, 0, sizeof(mbstate1));
+
+      k = (k == ICONV_ILLEGAL_SEQ) ? 1 : n;
+      wc = ReplacementChar;
+    }
+
+    //if (iswspace(wc) || wc == '?')
+    if (iswspace(wc))
+    {
+      wc = '-';
+    }
+    else if (!IsWPrint(wc))
+    {
+      wc = ReplacementChar;
+    }
+
+    size_t k2 = wcrtomb(scratch, wc, &mbstate2);
+    if (k2 == ICONV_ILLEGAL_SEQ)
+      continue; // LCOV_EXCL_LINE
+
+    buf_addstr_n(buf, scratch, k2);
+  }
+
+  char *result = buf_strdup(buf);
+  buf_pool_release(&buf);
+  return result;
+}
+
 /**
  * subjectrx_apply_mods - Apply regex modifications to the subject
  * @param env Envelope of Email
@@ -156,10 +200,12 @@ bool subjectrx_apply_mods(struct Envelope *env)
   struct IndexModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_INDEX);
   ASSERT(mod_data);
 
+  env->disp_subj = subject_sanitizer(env->subject, strlen(env->subject));
+
   if (STAILQ_EMPTY(&mod_data->subject_rx_list))
     return false;
 
-  env->disp_subj = mutt_replacelist_apply(&mod_data->subject_rx_list, env->subject);
+  // env->disp_subj = mutt_replacelist_apply(&mod_data->subject_rx_list, env->subject);
   return true;
 }
 
