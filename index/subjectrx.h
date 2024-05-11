@@ -53,7 +53,7 @@ void subjectrx_cleanup(struct IndexModuleData *mod_data);
 enum CommandResult parse_subjectrx_list  (const struct Command *cmd, struct Buffer *line, const struct ParseContext *pc, struct ParseError *pe);
 enum CommandResult parse_unsubjectrx_list(const struct Command *cmd, struct Buffer *line, const struct ParseContext *pc, struct ParseError *pe);
 
-bool subjectrx_apply_mods(struct Envelope *env);
+void subjectrx_apply_mods(struct Envelope *env);
 void subjectrx_clear_mods(struct MailboxView *mv);
 
 #endif /* MUTT_INDEX_SUBJECTRX_H */
