@@ -31,6 +31,7 @@ struct Buffer;
 struct ConfigSet;
 struct HashElem;
 struct HashElemArray;
+struct PagedFile;
 
 /**
  * enum ConfigDumpFlag - Flags for dump_config(), e.g. #CS_DUMP_ONLY_CHANGED
@@ -49,6 +50,8 @@ enum ConfigDumpFlag
   CS_DUMP_SHOW_DEPRECATED = 1U <<  8,  ///< Show config items that aren't used any more
   CS_DUMP_SHOW_DOCS       = 1U <<  9,  ///< Show one-liner documentation for the config item
   CS_DUMP_LINK_DOCS       = 1U << 10,  ///< Link to the online docs
+  CS_DUMP_ANSI_COLOUR     = 1U << 11,  ///< Output ANSI colours
+  CS_DUMP_ALIGN_TEXT      = 1U << 12,  ///< Align the '=' signs
 };
 typedef uint16_t ConfigDumpFlags;
 
@@ -56,5 +59,7 @@ void              dump_config_neo(struct ConfigSet *cs, struct HashElem *he, str
 bool              dump_config(struct ConfigSet *cs, struct HashElemArray *hea, ConfigDumpFlags flags, FILE *fp);
 size_t            escape_string(struct Buffer *buf, const char *src);
 size_t            pretty_var(const char *str, struct Buffer *buf);
+
+void dump_config2(struct ConfigSet *cs, struct HashElemArray *hea, ConfigDumpFlags flags, struct PagedFile *pf);
 
 #endif /* MUTT_CONFIG_DUMP_H */
