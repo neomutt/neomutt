@@ -602,6 +602,8 @@ PATTERN_OBJS	= test/pattern/comp.o \
 		  test/pattern/dummy.o \
 		  test/pattern/leak.o
 
+PFILE_OBJS	= test/pfile/pfile.o
+
 POOL_OBJS	= test/pool/buf_pool_cleanup.o \
 		  test/pool/buf_pool_get.o \
 		  test/pool/buf_pool_release.o
@@ -756,7 +758,8 @@ BUILD_DIRS	= $(PWD)/test/account $(PWD)/test/address $(PWD)/test/array \
 		  $(PWD)/test/memory $(PWD)/test/ncrypt $(PWD)/test/neo \
 		  $(PWD)/test/notify \
 		  $(PWD)/test/notmuch $(PWD)/test/parameter $(PWD)/test/parse \
-		  $(PWD)/test/path $(PWD)/test/pattern $(PWD)/test/pool \
+		  $(PWD)/test/path $(PWD)/test/pattern $(PWD)/test/pfile \
+		  $(PWD)/test/pool \
 		  $(PWD)/test/prex $(PWD)/test/random $(PWD)/test/regex \
 		  $(PWD)/test/rfc2047 $(PWD)/test/rfc2231 $(PWD)/test/sidebar \
 		  $(PWD)/test/signal \
@@ -814,6 +817,7 @@ TEST_OBJS	= test/common.o test/main.o test/module.o \
 		  $(PARSE_OBJS) \
 		  $(PATH_OBJS) \
 		  $(PATTERN_OBJS) \
+		  $(PFILE_OBJS) \
 		  $(POOL_OBJS) \
 		  $(PREX_OBJS) \
 		  $(RANDOM_OBJS) \
