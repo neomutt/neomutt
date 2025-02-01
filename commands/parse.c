@@ -43,8 +43,10 @@
 #include "mutt/lib.h"
 #include "config/lib.h"
 #include "core/lib.h"
+#include "color/lib.h"
 #include "parse.h"
-#include "pager/lib.h"
+#include "pfile/lib.h"
+#include "spager/lib.h"
 #include "parse/lib.h"
 #include "globals.h"
 #include "muttlib.h"
@@ -137,35 +139,12 @@ enum CommandResult parse_version(const struct Command *cmd, struct Buffer *line,
     return MUTT_CMD_WARNING;
   }
 
-  struct Buffer *tempfile = buf_pool_get();
-  enum CommandResult rc = MUTT_CMD_ERROR;
+  struct AttrColorList acl = TAILQ_HEAD_INITIALIZER(acl);
+  struct PagedFile *pf = paged_file_new(NULL);
+  print_version(pf, 0, false, &acl);
+  dlg_spager(pf, "version", NeoMutt->sub);
+  paged_file_free(&pf);
+  attr_color_list_clear(&acl);
 
-  buf_mktemp(tempfile);
-
-  FILE *fp_out = mutt_file_fopen(buf_string(tempfile), "w");
-  if (!fp_out)
-  {
-    // L10N: '%s' is the file name of the temporary file
-    buf_printf(err, _("Could not create temporary file %s"), buf_string(tempfile));
-    goto done;
-  }
-
-  print_version(fp_out, false);
-  mutt_file_fclose(&fp_out);
-
-  struct PagerData pdata = { 0 };
-  struct PagerView pview = { &pdata };
-
-  pdata.fname = buf_string(tempfile);
-
-  pview.banner = cmd->name;
-  pview.flags = MUTT_PAGER_NONE;
-  pview.mode = PAGER_MODE_OTHER;
-
-  mutt_do_pager(&pview, NULL);
-  rc = MUTT_CMD_SUCCESS;
-
-done:
-  buf_pool_release(&tempfile);
-  return rc;
+  return MUTT_CMD_SUCCESS;
 }
