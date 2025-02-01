@@ -38,6 +38,8 @@
 #include "mutt.h"
 #include "commands.h"
 #include "parse/lib.h"
+#include "pfile/lib.h"
+#include "spager/lib.h"
 #include "attr.h"
 #include "color.h"
 #include "debug.h"
@@ -319,7 +321,12 @@ static enum CommandResult parse_color_command(const struct Command *cmd,
   {
     if (StartupComplete)
     {
-      color_dump();
+      struct AttrColorList acl = TAILQ_HEAD_INITIALIZER(acl);
+      struct PagedFile *pf = paged_file_new(NULL);
+      color_dump(pf, &acl, false);
+      dlg_spager(pf, "color", NeoMutt->sub);
+      paged_file_free(&pf);
+      attr_color_list_clear(&acl);
       rc = MUTT_CMD_SUCCESS;
     }
     else
@@ -330,6 +337,29 @@ static enum CommandResult parse_color_command(const struct Command *cmd,
 
     goto done;
   }
+
+  // Check for "color all" syntax
+  char *saved_dptr = line->dptr;
+  parse_extract_token(token, line, TOKEN_NONE);
+  color_debug(LL_DEBUG5, "color: %s\n", buf_string(token));
+
+  if (mutt_str_equal(buf_string(token), "all"))
+  {
+    if (StartupComplete)
+    {
+      struct AttrColorList acl = TAILQ_HEAD_INITIALIZER(acl);
+      struct PagedFile *pf = paged_file_new(NULL);
+      color_dump(pf, &acl, true);
+      dlg_spager(pf, "color", NeoMutt->sub);
+      paged_file_free(&pf);
+      attr_color_list_clear(&acl);
+    }
+    rc = MUTT_CMD_SUCCESS;
+    goto done;
+  }
+
+  // Rewind so parse_object can re-read the token
+  line->dptr = saved_dptr;
 
   rc = parse_object(cmd, line, &cid, err);
   if (rc != MUTT_CMD_SUCCESS)
@@ -483,7 +513,7 @@ enum CommandResult parse_uncolor(const struct Command *cmd, struct Buffer *line,
 
   color_debug(LL_DEBUG5, "parse: %s\n", buf_string(token));
   rc = parse_uncolor_command(cmd, line, pc, pe);
-  curses_colors_dump(token);
+  // curses_colors_dump(token);
 
 done:
   buf_pool_release(&token);
@@ -538,7 +568,7 @@ enum CommandResult parse_color(const struct Command *cmd, struct Buffer *line,
 
   color_debug(LL_DEBUG5, "parse: color\n");
   rc = parse_color_command(cmd, line, err, parse_color_pair);
-  curses_colors_dump(token);
+  // curses_colors_dump(token);
 
 done:
   buf_pool_release(&token);
@@ -571,7 +601,7 @@ enum CommandResult parse_mono(const struct Command *cmd, struct Buffer *line,
 
   color_debug(LL_DEBUG5, "parse: %s\n", buf_string(token));
   rc = parse_color_command(cmd, line, err, parse_attr_spec);
-  curses_colors_dump(token);
+  // curses_colors_dump(token);
 
 done:
   buf_pool_release(&token);

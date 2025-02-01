@@ -27,13 +27,22 @@
 #include "core/lib.h"
 #include "gui/lib.h"
 #include "color/lib.h"
+#include "pfile/lib.h"
 #include "color/module_data.h"
 
 void test_color_dump(void)
 {
   // void color_dump(void);
 
-  color_dump();
+  TEST_CHECK(cs_register_variables(NeoMutt->sub->cs, Vars));
+
+  struct PagedFile *pf = NULL;
+
+  pf = paged_file_new(NULL);
+  struct AttrColorList acl = TAILQ_HEAD_INITIALIZER(acl);
+  color_dump(pf, &acl, true);
+  attr_color_list_clear(&acl);
+  paged_file_free(&pf);
 
   struct ColorModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_COLOR);
   curses_colors_init(&mod_data->curses_colors, &mod_data->num_curses_colors);
@@ -88,5 +97,9 @@ void test_color_dump(void)
   regex_colors_parse_status_list(MT_COLOR_STATUS, "cherry", &ac, 0, NULL);
   regex_colors_parse_status_list(MT_COLOR_STATUS, "damson", &ac, 1, NULL);
 
-  color_dump();
+  pf = paged_file_new(NULL);
+  TAILQ_INIT(&acl);
+  color_dump(pf, &acl, true);
+  attr_color_list_clear(&acl);
+  paged_file_free(&pf);
 }
