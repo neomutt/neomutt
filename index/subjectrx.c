@@ -30,6 +30,7 @@
 #include <errno.h>
 #include <limits.h>
 #include <stddef.h>
+#include <wchar.h>
 #include "mutt/lib.h"
 #include "email/lib.h"
 #include "core/lib.h"
