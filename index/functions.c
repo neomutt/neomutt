@@ -85,7 +85,7 @@ static int op_jump(struct IndexFunctionData *fdata, const struct KeyEvent *event
 /**
  * OpIndex - Functions for the Index Menu
  */
-static const struct MenuFuncOp OpIndex[] = { /* map: index */
+const struct MenuFuncOp OpIndex[] = { /* map: index */
   // Index
   { "break-thread",                        OP_IND_BREAK_THREAD },
   { "browse-mailboxes",                    OP_IND_BROWSE_MAILBOXES },
@@ -132,15 +132,15 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "purge-subthread",                     OP_IND_PURGE_SUBTHREAD },
   { "purge-thread",                        OP_IND_PURGE_THREAD },
   { "recall-draft-message",                OP_IND_RECALL_DRAFT_MESSAGE },
-  { "select-next-new-entry",               OP_IND_SELECT_NEXT_NEW_ENTRY },
-  { "select-next-new-or-unread-entry",     OP_IND_SELECT_NEXT_NEW_OR_UNREAD_ENTRY },
-  { "select-next-undeleted-entry",         OP_IND_SELECT_NEXT_UNDELETED_ENTRY },
-  { "select-next-unread-entry",            OP_IND_SELECT_NEXT_UNREAD_ENTRY },
+  { "select-next-new-entry",               OP_IND_SELECT_NEXT_NEW_ENTRY,               MFF_LUA },
+  { "select-next-new-or-unread-entry",     OP_IND_SELECT_NEXT_NEW_OR_UNREAD_ENTRY,     MFF_LUA },
+  { "select-next-undeleted-entry",         OP_IND_SELECT_NEXT_UNDELETED_ENTRY,         MFF_LUA },
+  { "select-next-unread-entry",            OP_IND_SELECT_NEXT_UNREAD_ENTRY,            MFF_LUA },
   { "select-next-unread-mailbox",          OP_IND_SELECT_NEXT_UNREAD_MAILBOX },
-  { "select-previous-new-entry",           OP_IND_SELECT_PREVIOUS_NEW_ENTRY },
-  { "select-previous-new-or-unread-entry", OP_IND_SELECT_PREVIOUS_NEW_OR_UNREAD_ENTRY },
-  { "select-previous-undeleted-entry",     OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY },
-  { "select-previous-unread-entry",        OP_IND_SELECT_PREVIOUS_UNREAD_ENTRY },
+  { "select-previous-new-entry",           OP_IND_SELECT_PREVIOUS_NEW_ENTRY,           MFF_LUA },
+  { "select-previous-new-or-unread-entry", OP_IND_SELECT_PREVIOUS_NEW_OR_UNREAD_ENTRY, MFF_LUA },
+  { "select-previous-undeleted-entry",     OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY,     MFF_LUA },
+  { "select-previous-unread-entry",        OP_IND_SELECT_PREVIOUS_UNREAD_ENTRY,        MFF_LUA },
   { "select-previous-unread-mailbox",      OP_IND_SELECT_PREVIOUS_UNREAD_MAILBOX },
   { "send-pgp-key",                        OP_IND_SEND_PGP_KEY },
   { "set-flag",                            OP_IND_SET_FLAG },
