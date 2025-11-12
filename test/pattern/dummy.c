@@ -60,17 +60,6 @@ const struct MenuFuncOp OpBrowser[] = {
   { NULL, OP_NULL },
 };
 
-const struct MenuFuncOp OpIndex[] = {
-  { "help", OP_GGL_DISPLAY_HELP },
-  { "next-line", OP_GSC_SCROLL_LINE_DOWN },
-  { "next-page", OP_GSC_SCROLL_PAGE_DOWN },
-  { "next-undeleted", OP_IND_SELECT_NEXT_UNDELETED_ENTRY },
-  { "previous-line", OP_GSC_SCROLL_LINE_UP },
-  { "previous-unread", OP_IND_SELECT_PREVIOUS_UNREAD_ENTRY },
-  { "sidebar-toggle-visible", OP_SID_TOGGLE_VISIBLE },
-  { NULL, OP_NULL },
-};
-
 const struct MenuFuncOp OpPager[] = {
   { "help", OP_GGL_DISPLAY_HELP },
   { "next-line", OP_GSC_SCROLL_LINE_DOWN },
