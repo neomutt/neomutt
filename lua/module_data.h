@@ -30,9 +30,10 @@
  */
 struct LuaModuleData
 {
-  struct Notify     *notify;      ///< Notifications
-  lua_State         *lua_state;   ///< Lua State
-  struct LuaLogFile *log_file;    ///< Log File
+  struct Notify         *notify;      ///< Notifications
+  lua_State             *lua_state;   ///< Lua State
+  struct LuaLogFile     *log_file;    ///< Log File
+  struct LuaConsoleInfo *console;     ///< Lua Console
 };
 
 #endif /* MUTT_LUA_MODULE_DATA_H */
