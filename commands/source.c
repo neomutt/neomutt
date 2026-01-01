@@ -268,8 +268,9 @@ enum CommandResult parse_source(const struct Command *cmd, struct Buffer *line,
       buf_printf(err, _("source: file %s could not be sourced"), buf_string(path));
       if (access(pathstr, R_OK) != 0)
       {
+        int saved_errno = errno;
         mutt_debug(LL_DEBUG1, "source!: optional file '%s' not accessible: %s\n",
-                   pathstr, strerror(errno));
+                   pathstr, strerror(saved_errno));
         continue;
       }
     }
