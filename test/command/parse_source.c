@@ -32,6 +32,7 @@
 #include "test_common.h"
 
 static const struct Command Source = { "source", CMD_SOURCE, NULL };
+static const struct Command SourceOpt = { "source!", CMD_SOURCE_OPT, NULL };
 
 const struct Command source_test_commands[] = {
   // clang-format off
@@ -45,6 +46,16 @@ static const struct CommandTest Tests[] = {
   // source <filename> [ <filename> ... ]
   { MUTT_CMD_WARNING, "" },
   { MUTT_CMD_SUCCESS, "%s/source/test.rc" },
+  { MUTT_CMD_ERROR,   NULL },
+  // clang-format on
+};
+
+static const struct CommandTest TestsOptional[] = {
+  // clang-format off
+  // source! <filename> - silent on missing files
+  { MUTT_CMD_WARNING, "" },
+  { MUTT_CMD_SUCCESS, "%s/source/test.rc" },
+  { MUTT_CMD_SUCCESS, "/nonexistent/path/file.rc" },  // Optional: missing file should succeed
   { MUTT_CMD_ERROR,   NULL },
   // clang-format on
 };
@@ -70,6 +81,18 @@ void test_parse_source(void)
     buf_seek(file, 0);
     rc = parse_source(&Source, file, pc, pe);
     TEST_CHECK_NUM_EQ(rc, Tests[i].rc);
+  }
+
+  // Test source! (optional) command
+  for (int i = 0; TestsOptional[i].line; i++)
+  {
+    TEST_CASE(TestsOptional[i].line);
+    parse_error_reset(pe);
+    buf_strcpy(line, TestsOptional[i].line);
+    test_gen_path(file, buf_string(line));
+    buf_seek(file, 0);
+    rc = parse_source(&SourceOpt, file, pc, pe);
+    TEST_CHECK_NUM_EQ(rc, TestsOptional[i].rc);
   }
 
   parse_context_free(&pc);
