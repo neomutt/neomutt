@@ -25,22 +25,10 @@
 #ifndef MUTT_PARSE_EXTRACT_H
 #define MUTT_PARSE_EXTRACT_H
 
+#include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
 #include "mutt/lib.h" // IWYU pragma: keep
-
-#define MoreArgs(buf) (*(buf)->dptr && (*(buf)->dptr != ';') && (*(buf)->dptr != '#'))
-
-/* The same conditions as in mutt_extract_token() */
-#define MoreArgsF(buf, flags) (*(buf)->dptr && \
-    (!mutt_isspace(*(buf)->dptr) || ((flags) & TOKEN_SPACE)) && \
-    ((*(buf)->dptr != '#') ||  ((flags) & TOKEN_COMMENT)) && \
-    ((*(buf)->dptr != '+') || !((flags) & TOKEN_PLUS)) && \
-    ((*(buf)->dptr != '-') || !((flags) & TOKEN_MINUS)) && \
-    ((*(buf)->dptr != '=') || !((flags) & TOKEN_EQUAL)) && \
-    ((*(buf)->dptr != '?') || !((flags) & TOKEN_QUESTION)) && \
-    ((*(buf)->dptr != ';') || ((flags) & TOKEN_SEMICOLON)) && \
-    (!((flags) & TOKEN_PATTERN) || strchr("~%=!|", *(buf)->dptr)))
 
 /**
  * enum TokenFlag - Flags for parse_extract_token(), e.g. #TOKEN_EQUAL
@@ -62,6 +50,12 @@ enum TokenFlag
 };
 typedef uint16_t TokenFlags;
 
-int parse_extract_token(struct Buffer *dest, struct Buffer *line, TokenFlags flags);
+bool more_args              (struct Buffer *buf);
+bool more_args_f            (struct Buffer *buf, TokenFlags flags);
+int  parse_extract_token    (struct Buffer *dest, struct Buffer *line, TokenFlags flags);
+
+// Backward-compatible macros (deprecated - use functions instead)
+#define MoreArgs(buf)         more_args(buf)
+#define MoreArgsF(buf, flags) more_args_f(buf, flags)
 
 #endif /* MUTT_PARSE_EXTRACT_H */
