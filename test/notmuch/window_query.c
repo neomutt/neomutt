@@ -98,7 +98,7 @@ void test_nm_windowed_query_from_query(void)
     char guard[32] = { 0 };
     memset(guard, '\a', sizeof(guard));
 
-    char *buf = MUTT_MEM_CALLOC(buflen + sizeof(guard), char);
+    char *buf = mutt_mem_calloc_T(buflen + sizeof(guard), char);
     memcpy(buf + buflen, guard, sizeof(guard));
 
     char or_terms[1024] = { 0 };
