@@ -66,10 +66,20 @@ void string_array_clear(struct StringArray *arr);
   })
 #endif // stpspn
 
-#define SKIPWS(p)  do                                                 \
-{                                                                     \
-  (p) = stpspn(p, MUTT_CTYPE_SPACE_C);                                \
-} while (0)
+// stprspn - string offset-pointer rear span
+#ifndef stprspn
+#define stprspn(s, accept)                                                     \
+  ({                                                                           \
+    __auto_type s_ = s;                                                        \
+    strnul(s_) - strrspn_(s_, accept);                                         \
+  })
+#endif // stprspn
+
+#define SKIPWS(p)                                                              \
+  do                                                                           \
+  {                                                                            \
+    (p) = stpspn(p, MUTT_CTYPE_SPACE_C);                                       \
+  } while (0)
 
 #define terminate_string(str, strlen, buflen)                                  \
   (str)[MIN((strlen), (buflen))] = '\0'
