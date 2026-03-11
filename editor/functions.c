@@ -101,6 +101,7 @@ static const struct MenuFuncOp OpEditor[] = { /* map: editor */
   // Generic Global
   { "display-help",                  OP_GGL_DISPLAY_HELP },
   { "redraw-screen",                 OP_GGL_REDRAW_SCREEN },
+  { "screenshot",                    OP_GGL_SCREENSHOT },
 
   // Deprecated
   { "buffy-cycle",                   OP_EDI_COMPLETE_MAILBOX,              MFF_DEPRECATED },

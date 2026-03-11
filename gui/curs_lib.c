@@ -52,6 +52,7 @@
 #include "history/lib.h"
 #include "key/lib.h"
 #include "question/lib.h"
+#include "global.h"
 #include "globals.h"
 #include "msgcont.h"
 #include "msgwin.h"
@@ -259,10 +260,10 @@ int mw_enter_fname(const char *prompt, struct Buffer *fname, bool mailbox,
   const struct AttrColor *ac_prompt = merged_color_overlay(ac_normal,
                                                            simple_color_get(MT_COLOR_PROMPT));
 
-  msgwin_add_text(win, prompt, ac_prompt);
-  msgwin_add_text(win, _(" ('?' for list): "), ac_prompt);
+  msgwin_add_text(win, prompt, ac_prompt, MT_COLOR_PROMPT);
+  msgwin_add_text(win, _(" ('?' for list): "), ac_prompt, MT_COLOR_PROMPT);
   if (!buf_is_empty(fname))
-    msgwin_add_text(win, buf_string(fname), ac_normal);
+    msgwin_add_text(win, buf_string(fname), ac_normal, MT_COLOR_NORMAL);
 
   msgcont_push_window(win);
   struct MuttWindow *old_focus = window_set_focus(win);
@@ -272,7 +273,10 @@ int mw_enter_fname(const char *prompt, struct Buffer *fname, bool mailbox,
   {
     window_redraw(NULL);
     event = mutt_getch(GETCH_NONE);
-  } while ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT));
+    if (event.op == OP_GGL_SCREENSHOT)
+      global_function_dispatcher(win, &event);
+  } while ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT) ||
+           (event.op == OP_GGL_SCREENSHOT));
 
   mutt_refresh();
   win = msgcont_pop_window();
@@ -540,44 +544,28 @@ void mw_what_key(void)
 
   // ---------------------------------------------------------------------------
   // Event Loop
-  timeout(1000); // 1 second
   while (true)
   {
-    int ch = getch();
-    if (ch == mod_data->abort_key)
+    struct KeyEvent event = mutt_getch(GETCH_NONE);
+    if (event.op == OP_ABORT)
       break;
 
-    if (ch == KEY_RESIZE)
+    if ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT))
     {
-      timeout(0);
-      while ((ch = getch()) == KEY_RESIZE)
-      {
-        // do nothing
-      }
+      window_redraw(NULL);
+      continue;
     }
 
-    if (ch == ERR)
+    if (event.op == OP_GGL_SCREENSHOT)
     {
-      if (!isatty(STDIN_FILENO)) // terminal was lost
-        mutt_exit(1);
-
-      if (SigWinch)
-      {
-        SigWinch = false;
-        notify_send(NeoMutt->notify_resize, NT_RESIZE, 0, NULL);
-        window_redraw(NULL);
-      }
-      else
-      {
-        notify_send(NeoMutt->notify_timeout, NT_TIMEOUT, 0, NULL);
-      }
-
+      global_function_dispatcher(win, &event);
       continue;
     }
 
     // Clear the text without hiding the Window
     msgwin_set_text(win, NULL, MT_COLOR_NORMAL);
 
+    int ch = event.ch;
     buf_reset(key);
     keymap_get_name(ch, key);
 
@@ -585,9 +573,9 @@ void mw_what_key(void)
     mutt_debug(LL_MESSAGE, "what-key: Char = %s, Hex = %x, Octal = %o, Decimal = %d",
                buf_string(key), ch, ch, ch);
 
-    msgwin_add_text(win, buf_string(text), ac_normal);
-    msgwin_add_text(win, buf_string(prompt), ac_prompt);
-    msgwin_add_text(win, NULL, NULL);
+    msgwin_add_text(win, buf_string(text), ac_normal, MT_COLOR_NORMAL);
+    msgwin_add_text(win, buf_string(prompt), ac_prompt, MT_COLOR_PROMPT);
+    msgwin_add_text(win, NULL, NULL, MT_COLOR_NONE);
     window_redraw(NULL);
   }
   // ---------------------------------------------------------------------------

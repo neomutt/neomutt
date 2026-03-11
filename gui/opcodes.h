@@ -322,6 +322,8 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_GGL_RUN_COMMAND,                        N_("Execute a NeoMutt command")) \
   /* L10N: Help for Generic Global Function: <run-shell-command> */ \
   _fmt(OP_GGL_RUN_SHELL_COMMAND,                  N_("Execute an external command in a subshell")) \
+  /* L10N: Help for Generic Global Function: <screenshot> */ \
+  _fmt(OP_GGL_SCREENSHOT,                         N_("Write an HTML screenshot")) \
   /* L10N: Help for Generic Global Function: <show-version> */ \
   _fmt(OP_GGL_SHOW_VERSION,                       N_("Show the NeoMutt version number and date")) \
   /* L10N: Help for Generic Global Function: <view-keycodes> */ \

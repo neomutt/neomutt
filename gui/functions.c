@@ -78,6 +78,7 @@ static const struct MenuFuncOp OpGeneric[] = { /* map: generic */
   { "redraw-screen",                 OP_GGL_REDRAW_SCREEN },
   { "run-command",                   OP_GGL_RUN_COMMAND },
   { "run-shell-command",             OP_GGL_RUN_SHELL_COMMAND },
+  { "screenshot",                    OP_GGL_SCREENSHOT },
   { "show-version",                  OP_GGL_SHOW_VERSION },
   { "view-keycodes",                 OP_GGL_VIEW_KEYCODES },
 
