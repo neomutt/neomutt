@@ -4,6 +4,7 @@
  *
  * @authors
  * Copyright (C) 2026 Richard Russon <rich@flatcap.org>
+ * Copyright (C) 2026 Pedro Schreiber
  *
  * @copyright
  * This program is free software: you can redistribute it and/or modify it under
@@ -38,6 +39,9 @@ struct ConfigDef ColorVars[] = {
   // clang-format off
   { "color_directcolor", DT_BOOL|D_ON_STARTUP, false, 0, NULL,
     "Use 24bit colors (aka truecolor aka directcolor)"
+  },
+  { "theme_dir", DT_PATH, 0, 0, NULL,
+    "Directory to search for color themes"
   },
 
   { NULL },
