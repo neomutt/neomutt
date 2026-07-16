@@ -69,6 +69,21 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
   { "toggle-quoted-text",            OP_PAG_TOGGLE_QUOTED_TEXT },
   { "toggle-search-highlighting",    OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING },
 
+  { "tab-switch-1",                  OP_TAB_SWITCH_1 },
+  { "tab-switch-2",                  OP_TAB_SWITCH_2 },
+  { "tab-switch-3",                  OP_TAB_SWITCH_3 },
+  { "tab-switch-4",                  OP_TAB_SWITCH_4 },
+  { "tab-switch-5",                  OP_TAB_SWITCH_5 },
+  { "tab-switch-6",                  OP_TAB_SWITCH_6 },
+  { "tab-switch-7",                  OP_TAB_SWITCH_7 },
+  { "tab-switch-8",                  OP_TAB_SWITCH_8 },
+  { "tab-switch-9",                  OP_TAB_SWITCH_9 },
+  { "tab-switch-0",                  OP_TAB_SWITCH_0 },
+  { "tab-switch-next",               OP_TAB_SWITCH_NEXT },
+  { "tab-switch-prev",               OP_TAB_SWITCH_PREV },
+  { "tab-switch-first",              OP_TAB_SWITCH_FIRST },
+  { "tab-switch-last",               OP_TAB_SWITCH_LAST },
+
   // Deprecated
   { "bottom",                        OP_GSL_SELECT_LAST_ENTRY,          MFF_DEPRECATED },
   { "buffy-list",                    OP_IND_SHOW_MAILBOXES,             MFF_DEPRECATED },
