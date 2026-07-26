@@ -340,7 +340,7 @@ msgstr "%s: упозорење: лош IDN „%s“"
 #: alias/gui.c:88 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
-msgstr "Лимит: %s"
+msgstr "Ограничење: %s"
 
 #: attach/commands.c:500
 msgid "Current attachments settings:"
@@ -573,9 +573,9 @@ msgstr "Не знам како да одштампам прилоге %s"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "Одштампати прилог?"
-msgstr[1] "Одштампати прилог?"
-msgstr[2] "Одштампати прилог?"
+msgstr[0] "Одштампати %d прилог?"
+msgstr[1] "Одштампати %d прилога?"
+msgstr[2] "Одштампати %d прилога?"
 
 #: attach/recvattach.c:915
 msgid "Structural changes to decrypted attachments are not supported"
@@ -598,9 +598,8 @@ msgid "Bounce message to: "
 msgstr "Пребацити поруку на: "
 
 #: attach/recvcmd.c:188
-#, fuzzy
 msgid "Bounce messages to: "
-msgstr "Пребацити поруку на: "
+msgstr "Пребацити поруке на: "
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -645,9 +644,8 @@ msgid "Forward as attachments?"
 msgstr "Проследити као прилоге?"
 
 #: attach/recvcmd.c:523
-#, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "Сви означени прилози се не могу декодирати.  MIME-проследити остале?"
+msgstr "Не могу се декодирати сви означени прилози.  MIME-проследити остале?"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -659,7 +657,6 @@ msgid "Can't create %s"
 msgstr "Не може се креирати %s"
 
 #: attach/recvcmd.c:793
-#, fuzzy
 msgid "Can't find any selected messages"
 msgstr "Не може се пронаћи ниједна означена порука"
 
@@ -668,7 +665,6 @@ msgid "No mailing lists found"
 msgstr "Ниједна мејлинг листа није пронађена"
 
 #: attach/recvcmd.c:933
-#, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
 msgstr "Не могу се декодирати сви означени прилози.  Обложити остале MIME-ом?"
 
@@ -942,9 +938,8 @@ msgid "Goto"
 msgstr "Иди на"
 
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
-#, fuzzy
 msgid "Limit"
-msgstr "Лимит: %s"
+msgstr "Ограничи"
 
 #: browser/dlg_browser.c:125
 msgid "List"
@@ -983,14 +978,14 @@ msgid "Mailboxes [%d]"
 msgstr "Сандучићи [%d]"
 
 #: browser/dlg_browser.c:605
-#, fuzzy, c-format
+#, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "Претплаћено [%s], Маска датотека: %s"
+msgstr "Претплаћено [%s], ограничење: %s"
 
 #: browser/dlg_browser.c:610
-#, fuzzy, c-format
+#, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "Директоријум [%s], Маска датотека: %s"
+msgstr "Директоријум [%s], ограничење: %s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1003,7 +998,7 @@ msgstr "Назив нове датотеке: "
 #: browser/functions.c:319
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "Ниједна њузгрупа не одговара маски"
+msgstr "Ниједна њузгрупа не одговара ограничавању прегледача"
 
 #: browser/functions.c:320 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
@@ -1011,9 +1006,8 @@ msgid "There are no mailboxes"
 msgstr "Нема сандучића"
 
 #: browser/functions.c:431 browser/functions.c:897 browser/functions.c:983
-#, fuzzy
 msgid "No files match the browser limit"
-msgstr "Ниједна датотека не одговара маски"
+msgstr "Ниједна датотека не одговара ограничавању прегледача"
 
 #: browser/functions.c:446
 msgid "Can't view a directory"
@@ -1071,9 +1065,8 @@ msgid "Mailbox deleted"
 msgstr "Сандуче обрисано"
 
 #: browser/functions.c:847
-#, fuzzy
 msgid "Limit: "
-msgstr "Лимит: %s"
+msgstr "Ограничење: "
 
 #: browser/functions.c:1202
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1604,7 +1597,6 @@ msgid "Can't leave group with only one attachment"
 msgstr "Група се не може састојати само од једног прилога"
 
 #: compose/functions.c:764
-#, fuzzy
 msgid "Selected attachments must be siblings"
 msgstr "Означени прилози морају бити истог нивоа"
 
@@ -1678,14 +1670,12 @@ msgid "Can't get multipart attachments"
 msgstr "Не могу се добавити multipart прилози"
 
 #: compose/functions.c:1806
-#, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr "Груписање по алтернативним адресама захтева бар 2 означене поруке"
+msgstr "Груписање по алтернативним адресама захтева бар 2 означена прилога"
 
 #: compose/functions.c:1827
-#, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr "Груписање по више језика захтева бар 2 означене поруке"
+msgstr "Груписање по више језика захтева бар 2 означена прилога"
 
 #: compose/functions.c:1841
 msgid "Not all parts have 'Content-Language' set, continue?"
@@ -1696,9 +1686,8 @@ msgid "Not sending this message"
 msgstr "Ова порука неће бити послана"
 
 #: compose/functions.c:1867
-#, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr "Груписање по сродности захтева бар 2 означене поруке"
+msgstr "Груписање по сродности захтева бар 2 означена прилога"
 
 #: compose/functions.c:1914 compose/functions.c:1972
 msgid "Attachment can't be moved out of group"
@@ -3520,7 +3509,7 @@ msgstr "Замена тренутне позиције у фолдеру са $f
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Прелазак на надређени директоријум"
+msgstr "Прелазак на кориснички директоријум"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
@@ -3532,7 +3521,7 @@ msgstr "Прелазак на надређени директоријум"
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Прелазак на надређени директоријум"
+msgstr "Прелазак на корени директоријум"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
@@ -3610,7 +3599,7 @@ msgstr "Отпретплата на текући mbox (само IMAP/NNTP)"
 #: gui/opcodes.h:180
 #, fuzzy
 msgid "Check the spelling of the message"
-msgstr "Покретање ispell-а над поруком"
+msgstr "Провера правописа у поруци"
 
 #. L10N: Help for Compose Function: <edit-file>
 #: gui/opcodes.h:182
@@ -3946,7 +3935,7 @@ msgstr "Рачунање статистике порука за све санд�
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Овај екран"
+msgstr "Страница помоћи"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
@@ -4002,14 +3991,14 @@ msgstr "Скок на дно поруке"
 #: gui/opcodes.h:335 gui/opcodes.h:701
 #, fuzzy
 msgid "Scroll down half a page"
-msgstr "Скроловање надоле за 1/2 стране"
+msgstr "Скроловање надоле за пола стране"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-up>
 #: gui/opcodes.h:337 gui/opcodes.h:703
 #, fuzzy
 msgid "Scroll up half a page"
-msgstr "Скроловање нагоре за 1/2 стране"
+msgstr "Скроловање нагоре за пола стране"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-home>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-home>
@@ -4030,7 +4019,7 @@ msgstr "Скроловање за један ред надоле"
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Прелазак на претходну страну"
+msgstr "Скроловање за један ред нагоре"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
@@ -4272,7 +4261,7 @@ msgstr "Приказ само порука које одговарају шем�
 #: gui/opcodes.h:438
 #, fuzzy
 msgid "Show the currently active limit pattern"
-msgstr "Приказивање тренутно активне шеме за филтрирање"
+msgstr "Приказ тренутно активне шеме за ограничавање"
 
 #. L10N: Help for Generic View Function: <sort-entries>
 #: gui/opcodes.h:440
@@ -4296,13 +4285,13 @@ msgstr "Прелом нити на два дела"
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Отвори сандуче у режиму само за читање"
+msgstr "Прегледање сандучића у режиму само за читање"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
 #, fuzzy
 msgid "Browse mailboxes"
-msgstr "(нема сандучета)"
+msgstr "Прегледање сандучића"
 
 #. L10N: Help for Index Function: <change-mailbox-readonly>
 #: gui/opcodes.h:453
@@ -4728,7 +4717,7 @@ msgstr "Управљање налозима за аутошифровање"
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Ниједна мејлинг листа није пронађена"
+msgstr "Извршавање акције мејлинг листе"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
@@ -4863,19 +4852,21 @@ msgstr ""
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
+#, fuzzy
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Преузимање помоћи за листу"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
+#, fuzzy
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Контактирање власника листе"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Претплата на мејлинг листу"
+msgstr "Слање на мејлинг листу"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
@@ -5013,19 +5004,19 @@ msgstr "Померање избора на наредно сандуче са н
 #: gui/opcodes.h:733
 #, fuzzy
 msgid "Highlight the mailbox at the bottom of the page"
-msgstr "Прелазак на дно стране"
+msgstr "Померање избора на дно стране"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-middle>
 #: gui/opcodes.h:735
 #, fuzzy
 msgid "Highlight the mailbox in the middle of the page"
-msgstr "Прелазак на средину стране"
+msgstr "Померање избора на средину стране"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-top>
 #: gui/opcodes.h:737
 #, fuzzy
 msgid "Highlight the mailbox at the top of the page"
-msgstr "Прелазак на врх стране"
+msgstr "Померање избора на врх стране"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-entry>
 #: gui/opcodes.h:739
@@ -6203,9 +6194,9 @@ msgid "%s: null key sequence"
 msgstr "%s: празна секвенца тастера"
 
 #: key/commands.c:331
-#, fuzzy, c-format
+#, c-format
 msgid "%s: no such function: %s"
-msgstr "%s: непостојећа функција"
+msgstr "%s: непостојећа функција: %s"
 
 #: key/commands.c:736
 msgid "macro: empty key sequence"
@@ -6522,40 +6513,35 @@ msgstr "Нема означених ставки"
 
 #: mlist/dlg_mlist.c:46
 msgid "Archive"
-msgstr ""
+msgstr "Архива"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
 msgid "Owner"
-msgstr ""
+msgstr "Власник"
 
 #: mlist/dlg_mlist.c:138
-#, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "Претплата на мејлинг листу"
+msgstr "Не могу се прочитати заглавља мејлинг листе"
 
 #: mlist/dlg_mlist.c:152
-#, fuzzy
 msgid "No mailing list actions available"
-msgstr "Ниједан погон за дешифровање није доступан"
+msgstr "Ниједна акција мејлинг листе није доступна"
 
 #: mlist/dlg_mlist.c:169
-#, fuzzy
 msgid "Available mailing list actions"
-msgstr "Ниједна мејлинг листа није пронађена"
+msgstr "Доступне акције мејлинг листе"
 
 #: mlist/functions.c:51
 msgid "Archives"
-msgstr ""
+msgstr "Архиве"
 
 #: mlist/functions.c:130
-#, fuzzy
 msgid "No list action available"
-msgstr "Ниједан погон за дешифровање није доступан"
+msgstr "Ниједна акција листе није доступна"
 
 #: mlist/functions.c:144
-#, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "Не може се поново отворити сандуче"
+msgstr "Не може се рашчланити mailto: УРИ"
 
 #: mutt/buffer.c:359
 msgid "Out of memory"
