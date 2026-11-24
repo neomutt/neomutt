@@ -225,6 +225,35 @@ void test_mutt_pattern_comp(void)
     }
   }
 
+  {
+    const char *id = "x'`:`(middle)@example";
+    struct Buffer *escaped = buf_pool_get();
+    struct Buffer *source = buf_pool_get();
+
+    TEST_CHECK(mutt_pattern_escape_regex(escaped, id) == 0);
+    buf_printf(source, "~(~i '%s')", buf_string(escaped));
+    struct PatternList *pat = mutt_pattern_comp(NULL, buf_string(source),
+                                                MUTT_PC_FULL_MSG, err);
+
+    if (TEST_CHECK(pat != NULL))
+    {
+      struct Pattern *thread = SLIST_FIRST(pat);
+      if (TEST_CHECK(thread && (thread->op == MUTT_PAT_THREAD) && thread->child))
+      {
+        struct Pattern *id_pattern = SLIST_FIRST(thread->child);
+        if (TEST_CHECK(id_pattern && id_pattern->p.regex))
+        {
+          TEST_CHECK(regexec(id_pattern->p.regex, id, 0, NULL, 0) == 0);
+          TEST_CHECK(regexec(id_pattern->p.regex, "different", 0, NULL, 0) != 0);
+        }
+      }
+    }
+
+    mutt_pattern_free(&pat);
+    buf_pool_release(&source);
+    buf_pool_release(&escaped);
+  }
+
   { /* empty */
     char *s = "";
 

@@ -2662,7 +2662,7 @@ static int op_mark_msg(struct IndexFunctionData *fdata, const struct KeyEvent *e
       snprintf(str, sizeof(str), "%s%s", c_mark_macro_prefix, buf_string(buf));
 
       struct Buffer *msg_id = buf_pool_get();
-      mutt_file_sanitize_regex(msg_id, shared->email->env->message_id);
+      mutt_pattern_escape_regex(msg_id, shared->email->env->message_id);
       char macro[256] = { 0 };
       snprintf(macro, sizeof(macro), "<search>~i '%s'\n", buf_string(msg_id));
       buf_pool_release(&msg_id);

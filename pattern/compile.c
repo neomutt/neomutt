@@ -803,6 +803,39 @@ out:
 }
 
 /**
+ * mutt_pattern_escape_regex - Escape a regex for a single-quoted pattern token
+ * @param dest Buffer for result
+ * @param src  String to transform
+ * @retval  0 Success
+ * @retval -1 Error
+ */
+int mutt_pattern_escape_regex(struct Buffer *dest, const char *src)
+{
+  if (!dest || !src)
+    return -1;
+
+  struct Buffer *regex = buf_pool_get();
+  if (mutt_file_sanitize_regex(regex, src) != 0)
+  {
+    buf_pool_release(&regex);
+    return -1;
+  }
+
+  buf_reset(dest);
+  const char *p = buf_string(regex);
+  for (; *p != '\0'; p++)
+  {
+    if (*p == '\'')
+      buf_addstr(dest, "'\\''");
+    else
+      buf_addch(dest, *p);
+  }
+
+  buf_pool_release(&regex);
+  return 0;
+}
+
+/**
  * find_matching_paren - Find the matching parenthesis
  * @param s string to search
  * @retval ptr

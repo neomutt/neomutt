@@ -453,7 +453,7 @@ bool mutt_limit_current_thread(struct MailboxView *mv, struct Email *e)
     struct Buffer *pattern = buf_pool_get();
     struct Buffer *err = buf_pool_get();
 
-    mutt_file_sanitize_regex(msg_id, e->env->message_id);
+    mutt_pattern_escape_regex(msg_id, e->env->message_id);
 
     buf_printf(pattern, "~(~i '%s')", buf_string(msg_id));
     display_pattern = buf_strdup(pattern);
