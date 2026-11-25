@@ -27,8 +27,10 @@
 #define TEST_NO_MAIN
 #include "config.h"
 #include "acutest.h"
+#include <regex.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <string.h>
 #include "mutt/lib.h"
 #include "pattern/lib.h"
 #include "test_common.h"
@@ -166,6 +168,62 @@ static int cmp_pattern(struct PatternList *p1, struct PatternList *p2)
 void test_mutt_pattern_comp(void)
 {
   struct Buffer *err = buf_pool_get();
+
+  {
+    const struct
+    {
+      const char *pattern;
+      const char *value;
+      bool thread;
+    } cases[] = {
+      { "~(=s 'a)b')", "a)b", true },
+      { "~(=s 'a(b')", "a(b", true },
+      { "~(=s \"a)b\")", "a)b", true },
+      { "~(=s a\\)b)", "a)b", true },
+      { "~(=s a\\\\)", "a\\", true },
+      { "~(=s \"a\\\")b\")", "a\")b", true },
+      { "~(=s \"a')b\")", "a')b", true },
+      { "~(=s 'a\\)b')", "a\\)b", true },
+      { "~(=s 'a`(b')", "a`(b", true },
+      { "~((=s 'a)b'))", "a)b", true },
+      { "((=s 'a)b'))", "a)b", false },
+    };
+
+    for (size_t i = 0; i < countof(cases); i++)
+    {
+      buf_reset(err);
+      struct PatternList *pat = mutt_pattern_comp(NULL, cases[i].pattern, 0, err);
+      TEST_MSG("Pattern: %s; error: %s", cases[i].pattern, buf_string(err));
+      if (TEST_CHECK(pat != NULL))
+      {
+        struct Pattern *p = SLIST_FIRST(pat);
+        if (cases[i].thread)
+        {
+          if (TEST_CHECK(p && (p->op == MUTT_PAT_THREAD) && p->child))
+            p = SLIST_FIRST(p->child);
+          else
+            p = NULL;
+        }
+        if (TEST_CHECK(p && (p->op == MUTT_PAT_SUBJECT) && p->string_match))
+          TEST_CHECK_STR_EQ(p->p.str, cases[i].value);
+      }
+      mutt_pattern_free(&pat);
+    }
+
+    const char *invalid[] = {
+      "~(=s 'a)b'", "~(=s \"a)b\"", "~(=s 'a)b)",
+      "~(=s a\\)",  "~((=s foo)",   "(=s 'a)b'",
+    };
+    for (size_t i = 0; i < countof(invalid); i++)
+    {
+      buf_reset(err);
+      struct PatternList *pat = mutt_pattern_comp(NULL, invalid[i], 0, err);
+      TEST_MSG("Pattern: %s", invalid[i]);
+      TEST_CHECK(pat == NULL);
+      TEST_CHECK(strncmp(buf_string(err), "mismatched parentheses:", 23) == 0);
+      mutt_pattern_free(&pat);
+    }
+  }
 
   { /* empty */
     char *s = "";

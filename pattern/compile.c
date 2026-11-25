@@ -812,9 +812,36 @@ out:
 static /* const */ char *find_matching_paren(/* const */ char *s)
 {
   int level = 1;
+  char quote = '\0';
+  bool escaped = false;
 
   for (; *s; s++)
   {
+    if (escaped)
+    {
+      escaped = false;
+      continue;
+    }
+
+    if ((*s == '\\') && (quote != '\''))
+    {
+      escaped = true;
+      continue;
+    }
+
+    if (quote)
+    {
+      if (*s == quote)
+        quote = '\0';
+      continue;
+    }
+
+    if ((*s == '\'') || (*s == '"'))
+    {
+      quote = *s;
+      continue;
+    }
+
     if (*s == '(')
     {
       level++;
