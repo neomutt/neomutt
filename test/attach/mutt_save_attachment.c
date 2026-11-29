@@ -29,6 +29,7 @@
 #include "mutt/lib.h"
 #include "email/lib.h"
 #include "attach/lib.h"
+#include "test_common.h"
 
 static const char *Contents = "attachment contents\n";
 
@@ -47,50 +48,80 @@ void test_mutt_save_attachment(void)
 {
   // int mutt_save_attachment(FILE *fp, struct Body *b, const char *path, enum SaveAttach opt, struct Email *e);
 
-  char src[] = "/tmp/neomutt-test-save-src-XXXXXX";
-  int fd = mkstemp(src);
-  TEST_CHECK(fd >= 0);
+  MuttLogger = log_disp_null;
+  struct Buffer *src = buf_pool_get();
+  test_gen_path(src, "%s/tmp/neomutt-test-save-src-XXXXXX");
+  int fd = mkstemp(src->data);
+  if (!TEST_CHECK(fd >= 0))
+    goto cleanup;
+
   FILE *fp = fdopen(fd, "w");
-  TEST_CHECK(fp != NULL);
+  if (!TEST_CHECK(fp != NULL))
+  {
+    close(fd);
+    unlink(buf_string(src));
+    goto cleanup;
+  }
   fputs(Contents, fp);
   fclose(fp);
 
   struct Body body = { 0 };
   body.type = TYPE_TEXT;
-  body.filename = mutt_str_dup(src);
+  body.filename = mutt_str_dup(buf_string(src));
 
   {
     TEST_CASE("send mode: copy to a different file");
-    char dest[] = "/tmp/neomutt-test-save-dest-XXXXXX";
-    TEST_CHECK(mkstemp(dest) >= 0);
-    TEST_CHECK(mutt_save_attachment(NULL, &body, dest, MUTT_SAVE_NONE, NULL) == 0);
-    TEST_CHECK(file_has_contents(dest));
-    unlink(dest);
+    struct Buffer *dest = buf_pool_get();
+    test_gen_path(dest, "%s/tmp/neomutt-test-save-dest-XXXXXX");
+    fd = mkstemp(dest->data);
+    if (TEST_CHECK(fd >= 0))
+    {
+      close(fd);
+      TEST_CHECK(mutt_save_attachment(NULL, &body, buf_string(dest),
+                                      MUTT_SAVE_NONE, NULL) == 0);
+      TEST_CHECK(file_has_contents(buf_string(dest)));
+      unlink(buf_string(dest));
+    }
+    buf_pool_release(&dest);
   }
 
   {
     TEST_CASE("send mode: overwrite the source file");
-    TEST_CHECK(mutt_save_attachment(NULL, &body, src, MUTT_SAVE_NONE, NULL) == -1);
-    TEST_CHECK(file_has_contents(src));
+    TEST_CHECK(mutt_save_attachment(NULL, &body, buf_string(src),
+                                    MUTT_SAVE_NONE, NULL) == -1);
+    TEST_CHECK(file_has_contents(buf_string(src)));
   }
 
   {
     TEST_CASE("send mode: append to the source file");
-    TEST_CHECK(mutt_save_attachment(NULL, &body, src, MUTT_SAVE_APPEND, NULL) == -1);
-    TEST_CHECK(file_has_contents(src));
+    TEST_CHECK(mutt_save_attachment(NULL, &body, buf_string(src),
+                                    MUTT_SAVE_APPEND, NULL) == -1);
+    TEST_CHECK(file_has_contents(buf_string(src)));
   }
 
   {
     TEST_CASE("send mode: overwrite the source file via a hard link");
-    char hardlink[] = "/tmp/neomutt-test-save-link-XXXXXX";
-    TEST_CHECK(mkstemp(hardlink) >= 0);
-    unlink(hardlink);
-    TEST_CHECK(link(src, hardlink) == 0);
-    TEST_CHECK(mutt_save_attachment(NULL, &body, hardlink, MUTT_SAVE_NONE, NULL) == -1);
-    TEST_CHECK(file_has_contents(src));
-    unlink(hardlink);
+    struct Buffer *hardlink = buf_pool_get();
+    test_gen_path(hardlink, "%s/tmp/neomutt-test-save-link-XXXXXX");
+    fd = mkstemp(hardlink->data);
+    if (TEST_CHECK(fd >= 0))
+    {
+      close(fd);
+      if (TEST_CHECK(unlink(buf_string(hardlink)) == 0) &&
+          TEST_CHECK(link(buf_string(src), buf_string(hardlink)) == 0))
+      {
+        TEST_CHECK(mutt_save_attachment(NULL, &body, buf_string(hardlink),
+                                        MUTT_SAVE_NONE, NULL) == -1);
+        TEST_CHECK(file_has_contents(buf_string(src)));
+        unlink(buf_string(hardlink));
+      }
+    }
+    buf_pool_release(&hardlink);
   }
 
   FREE(&body.filename);
-  unlink(src);
+  unlink(buf_string(src));
+cleanup:
+  buf_pool_release(&src);
+  MuttLogger = log_disp_terminal;
 }

@@ -1008,7 +1008,7 @@ int mutt_save_attachment(FILE *fp, struct Body *b, const char *path,
     if ((fstat(fileno(fp_old), &st_old) == 0) && (stat(path, &st_new) == 0) &&
         (st_old.st_dev == st_new.st_dev) && (st_old.st_ino == st_new.st_ino))
     {
-      mutt_error(_("Can't save an attachment onto itself"));
+      mutt_warning(_("Can't save an attachment onto itself"));
       mutt_file_fclose(&fp_old);
       return -1;
     }
