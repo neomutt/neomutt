@@ -130,6 +130,6 @@ void test_parse_ifdef(void)
 
   test_parse_ifdef2();
   test_parse_ifndef();
-  MuttLogger = log_disp_terminal;
   commands_clear(&NeoMutt->commands);
+  MuttLogger = log_disp_terminal;
 }

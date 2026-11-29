@@ -111,4 +111,5 @@ void test_mutt_pattern_leak(void)
   test_one_leak("~d 01/00/2020");
   test_one_leak("~d 20210009");
   test_one_leak("~d 20210300");
+  MuttLogger = log_disp_terminal;
 }

@@ -70,4 +70,5 @@ void test_simple_colors(void)
   simple_color_reset(MT_COLOR_INDICATOR);
 
   simple_colors_cleanup(mod_data->simple_colors);
+  MuttLogger = log_disp_terminal;
 }

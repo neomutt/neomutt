@@ -88,6 +88,8 @@ void test_nm_string_to_query_type(void)
   {
     TEST_CHECK(nm_string_to_query_type("junk") == NM_QUERY_TYPE_MESSAGES);
   }
+
+  MuttLogger = log_disp_terminal;
 }
 
 void test_nm_string_to_query_type_mapper(void)

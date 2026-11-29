@@ -120,4 +120,5 @@ void test_config_helpers(void)
   TEST_CHECK(!config_str_set_initial(NULL, NULL, "no"));
   TEST_CHECK(!config_str_set_initial(cs, "Unknown", "no"));
   TEST_CHECK(config_str_set_initial(cs, "Apple", "no"));
+  MuttLogger = log_disp_terminal;
 }

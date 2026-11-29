@@ -455,4 +455,6 @@ void test_cli_parse(void)
 
     buf_pool_release(&res);
   }
+
+  MuttLogger = log_disp_terminal;
 }

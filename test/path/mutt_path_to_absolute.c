@@ -97,4 +97,6 @@ void test_mutt_path_to_absolute(void)
     TEST_CHECK(!mutt_path_to_absolute(path, reference));
     TEST_CHECK_STR_EQ(path, relative);
   }
+
+  MuttLogger = log_disp_terminal;
 }

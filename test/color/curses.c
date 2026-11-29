@@ -132,4 +132,6 @@ void test_curses_colors(void)
     curses_color_free(&cc4);
     curses_color_free(&cc5);
   }
+
+  MuttLogger = log_disp_terminal;
 }

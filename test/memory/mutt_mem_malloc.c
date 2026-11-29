@@ -43,4 +43,6 @@ void test_mutt_mem_malloc(void)
     TEST_CHECK(ptr != NULL);
     FREE(&ptr);
   }
+
+  MuttLogger = log_disp_terminal;
 }

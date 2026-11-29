@@ -1648,4 +1648,5 @@ void test_command_set(void)
   test_path_expanding();
 
   commands_clear(&NeoMutt->commands);
+  MuttLogger = log_disp_terminal;
 }

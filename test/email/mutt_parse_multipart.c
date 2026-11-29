@@ -43,4 +43,6 @@ void test_mutt_parse_multipart(void)
     TEST_CHECK(!mutt_parse_multipart(fp, NULL, 0, false));
     fclose(fp);
   }
+
+  MuttLogger = log_disp_terminal;
 }
