@@ -5,3 +5,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
+  - package-ecosystem: "github-actions"
+    directory: "/.github/actions/setup-homebrew"
+    schedule:
+      interval: "monthly"

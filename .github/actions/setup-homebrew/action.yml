@@ -1,0 +1,6 @@
+name: Set up Homebrew
+description: Set up Homebrew on macOS
+runs:
+  using: composite
+  steps:
+    - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7
