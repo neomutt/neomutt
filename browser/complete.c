@@ -49,7 +49,7 @@ enum FunctionRetval complete_file_mbox(struct EnterWindowData *wdata, int op)
 
   struct FileCompletionData *cdata = wdata->cdata;
 
-  if (op == OP_EDITOR_MAILBOX_CYCLE)
+  if (op == OP_EDI_COMPLETE_MAILBOX)
   {
     wdata->first = true; /* clear input if user types a real key later */
     buf_mb_wcstombs(wdata->buffer, wdata->state->wbuf, wdata->state->curpos);
@@ -60,7 +60,7 @@ enum FunctionRetval complete_file_mbox(struct EnterWindowData *wdata, int op)
     return FR_SUCCESS;
   }
 
-  if ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY))
+  if ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY))
     return FR_NO_ACTION;
 
   int rc = FR_SUCCESS;
@@ -111,7 +111,7 @@ enum FunctionRetval complete_file_mbox(struct EnterWindowData *wdata, int op)
  */
 enum FunctionRetval complete_file_simple(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   int rc = FR_SUCCESS;

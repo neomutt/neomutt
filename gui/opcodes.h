@@ -235,54 +235,57 @@ const char *opcodes_get_name       (int op);
 
 // Editor Functions - Handled by enter_function_dispatcher()
 #define OPS_EDITOR(_fmt) \
-  /* L10N: Help for Editor Function: <backspace> */ \
-  _fmt(OP_EDITOR_BACKSPACE,                       N_("Delete the char in front of the cursor")) \
-  /* L10N: Help for Editor Function: <backward-char> */ \
-  _fmt(OP_EDITOR_BACKWARD_CHAR,                   N_("Move the cursor one character to the left")) \
-  /* L10N: Help for Editor Function: <backward-word> */ \
-  _fmt(OP_EDITOR_BACKWARD_WORD,                   N_("Move the cursor to the beginning of the word")) \
-  /* L10N: Help for Editor Function: <bol> */ \
-  _fmt(OP_EDITOR_BOL,                             N_("Jump to the beginning of the line")) \
-  /* L10N: Help for Editor Function: <capitalize-word> */ \
-  _fmt(OP_EDITOR_CAPITALIZE_WORD,                 N_("Capitalize the word")) \
   /* L10N: Help for Editor Function: <complete> */ \
-  _fmt(OP_EDITOR_COMPLETE,                        N_("Complete filename or alias")) \
+  _fmt(OP_EDI_COMPLETE,                           N_("Auto-complete (general): aliases, mailboxes, files/dir")) \
+  /* L10N: Help for Editor Function: <complete-mailbox> */ \
+  _fmt(OP_EDI_COMPLETE_MAILBOX,                   N_("Auto-complete from mailboxes with new mail")) \
   /* L10N: Help for Editor Function: <complete-query> */ \
-  _fmt(OP_EDITOR_COMPLETE_QUERY,                  N_("Complete address with query")) \
-  /* L10N: Help for Editor Function: <delete-char> */ \
-  _fmt(OP_EDITOR_DELETE_CHAR,                     N_("Delete the char under the cursor")) \
-  /* L10N: Help for Editor Function: <downcase-word> */ \
-  _fmt(OP_EDITOR_DOWNCASE_WORD,                   N_("Convert the word to lower case")) \
-  /* L10N: Help for Editor Function: <eol> */ \
-  _fmt(OP_EDITOR_EOL,                             N_("Jump to the end of the line")) \
-  /* L10N: Help for Editor Function: <forward-char> */ \
-  _fmt(OP_EDITOR_FORWARD_CHAR,                    N_("Move the cursor one character to the right")) \
-  /* L10N: Help for Editor Function: <forward-word> */ \
-  _fmt(OP_EDITOR_FORWARD_WORD,                    N_("Move the cursor to the end of the word")) \
-  /* L10N: Help for Editor Function: <history-down> */ \
-  _fmt(OP_EDITOR_HISTORY_DOWN,                    N_("Scroll down through the history list")) \
+  _fmt(OP_EDI_COMPLETE_QUERY,                     N_("Auto-complete from alias query (external command)")) \
   /* L10N: Help for Editor Function: <history-search> */ \
-  _fmt(OP_EDITOR_HISTORY_SEARCH,                  N_("Search through the history list")) \
-  /* L10N: Help for Editor Function: <history-up> */ \
-  _fmt(OP_EDITOR_HISTORY_UP,                      N_("Scroll up through the history list")) \
-  /* L10N: Help for Editor Function: <kill-eol> */ \
-  _fmt(OP_EDITOR_KILL_EOL,                        N_("Delete chars from cursor to end of line")) \
-  /* L10N: Help for Editor Function: <kill-eow> */ \
-  _fmt(OP_EDITOR_KILL_EOW,                        N_("Delete chars from the cursor to the end of the word")) \
-  /* L10N: Help for Editor Function: <kill-line> */ \
-  _fmt(OP_EDITOR_KILL_LINE,                       N_("Delete chars from cursor to beginning the line")) \
-  /* L10N: Help for Editor Function: <kill-whole-line> */ \
-  _fmt(OP_EDITOR_KILL_WHOLE_LINE,                 N_("Delete all chars on the line")) \
-  /* L10N: Help for Editor Function: <kill-word> */ \
-  _fmt(OP_EDITOR_KILL_WORD,                       N_("Delete the word in front of the cursor")) \
-  /* L10N: Help for Editor Function: <mailbox-cycle> */ \
-  _fmt(OP_EDITOR_MAILBOX_CYCLE,                   N_("Cycle among incoming mailboxes")) \
-  /* L10N: Help for Editor Function: <quote-char> */ \
-  _fmt(OP_EDITOR_QUOTE_CHAR,                      N_("Quote the next typed key")) \
-  /* L10N: Help for Editor Function: <transpose-chars> */ \
-  _fmt(OP_EDITOR_TRANSPOSE_CHARS,                 N_("Transpose character under cursor with previous")) \
-  /* L10N: Help for Editor Function: <upcase-word> */ \
-  _fmt(OP_EDITOR_UPCASE_WORD,                     N_("Convert the word to upper case")) \
+  _fmt(OP_EDI_HISTORY_SEARCH,                     N_("View the history list")) \
+  /* L10N: Help for Editor Function: <history-select-next-entry> */ \
+  _fmt(OP_EDI_HISTORY_SELECT_NEXT_ENTRY,          N_("Select next newer entry in history list")) \
+  /* L10N: Help for Editor Function: <history-select-previous-entry> */ \
+  _fmt(OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,      N_("Select next older entry in history list")) \
+
+// Editor Readline Functions - Handled by enter_function_dispatcher()
+#define OPS_EDITOR_READLINE(_fmt) \
+  /* L10N: Help for Editor Readline Function: <capitalize-word> */ \
+  _fmt(OP_EDI_CAPITALIZE_WORD,                    N_("Capitalize the word in front of the cursor")) \
+  /* L10N: Help for Editor Readline Function: <delete-line> */ \
+  _fmt(OP_EDI_DELETE_LINE,                        N_("Delete all chars on the line")) \
+  /* L10N: Help for Editor Readline Function: <delete-next-char> */ \
+  _fmt(OP_EDI_DELETE_NEXT_CHAR,                   N_("Delete the char under the cursor")) \
+  /* L10N: Help for Editor Readline Function: <delete-prev-char> */ \
+  _fmt(OP_EDI_DELETE_PREV_CHAR,                   N_("Delete the char in front of the cursor")) \
+  /* L10N: Help for Editor Readline Function: <delete-prev-word> */ \
+  _fmt(OP_EDI_DELETE_PREV_WORD,                   N_("Delete the word in front of the cursor")) \
+  /* L10N: Help for Editor Readline Function: <delete-to-line-end> */ \
+  _fmt(OP_EDI_DELETE_TO_LINE_END,                 N_("Delete chars from the cursor to end of line")) \
+  /* L10N: Help for Editor Readline Function: <delete-to-line-start> */ \
+  _fmt(OP_EDI_DELETE_TO_LINE_START,               N_("Delete chars from the cursor to beginning the line")) \
+  /* L10N: Help for Editor Readline Function: <delete-to-word-end> */ \
+  _fmt(OP_EDI_DELETE_TO_WORD_END,                 N_("Delete chars from the cursor to the end of the word")) \
+  /* L10N: Help for Editor Readline Function: <lowercase-word> */ \
+  _fmt(OP_EDI_LOWERCASE_WORD,                     N_("Convert the word in front of the cursor to lower case")) \
+  /* L10N: Help for Editor Readline Function: <move-char-left> */ \
+  _fmt(OP_EDI_MOVE_CHAR_LEFT,                     N_("Move the cursor one character to the left")) \
+  /* L10N: Help for Editor Readline Function: <move-char-right> */ \
+  _fmt(OP_EDI_MOVE_CHAR_RIGHT,                    N_("Move the cursor one character to the right")) \
+  /* L10N: Help for Editor Readline Function: <move-line-end> */ \
+  _fmt(OP_EDI_MOVE_LINE_END,                      N_("Move the cursor to the end of the line")) \
+  /* L10N: Help for Editor Readline Function: <move-line-start> */ \
+  _fmt(OP_EDI_MOVE_LINE_START,                    N_("Move the cursor to the beginning of the line")) \
+  /* L10N: Help for Editor Readline Function: <move-word-left> */ \
+  _fmt(OP_EDI_MOVE_WORD_LEFT,                     N_("Move the cursor to the beginning of the word")) \
+  /* L10N: Help for Editor Readline Function: <move-word-right> */ \
+  _fmt(OP_EDI_MOVE_WORD_RIGHT,                    N_("Move the cursor to the end of the word")) \
+  /* L10N: Help for Editor Readline Function: <quote-next-char> */ \
+  _fmt(OP_EDI_QUOTE_NEXT_CHAR,                    N_("Quote the next typed key")) \
+  /* L10N: Help for Editor Readline Function: <transpose-chars> */ \
+  _fmt(OP_EDI_TRANSPOSE_CHARS,                    N_("Transpose character under cursor with the previous one")) \
+  /* L10N: Help for Editor Readline Function: <uppercase-word> */ \
+  _fmt(OP_EDI_UPPERCASE_WORD,                     N_("Convert the word in front of the cursor to upper case")) \
 
 // Fuzzy Functions - Handled by sb_fuzzy_function_dispatcher()
 #define OPS_FUZZY(_fmt) \
@@ -750,6 +753,7 @@ const char *opcodes_get_name       (int op);
   OPS_COMPOSE_ENVELOPE(_fmt) \
   OPS_COMPOSE_PREVIEW(_fmt) \
   OPS_EDITOR(_fmt) \
+  OPS_EDITOR_READLINE(_fmt) \
   OPS_FUZZY(_fmt) \
   OPS_GENERIC_DIALOG(_fmt) \
   OPS_GENERIC_ENTRY(_fmt) \

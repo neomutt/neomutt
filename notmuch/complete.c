@@ -249,7 +249,7 @@ bool mutt_nm_tag_complete(struct CompletionData *cd, struct Buffer *buf, int num
  */
 enum FunctionRetval complete_nm_query(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   int rc = FR_SUCCESS;
@@ -266,7 +266,7 @@ enum FunctionRetval complete_nm_query(struct EnterWindowData *wdata, int op)
  */
 enum FunctionRetval complete_nm_tag(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   int rc = FR_SUCCESS;
