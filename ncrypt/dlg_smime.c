@@ -72,9 +72,9 @@
 /// Help Bar for the Smime key selection dialog
 static const struct Mapping SmimeHelp[] = {
   // clang-format off
-  { N_("Exit"),   OP_EXIT },
-  { N_("Select"), OP_GENERIC_SELECT_ENTRY },
-  { N_("Help"),   OP_HELP },
+  { N_("Exit"),   OP_GDL_EXIT },
+  { N_("Select"), OP_GSL_ACTIVATE_ENTRY },
+  { N_("Help"),   OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

@@ -42,7 +42,7 @@
 /// Help Bar for the Mailing-list action dialog
 static const struct Mapping MlistHelp[] = {
   // clang-format off
-  { N_("Exit"),        OP_EXIT },
+  { N_("Exit"),        OP_GDL_EXIT },
   { N_("Archive"),     OP_LIST_ARCHIVE },
   { N_("Help"),        OP_LIST_HELP },
   { N_("Owner"),       OP_LIST_OWNER },

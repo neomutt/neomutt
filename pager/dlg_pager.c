@@ -65,10 +65,10 @@
 /// Help Bar for the Pager's Help Page
 static const struct Mapping PagerHelp[] = {
   // clang-format off
-  { N_("Exit"),          OP_EXIT },
-  { N_("PrevPg"),        OP_PREV_PAGE },
-  { N_("NextPg"),        OP_NEXT_PAGE },
-  { N_("Help"),          OP_HELP },
+  { N_("Exit"),          OP_GDL_EXIT },
+  { N_("PrevPg"),        OP_GSC_SCROLL_PAGE_UP },
+  { N_("NextPg"),        OP_GSC_SCROLL_PAGE_DOWN },
+  { N_("Help"),          OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -76,9 +76,9 @@ static const struct Mapping PagerHelp[] = {
 /// Help Bar for the Help Page itself
 static const struct Mapping PagerHelpHelp[] = {
   // clang-format off
-  { N_("Exit"),          OP_EXIT },
-  { N_("PrevPg"),        OP_PREV_PAGE },
-  { N_("NextPg"),        OP_NEXT_PAGE },
+  { N_("Exit"),          OP_GDL_EXIT },
+  { N_("PrevPg"),        OP_GSC_SCROLL_PAGE_UP },
+  { N_("NextPg"),        OP_GSC_SCROLL_PAGE_DOWN },
   { NULL, 0 },
   // clang-format on
 };
@@ -86,14 +86,14 @@ static const struct Mapping PagerHelpHelp[] = {
 /// Help Bar for the Pager of a normal Mailbox
 static const struct Mapping PagerNormalHelp[] = {
   // clang-format off
-  { N_("Exit"),          OP_EXIT },
-  { N_("PrevPg"),        OP_PREV_PAGE },
-  { N_("NextPg"),        OP_NEXT_PAGE },
+  { N_("Exit"),          OP_GDL_EXIT },
+  { N_("PrevPg"),        OP_GSC_SCROLL_PAGE_UP },
+  { N_("NextPg"),        OP_GSC_SCROLL_PAGE_DOWN },
   { N_("View Attachm."), OP_VIEW_ATTACHMENTS },
   { N_("Del"),           OP_DELETE },
   { N_("Reply"),         OP_REPLY },
   { N_("Next"),          OP_MAIN_NEXT_UNDELETED },
-  { N_("Help"),          OP_HELP },
+  { N_("Help"),          OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -101,14 +101,14 @@ static const struct Mapping PagerNormalHelp[] = {
 /// Help Bar for the Pager of an NNTP Mailbox
 static const struct Mapping PagerNewsHelp[] = {
   // clang-format off
-  { N_("Exit"),          OP_EXIT },
-  { N_("PrevPg"),        OP_PREV_PAGE },
-  { N_("NextPg"),        OP_NEXT_PAGE },
+  { N_("Exit"),          OP_GDL_EXIT },
+  { N_("PrevPg"),        OP_GSC_SCROLL_PAGE_UP },
+  { N_("NextPg"),        OP_GSC_SCROLL_PAGE_DOWN },
   { N_("Post"),          OP_POST },
   { N_("Followup"),      OP_FOLLOWUP },
   { N_("Del"),           OP_DELETE },
   { N_("Next"),          OP_MAIN_NEXT_UNDELETED },
-  { N_("Help"),          OP_HELP },
+  { N_("Help"),          OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

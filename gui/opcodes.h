@@ -290,146 +290,152 @@ const char *opcodes_get_name       (int op);
 // Generic Functions
 // Generic Dialog Functions - Handled by menu_function_dispatcher()
 #define OPS_GENERIC_DIALOG(_fmt) \
-  /* L10N: Help for Generic Function: <exit> */ \
-  _fmt(OP_EXIT,                                   N_("Exit this menu")) \
-  /* L10N: Help for Generic Function: <quit> */ \
-  _fmt(OP_QUIT,                                   N_("Save changes to mailbox and quit")) \
+  /* L10N: Help for Generic Dialog Function: <exit> */ \
+  _fmt(OP_GDL_EXIT,                               N_("Exit a menu")) \
+  /* L10N: Help for Generic Dialog Function: <quit> */ \
+  _fmt(OP_GDL_QUIT,                               N_("Save changes and quit")) \
 
 // Generic Entry Functions - Handled by menu_function_dispatcher()
 #define OPS_GENERIC_ENTRY(_fmt) \
-  /* L10N: Help for Attach, Compose, Index, Attach, Compose, Index Function: <pipe-entry> */ \
-  _fmt(OP_PIPE,                                   N_("Pipe message/attachment to a shell command")) \
-  /* L10N: Help for Index Function: <print-message> */ \
-  _fmt(OP_PRINT,                                  N_("Print the current entry")) \
+  /* L10N: Help for Generic Entry Function: <pipe-entry> */ \
+  _fmt(OP_GEN_PIPE_ENTRY,                         N_("Pipe the selected entry to a shell command")) \
+  /* L10N: Help for Generic Entry Function: <print-entry> */ \
+  _fmt(OP_GEN_PRINT_ENTRY,                        N_("Print the selected entry")) \
 
 // Generic Global Functions - Handled by global_function_dispatcher()
 #define OPS_GENERIC_GLOBAL(_fmt) \
-  /* L10N: Help for Generic Function: <check-stats> */ \
-  _fmt(OP_CHECK_STATS,                            N_("Calculate message statistics for all mailboxes")) \
-  /* L10N: Help for Generic Function: <enter-command> */ \
-  _fmt(OP_ENTER_COMMAND,                          N_("Enter a neomuttrc command")) \
-  /* L10N: Help for Attach, Compose, Index Function: <forget-passphrase> */ \
-  _fmt(OP_FORGET_PASSPHRASE,                      N_("Wipe passphrases from memory")) \
-  /* L10N: Help for Editor, Generic Function: <help> */ \
-  _fmt(OP_HELP,                                   N_("Help screen")) \
-  /* L10N: Help for Editor, Generic Function: <redraw-screen> */ \
-  _fmt(OP_REDRAW,                                 N_("Clear and redraw the screen")) \
-  /* L10N: Help for Generic Function: <shell-escape> */ \
-  _fmt(OP_SHELL_ESCAPE,                           N_("Invoke a command in a subshell")) \
-  /* L10N: Help for Generic Function: <show-log-messages> */ \
-  _fmt(OP_SHOW_LOG_MESSAGES,                      N_("Show log (and debug) messages")) \
-  /* L10N: Help for Generic Function: <show-version> */ \
-  _fmt(OP_VERSION,                                N_("Show the NeoMutt version number and date")) \
-  /* L10N: Help for Generic Function: <what-key> */ \
-  _fmt(OP_WHAT_KEY,                               N_("Display the keycode for a key press")) \
+  /* L10N: Help for Generic Global Function: <check-stats> */ \
+  _fmt(OP_GGL_CHECK_STATS,                        N_("Calculate message statistics for all mailboxes")) \
+  /* L10N: Help for Generic Global Function: <display-help> */ \
+  _fmt(OP_GGL_DISPLAY_HELP,                       N_("Display the help screen")) \
+  /* L10N: Help for Generic Global Function: <display-log> */ \
+  _fmt(OP_GGL_DISPLAY_LOG,                        N_("Display log and debug messages")) \
+  /* L10N: Help for Generic Global Function: <forget-passphrase> */ \
+  _fmt(OP_GGL_FORGET_PASSPHRASE,                  N_("Wipe passphrases from memory")) \
+  /* L10N: Help for Generic Global Function: <redraw-screen> */ \
+  _fmt(OP_GGL_REDRAW_SCREEN,                      N_("Clear and redraw the screen")) \
+  /* L10N: Help for Generic Global Function: <run-command> */ \
+  _fmt(OP_GGL_RUN_COMMAND,                        N_("Execute a NeoMutt command")) \
+  /* L10N: Help for Generic Global Function: <run-shell-command> */ \
+  _fmt(OP_GGL_RUN_SHELL_COMMAND,                  N_("Execute an external command in a subshell")) \
+  /* L10N: Help for Generic Global Function: <show-version> */ \
+  _fmt(OP_GGL_SHOW_VERSION,                       N_("Show the NeoMutt version number and date")) \
+  /* L10N: Help for Generic Global Function: <view-keycodes> */ \
+  _fmt(OP_GGL_VIEW_KEYCODES,                      N_("Show the keycodes for key presses")) \
 
 // Generic Scrolling Functions - Handled by menu_function_dispatcher()
 #define OPS_GENERIC_SCROLL(_fmt) \
-  /* L10N: Help for Generic Function: <current-bottom> */ \
-  _fmt(OP_CURRENT_BOTTOM,                         N_("Move entry to bottom of screen")) \
-  /* L10N: Help for Generic Function: <current-middle> */ \
-  _fmt(OP_CURRENT_MIDDLE,                         N_("Move entry to middle of screen")) \
-  /* L10N: Help for Generic Function: <current-top> */ \
-  _fmt(OP_CURRENT_TOP,                            N_("Move entry to top of screen")) \
-  /* L10N: Help for Generic Function: <half-down> */ \
-  _fmt(OP_HALF_DOWN,                              N_("Scroll down 1/2 page")) \
-  /* L10N: Help for Generic Function: <half-up> */ \
-  _fmt(OP_HALF_UP,                                N_("Scroll up 1/2 page")) \
-  /* L10N: Help for Generic Function: <next-line> */ \
-  _fmt(OP_NEXT_LINE,                              N_("Scroll down one line")) \
-  /* L10N: Help for Generic Function: <next-page> */ \
-  _fmt(OP_NEXT_PAGE,                              N_("Move to the next page")) \
-  /* L10N: Help for Generic Function: <previous-line> */ \
-  _fmt(OP_PREV_LINE,                              N_("Scroll up one line")) \
-  /* L10N: Help for Generic Function: <previous-page> */ \
-  _fmt(OP_PREV_PAGE,                              N_("Move to the previous page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-end> */ \
+  _fmt(OP_GSC_SCROLL_END,                         N_("Scroll to the bottom")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-half-down> */ \
+  _fmt(OP_GSC_SCROLL_HALF_DOWN,                   N_("Scroll down half a page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-half-up> */ \
+  _fmt(OP_GSC_SCROLL_HALF_UP,                     N_("Scroll up half a page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-home> */ \
+  _fmt(OP_GSC_SCROLL_HOME,                        N_("Scroll to the top")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-line-down> */ \
+  _fmt(OP_GSC_SCROLL_LINE_DOWN,                   N_("Scroll down one line")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-line-up> */ \
+  _fmt(OP_GSC_SCROLL_LINE_UP,                     N_("Scroll up one line")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-page-down> */ \
+  _fmt(OP_GSC_SCROLL_PAGE_DOWN,                   N_("Scroll down one page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-page-up> */ \
+  _fmt(OP_GSC_SCROLL_PAGE_UP,                     N_("Scroll up one page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom> */ \
+  _fmt(OP_GSC_SCROLL_SELECTION_TO_BOTTOM,         N_("Scroll the selection to the bottom of the page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle> */ \
+  _fmt(OP_GSC_SCROLL_SELECTION_TO_MIDDLE,         N_("Scroll the selection to the middle of the page")) \
+  /* L10N: Help for Generic Scrolling Function: <scroll-selection-to-top> */ \
+  _fmt(OP_GSC_SCROLL_SELECTION_TO_TOP,            N_("Scroll the selection to the top of the page")) \
 
 // Generic Searching Functions - Handled by menu_function_dispatcher()
 #define OPS_GENERIC_SEARCH(_fmt) \
-  /* L10N: Help for Generic Function: <search> */ \
-  _fmt(OP_SEARCH,                                 N_("Search for a regular expression")) \
-  /* L10N: Help for Generic Function: <search-next> */ \
-  _fmt(OP_SEARCH_NEXT,                            N_("Search for next match")) \
-  /* L10N: Help for Generic Function: <search-opposite> */ \
-  _fmt(OP_SEARCH_OPPOSITE,                        N_("Search for next match in opposite direction")) \
-  /* L10N: Help for Generic Function: <search-reverse> */ \
-  _fmt(OP_SEARCH_REVERSE,                         N_("Search backwards for a regular expression")) \
+  /* L10N: Help for Generic Searching Function: <search-backward> */ \
+  _fmt(OP_GSR_SEARCH_BACKWARD,                    N_("Search backward for a regular expression")) \
+  /* L10N: Help for Generic Searching Function: <search-forward> */ \
+  _fmt(OP_GSR_SEARCH_FORWARD,                     N_("Search forward for a regular expression")) \
+  /* L10N: Help for Generic Searching Function: <search-next> */ \
+  _fmt(OP_GSR_SEARCH_NEXT,                        N_("Search for next match")) \
+  /* L10N: Help for Generic Searching Function: <search-previous> */ \
+  _fmt(OP_GSR_SEARCH_PREVIOUS,                    N_("Search for next match in opposite direction")) \
 
 // Generic Selection Functions - Handled by menu_function_dispatcher()
 #define OPS_GENERIC_SELECT(_fmt) \
-  /* L10N: Help for Pager Function: <bottom-page> */ \
-  _fmt(OP_BOTTOM_PAGE,                            N_("Move to the bottom of the page")) \
-  /* L10N: Help for Generic Function: <first-entry> */ \
-  _fmt(OP_FIRST_ENTRY,                            N_("Move to the first entry")) \
-  /* L10N: Help for Generic Function: <jump> */ \
-  _fmt(OP_JUMP,                                   N_("Jump to an index number")) \
-  /* L10N: Help for Generic Function: <last-entry> */ \
-  _fmt(OP_LAST_ENTRY,                             N_("Move to the last entry")) \
-  /* L10N: Help for Generic Function: <middle-page> */ \
-  _fmt(OP_MIDDLE_PAGE,                            N_("Move to the middle of the page")) \
-  /* L10N: Help for Generic Function: <next-entry> */ \
-  _fmt(OP_NEXT_ENTRY,                             N_("Move to the next entry")) \
-  /* L10N: Help for Generic Function: <previous-entry> */ \
-  _fmt(OP_PREV_ENTRY,                             N_("Move to the previous entry")) \
-  /* L10N: Help for Generic Function: <top-page> */ \
-  _fmt(OP_TOP_PAGE,                               N_("Move to the top of the page")) \
+  /* L10N: Help for Generic Selection Function: <activate-entry> */ \
+  _fmt(OP_GSL_ACTIVATE_ENTRY,                     N_("Activate the selected entry")) \
+  /* L10N: Help for Generic Selection Function: <select-entry-by-number> */ \
+  _fmt(OP_GSL_SELECT_ENTRY_BY_NUMBER,             N_("Select an entry by its index number")) \
+  /* L10N: Help for Generic Selection Function: <select-first-entry> */ \
+  _fmt(OP_GSL_SELECT_FIRST_ENTRY,                 N_("Select the first entry")) \
+  /* L10N: Help for Generic Selection Function: <select-last-entry> */ \
+  _fmt(OP_GSL_SELECT_LAST_ENTRY,                  N_("Select the last entry")) \
+  /* L10N: Help for Generic Selection Function: <select-next-entry> */ \
+  _fmt(OP_GSL_SELECT_NEXT_ENTRY,                  N_("Select the next entry")) \
+  /* L10N: Help for Generic Selection Function: <select-page-bottom> */ \
+  _fmt(OP_GSL_SELECT_PAGE_BOTTOM,                 N_("Select the entry at the bottom of the page")) \
+  /* L10N: Help for Generic Selection Function: <select-page-middle> */ \
+  _fmt(OP_GSL_SELECT_PAGE_MIDDLE,                 N_("Select the entry in the middle of the page")) \
+  /* L10N: Help for Generic Selection Function: <select-page-top> */ \
+  _fmt(OP_GSL_SELECT_PAGE_TOP,                    N_("Select the entry at the top of the page")) \
+  /* L10N: Help for Generic Selection Function: <select-previous-entry> */ \
+  _fmt(OP_GSL_SELECT_PREVIOUS_ENTRY,              N_("Select the previous entry")) \
 
 // Generic Tagging Functions - Handled by dialog's function dispatcher
 #define OPS_GENERIC_TAG(_fmt) \
-  /* L10N: Help for Generic Function: <end-cond> */ \
-  _fmt(OP_END_COND,                               N_("End of conditional execution (noop)")) \
-  /* L10N: Help for Alias, Index, Query Function: <tag-pattern> */ \
-  _fmt(OP_MAIN_TAG_PATTERN,                       N_("Tag non-hidden messages matching a pattern")) \
-  /* L10N: Help for Alias, Index, Query Function: <untag-pattern> */ \
-  _fmt(OP_MAIN_UNTAG_PATTERN,                     N_("Untag non-hidden messages matching a pattern")) \
-  /* L10N: Help for Generic, Postpone Function: <tag-entry> */ \
-  _fmt(OP_TAG,                                    N_("Tag the current entry")) \
-  /* L10N: Help for Generic Function: <tag-prefix> */ \
-  _fmt(OP_TAG_PREFIX,                             N_("Apply next function to tagged messages")) \
-  /* L10N: Help for Generic Function: <tag-prefix-cond> */ \
-  _fmt(OP_TAG_PREFIX_COND,                        N_("Apply next function ONLY to tagged messages")) \
+  /* L10N: Help for Generic Tagging Function: <apply-to-tagged> */ \
+  _fmt(OP_GTG_APPLY_TO_TAGGED,                    N_("Apply the next function to the tagged entries")) \
+  /* L10N: Help for Generic Tagging Function: <apply-to-tagged-begin> */ \
+  _fmt(OP_GTG_APPLY_TO_TAGGED_BEGIN,              N_("Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged")) \
+  /* L10N: Help for Generic Tagging Function: <apply-to-tagged-end> */ \
+  _fmt(OP_GTG_APPLY_TO_TAGGED_END,                N_("End marker for <apply-to-tagged-begin>")) \
+  /* L10N: Help for Generic Tagging Function: <tag-pattern> */ \
+  _fmt(OP_GTG_TAG_PATTERN,                        N_("Tag entries matching a pattern")) \
+  /* L10N: Help for Generic Tagging Function: <toggle-tag> */ \
+  _fmt(OP_GTG_TOGGLE_TAG,                         N_("Tag/untag the selected entry")) \
+  /* L10N: Help for Generic Tagging Function: <untag-pattern> */ \
+  _fmt(OP_GTG_UNTAG_PATTERN,                      N_("Untag entries matching a pattern")) \
 
 // Generic Tree Functions - Handled by dialog's function dispatcher
 #define OPS_GENERIC_TREE(_fmt) \
-  /* L10N: Help for Index Function: <close-all-threads> */ \
-  _fmt(OP_MAIN_CLOSE_ALL_THREADS,                 N_("Collapse all threads")) \
-  /* L10N: Help for Index Function: <close-thread> */ \
-  _fmt(OP_MAIN_CLOSE_THREAD,                      N_("Collapse current thread")) \
-  /* L10N: Help for Index Function: <collapse-all> */ \
-  _fmt(OP_MAIN_COLLAPSE_ALL,                      N_("Collapse/uncollapse all threads")) \
-  /* L10N: Help for Index Function: <collapse-thread> */ \
-  _fmt(OP_MAIN_COLLAPSE_THREAD,                   N_("Collapse/uncollapse current thread")) \
-  /* L10N: Help for Index Function: <next-subthread> */ \
-  _fmt(OP_MAIN_NEXT_SUBTHREAD,                    N_("Jump to the next subthread")) \
-  /* L10N: Help for Index Function: <next-thread> */ \
-  _fmt(OP_MAIN_NEXT_THREAD,                       N_("Jump to the next thread")) \
-  /* L10N: Help for Index Function: <open-all-threads> */ \
-  _fmt(OP_MAIN_OPEN_ALL_THREADS,                  N_("Uncollapse all threads")) \
-  /* L10N: Help for Index Function: <open-thread> */ \
-  _fmt(OP_MAIN_OPEN_THREAD,                       N_("Uncollapse current thread")) \
-  /* L10N: Help for Index Function: <parent-message> */ \
-  _fmt(OP_MAIN_PARENT_MESSAGE,                    N_("Jump to parent message in thread")) \
-  /* L10N: Help for Index Function: <previous-subthread> */ \
-  _fmt(OP_MAIN_PREV_SUBTHREAD,                    N_("Jump to previous subthread")) \
-  /* L10N: Help for Index Function: <previous-thread> */ \
-  _fmt(OP_MAIN_PREV_THREAD,                       N_("Jump to previous thread")) \
-  /* L10N: Help for Index Function: <root-message> */ \
-  _fmt(OP_MAIN_ROOT_MESSAGE,                      N_("Jump to root message in thread")) \
-  /* L10N: Help for Index Function: <tag-subthread> */ \
-  _fmt(OP_TAG_SUBTHREAD,                          N_("Tag the current subthread")) \
-  /* L10N: Help for Index Function: <tag-thread> */ \
-  _fmt(OP_TAG_THREAD,                             N_("Tag the current thread")) \
+  /* L10N: Help for Generic Tree Function: <fold-all-trees> */ \
+  _fmt(OP_GTR_FOLD_ALL_TREES,                     N_("Collapse all trees")) \
+  /* L10N: Help for Generic Tree Function: <fold-tree> */ \
+  _fmt(OP_GTR_FOLD_TREE,                          N_("Collapse the current tree")) \
+  /* L10N: Help for Generic Tree Function: <select-next-subtree> */ \
+  _fmt(OP_GTR_SELECT_NEXT_SUBTREE,                N_("Select the next subtree")) \
+  /* L10N: Help for Generic Tree Function: <select-next-tree> */ \
+  _fmt(OP_GTR_SELECT_NEXT_TREE,                   N_("Select the next tree")) \
+  /* L10N: Help for Generic Tree Function: <select-previous-subtree> */ \
+  _fmt(OP_GTR_SELECT_PREVIOUS_SUBTREE,            N_("Select the previous subtree")) \
+  /* L10N: Help for Generic Tree Function: <select-previous-tree> */ \
+  _fmt(OP_GTR_SELECT_PREVIOUS_TREE,               N_("Select the previous tree")) \
+  /* L10N: Help for Generic Tree Function: <select-tree-parent-entry> */ \
+  _fmt(OP_GTR_SELECT_TREE_PARENT_ENTRY,           N_("Select the parent entry in the tree")) \
+  /* L10N: Help for Generic Tree Function: <select-tree-root-entry> */ \
+  _fmt(OP_GTR_SELECT_TREE_ROOT_ENTRY,             N_("Select the root entry of the tree")) \
+  /* L10N: Help for Generic Tree Function: <toggle-all-trees> */ \
+  _fmt(OP_GTR_TOGGLE_ALL_TREES,                   N_("Collapse/expand all trees")) \
+  /* L10N: Help for Generic Tree Function: <toggle-tag-subtree> */ \
+  _fmt(OP_GTR_TOGGLE_TAG_SUBTREE,                 N_("Tag/untag the current subtree")) \
+  /* L10N: Help for Generic Tree Function: <toggle-tag-tree> */ \
+  _fmt(OP_GTR_TOGGLE_TAG_TREE,                    N_("Tag/untag the current tree")) \
+  /* L10N: Help for Generic Tree Function: <toggle-tree> */ \
+  _fmt(OP_GTR_TOGGLE_TREE,                        N_("Collapse/expand the current tree")) \
+  /* L10N: Help for Generic Tree Function: <unfold-all-trees> */ \
+  _fmt(OP_GTR_UNFOLD_ALL_TREES,                   N_("Expand all trees")) \
+  /* L10N: Help for Generic Tree Function: <unfold-tree> */ \
+  _fmt(OP_GTR_UNFOLD_TREE,                        N_("Expand the current tree")) \
 
 // Generic View Functions - Handled by dialog's function dispatcher
 #define OPS_GENERIC_VIEW(_fmt) \
-  /* L10N: Help for Alias, Index, Query Function: <limit> */ \
-  _fmt(OP_MAIN_LIMIT,                             N_("Show only messages matching a pattern")) \
-  /* L10N: Help for Index Function: <show-limit> */ \
-  _fmt(OP_MAIN_SHOW_LIMIT,                        N_("Show currently active limit pattern")) \
-  /* L10N: Help for Browser, Query, Alias, Index Function: <sort> */ \
-  _fmt(OP_SORT,                                   N_("Sort messages")) \
-  /* L10N: Help for Alias, Browser, Index, Query Function: <sort-alias-reverse> */ \
-  _fmt(OP_SORT_REVERSE,                           N_("Sort messages in reverse order")) \
+  /* L10N: Help for Generic View Function: <limit-entries> */ \
+  _fmt(OP_GVW_LIMIT_ENTRIES,                      N_("Show only entries matching a pattern")) \
+  /* L10N: Help for Generic View Function: <show-limit> */ \
+  _fmt(OP_GVW_SHOW_LIMIT,                         N_("Show the currently active limit pattern")) \
+  /* L10N: Help for Generic View Function: <sort-entries> */ \
+  _fmt(OP_GVW_SORT_ENTRIES,                       N_("Sort entries")) \
+  /* L10N: Help for Generic View Function: <sort-entries-reverse> */ \
+  _fmt(OP_GVW_SORT_ENTRIES_REVERSE,               N_("Sort entries in reverse order")) \
 
 // Index Functions - Handled by index_function_dispatcher()
 #define OPS_INDEX(_fmt) \
@@ -469,8 +475,6 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_EDIT_RAW_MESSAGE,                       N_("Edit the raw message (edit and edit-raw-message are synonyms)")) \
   /* L10N: Help for Index Function: <flag-message> */ \
   _fmt(OP_FLAG_MESSAGE,                           N_("Toggle a message's 'important' flag")) \
-  /* L10N: Help for Generic Function: <select-entry> */ \
-  _fmt(OP_GENERIC_SELECT_ENTRY,                   N_("Select the current entry")) \
   /* L10N: Help for Index Function: <get-children> */ \
   _fmt(OP_GET_CHILDREN,                           N_("Get all children of the current message")) \
   /* L10N: Help for Index Function: <get-message> */ \

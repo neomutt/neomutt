@@ -94,7 +94,7 @@
 static const struct Mapping ComposeHelp[] = {
   // clang-format off
   { N_("Send"),        OP_COMPOSE_SEND_MESSAGE },
-  { N_("Abort"),       OP_EXIT },
+  { N_("Abort"),       OP_GDL_EXIT },
   /* L10N: compose menu help line entry */
   { N_("To"),          OP_ENVELOPE_EDIT_TO },
   /* L10N: compose menu help line entry */
@@ -103,7 +103,7 @@ static const struct Mapping ComposeHelp[] = {
   { N_("Subj"),        OP_ENVELOPE_EDIT_SUBJECT },
   { N_("Attach file"), OP_ATTACH_ATTACH_FILE },
   { N_("Descrip"),     OP_ATTACH_EDIT_DESCRIPTION },
-  { N_("Help"),        OP_HELP },
+  { N_("Help"),        OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -112,12 +112,12 @@ static const struct Mapping ComposeHelp[] = {
 static const struct Mapping ComposeNewsHelp[] = {
   // clang-format off
   { N_("Send"),        OP_COMPOSE_SEND_MESSAGE },
-  { N_("Abort"),       OP_EXIT },
+  { N_("Abort"),       OP_GDL_EXIT },
   { N_("Newsgroups"),  OP_ENVELOPE_EDIT_NEWSGROUPS },
   { N_("Subj"),        OP_ENVELOPE_EDIT_SUBJECT },
   { N_("Attach file"), OP_ATTACH_ATTACH_FILE },
   { N_("Descrip"),     OP_ATTACH_EDIT_DESCRIPTION },
-  { N_("Help"),        OP_HELP },
+  { N_("Help"),        OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

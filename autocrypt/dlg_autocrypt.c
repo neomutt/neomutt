@@ -88,7 +88,7 @@
 /// Help Bar for the Autocrypt Account selection dialog
 static const struct Mapping AutocryptHelp[] = {
   // clang-format off
-  { N_("Exit"),       OP_EXIT },
+  { N_("Exit"),       OP_GDL_EXIT },
   /* L10N: Autocrypt Account Menu Help line:
      create new account */
   { N_("Create"),     OP_AUTOCRYPT_CREATE_ACCT },
@@ -107,7 +107,7 @@ static const struct Mapping AutocryptHelp[] = {
      It currently has the content:
      q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help */
   { N_("Prf Encr"),   OP_AUTOCRYPT_TOGGLE_PREFER },
-  { N_("Help"),       OP_HELP },
+  { N_("Help"),       OP_GGL_DISPLAY_HELP },
   { NULL, 0 }
   // clang-format on
 };

@@ -98,14 +98,14 @@
 /// Help Bar for the Address Query dialog
 static const struct Mapping QueryHelp[] = {
   // clang-format off
-  { N_("Exit"),       OP_EXIT },
+  { N_("Exit"),       OP_GDL_EXIT },
   { N_("Mail"),       OP_MAIL },
   { N_("New Query"),  OP_QUERY },
   { N_("Make Alias"), OP_CREATE_ALIAS },
-  { N_("Sort"),       OP_SORT },
-  { N_("Rev-Sort"),   OP_SORT_REVERSE },
-  { N_("Search"),     OP_SEARCH },
-  { N_("Help"),       OP_HELP },
+  { N_("Sort"),       OP_GVW_SORT_ENTRIES },
+  { N_("Rev-Sort"),   OP_GVW_SORT_ENTRIES_REVERSE },
+  { N_("Search"),     OP_GSR_SEARCH_FORWARD },
+  { N_("Help"),       OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

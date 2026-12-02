@@ -64,8 +64,8 @@
 /// Help Bar for the Certificate Verification dialog
 static const struct Mapping VerifyHelp[] = {
   // clang-format off
-  { N_("Exit"), OP_EXIT },
-  { N_("Help"), OP_HELP },
+  { N_("Exit"), OP_GDL_EXIT },
+  { N_("Help"), OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -104,23 +104,23 @@ static int menu_dialog_dokey(struct Menu *menu, int *id)
 
 /**
  * menu_dialog_translate_op - Convert menubar movement to scrolling
- * @param op Action requested, e.g. OP_NEXT_ENTRY
- * @retval num Action to perform, e.g. OP_NEXT_LINE
+ * @param op Action requested, e.g. OP_GSL_SELECT_NEXT_ENTRY
+ * @retval num Action to perform, e.g. OP_GSC_SCROLL_LINE_DOWN
  */
 static int menu_dialog_translate_op(int op)
 {
   switch (op)
   {
-    case OP_NEXT_ENTRY:
-      return OP_NEXT_LINE;
-    case OP_PREV_ENTRY:
-      return OP_PREV_LINE;
-    case OP_CURRENT_TOP:
-      return OP_TOP_PAGE;
-    case OP_CURRENT_BOTTOM:
-      return OP_BOTTOM_PAGE;
-    case OP_CURRENT_MIDDLE:
-      return OP_MIDDLE_PAGE;
+    case OP_GSL_SELECT_NEXT_ENTRY:
+      return OP_GSC_SCROLL_LINE_DOWN;
+    case OP_GSL_SELECT_PREVIOUS_ENTRY:
+      return OP_GSC_SCROLL_LINE_UP;
+    case OP_GSC_SCROLL_SELECTION_TO_TOP:
+      return OP_GSL_SELECT_PAGE_TOP;
+    case OP_GSC_SCROLL_SELECTION_TO_BOTTOM:
+      return OP_GSL_SELECT_PAGE_BOTTOM;
+    case OP_GSC_SCROLL_SELECTION_TO_MIDDLE:
+      return OP_GSL_SELECT_PAGE_MIDDLE;
     default:
       break;
   }
@@ -252,9 +252,9 @@ int dlg_certificate(const char *title, struct StringArray *carr, bool allow_alwa
 
     switch (op)
     {
-      case OP_ABORT:   // Abort: Ctrl-G
-      case OP_QUIT:    // Q)uit
-      case OP_MAX + 1: // R)eject
+      case OP_ABORT:    // Abort: Ctrl-G
+      case OP_GDL_QUIT: // Q)uit
+      case OP_MAX + 1:  // R)eject
         choice = 1;
         break;
       case OP_MAX + 2: // O)nce
@@ -267,14 +267,14 @@ int dlg_certificate(const char *title, struct StringArray *carr, bool allow_alwa
         choice = 4;
         break;
 
-      case OP_JUMP:
+      case OP_GSL_SELECT_ENTRY_BY_NUMBER:
         mutt_error(_("Jumping is not implemented for dialogs"));
         continue;
 
-      case OP_SEARCH:
-      case OP_SEARCH_NEXT:
-      case OP_SEARCH_OPPOSITE:
-      case OP_SEARCH_REVERSE:
+      case OP_GSR_SEARCH_BACKWARD:
+      case OP_GSR_SEARCH_FORWARD:
+      case OP_GSR_SEARCH_NEXT:
+      case OP_GSR_SEARCH_PREVIOUS:
         mutt_error(_("Search is not implemented for this menu"));
         continue;
 

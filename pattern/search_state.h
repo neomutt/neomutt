@@ -30,7 +30,7 @@
 /**
  * struct SearchState - Holds state of a search
  *
- * This data is kept to allow operations like OP_SEARCH_NEXT.
+ * This data is kept to allow operations like OP_GSR_SEARCH_NEXT.
  */
 struct SearchState
 {

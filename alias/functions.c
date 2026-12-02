@@ -54,13 +54,13 @@
  */
 static const struct MenuFuncOp OpAlias[] = { /* map: alias */
   { "delete-entry",                  OP_DELETE },
-  { "limit",                         OP_MAIN_LIMIT },
+  { "limit",                         OP_GVW_LIMIT_ENTRIES },
   { "mail",                          OP_MAIL },
-  { "sort-alias",                    OP_SORT },
-  { "sort-alias-reverse",            OP_SORT_REVERSE },
-  { "tag-pattern",                   OP_MAIN_TAG_PATTERN },
+  { "sort-alias",                    OP_GVW_SORT_ENTRIES },
+  { "sort-alias-reverse",            OP_GVW_SORT_ENTRIES_REVERSE },
+  { "tag-pattern",                   OP_GTG_TAG_PATTERN },
   { "undelete-entry",                OP_UNDELETE },
-  { "untag-pattern",                 OP_MAIN_UNTAG_PATTERN },
+  { "untag-pattern",                 OP_GTG_UNTAG_PATTERN },
   { NULL, 0 },
 };
 
@@ -69,14 +69,14 @@ static const struct MenuFuncOp OpAlias[] = { /* map: alias */
  */
 const struct MenuFuncOp OpQuery[] = { /* map: query */
   { "create-alias",                  OP_CREATE_ALIAS },
-  { "limit",                         OP_MAIN_LIMIT },
+  { "limit",                         OP_GVW_LIMIT_ENTRIES },
   { "mail",                          OP_MAIL },
   { "query",                         OP_QUERY },
   { "query-append",                  OP_QUERY_APPEND },
-  { "sort",                          OP_SORT },
-  { "sort-reverse",                  OP_SORT_REVERSE },
-  { "tag-pattern",                   OP_MAIN_TAG_PATTERN },
-  { "untag-pattern",                 OP_MAIN_UNTAG_PATTERN },
+  { "sort",                          OP_GVW_SORT_ENTRIES },
+  { "sort-reverse",                  OP_GVW_SORT_ENTRIES_REVERSE },
+  { "tag-pattern",                   OP_GTG_TAG_PATTERN },
+  { "untag-pattern",                 OP_GTG_UNTAG_PATTERN },
   { NULL, 0 },
 };
 
@@ -85,13 +85,13 @@ const struct MenuFuncOp OpQuery[] = { /* map: query */
  */
 static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
   { OP_DELETE,                             "d" },
+  { OP_GTG_TAG_PATTERN,                    "T" },
+  { OP_GTG_TOGGLE_TAG,                     "<space>" },
+  { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
+  { OP_GVW_LIMIT_ENTRIES,                  "l" },
+  { OP_GVW_SORT_ENTRIES,                   "o" },
+  { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
   { OP_MAIL,                               "m" },
-  { OP_MAIN_LIMIT,                         "l" },
-  { OP_MAIN_TAG_PATTERN,                   "T" },
-  { OP_MAIN_UNTAG_PATTERN,                 "\024" },           // <Ctrl-T>
-  { OP_SORT,                               "o" },
-  { OP_SORT_REVERSE,                       "O" },
-  { OP_TAG,                                "<space>" },
   { OP_UNDELETE,                           "u" },
   { 0, NULL },
 };
@@ -101,15 +101,15 @@ static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
  */
 static const struct MenuOpSeq QueryDefaultBindings[] = { /* map: query */
   { OP_CREATE_ALIAS,                       "a" },
+  { OP_GTG_TAG_PATTERN,                    "T" },
+  { OP_GTG_TOGGLE_TAG,                     "<space>" },
+  { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
+  { OP_GVW_LIMIT_ENTRIES,                  "l" },
+  { OP_GVW_SORT_ENTRIES,                   "o" },
+  { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
   { OP_MAIL,                               "m" },
-  { OP_MAIN_LIMIT,                         "l" },
-  { OP_MAIN_TAG_PATTERN,                   "T" },
-  { OP_MAIN_UNTAG_PATTERN,                 "\024" },           // <Ctrl-T>
   { OP_QUERY,                              "Q" },
   { OP_QUERY_APPEND,                       "A" },
-  { OP_SORT,                               "o" },
-  { OP_SORT_REVERSE,                       "O" },
-  { OP_TAG,                                "<space>" },
   { 0, NULL },
 };
 // clang-format on
@@ -511,10 +511,10 @@ static int op_query(struct AliasFunctionData *fdata, const struct KeyEvent *even
  * op_search - search for a regular expression - Implements ::alias_function_t - @ingroup alias_function_api
  *
  * This function handles:
- * - OP_SEARCH
- * - OP_SEARCH_NEXT
- * - OP_SEARCH_OPPOSITE
- * - OP_SEARCH_REVERSE
+ * - OP_GSR_SEARCH_BACKWARD
+ * - OP_GSR_SEARCH_FORWARD
+ * - OP_GSR_SEARCH_NEXT
+ * - OP_GSR_SEARCH_PREVIOUS
  */
 static int op_search(struct AliasFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -522,17 +522,17 @@ static int op_search(struct AliasFunctionData *fdata, const struct KeyEvent *eve
   SearchFlags flags = SEARCH_NONE;
   switch (event->op)
   {
-    case OP_SEARCH:
+    case OP_GSR_SEARCH_FORWARD:
       flags |= SEARCH_PROMPT;
       mdata->search_state->reverse = false;
       break;
-    case OP_SEARCH_REVERSE:
+    case OP_GSR_SEARCH_BACKWARD:
       flags |= SEARCH_PROMPT;
       mdata->search_state->reverse = true;
       break;
-    case OP_SEARCH_NEXT:
+    case OP_GSR_SEARCH_NEXT:
       break;
-    case OP_SEARCH_OPPOSITE:
+    case OP_GSR_SEARCH_PREVIOUS:
       flags |= SEARCH_OPPOSITE;
       break;
     default:
@@ -553,8 +553,8 @@ static int op_search(struct AliasFunctionData *fdata, const struct KeyEvent *eve
  * op_sort - sort aliases - Implements ::alias_function_t - @ingroup alias_function_api
  *
  * This function handles:
- * - OP_SORT
- * - OP_SORT_REVERSE
+ * - OP_GVW_SORT_ENTRIES
+ * - OP_GVW_SORT_ENTRIES_REVERSE
  */
 static int op_sort(struct AliasFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -562,7 +562,7 @@ static int op_sort(struct AliasFunctionData *fdata, const struct KeyEvent *event
   int sort = cs_subset_sort(mdata->sub, "alias_sort");
   bool resort = true;
   const int op = event->op;
-  bool reverse = (op == OP_SORT_REVERSE);
+  bool reverse = (op == OP_GVW_SORT_ENTRIES_REVERSE);
 
   switch (mw_multi_choice(reverse ?
                               /* L10N: The highlighted letters must match the "Sort" options */
@@ -615,24 +615,24 @@ static int op_sort(struct AliasFunctionData *fdata, const struct KeyEvent *event
  */
 static const struct AliasFunction AliasFunctions[] = {
   // clang-format off
-  { OP_CREATE_ALIAS,           op_create_alias },
-  { OP_DELETE,                 op_delete },
-  { OP_EXIT,                   op_quit },
-  { OP_GENERIC_SELECT_ENTRY,   op_generic_select_entry },
-  { OP_MAIL,                   op_mail },
-  { OP_MAIN_LIMIT,             op_main_limit },
-  { OP_MAIN_TAG_PATTERN,       op_main_tag_pattern },
-  { OP_MAIN_UNTAG_PATTERN,     op_main_untag_pattern },
-  { OP_QUERY,                  op_query },
-  { OP_QUERY_APPEND,           op_query },
-  { OP_QUIT,                   op_quit },
-  { OP_SEARCH,                 op_search },
-  { OP_SEARCH_NEXT,            op_search },
-  { OP_SEARCH_OPPOSITE,        op_search },
-  { OP_SEARCH_REVERSE,         op_search },
-  { OP_SORT,                   op_sort },
-  { OP_SORT_REVERSE,           op_sort },
-  { OP_UNDELETE,               op_delete },
+  { OP_CREATE_ALIAS,             op_create_alias },
+  { OP_DELETE,                   op_delete },
+  { OP_GDL_EXIT,                 op_quit },
+  { OP_GDL_QUIT,                 op_quit },
+  { OP_GSL_ACTIVATE_ENTRY,       op_generic_select_entry },
+  { OP_GSR_SEARCH_BACKWARD,      op_search },
+  { OP_GSR_SEARCH_FORWARD,       op_search },
+  { OP_GSR_SEARCH_NEXT,          op_search },
+  { OP_GSR_SEARCH_PREVIOUS,      op_search },
+  { OP_GTG_TAG_PATTERN,          op_main_tag_pattern },
+  { OP_GTG_UNTAG_PATTERN,        op_main_untag_pattern },
+  { OP_GVW_LIMIT_ENTRIES,        op_main_limit },
+  { OP_GVW_SORT_ENTRIES,         op_sort },
+  { OP_GVW_SORT_ENTRIES_REVERSE, op_sort },
+  { OP_MAIL,                     op_mail },
+  { OP_QUERY,                    op_query },
+  { OP_QUERY_APPEND,             op_query },
+  { OP_UNDELETE,                 op_delete },
   { 0, NULL },
   // clang-format on
 };

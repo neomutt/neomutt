@@ -962,7 +962,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
         break;
       }
 
-      case OP_NEXT_ENTRY:
+      case OP_GSL_SELECT_NEXT_ENTRY:
       case OP_MAIN_NEXT_UNDELETED: /* hack */
       {
         const int index = menu_get_index(menu) + 1;
@@ -978,7 +978,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
         break;
       }
 
-      case OP_PREV_ENTRY:
+      case OP_GSL_SELECT_PREVIOUS_ENTRY:
       case OP_MAIN_PREV_UNDELETED: /* hack */
       {
         const int index = menu_get_index(menu) - 1;
@@ -1010,7 +1010,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
         break;
       }
       /* functions which are passed through from the pager */
-      case OP_PIPE:
+      case OP_GEN_PIPE_ENTRY:
       {
         struct AttachPtr *cur_att = current_attachment(actx, menu);
         struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
