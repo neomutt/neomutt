@@ -35,6 +35,9 @@ const char *opcodes_get_name       (int op);
 #define OP_TIMEOUT     (-2) ///< 1 second with no events
 #define OP_ABORT       (-1) ///< $abort_key pressed (Ctrl-G)
 
+// Alias Functions - Handled by alias_function_dispatcher()
+#define OPS_ALIAS(_fmt) \
+
 // Attach Functions - Handled by attach_function_dispatcher()
 #define OPS_ATTACH(_fmt) \
   /* L10N: Help for Compose Function: <attach-file> */ \
@@ -59,8 +62,6 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_ATTACH_EDIT_LANGUAGE,                   N_("Edit the 'Content-Language' of the attachment")) \
   /* L10N: Help for Compose Function: <edit-mime> */ \
   _fmt(OP_ATTACH_EDIT_MIME,                       N_("Edit attachment using mailcap entry")) \
-  /* L10N: Help for Attach, Compose, Index Function: <edit-type> */ \
-  _fmt(OP_ATTACH_EDIT_TYPE,                       N_("Edit attachment content type")) \
   /* L10N: Help for Compose Function: <filter-entry> */ \
   _fmt(OP_ATTACH_FILTER,                          N_("Filter attachment through a shell command")) \
   /* L10N: Help for Compose Function: <get-attachment> */ \
@@ -77,12 +78,8 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_ATTACH_MOVE_UP,                         N_("Move an attachment up in the attachment list")) \
   /* L10N: Help for Compose Function: <new-mime> */ \
   _fmt(OP_ATTACH_NEW_MIME,                        N_("Compose new attachment using mailcap entry")) \
-  /* L10N: Help for Attach, Compose Function: <print-entry> */ \
-  _fmt(OP_ATTACH_PRINT,                           N_("Print the current entry")) \
   /* L10N: Help for Compose Function: <rename-attachment> */ \
   _fmt(OP_ATTACH_RENAME_ATTACHMENT,               N_("Send attachment with a different name")) \
-  /* L10N: Help for Compose, Attach Function: <copy-file> */ \
-  _fmt(OP_ATTACH_SAVE,                            N_("Save message/attachment to a mailbox/file")) \
   /* L10N: Help for Compose Function: <toggle-disposition> */ \
   _fmt(OP_ATTACH_TOGGLE_DISPOSITION,              N_("Toggle disposition between inline/attachment")) \
   /* L10N: Help for Compose Function: <toggle-recode> */ \
@@ -95,6 +92,15 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_ATTACH_UNGROUP,                         N_("Ungroup 'multipart' attachment")) \
   /* L10N: Help for Compose Function: <update-encoding> */ \
   _fmt(OP_ATTACH_UPDATE_ENCODING,                 N_("Update an attachment's encoding info")) \
+
+// Attach Shared Functions - Handled by attach_function_dispatcher()
+#define OPS_ATTACH_SHARED(_fmt) \
+  /* L10N: Help for Attach, Compose, Index Function: <edit-type> */ \
+  _fmt(OP_ATTACH_EDIT_TYPE,                       N_("Edit attachment content type")) \
+  /* L10N: Help for Attach, Compose Function: <print-entry> */ \
+  _fmt(OP_ATTACH_PRINT,                           N_("Print the current entry")) \
+  /* L10N: Help for Compose, Attach Function: <copy-file> */ \
+  _fmt(OP_ATTACH_SAVE,                            N_("Save message/attachment to a mailbox/file")) \
   /* L10N: Help for Attach, Compose Function: <view-attach> */ \
   _fmt(OP_ATTACH_VIEW,                            N_("View attachment using mailcap entry if necessary")) \
   /* L10N: Help for Attach, Compose Function: <view-mailcap> */ \
@@ -103,28 +109,9 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_ATTACH_VIEW_PAGER,                      N_("View attachment in pager using copiousoutput mailcap")) \
   /* L10N: Help for Attach, Compose Function: <view-text> */ \
   _fmt(OP_ATTACH_VIEW_TEXT,                       N_("View attachment as text")) \
-  /* L10N: Help for Compose Function: <preview-scroll-half-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_HALF_DOWN,               N_("Scroll down half a page")) \
-  /* L10N: Help for Compose Function: <preview-scroll-half-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_HALF_UP,                 N_("Scroll up half a page")) \
-  /* L10N: Help for Compose Function: <preview-scroll-line-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_LINE_DOWN,               N_("Scroll down one line")) \
-  /* L10N: Help for Compose Function: <preview-scroll-line-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_LINE_UP,                 N_("Scroll up one line")) \
-  /* L10N: Help for Compose Function: <preview-scroll-page-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_PAGE_DOWN,               N_("Show the next page of the message")) \
-  /* L10N: Help for Compose Function: <preview-scroll-page-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_PAGE_UP,                 N_("Show the previous page of the message")) \
-  /* L10N: Help for Compose Function: <preview-select-first-entry> */ \
-  _fmt(OP_PREVIEW_SELECT_FIRST_ENTRY,             N_("Move to the first entry")) \
-  /* L10N: Help for Compose Function: <preview-select-last-entry> */ \
-  _fmt(OP_PREVIEW_SELECT_LAST_ENTRY,              N_("Move to the last entry")) \
 
-#ifdef USE_AUTOCRYPT
 // Autocrypt Functions - Handled by autocrypt_function_dispatcher()
 #define OPS_AUTOCRYPT(_fmt) \
-  /* L10N: Help for Index Function: <autocrypt-acct-menu> */ \
-  _fmt(OP_AUTOCRYPT_ACCT_MENU,                    N_("Manage autocrypt accounts")) \
   /* L10N: Help for Autocrypt Function: <create-account> */ \
   _fmt(OP_AUTOCRYPT_CREATE_ACCT,                  N_("Create a new autocrypt account")) \
   /* L10N: Help for Autocrypt Function: <delete-account> */ \
@@ -134,20 +121,14 @@ const char *opcodes_get_name       (int op);
   /* L10N: Help for Autocrypt Function: <toggle-prefer-encrypt> */ \
   _fmt(OP_AUTOCRYPT_TOGGLE_PREFER,                N_("Toggle the current account prefer-encrypt flag")) \
   /* L10N: Help for Compose Function: <autocrypt-menu> */ \
-  _fmt(OP_COMPOSE_AUTOCRYPT_MENU,                 N_("Show autocrypt compose menu options"))
-#else
-#define OPS_AUTOCRYPT(_)
-#endif
+  _fmt(OP_COMPOSE_AUTOCRYPT_MENU,                 N_("Show autocrypt compose menu options")) \
 
-#define OPS_CORE(_fmt) \
-  /* L10N: Help for Index Function: <alias-dialog> */ \
-  _fmt(OP_ALIAS_DIALOG,                           N_("Open the aliases dialog")) \
-  /* L10N: Help for Pager Function: <bottom-page> */ \
-  _fmt(OP_BOTTOM_PAGE,                            N_("Move to the bottom of the page")) \
-  /* L10N: Help for Attach, Index Function: <bounce-message> */ \
-  _fmt(OP_BOUNCE_MESSAGE,                         N_("Remail a message to another user")) \
+// Browser Functions - Handled by browser_function_dispatcher()
+#define OPS_BROWSER(_fmt) \
   /* L10N: Help for Browser Function: <goto-folder> */ \
   _fmt(OP_BROWSER_GOTO_FOLDER,                    N_("Swap the current folder position with $folder if it exists")) \
+  /* L10N: Help for Browser Function: <limit> */ \
+  _fmt(OP_BROWSER_LIMIT,                          N_("Limit the browser to matching files")) \
   /* L10N: Help for Browser Function: <select-new> */ \
   _fmt(OP_BROWSER_NEW_FILE,                       N_("Select a new file in this directory")) \
   /* L10N: Help for Browser Function: <subscribe> */ \
@@ -166,56 +147,94 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_CHANGE_DIRECTORY,                       N_("Change directories")) \
   /* L10N: Help for Browser Function: <check-new> */ \
   _fmt(OP_CHECK_NEW,                              N_("Check mailboxes for new mail")) \
-  /* L10N: Help for Generic Function: <check-stats> */ \
-  _fmt(OP_CHECK_STATS,                            N_("Calculate message statistics for all mailboxes")) \
+  /* L10N: Help for Browser Function: <create-mailbox> */ \
+  _fmt(OP_CREATE_MAILBOX,                         N_("Create a new mailbox (IMAP only)")) \
+  /* L10N: Help for Browser Function: <delete-mailbox> */ \
+  _fmt(OP_DELETE_MAILBOX,                         N_("Delete the current mailbox (IMAP only)")) \
+  /* L10N: Help for Browser Function: <descend-directory> */ \
+  _fmt(OP_DESCEND_DIRECTORY,                      N_("Descend into a directory")) \
+  /* L10N: Help for Browser Function: <goto-home> */ \
+  _fmt(OP_GOTO_HOME,                              N_("Go to home directory")) \
+  /* L10N: Help for Browser Function: <goto-parent> */ \
+  _fmt(OP_GOTO_PARENT,                            N_("Go to parent directory")) \
+  /* L10N: Help for Browser Function: <goto-root> */ \
+  _fmt(OP_GOTO_ROOT,                              N_("Go to root directory")) \
+  /* L10N: Help for Browser Function: <reload-active> */ \
+  _fmt(OP_LOAD_ACTIVE,                            N_("Load list of all newsgroups from NNTP server")) \
+  /* L10N: Help for Browser Function: <rename-mailbox> */ \
+  _fmt(OP_RENAME_MAILBOX,                         N_("Rename the current mailbox (IMAP only)")) \
+  /* L10N: Help for Browser Function: <subscribe-pattern> */ \
+  _fmt(OP_SUBSCRIBE_PATTERN,                      N_("Subscribe to newsgroups matching a pattern")) \
+  /* L10N: Help for Browser Function: <toggle-mailboxes> */ \
+  _fmt(OP_TOGGLE_MAILBOXES,                       N_("Toggle whether to browse mailboxes or all files")) \
+  /* L10N: Help for Browser Function: <uncatchup> */ \
+  _fmt(OP_UNCATCHUP,                              N_("Mark all articles in newsgroup as unread")) \
+  /* L10N: Help for Browser Function: <unsubscribe-pattern> */ \
+  _fmt(OP_UNSUBSCRIBE_PATTERN,                    N_("Unsubscribe from newsgroups matching a pattern")) \
+
+// Compose Functions - Handled by compose_function_dispatcher()
+#define OPS_COMPOSE(_fmt) \
+  /* L10N: Help for Compose Function: <ispell> */ \
+  _fmt(OP_COMPOSE_CHECK_SPELLING,                 N_("Check the spelling of the message")) \
   /* L10N: Help for Compose Function: <edit-file> */ \
   _fmt(OP_COMPOSE_EDIT_FILE,                      N_("Edit the file to be attached")) \
   /* L10N: Help for Compose Function: <edit-message> */ \
   _fmt(OP_COMPOSE_EDIT_MESSAGE,                   N_("Edit the message")) \
-  /* L10N: Help for Compose Function: <ispell> */ \
-  _fmt(OP_COMPOSE_CHECK_SPELLING,                 N_("Check the spelling of the message")) \
   /* L10N: Help for Compose Function: <postpone-message> */ \
   _fmt(OP_COMPOSE_POSTPONE_MESSAGE,               N_("Save this message to send later")) \
   /* L10N: Help for Compose Function: <rename-file> */ \
   _fmt(OP_COMPOSE_RENAME_FILE,                    N_("Rename/move an attached file")) \
   /* L10N: Help for Compose Function: <send-message> */ \
   _fmt(OP_COMPOSE_SEND_MESSAGE,                   N_("Send the message")) \
-  /* L10N: Help for Attach, Index Function: <compose-to-sender> */ \
-  _fmt(OP_COMPOSE_TO_SENDER,                      N_("Compose new message to the current message sender")) \
   /* L10N: Help for Compose Function: <write-fcc> */ \
   _fmt(OP_COMPOSE_WRITE_MESSAGE,                  N_("Write the message to a folder")) \
-  /* L10N: Help for Index Function: <copy-message> */ \
-  _fmt(OP_COPY_MESSAGE,                           N_("Copy a message to a file/mailbox")) \
-  /* L10N: Help for Index, Query Function: <create-alias> */ \
-  _fmt(OP_CREATE_ALIAS,                           N_("Create an alias from a message sender")) \
-  /* L10N: Help for Browser Function: <create-mailbox> */ \
-  _fmt(OP_CREATE_MAILBOX,                         N_("Create a new mailbox (IMAP only)")) \
-  /* L10N: Help for Generic Function: <current-bottom> */ \
-  _fmt(OP_CURRENT_BOTTOM,                         N_("Move entry to bottom of screen")) \
-  /* L10N: Help for Generic Function: <current-middle> */ \
-  _fmt(OP_CURRENT_MIDDLE,                         N_("Move entry to middle of screen")) \
-  /* L10N: Help for Generic Function: <current-top> */ \
-  _fmt(OP_CURRENT_TOP,                            N_("Move entry to top of screen")) \
-  /* L10N: Help for Index Function: <decode-copy> */ \
-  _fmt(OP_DECODE_COPY,                            N_("Make decoded (text/plain) copy")) \
-  /* L10N: Help for Index Function: <decode-save> */ \
-  _fmt(OP_DECODE_SAVE,                            N_("Make decoded copy (text/plain) and delete")) \
-  /* L10N: Help for Alias, Postpone, Index Function: <delete-entry> */ \
-  _fmt(OP_DELETE,                                 N_("Delete the current entry")) \
-  /* L10N: Help for Browser Function: <delete-mailbox> */ \
-  _fmt(OP_DELETE_MAILBOX,                         N_("Delete the current mailbox (IMAP only)")) \
-  /* L10N: Help for Index Function: <delete-subthread> */ \
-  _fmt(OP_DELETE_SUBTHREAD,                       N_("Delete all messages in subthread")) \
-  /* L10N: Help for Index Function: <delete-thread> */ \
-  _fmt(OP_DELETE_THREAD,                          N_("Delete all messages in thread")) \
-  /* L10N: Help for Browser Function: <descend-directory> */ \
-  _fmt(OP_DESCEND_DIRECTORY,                      N_("Descend into a directory")) \
-  /* L10N: Help for Index Function: <display-address> */ \
-  _fmt(OP_DISPLAY_ADDRESS,                        N_("Display full address of sender")) \
-  /* L10N: Help for Attach, Compose, Index Function: <display-toggle-weed> */ \
-  _fmt(OP_DISPLAY_HEADERS,                        N_("Display message and toggle header weeding")) \
-  /* L10N: Help for Index Function: <display-message> */ \
-  _fmt(OP_DISPLAY_MESSAGE,                        N_("Display a message")) \
+
+// Compose Envelope Functions - Handled by env_function_dispatcher()
+#define OPS_COMPOSE_ENVELOPE(_fmt) \
+  /* L10N: Help for Compose Envelope Function: <edit-bcc> */ \
+  _fmt(OP_ENVELOPE_EDIT_BCC,                      N_("Edit the BCC list")) \
+  /* L10N: Help for Compose Envelope Function: <edit-cc> */ \
+  _fmt(OP_ENVELOPE_EDIT_CC,                       N_("Edit the CC list")) \
+  /* L10N: Help for Compose Envelope Function: <edit-fcc> */ \
+  _fmt(OP_ENVELOPE_EDIT_FCC,                      N_("Enter a file to save a copy of this message in")) \
+  /* L10N: Help for Compose Envelope Function: <edit-followup-to> */ \
+  _fmt(OP_ENVELOPE_EDIT_FOLLOWUP_TO,              N_("Edit the Followup-To field")) \
+  /* L10N: Help for Compose Envelope Function: <edit-from> */ \
+  _fmt(OP_ENVELOPE_EDIT_FROM,                     N_("Edit the from field")) \
+  /* L10N: Help for Compose Envelope Function: <edit-headers> */ \
+  _fmt(OP_ENVELOPE_EDIT_HEADERS,                  N_("Edit the message with headers")) \
+  /* L10N: Help for Compose Envelope Function: <edit-newsgroups> */ \
+  _fmt(OP_ENVELOPE_EDIT_NEWSGROUPS,               N_("Edit the newsgroups list")) \
+  /* L10N: Help for Compose Envelope Function: <edit-reply-to> */ \
+  _fmt(OP_ENVELOPE_EDIT_REPLY_TO,                 N_("Edit the Reply-To field")) \
+  /* L10N: Help for Compose Envelope Function: <edit-subject> */ \
+  _fmt(OP_ENVELOPE_EDIT_SUBJECT,                  N_("Edit the subject of this message")) \
+  /* L10N: Help for Compose Envelope Function: <edit-to> */ \
+  _fmt(OP_ENVELOPE_EDIT_TO,                       N_("Edit the TO list")) \
+  /* L10N: Help for Compose Envelope Function: <edit-x-comment-to> */ \
+  _fmt(OP_ENVELOPE_EDIT_X_COMMENT_TO,             N_("Edit the X-Comment-To field")) \
+
+// Compose Preview Functions - Handled by preview_function_dispatcher()
+#define OPS_COMPOSE_PREVIEW(_fmt) \
+  /* L10N: Help for Compose Function: <preview-scroll-half-down> */ \
+  _fmt(OP_PREVIEW_SCROLL_HALF_DOWN,               N_("Scroll down half a page")) \
+  /* L10N: Help for Compose Function: <preview-scroll-half-up> */ \
+  _fmt(OP_PREVIEW_SCROLL_HALF_UP,                 N_("Scroll up half a page")) \
+  /* L10N: Help for Compose Function: <preview-scroll-line-down> */ \
+  _fmt(OP_PREVIEW_SCROLL_LINE_DOWN,               N_("Scroll down one line")) \
+  /* L10N: Help for Compose Function: <preview-scroll-line-up> */ \
+  _fmt(OP_PREVIEW_SCROLL_LINE_UP,                 N_("Scroll up one line")) \
+  /* L10N: Help for Compose Function: <preview-scroll-page-down> */ \
+  _fmt(OP_PREVIEW_SCROLL_PAGE_DOWN,               N_("Show the next page of the message")) \
+  /* L10N: Help for Compose Function: <preview-scroll-page-up> */ \
+  _fmt(OP_PREVIEW_SCROLL_PAGE_UP,                 N_("Show the previous page of the message")) \
+  /* L10N: Help for Compose Function: <preview-select-first-entry> */ \
+  _fmt(OP_PREVIEW_SELECT_FIRST_ENTRY,             N_("Move to the first entry")) \
+  /* L10N: Help for Compose Function: <preview-select-last-entry> */ \
+  _fmt(OP_PREVIEW_SELECT_LAST_ENTRY,              N_("Move to the last entry")) \
+
+// Editor Functions - Handled by enter_function_dispatcher()
+#define OPS_EDITOR(_fmt) \
   /* L10N: Help for Editor Function: <backspace> */ \
   _fmt(OP_EDITOR_BACKSPACE,                       N_("Delete the char in front of the cursor")) \
   /* L10N: Help for Editor Function: <backward-char> */ \
@@ -264,30 +283,192 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_EDITOR_TRANSPOSE_CHARS,                 N_("Transpose character under cursor with previous")) \
   /* L10N: Help for Editor Function: <upcase-word> */ \
   _fmt(OP_EDITOR_UPCASE_WORD,                     N_("Convert the word to upper case")) \
+
+// Fuzzy Functions - Handled by sb_fuzzy_function_dispatcher()
+#define OPS_FUZZY(_fmt) \
+
+// Generic Functions
+// Generic Dialog Functions - Handled by menu_function_dispatcher()
+#define OPS_GENERIC_DIALOG(_fmt) \
+  /* L10N: Help for Generic Function: <exit> */ \
+  _fmt(OP_EXIT,                                   N_("Exit this menu")) \
+  /* L10N: Help for Generic Function: <quit> */ \
+  _fmt(OP_QUIT,                                   N_("Save changes to mailbox and quit")) \
+
+// Generic Entry Functions - Handled by menu_function_dispatcher()
+#define OPS_GENERIC_ENTRY(_fmt) \
+  /* L10N: Help for Attach, Compose, Index, Attach, Compose, Index Function: <pipe-entry> */ \
+  _fmt(OP_PIPE,                                   N_("Pipe message/attachment to a shell command")) \
+  /* L10N: Help for Index Function: <print-message> */ \
+  _fmt(OP_PRINT,                                  N_("Print the current entry")) \
+
+// Generic Global Functions - Handled by global_function_dispatcher()
+#define OPS_GENERIC_GLOBAL(_fmt) \
+  /* L10N: Help for Generic Function: <check-stats> */ \
+  _fmt(OP_CHECK_STATS,                            N_("Calculate message statistics for all mailboxes")) \
+  /* L10N: Help for Generic Function: <enter-command> */ \
+  _fmt(OP_ENTER_COMMAND,                          N_("Enter a neomuttrc command")) \
+  /* L10N: Help for Attach, Compose, Index Function: <forget-passphrase> */ \
+  _fmt(OP_FORGET_PASSPHRASE,                      N_("Wipe passphrases from memory")) \
+  /* L10N: Help for Editor, Generic Function: <help> */ \
+  _fmt(OP_HELP,                                   N_("Help screen")) \
+  /* L10N: Help for Editor, Generic Function: <redraw-screen> */ \
+  _fmt(OP_REDRAW,                                 N_("Clear and redraw the screen")) \
+  /* L10N: Help for Generic Function: <shell-escape> */ \
+  _fmt(OP_SHELL_ESCAPE,                           N_("Invoke a command in a subshell")) \
+  /* L10N: Help for Generic Function: <show-log-messages> */ \
+  _fmt(OP_SHOW_LOG_MESSAGES,                      N_("Show log (and debug) messages")) \
+  /* L10N: Help for Generic Function: <show-version> */ \
+  _fmt(OP_VERSION,                                N_("Show the NeoMutt version number and date")) \
+  /* L10N: Help for Generic Function: <what-key> */ \
+  _fmt(OP_WHAT_KEY,                               N_("Display the keycode for a key press")) \
+
+// Generic Scrolling Functions - Handled by menu_function_dispatcher()
+#define OPS_GENERIC_SCROLL(_fmt) \
+  /* L10N: Help for Generic Function: <current-bottom> */ \
+  _fmt(OP_CURRENT_BOTTOM,                         N_("Move entry to bottom of screen")) \
+  /* L10N: Help for Generic Function: <current-middle> */ \
+  _fmt(OP_CURRENT_MIDDLE,                         N_("Move entry to middle of screen")) \
+  /* L10N: Help for Generic Function: <current-top> */ \
+  _fmt(OP_CURRENT_TOP,                            N_("Move entry to top of screen")) \
+  /* L10N: Help for Generic Function: <half-down> */ \
+  _fmt(OP_HALF_DOWN,                              N_("Scroll down 1/2 page")) \
+  /* L10N: Help for Generic Function: <half-up> */ \
+  _fmt(OP_HALF_UP,                                N_("Scroll up 1/2 page")) \
+  /* L10N: Help for Generic Function: <next-line> */ \
+  _fmt(OP_NEXT_LINE,                              N_("Scroll down one line")) \
+  /* L10N: Help for Generic Function: <next-page> */ \
+  _fmt(OP_NEXT_PAGE,                              N_("Move to the next page")) \
+  /* L10N: Help for Generic Function: <previous-line> */ \
+  _fmt(OP_PREV_LINE,                              N_("Scroll up one line")) \
+  /* L10N: Help for Generic Function: <previous-page> */ \
+  _fmt(OP_PREV_PAGE,                              N_("Move to the previous page")) \
+
+// Generic Searching Functions - Handled by menu_function_dispatcher()
+#define OPS_GENERIC_SEARCH(_fmt) \
+  /* L10N: Help for Generic Function: <search> */ \
+  _fmt(OP_SEARCH,                                 N_("Search for a regular expression")) \
+  /* L10N: Help for Generic Function: <search-next> */ \
+  _fmt(OP_SEARCH_NEXT,                            N_("Search for next match")) \
+  /* L10N: Help for Generic Function: <search-opposite> */ \
+  _fmt(OP_SEARCH_OPPOSITE,                        N_("Search for next match in opposite direction")) \
+  /* L10N: Help for Generic Function: <search-reverse> */ \
+  _fmt(OP_SEARCH_REVERSE,                         N_("Search backwards for a regular expression")) \
+
+// Generic Selection Functions - Handled by menu_function_dispatcher()
+#define OPS_GENERIC_SELECT(_fmt) \
+  /* L10N: Help for Pager Function: <bottom-page> */ \
+  _fmt(OP_BOTTOM_PAGE,                            N_("Move to the bottom of the page")) \
+  /* L10N: Help for Generic Function: <first-entry> */ \
+  _fmt(OP_FIRST_ENTRY,                            N_("Move to the first entry")) \
+  /* L10N: Help for Generic Function: <jump> */ \
+  _fmt(OP_JUMP,                                   N_("Jump to an index number")) \
+  /* L10N: Help for Generic Function: <last-entry> */ \
+  _fmt(OP_LAST_ENTRY,                             N_("Move to the last entry")) \
+  /* L10N: Help for Generic Function: <middle-page> */ \
+  _fmt(OP_MIDDLE_PAGE,                            N_("Move to the middle of the page")) \
+  /* L10N: Help for Generic Function: <next-entry> */ \
+  _fmt(OP_NEXT_ENTRY,                             N_("Move to the next entry")) \
+  /* L10N: Help for Generic Function: <previous-entry> */ \
+  _fmt(OP_PREV_ENTRY,                             N_("Move to the previous entry")) \
+  /* L10N: Help for Generic Function: <top-page> */ \
+  _fmt(OP_TOP_PAGE,                               N_("Move to the top of the page")) \
+
+// Generic Tagging Functions - Handled by dialog's function dispatcher
+#define OPS_GENERIC_TAG(_fmt) \
+  /* L10N: Help for Generic Function: <end-cond> */ \
+  _fmt(OP_END_COND,                               N_("End of conditional execution (noop)")) \
+  /* L10N: Help for Alias, Index, Query Function: <tag-pattern> */ \
+  _fmt(OP_MAIN_TAG_PATTERN,                       N_("Tag non-hidden messages matching a pattern")) \
+  /* L10N: Help for Alias, Index, Query Function: <untag-pattern> */ \
+  _fmt(OP_MAIN_UNTAG_PATTERN,                     N_("Untag non-hidden messages matching a pattern")) \
+  /* L10N: Help for Generic, Postpone Function: <tag-entry> */ \
+  _fmt(OP_TAG,                                    N_("Tag the current entry")) \
+  /* L10N: Help for Generic Function: <tag-prefix> */ \
+  _fmt(OP_TAG_PREFIX,                             N_("Apply next function to tagged messages")) \
+  /* L10N: Help for Generic Function: <tag-prefix-cond> */ \
+  _fmt(OP_TAG_PREFIX_COND,                        N_("Apply next function ONLY to tagged messages")) \
+
+// Generic Tree Functions - Handled by dialog's function dispatcher
+#define OPS_GENERIC_TREE(_fmt) \
+  /* L10N: Help for Index Function: <close-all-threads> */ \
+  _fmt(OP_MAIN_CLOSE_ALL_THREADS,                 N_("Collapse all threads")) \
+  /* L10N: Help for Index Function: <close-thread> */ \
+  _fmt(OP_MAIN_CLOSE_THREAD,                      N_("Collapse current thread")) \
+  /* L10N: Help for Index Function: <collapse-all> */ \
+  _fmt(OP_MAIN_COLLAPSE_ALL,                      N_("Collapse/uncollapse all threads")) \
+  /* L10N: Help for Index Function: <collapse-thread> */ \
+  _fmt(OP_MAIN_COLLAPSE_THREAD,                   N_("Collapse/uncollapse current thread")) \
+  /* L10N: Help for Index Function: <next-subthread> */ \
+  _fmt(OP_MAIN_NEXT_SUBTHREAD,                    N_("Jump to the next subthread")) \
+  /* L10N: Help for Index Function: <next-thread> */ \
+  _fmt(OP_MAIN_NEXT_THREAD,                       N_("Jump to the next thread")) \
+  /* L10N: Help for Index Function: <open-all-threads> */ \
+  _fmt(OP_MAIN_OPEN_ALL_THREADS,                  N_("Uncollapse all threads")) \
+  /* L10N: Help for Index Function: <open-thread> */ \
+  _fmt(OP_MAIN_OPEN_THREAD,                       N_("Uncollapse current thread")) \
+  /* L10N: Help for Index Function: <parent-message> */ \
+  _fmt(OP_MAIN_PARENT_MESSAGE,                    N_("Jump to parent message in thread")) \
+  /* L10N: Help for Index Function: <previous-subthread> */ \
+  _fmt(OP_MAIN_PREV_SUBTHREAD,                    N_("Jump to previous subthread")) \
+  /* L10N: Help for Index Function: <previous-thread> */ \
+  _fmt(OP_MAIN_PREV_THREAD,                       N_("Jump to previous thread")) \
+  /* L10N: Help for Index Function: <root-message> */ \
+  _fmt(OP_MAIN_ROOT_MESSAGE,                      N_("Jump to root message in thread")) \
+  /* L10N: Help for Index Function: <tag-subthread> */ \
+  _fmt(OP_TAG_SUBTHREAD,                          N_("Tag the current subthread")) \
+  /* L10N: Help for Index Function: <tag-thread> */ \
+  _fmt(OP_TAG_THREAD,                             N_("Tag the current thread")) \
+
+// Generic View Functions - Handled by dialog's function dispatcher
+#define OPS_GENERIC_VIEW(_fmt) \
+  /* L10N: Help for Alias, Index, Query Function: <limit> */ \
+  _fmt(OP_MAIN_LIMIT,                             N_("Show only messages matching a pattern")) \
+  /* L10N: Help for Index Function: <show-limit> */ \
+  _fmt(OP_MAIN_SHOW_LIMIT,                        N_("Show currently active limit pattern")) \
+  /* L10N: Help for Browser, Query, Alias, Index Function: <sort> */ \
+  _fmt(OP_SORT,                                   N_("Sort messages")) \
+  /* L10N: Help for Alias, Browser, Index, Query Function: <sort-alias-reverse> */ \
+  _fmt(OP_SORT_REVERSE,                           N_("Sort messages in reverse order")) \
+
+// Index Functions - Handled by index_function_dispatcher()
+#define OPS_INDEX(_fmt) \
+  /* L10N: Help for Index Function: <alias-dialog> */ \
+  _fmt(OP_ALIAS_DIALOG,                           N_("Open the aliases dialog")) \
+  /* L10N: Help for Index Function: <autocrypt-acct-menu> */ \
+  _fmt(OP_AUTOCRYPT_ACCT_MENU,                    N_("Manage autocrypt accounts")) \
+  /* L10N: Help for Index Function: <copy-message> */ \
+  _fmt(OP_COPY_MESSAGE,                           N_("Copy a message to a file/mailbox")) \
+  /* L10N: Help for Index, Query Function: <create-alias> */ \
+  _fmt(OP_CREATE_ALIAS,                           N_("Create an alias from a message sender")) \
+  /* L10N: Help for Index Function: <decode-copy> */ \
+  _fmt(OP_DECODE_COPY,                            N_("Make decoded (text/plain) copy")) \
+  /* L10N: Help for Index Function: <decode-save> */ \
+  _fmt(OP_DECODE_SAVE,                            N_("Make decoded copy (text/plain) and delete")) \
+  /* L10N: Help for Index Function: <decrypt-copy> */ \
+  _fmt(OP_DECRYPT_COPY,                           N_("Make decrypted copy")) \
+  /* L10N: Help for Index Function: <decrypt-save> */ \
+  _fmt(OP_DECRYPT_SAVE,                           N_("Make decrypted copy and delete")) \
+  /* L10N: Help for Alias, Postpone, Index Function: <delete-entry> */ \
+  _fmt(OP_DELETE,                                 N_("Delete the current entry")) \
+  /* L10N: Help for Index Function: <delete-subthread> */ \
+  _fmt(OP_DELETE_SUBTHREAD,                       N_("Delete all messages in subthread")) \
+  /* L10N: Help for Index Function: <delete-thread> */ \
+  _fmt(OP_DELETE_THREAD,                          N_("Delete all messages in thread")) \
+  /* L10N: Help for Index Function: <display-address> */ \
+  _fmt(OP_DISPLAY_ADDRESS,                        N_("Display full address of sender")) \
+  /* L10N: Help for Attach, Compose, Index Function: <display-toggle-weed> */ \
+  _fmt(OP_DISPLAY_HEADERS,                        N_("Display message and toggle header weeding")) \
+  /* L10N: Help for Index Function: <display-message> */ \
+  _fmt(OP_DISPLAY_MESSAGE,                        N_("Display a message")) \
   /* L10N: Help for Index Function: <edit-label> */ \
   _fmt(OP_EDIT_LABEL,                             N_("Add, change, or delete a message's label")) \
   /* L10N: Help for Index Function: <edit-or-view-raw-message> */ \
   _fmt(OP_EDIT_OR_VIEW_RAW_MESSAGE,               N_("Edit the raw message if the mailbox is not read-only, otherwise view it")) \
   /* L10N: Help for Index, Index Function: <edit> */ \
   _fmt(OP_EDIT_RAW_MESSAGE,                       N_("Edit the raw message (edit and edit-raw-message are synonyms)")) \
-  /* L10N: Help for Generic Function: <end-cond> */ \
-  _fmt(OP_END_COND,                               N_("End of conditional execution (noop)")) \
-  /* L10N: Help for Generic Function: <enter-command> */ \
-  _fmt(OP_ENTER_COMMAND,                          N_("Enter a neomuttrc command")) \
-  /* L10N: Help for Browser Function: <limit> */ \
-  _fmt(OP_BROWSER_LIMIT,                          N_("Limit the browser to matching files")) \
-  /* L10N: Help for Generic Function: <exit> */ \
-  _fmt(OP_EXIT,                                   N_("Exit this menu")) \
-  /* L10N: Help for Generic Function: <first-entry> */ \
-  _fmt(OP_FIRST_ENTRY,                            N_("Move to the first entry")) \
   /* L10N: Help for Index Function: <flag-message> */ \
   _fmt(OP_FLAG_MESSAGE,                           N_("Toggle a message's 'important' flag")) \
-  /* L10N: Help for Attach, Index Function: <followup-message> */ \
-  _fmt(OP_FOLLOWUP,                               N_("Followup to newsgroup")) \
-  /* L10N: Help for Attach, Index Function: <forward-message> */ \
-  _fmt(OP_FORWARD_MESSAGE,                        N_("Forward a message with comments")) \
-  /* L10N: Help for Attach, Index Function: <forward-to-group> */ \
-  _fmt(OP_FORWARD_TO_GROUP,                       N_("Forward to newsgroup")) \
   /* L10N: Help for Generic Function: <select-entry> */ \
   _fmt(OP_GENERIC_SELECT_ENTRY,                   N_("Select the current entry")) \
   /* L10N: Help for Index Function: <get-children> */ \
@@ -296,52 +477,16 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_GET_MESSAGE,                            N_("Get message with Message-ID")) \
   /* L10N: Help for Index Function: <get-parent> */ \
   _fmt(OP_GET_PARENT,                             N_("Get parent of the current message")) \
-  /* L10N: Help for Browser Function: <goto-home> */ \
-  _fmt(OP_GOTO_HOME,                              N_("Go to home directory")) \
-  /* L10N: Help for Browser Function: <goto-parent> */ \
-  _fmt(OP_GOTO_PARENT,                            N_("Go to parent directory")) \
-  /* L10N: Help for Browser Function: <goto-root> */ \
-  _fmt(OP_GOTO_ROOT,                              N_("Go to root directory")) \
-  /* L10N: Help for Attach, Index Function: <group-chat-reply> */ \
-  _fmt(OP_GROUP_CHAT_REPLY,                       N_("Reply to all recipients preserving To/Cc")) \
-  /* L10N: Help for Attach, Index Function: <group-reply> */ \
-  _fmt(OP_GROUP_REPLY,                            N_("Reply to all recipients")) \
-  /* L10N: Help for Generic Function: <half-down> */ \
-  _fmt(OP_HALF_DOWN,                              N_("Scroll down 1/2 page")) \
-  /* L10N: Help for Generic Function: <half-up> */ \
-  _fmt(OP_HALF_UP,                                N_("Scroll up 1/2 page")) \
-  /* L10N: Help for Editor, Generic Function: <help> */ \
-  _fmt(OP_HELP,                                   N_("Help screen")) \
-  /* L10N: Help for Generic Function: <jump> */ \
-  _fmt(OP_JUMP,                                   N_("Jump to an index number")) \
-  /* L10N: Help for Generic Function: <last-entry> */ \
-  _fmt(OP_LAST_ENTRY,                             N_("Move to the last entry")) \
   /* L10N: Help for Index Function: <limit-current-thread> */ \
   _fmt(OP_LIMIT_CURRENT_THREAD,                   N_("Limit view to current thread")) \
   /* L10N: Help for Index Function: <list-action> */ \
   _fmt(OP_LIST_ACTION,                            N_("Perform mailing list action")) \
-  /* L10N: Help for List Function: <list-archive> */ \
-  _fmt(OP_LIST_ARCHIVE,                           N_("Retrieve list archive information")) \
-  /* L10N: Help for List Function: <list-help> */ \
-  _fmt(OP_LIST_HELP,                              N_("Retrieve list help")) \
-  /* L10N: Help for List Function: <list-owner> */ \
-  _fmt(OP_LIST_OWNER,                             N_("Contact list owner")) \
-  /* L10N: Help for List Function: <list-post> */ \
-  _fmt(OP_LIST_POST,                              N_("Post to mailing list")) \
-  /* L10N: Help for Attach, Index Function: <list-reply> */ \
-  _fmt(OP_LIST_REPLY,                             N_("Reply to specified mailing list")) \
-  /* L10N: Help for Attach, Index, List Function: <list-subscribe> */ \
-  _fmt(OP_LIST_SUBSCRIBE,                         N_("Subscribe to a mailing list")) \
-  /* L10N: Help for Attach, Index, List Function: <list-unsubscribe> */ \
-  _fmt(OP_LIST_UNSUBSCRIBE,                       N_("Unsubscribe from a mailing list")) \
-  /* L10N: Help for Browser Function: <reload-active> */ \
-  _fmt(OP_LOAD_ACTIVE,                            N_("Load list of all newsgroups from NNTP server")) \
-  /* L10N: Help for executing a macro */ \
-  _fmt(OP_MACRO,                                  N_("Execute a macro")) \
   /* L10N: Help for Alias, Index, Query Function: <mail> */ \
   _fmt(OP_MAIL,                                   N_("Compose a new mail message")) \
   /* L10N: Help for Browser, Index Function: <mailbox-list> */ \
   _fmt(OP_MAILBOX_LIST,                           N_("List mailboxes with new mail")) \
+  /* L10N: Help for Index Function: <mail-key> */ \
+  _fmt(OP_MAIL_KEY,                               N_("Mail a PGP public key")) \
   /* L10N: Help for Index Function: <break-thread> */ \
   _fmt(OP_MAIN_BREAK_THREAD,                      N_("Break the thread in two")) \
   /* L10N: Help for Index Function: <browse-mailboxes> */ \
@@ -358,14 +503,6 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_MAIN_CHANGE_GROUP_READONLY,             N_("Open a different newsgroup in read only mode")) \
   /* L10N: Help for Index Function: <clear-flag> */ \
   _fmt(OP_MAIN_CLEAR_FLAG,                        N_("Clear a status flag from a message")) \
-  /* L10N: Help for Index Function: <close-all-threads> */ \
-  _fmt(OP_MAIN_CLOSE_ALL_THREADS,                 N_("Collapse all threads")) \
-  /* L10N: Help for Index Function: <close-thread> */ \
-  _fmt(OP_MAIN_CLOSE_THREAD,                      N_("Collapse current thread")) \
-  /* L10N: Help for Index Function: <collapse-all> */ \
-  _fmt(OP_MAIN_COLLAPSE_ALL,                      N_("Collapse/uncollapse all threads")) \
-  /* L10N: Help for Index Function: <collapse-thread> */ \
-  _fmt(OP_MAIN_COLLAPSE_THREAD,                   N_("Collapse/uncollapse current thread")) \
   /* L10N: Help for Index Function: <delete-pattern> */ \
   _fmt(OP_MAIN_DELETE_PATTERN,                    N_("Delete non-hidden messages matching a pattern")) \
   /* L10N: Help for Index Function: <fetch-mail> */ \
@@ -374,8 +511,6 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_MAIN_IMAP_FETCH,                        N_("Force retrieval of mail from IMAP server")) \
   /* L10N: Help for Index Function: <imap-logout-all> */ \
   _fmt(OP_MAIN_IMAP_LOGOUT_ALL,                   N_("Logout from all IMAP servers")) \
-  /* L10N: Help for Alias, Index, Query Function: <limit> */ \
-  _fmt(OP_MAIN_LIMIT,                             N_("Show only messages matching a pattern")) \
   /* L10N: Help for Index Function: <link-threads> */ \
   _fmt(OP_MAIN_LINK_THREADS,                      N_("Link tagged message to the current one")) \
   /* L10N: Help for Index, Index Function: <modify-labels> */ \
@@ -386,84 +521,38 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_MAIN_NEXT_NEW,                          N_("Jump to the next new message")) \
   /* L10N: Help for Index Function: <next-new-then-unread> */ \
   _fmt(OP_MAIN_NEXT_NEW_THEN_UNREAD,              N_("Jump to the next new or unread message")) \
-  /* L10N: Help for Index Function: <next-subthread> */ \
-  _fmt(OP_MAIN_NEXT_SUBTHREAD,                    N_("Jump to the next subthread")) \
-  /* L10N: Help for Index Function: <next-thread> */ \
-  _fmt(OP_MAIN_NEXT_THREAD,                       N_("Jump to the next thread")) \
   /* L10N: Help for Index Function: <next-undeleted> */ \
   _fmt(OP_MAIN_NEXT_UNDELETED,                    N_("Move to the next undeleted message")) \
   /* L10N: Help for Index Function: <next-unread> */ \
   _fmt(OP_MAIN_NEXT_UNREAD,                       N_("Jump to the next unread message")) \
   /* L10N: Help for Index Function: <next-unread-mailbox> */ \
   _fmt(OP_MAIN_NEXT_UNREAD_MAILBOX,               N_("Open next mailbox with new mail")) \
-  /* L10N: Help for Index Function: <previous-unread-mailbox> */ \
-  _fmt(OP_MAIN_PREV_UNREAD_MAILBOX,               N_("Open previous mailbox with new mail")) \
-  /* L10N: Help for Index Function: <open-all-threads> */ \
-  _fmt(OP_MAIN_OPEN_ALL_THREADS,                  N_("Uncollapse all threads")) \
-  /* L10N: Help for Index Function: <open-thread> */ \
-  _fmt(OP_MAIN_OPEN_THREAD,                       N_("Uncollapse current thread")) \
-  /* L10N: Help for Index Function: <parent-message> */ \
-  _fmt(OP_MAIN_PARENT_MESSAGE,                    N_("Jump to parent message in thread")) \
   /* L10N: Help for Index Function: <previous-new> */ \
   _fmt(OP_MAIN_PREV_NEW,                          N_("Jump to the previous new message")) \
   /* L10N: Help for Index Function: <previous-new-then-unread> */ \
   _fmt(OP_MAIN_PREV_NEW_THEN_UNREAD,              N_("Jump to the previous new or unread message")) \
-  /* L10N: Help for Index Function: <previous-subthread> */ \
-  _fmt(OP_MAIN_PREV_SUBTHREAD,                    N_("Jump to previous subthread")) \
-  /* L10N: Help for Index Function: <previous-thread> */ \
-  _fmt(OP_MAIN_PREV_THREAD,                       N_("Jump to previous thread")) \
   /* L10N: Help for Index Function: <previous-undeleted> */ \
   _fmt(OP_MAIN_PREV_UNDELETED,                    N_("Move to the previous undeleted message")) \
   /* L10N: Help for Index Function: <previous-unread> */ \
   _fmt(OP_MAIN_PREV_UNREAD,                       N_("Jump to the previous unread message")) \
+  /* L10N: Help for Index Function: <previous-unread-mailbox> */ \
+  _fmt(OP_MAIN_PREV_UNREAD_MAILBOX,               N_("Open previous mailbox with new mail")) \
   /* L10N: Help for Index Function: <quasi-delete> */ \
   _fmt(OP_MAIN_QUASI_DELETE,                      N_("Delete from NeoMutt, don't touch on disk")) \
   /* L10N: Help for Index Function: <read-subthread> */ \
   _fmt(OP_MAIN_READ_SUBTHREAD,                    N_("Mark the current subthread as read")) \
   /* L10N: Help for Index Function: <read-thread> */ \
   _fmt(OP_MAIN_READ_THREAD,                       N_("Mark the current thread as read")) \
-  /* L10N: Help for Index Function: <root-message> */ \
-  _fmt(OP_MAIN_ROOT_MESSAGE,                      N_("Jump to root message in thread")) \
   /* L10N: Help for Index Function: <set-flag> */ \
   _fmt(OP_MAIN_SET_FLAG,                          N_("Set a status flag on a message")) \
-  /* L10N: Help for Index Function: <show-limit> */ \
-  _fmt(OP_MAIN_SHOW_LIMIT,                        N_("Show currently active limit pattern")) \
   /* L10N: Help for Index Function: <sync-mailbox> */ \
   _fmt(OP_MAIN_SYNC_FOLDER,                       N_("Save changes to mailbox")) \
-  /* L10N: Help for Alias, Index, Query Function: <tag-pattern> */ \
-  _fmt(OP_MAIN_TAG_PATTERN,                       N_("Tag non-hidden messages matching a pattern")) \
   /* L10N: Help for Index Function: <undelete-pattern> */ \
   _fmt(OP_MAIN_UNDELETE_PATTERN,                  N_("Undelete non-hidden messages matching a pattern")) \
-  /* L10N: Help for Alias, Index, Query Function: <untag-pattern> */ \
-  _fmt(OP_MAIN_UNTAG_PATTERN,                     N_("Untag non-hidden messages matching a pattern")) \
   /* L10N: Help for Index Function: <mark-message> */ \
   _fmt(OP_MARK_MSG,                               N_("Create a hotkey macro for the current message")) \
-  /* L10N: Help for Generic Function: <middle-page> */ \
-  _fmt(OP_MIDDLE_PAGE,                            N_("Move to the middle of the page")) \
-  /* L10N: Help for Generic Function: <next-entry> */ \
-  _fmt(OP_NEXT_ENTRY,                             N_("Move to the next entry")) \
-  /* L10N: Help for Generic Function: <next-line> */ \
-  _fmt(OP_NEXT_LINE,                              N_("Scroll down one line")) \
-  /* L10N: Help for Generic Function: <next-page> */ \
-  _fmt(OP_NEXT_PAGE,                              N_("Move to the next page")) \
-  /* L10N: Help for Pager Function: <toggle-quoted> */ \
-  _fmt(OP_PAGER_HIDE_QUOTED,                      N_("Toggle display of quoted text")) \
-  /* L10N: Help for Pager Function: <skip-headers> */ \
-  _fmt(OP_PAGER_SKIP_HEADERS,                     N_("Jump to first line after headers")) \
-  /* L10N: Help for Pager Function: <skip-quoted> */ \
-  _fmt(OP_PAGER_SKIP_QUOTED,                      N_("Skip beyond quoted text")) \
-  /* L10N: Help for Attach, Compose, Index, Attach, Compose, Index Function: <pipe-entry> */ \
-  _fmt(OP_PIPE,                                   N_("Pipe message/attachment to a shell command")) \
   /* L10N: Help for Index Function: <post-message> */ \
   _fmt(OP_POST,                                   N_("Post message to newsgroup")) \
-  /* L10N: Help for Generic Function: <previous-entry> */ \
-  _fmt(OP_PREV_ENTRY,                             N_("Move to the previous entry")) \
-  /* L10N: Help for Generic Function: <previous-line> */ \
-  _fmt(OP_PREV_LINE,                              N_("Scroll up one line")) \
-  /* L10N: Help for Generic Function: <previous-page> */ \
-  _fmt(OP_PREV_PAGE,                              N_("Move to the previous page")) \
-  /* L10N: Help for Index Function: <print-message> */ \
-  _fmt(OP_PRINT,                                  N_("Print the current entry")) \
   /* L10N: Help for Index Function: <purge-message> */ \
   _fmt(OP_PURGE_MESSAGE,                          N_("Delete the current entry, bypassing the trash folder")) \
   /* L10N: Help for Index Function: <purge-pattern> */ \
@@ -474,119 +563,56 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_PURGE_THREAD,                           N_("Delete the current thread, bypassing the trash folder")) \
   /* L10N: Help for Index, Query Function: <query> */ \
   _fmt(OP_QUERY,                                  N_("Query external program for addresses")) \
-  /* L10N: Help for Query Function: <query-append> */ \
-  _fmt(OP_QUERY_APPEND,                           N_("Append new query results to current results")) \
-  /* L10N: Help for Generic Function: <quit> */ \
-  _fmt(OP_QUIT,                                   N_("Save changes to mailbox and quit")) \
   /* L10N: Help for Index Function: <recall-message> */ \
   _fmt(OP_RECALL_MESSAGE,                         N_("Recall a postponed message")) \
   /* L10N: Help for Index Function: <reconstruct-thread> */ \
   _fmt(OP_RECONSTRUCT_THREAD,                     N_("Reconstruct thread containing current message")) \
-  /* L10N: Help for Editor, Generic Function: <redraw-screen> */ \
-  _fmt(OP_REDRAW,                                 N_("Clear and redraw the screen")) \
-  /* L10N: Help for Browser Function: <rename-mailbox> */ \
-  _fmt(OP_RENAME_MAILBOX,                         N_("Rename the current mailbox (IMAP only)")) \
-  /* L10N: Help for Attach, Index Function: <reply> */ \
-  _fmt(OP_REPLY,                                  N_("Reply to a message")) \
-  /* L10N: Help for Attach, Index Function: <resend-message> */ \
-  _fmt(OP_RESEND,                                 N_("Use the current message as a template for a new one")) \
   /* L10N: Help for Index Function: <save-message> */ \
   _fmt(OP_SAVE,                                   N_("Save message/attachment to a mailbox/file")) \
-  /* L10N: Help for Generic Function: <search> */ \
-  _fmt(OP_SEARCH,                                 N_("Search for a regular expression")) \
-  /* L10N: Help for Generic Function: <search-next> */ \
-  _fmt(OP_SEARCH_NEXT,                            N_("Search for next match")) \
-  /* L10N: Help for Generic Function: <search-opposite> */ \
-  _fmt(OP_SEARCH_OPPOSITE,                        N_("Search for next match in opposite direction")) \
-  /* L10N: Help for Generic Function: <search-reverse> */ \
-  _fmt(OP_SEARCH_REVERSE,                         N_("Search backwards for a regular expression")) \
-  /* L10N: Help for Pager Function: <search-toggle> */ \
-  _fmt(OP_SEARCH_TOGGLE,                          N_("Toggle search pattern coloring")) \
-  /* L10N: Help for Generic Function: <shell-escape> */ \
-  _fmt(OP_SHELL_ESCAPE,                           N_("Invoke a command in a subshell")) \
-  /* L10N: Help for Generic Function: <show-log-messages> */ \
-  _fmt(OP_SHOW_LOG_MESSAGES,                      N_("Show log (and debug) messages")) \
-  /* L10N: Help for Browser, Query, Alias, Index Function: <sort> */ \
-  _fmt(OP_SORT,                                   N_("Sort messages")) \
-  /* L10N: Help for Alias, Browser, Index, Query Function: <sort-alias-reverse> */ \
-  _fmt(OP_SORT_REVERSE,                           N_("Sort messages in reverse order")) \
-  /* L10N: Help for Browser Function: <subscribe-pattern> */ \
-  _fmt(OP_SUBSCRIBE_PATTERN,                      N_("Subscribe to newsgroups matching a pattern")) \
-  /* L10N: Help for Generic, Postpone Function: <tag-entry> */ \
-  _fmt(OP_TAG,                                    N_("Tag the current entry")) \
-  /* L10N: Help for Generic Function: <tag-prefix> */ \
-  _fmt(OP_TAG_PREFIX,                             N_("Apply next function to tagged messages")) \
-  /* L10N: Help for Generic Function: <tag-prefix-cond> */ \
-  _fmt(OP_TAG_PREFIX_COND,                        N_("Apply next function ONLY to tagged messages")) \
-  /* L10N: Help for Index Function: <tag-subthread> */ \
-  _fmt(OP_TAG_SUBTHREAD,                          N_("Tag the current subthread")) \
-  /* L10N: Help for Index Function: <tag-thread> */ \
-  _fmt(OP_TAG_THREAD,                             N_("Tag the current thread")) \
-  /* L10N: Help for Browser Function: <toggle-mailboxes> */ \
-  _fmt(OP_TOGGLE_MAILBOXES,                       N_("Toggle whether to browse mailboxes or all files")) \
   /* L10N: Help for Index Function: <toggle-new> */ \
   _fmt(OP_TOGGLE_NEW,                             N_("Toggle a message's 'new' flag")) \
   /* L10N: Help for Index Function: <toggle-read> */ \
   _fmt(OP_TOGGLE_READ,                            N_("Toggle view of read messages")) \
   /* L10N: Help for Index Function: <toggle-write> */ \
   _fmt(OP_TOGGLE_WRITE,                           N_("Toggle whether the mailbox will be rewritten")) \
-  /* L10N: Help for Generic Function: <top-page> */ \
-  _fmt(OP_TOP_PAGE,                               N_("Move to the top of the page")) \
-  /* L10N: Help for Browser Function: <uncatchup> */ \
-  _fmt(OP_UNCATCHUP,                              N_("Mark all articles in newsgroup as unread")) \
   /* L10N: Help for Alias, Postpone, Index Function: <undelete-entry> */ \
   _fmt(OP_UNDELETE,                               N_("Undelete the current entry")) \
   /* L10N: Help for Index Function: <undelete-subthread> */ \
   _fmt(OP_UNDELETE_SUBTHREAD,                     N_("Undelete all messages in subthread")) \
   /* L10N: Help for Index Function: <undelete-thread> */ \
   _fmt(OP_UNDELETE_THREAD,                        N_("Undelete all messages in thread")) \
-  /* L10N: Help for Browser Function: <unsubscribe-pattern> */ \
-  _fmt(OP_UNSUBSCRIBE_PATTERN,                    N_("Unsubscribe from newsgroups matching a pattern")) \
-  /* L10N: Help for Generic Function: <show-version> */ \
-  _fmt(OP_VERSION,                                N_("Show the NeoMutt version number and date")) \
   /* L10N: Help for Index Function: <view-attachments> */ \
   _fmt(OP_VIEW_ATTACHMENTS,                       N_("Show MIME attachments")) \
   /* L10N: Help for Index Function: <view-raw-message> */ \
   _fmt(OP_VIEW_RAW_MESSAGE,                       N_("Show the raw message")) \
-  /* L10N: Help for Generic Function: <what-key> */ \
-  _fmt(OP_WHAT_KEY,                               N_("Display the keycode for a key press")) \
 
-#define OPS_CRYPT(_fmt) \
-  /* L10N: Help for Index Function: <decrypt-copy> */ \
-  _fmt(OP_DECRYPT_COPY,                           N_("Make decrypted copy")) \
-  /* L10N: Help for Index Function: <decrypt-save> */ \
-  _fmt(OP_DECRYPT_SAVE,                           N_("Make decrypted copy and delete")) \
+// Index Mail Functions - Handled by index_function_dispatcher()
+#define OPS_INDEX_MAIL(_fmt) \
+  /* L10N: Help for Attach, Index Function: <bounce-message> */ \
+  _fmt(OP_BOUNCE_MESSAGE,                         N_("Remail a message to another user")) \
+  /* L10N: Help for Attach, Index Function: <check-traditional-pgp> */ \
+  _fmt(OP_CHECK_TRADITIONAL,                      N_("Check for classic PGP")) \
+  /* L10N: Help for Attach, Index Function: <compose-to-sender> */ \
+  _fmt(OP_COMPOSE_TO_SENDER,                      N_("Compose new message to the current message sender")) \
   /* L10N: Help for Attach, Index Function: <extract-keys> */ \
   _fmt(OP_EXTRACT_KEYS,                           N_("Extract supported public keys")) \
-  /* L10N: Help for Attach, Compose, Index Function: <forget-passphrase> */ \
-  _fmt(OP_FORGET_PASSPHRASE,                      N_("Wipe passphrases from memory")) \
+  /* L10N: Help for Attach, Index Function: <followup-message> */ \
+  _fmt(OP_FOLLOWUP,                               N_("Followup to newsgroup")) \
+  /* L10N: Help for Attach, Index Function: <forward-message> */ \
+  _fmt(OP_FORWARD_MESSAGE,                        N_("Forward a message with comments")) \
+  /* L10N: Help for Attach, Index Function: <forward-to-group> */ \
+  _fmt(OP_FORWARD_TO_GROUP,                       N_("Forward to newsgroup")) \
+  /* L10N: Help for Attach, Index Function: <group-chat-reply> */ \
+  _fmt(OP_GROUP_CHAT_REPLY,                       N_("Reply to all recipients preserving To/Cc")) \
+  /* L10N: Help for Attach, Index Function: <group-reply> */ \
+  _fmt(OP_GROUP_REPLY,                            N_("Reply to all recipients")) \
+  /* L10N: Help for Attach, Index Function: <list-reply> */ \
+  _fmt(OP_LIST_REPLY,                             N_("Reply to specified mailing list")) \
+  /* L10N: Help for Attach, Index Function: <reply> */ \
+  _fmt(OP_REPLY,                                  N_("Reply to a message")) \
+  /* L10N: Help for Attach, Index Function: <resend-message> */ \
+  _fmt(OP_RESEND,                                 N_("Use the current message as a template for a new one")) \
 
-// Compose Envelope Functions - Handled by env_function_dispatcher()
-#define OPS_COMPOSE_ENVELOPE(_fmt) \
-  /* L10N: Help for Compose Envelope Function: <edit-bcc> */ \
-  _fmt(OP_ENVELOPE_EDIT_BCC,                      N_("Edit the BCC list")) \
-  /* L10N: Help for Compose Envelope Function: <edit-cc> */ \
-  _fmt(OP_ENVELOPE_EDIT_CC,                       N_("Edit the CC list")) \
-  /* L10N: Help for Compose Envelope Function: <edit-fcc> */ \
-  _fmt(OP_ENVELOPE_EDIT_FCC,                      N_("Enter a file to save a copy of this message in")) \
-  /* L10N: Help for Compose Envelope Function: <edit-followup-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_FOLLOWUP_TO,              N_("Edit the Followup-To field")) \
-  /* L10N: Help for Compose Envelope Function: <edit-from> */ \
-  _fmt(OP_ENVELOPE_EDIT_FROM,                     N_("Edit the from field")) \
-  /* L10N: Help for Compose Envelope Function: <edit-headers> */ \
-  _fmt(OP_ENVELOPE_EDIT_HEADERS,                  N_("Edit the message with headers")) \
-  /* L10N: Help for Compose Envelope Function: <edit-newsgroups> */ \
-  _fmt(OP_ENVELOPE_EDIT_NEWSGROUPS,               N_("Edit the newsgroups list")) \
-  /* L10N: Help for Compose Envelope Function: <edit-reply-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_REPLY_TO,                 N_("Edit the Reply-To field")) \
-  /* L10N: Help for Compose Envelope Function: <edit-subject> */ \
-  _fmt(OP_ENVELOPE_EDIT_SUBJECT,                  N_("Edit the subject of this message")) \
-  /* L10N: Help for Compose Envelope Function: <edit-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_TO,                       N_("Edit the TO list")) \
-  /* L10N: Help for Compose Envelope Function: <edit-x-comment-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_X_COMMENT_TO,             N_("Edit the X-Comment-To field")) \
-
-#ifdef USE_NOTMUCH
 // Index Notmuch Functions - Handled by index_function_dispatcher()
 #define OPS_INDEX_NOTMUCH(_fmt) \
   /* L10N: Help for Index Notmuch Function: <change-vfolder> */ \
@@ -602,28 +628,73 @@ const char *opcodes_get_name       (int op);
   /* L10N: Help for Index Notmuch Function: <vfolder-window-forward> */ \
   _fmt(OP_MAIN_WINDOWED_VFOLDER_FORWARD,          N_("Shifts virtual folder time window forwards")) \
   /* L10N: Help for Index Notmuch Function: <vfolder-window-reset> */ \
-  _fmt(OP_MAIN_WINDOWED_VFOLDER_RESET,            N_("Resets virtual folder time window to the present"))
-#else
-#define OPS_INDEX_NOTMUCH(_)
-#endif
+  _fmt(OP_MAIN_WINDOWED_VFOLDER_RESET,            N_("Resets virtual folder time window to the present")) \
 
-// Pgp Functions - Handled by pgp_function_dispatcher()
-#define OPS_PGP(_fmt) \
-  /* L10N: Help for Compose Function: <attach-key> */ \
-  _fmt(OP_ATTACH_ATTACH_KEY,                      N_("Attach a PGP public key")) \
-  /* L10N: Help for Attach, Index Function: <check-traditional-pgp> */ \
-  _fmt(OP_CHECK_TRADITIONAL,                      N_("Check for classic PGP")) \
-  /* L10N: Help for Compose Function: <pgp-menu> */ \
-  _fmt(OP_COMPOSE_PGP_MENU,                       N_("Show PGP options")) \
-  /* L10N: Help for Index Function: <mail-key> */ \
-  _fmt(OP_MAIL_KEY,                               N_("Mail a PGP public key")) \
+// Key Functions - Handled by index_function_dispatcher()
+#define OPS_KEY(_fmt) \
   /* L10N: Help for Pgp, Smime Function: <verify-key> */ \
   _fmt(OP_VERIFY_KEY,                             N_("Verify a public key")) \
   /* L10N: Help for Pgp, Smime Function: <view-name> */ \
   _fmt(OP_VIEW_ID,                                N_("View the key's user id")) \
 
+// List Functions - Handled by mlist_function_dispatcher()
+#define OPS_LIST(_fmt) \
+  /* L10N: Help for List Function: <list-archive> */ \
+  _fmt(OP_LIST_ARCHIVE,                           N_("Retrieve list archive information")) \
+  /* L10N: Help for List Function: <list-help> */ \
+  _fmt(OP_LIST_HELP,                              N_("Retrieve list help")) \
+  /* L10N: Help for List Function: <list-owner> */ \
+  _fmt(OP_LIST_OWNER,                             N_("Contact list owner")) \
+  /* L10N: Help for List Function: <list-post> */ \
+  _fmt(OP_LIST_POST,                              N_("Post to mailing list")) \
+  /* L10N: Help for Attach, Index, List Function: <list-subscribe> */ \
+  _fmt(OP_LIST_SUBSCRIBE,                         N_("Subscribe to a mailing list")) \
+  /* L10N: Help for Attach, Index, List Function: <list-unsubscribe> */ \
+  _fmt(OP_LIST_UNSUBSCRIBE,                       N_("Unsubscribe from a mailing list")) \
+
+// Pager Functions - Handled by pager_function_dispatcher()
+#define OPS_PAGER(_fmt) \
+  /* L10N: Help for Pager Function: <toggle-quoted> */ \
+  _fmt(OP_PAGER_HIDE_QUOTED,                      N_("Toggle display of quoted text")) \
+  /* L10N: Help for Pager Function: <skip-headers> */ \
+  _fmt(OP_PAGER_SKIP_HEADERS,                     N_("Jump to first line after headers")) \
+  /* L10N: Help for Pager Function: <skip-quoted> */ \
+  _fmt(OP_PAGER_SKIP_QUOTED,                      N_("Skip beyond quoted text")) \
+  /* L10N: Help for Pager Function: <search-toggle> */ \
+  _fmt(OP_SEARCH_TOGGLE,                          N_("Toggle search pattern coloring")) \
+
+// Pgp Functions - Handled by pgp_function_dispatcher()
+#define OPS_PGP(_fmt) \
+  /* L10N: Help for Compose Function: <attach-key> */ \
+  _fmt(OP_ATTACH_ATTACH_KEY,                      N_("Attach a PGP public key")) \
+  /* L10N: Help for Compose Function: <pgp-menu> */ \
+  _fmt(OP_COMPOSE_PGP_MENU,                       N_("Show PGP options")) \
+
+// Query Functions - Handled by alias_function_dispatcher()
+#define OPS_QUERY(_fmt) \
+  /* L10N: Help for Query Function: <query-append> */ \
+  _fmt(OP_QUERY_APPEND,                           N_("Append new query results to current results")) \
+
 // Sidebar Functions - Handled by sb_function_dispatcher()
 #define OPS_SIDEBAR(_fmt) \
+  /* L10N: Help for Sidebar Function: <sidebar-first> */ \
+  _fmt(OP_SIDEBAR_FIRST,                          N_("Move the highlight to the first mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-last> */ \
+  _fmt(OP_SIDEBAR_LAST,                           N_("Move the highlight to the last mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-next> */ \
+  _fmt(OP_SIDEBAR_NEXT,                           N_("Move the highlight to next mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-next-new> */ \
+  _fmt(OP_SIDEBAR_NEXT_NEW,                       N_("Move the highlight to next mailbox with new mail")) \
+  /* L10N: Help for Sidebar Function: <sidebar-open> */ \
+  _fmt(OP_SIDEBAR_OPEN,                           N_("Open highlighted mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-page-down> */ \
+  _fmt(OP_SIDEBAR_PAGE_DOWN,                      N_("Scroll the sidebar down 1 page")) \
+  /* L10N: Help for Sidebar Function: <sidebar-page-up> */ \
+  _fmt(OP_SIDEBAR_PAGE_UP,                        N_("Scroll the sidebar up 1 page")) \
+  /* L10N: Help for Sidebar Function: <sidebar-prev> */ \
+  _fmt(OP_SIDEBAR_PREV,                           N_("Move the highlight to previous mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-prev-new> */ \
+  _fmt(OP_SIDEBAR_PREV_NEW,                       N_("Move the highlight to previous mailbox with new mail")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-half-down> */ \
   _fmt(OP_SIDEBAR_SCROLL_HALF_DOWN,               N_("Scroll down 1/2 page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-half-up> */ \
@@ -642,38 +713,20 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_SIDEBAR_SCROLL_SELECTION_TO_MIDDLE,     N_("Move entry to middle of screen")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top> */ \
   _fmt(OP_SIDEBAR_SCROLL_SELECTION_TO_TOP,        N_("Move entry to top of screen")) \
-  /* L10N: Help for Sidebar Function: <sidebar-first> */ \
-  _fmt(OP_SIDEBAR_FIRST,                          N_("Move the highlight to the first mailbox")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-entry-by-number> */ \
   _fmt(OP_SIDEBAR_SELECT_ENTRY_BY_NUMBER,         N_("Jump to a specific mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-last> */ \
-  _fmt(OP_SIDEBAR_LAST,                           N_("Move the highlight to the last mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-next> */ \
-  _fmt(OP_SIDEBAR_NEXT,                           N_("Move the highlight to next mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-next-new> */ \
-  _fmt(OP_SIDEBAR_NEXT_NEW,                       N_("Move the highlight to next mailbox with new mail")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-bottom> */ \
   _fmt(OP_SIDEBAR_SELECT_PAGE_BOTTOM,             N_("Move the highlight to the bottom of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-middle> */ \
   _fmt(OP_SIDEBAR_SELECT_PAGE_MIDDLE,             N_("Move the highlight to the middle of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-top> */ \
   _fmt(OP_SIDEBAR_SELECT_PAGE_TOP,                N_("Move the highlight to the top of the page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-open> */ \
-  _fmt(OP_SIDEBAR_OPEN,                           N_("Open highlighted mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-page-down> */ \
-  _fmt(OP_SIDEBAR_PAGE_DOWN,                      N_("Scroll the sidebar down 1 page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-page-up> */ \
-  _fmt(OP_SIDEBAR_PAGE_UP,                        N_("Scroll the sidebar up 1 page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-prev> */ \
-  _fmt(OP_SIDEBAR_PREV,                           N_("Move the highlight to previous mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-prev-new> */ \
-  _fmt(OP_SIDEBAR_PREV_NEW,                       N_("Move the highlight to previous mailbox with new mail")) \
+  /* L10N: Help for Sidebar Function: <sidebar-start-search> */ \
+  _fmt(OP_SIDEBAR_START_SEARCH,                   N_("Fuzzy search the sidebar")) \
   /* L10N: Help for Sidebar Function: <sidebar-toggle-virtual> */ \
   _fmt(OP_SIDEBAR_TOGGLE_VIRTUAL,                 N_("Toggle between mailboxes and virtual mailboxes")) \
   /* L10N: Help for Sidebar Function: <sidebar-toggle-visible> */ \
   _fmt(OP_SIDEBAR_TOGGLE_VISIBLE,                 N_("Make the sidebar (in)visible")) \
-  /* L10N: Help for Sidebar Function: <sidebar-start-search> */ \
-  _fmt(OP_SIDEBAR_START_SEARCH,                   N_("Fuzzy search the sidebar")) \
 
 // Smime Functions - Handled by smime_function_dispatcher()
 #define OPS_SMIME(_fmt) \
@@ -682,13 +735,35 @@ const char *opcodes_get_name       (int op);
 
 #define OPS(_fmt) \
   _fmt(OP_NULL,                                   N_("Null operation")) \
+  /* L10N: Help for executing a macro */ \
+  _fmt(OP_MACRO,                                  N_("Execute a macro")) \
+  OPS_ALIAS(_fmt) \
   OPS_ATTACH(_fmt) \
+  OPS_ATTACH_SHARED(_fmt) \
   OPS_AUTOCRYPT(_fmt) \
+  OPS_BROWSER(_fmt) \
+  OPS_COMPOSE(_fmt) \
   OPS_COMPOSE_ENVELOPE(_fmt) \
-  OPS_CORE(_fmt) \
-  OPS_CRYPT(_fmt) \
+  OPS_COMPOSE_PREVIEW(_fmt) \
+  OPS_EDITOR(_fmt) \
+  OPS_FUZZY(_fmt) \
+  OPS_GENERIC_DIALOG(_fmt) \
+  OPS_GENERIC_ENTRY(_fmt) \
+  OPS_GENERIC_GLOBAL(_fmt) \
+  OPS_GENERIC_SCROLL(_fmt) \
+  OPS_GENERIC_SEARCH(_fmt) \
+  OPS_GENERIC_SELECT(_fmt) \
+  OPS_GENERIC_TAG(_fmt) \
+  OPS_GENERIC_TREE(_fmt) \
+  OPS_GENERIC_VIEW(_fmt) \
+  OPS_INDEX(_fmt) \
+  OPS_INDEX_MAIL(_fmt) \
   OPS_INDEX_NOTMUCH(_fmt) \
+  OPS_KEY(_fmt) \
+  OPS_LIST(_fmt) \
+  OPS_PAGER(_fmt) \
   OPS_PGP(_fmt) \
+  OPS_QUERY(_fmt) \
   OPS_SIDEBAR(_fmt) \
   OPS_SMIME(_fmt) \
 
