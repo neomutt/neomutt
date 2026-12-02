@@ -83,8 +83,8 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
   { "reload-active",                 OP_LOAD_ACTIVE },
   { "rename-mailbox",                OP_RENAME_MAILBOX },
   { "select-new",                    OP_BROWSER_NEW_FILE },
-  { "sort",                          OP_SORT },
-  { "sort-reverse",                  OP_SORT_REVERSE },
+  { "sort",                          OP_GVW_SORT_ENTRIES },
+  { "sort-reverse",                  OP_GVW_SORT_ENTRIES_REVERSE },
   { "subscribe",                     OP_BROWSER_SUBSCRIBE },
   { "subscribe-pattern",             OP_SUBSCRIBE_PATTERN },
   { "toggle-mailboxes",              OP_TOGGLE_MAILBOXES },
@@ -105,6 +105,7 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
  */
 static const struct MenuOpSeq BrowserDefaultBindings[] = { /* map: browser */
   { OP_BROWSER_GOTO_FOLDER,                "=" },
+  { OP_BROWSER_LIMIT,                      "m" },
   { OP_BROWSER_NEW_FILE,                   "N" },
   { OP_BROWSER_SUBSCRIBE,                  "s" },
   { OP_BROWSER_TELL,                       "@" },
@@ -114,12 +115,11 @@ static const struct MenuOpSeq BrowserDefaultBindings[] = { /* map: browser */
   { OP_CHANGE_DIRECTORY,                   "c" },
   { OP_CREATE_MAILBOX,                     "C" },
   { OP_DELETE_MAILBOX,                     "d" },
-  { OP_BROWSER_LIMIT,                      "m" },
   { OP_GOTO_PARENT,                        "p" },
+  { OP_GVW_SORT_ENTRIES,                   "o" },
+  { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
   { OP_MAILBOX_LIST,                       "." },
   { OP_RENAME_MAILBOX,                     "r" },
-  { OP_SORT,                               "o" },
-  { OP_SORT_REVERSE,                       "O" },
   { OP_TOGGLE_MAILBOXES,                   "\t" },             // <Tab>
   { 0, NULL },
 };
@@ -962,7 +962,7 @@ static int op_jump(struct BrowserPrivateData *priv, const struct KeyEvent *event
  *
  * This function handles:
  * - OP_DESCEND_DIRECTORY
- * - OP_GENERIC_SELECT_ENTRY
+ * - OP_GSL_ACTIVATE_ENTRY
  */
 static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
@@ -979,7 +979,7 @@ static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct
   const int op = event->op;
   int index = menu_get_index(priv->menu);
   struct FolderFile *ff = ARRAY_GET(&priv->state.entry, index);
-  if ((priv->menu->tag_prefix) && (op == OP_GENERIC_SELECT_ENTRY))
+  if ((priv->menu->tag_prefix) && (op == OP_GSL_ACTIVATE_ENTRY))
   {
     // Do nothing
   }
@@ -1213,15 +1213,15 @@ static int op_rename_mailbox(struct BrowserPrivateData *priv, const struct KeyEv
  * op_sort - Sort messages - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_SORT
- * - OP_SORT_REVERSE
+ * - OP_GVW_SORT_ENTRIES
+ * - OP_GVW_SORT_ENTRIES_REVERSE
  */
 static int op_sort(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   bool resort = true;
   int sort = -1;
   const int op = event->op;
-  int reverse = (op == OP_SORT_REVERSE);
+  int reverse = (op == OP_GVW_SORT_ENTRIES_REVERSE);
 
   switch (mw_multi_choice((reverse) ?
                               /* L10N: The highlighted letters must match the "Sort" options */
@@ -1450,35 +1450,35 @@ static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct Key
  */
 static const struct BrowserFunction BrowserFunctions[] = {
   // clang-format off
-  { OP_BROWSER_GOTO_FOLDER,  op_toggle_mailboxes },
-  { OP_BROWSER_LIMIT,        op_browser_limit },
-  { OP_BROWSER_NEW_FILE,     op_browser_new_file },
-  { OP_BROWSER_SUBSCRIBE,    op_browser_subscribe },
-  { OP_BROWSER_TELL,         op_browser_tell },
-  { OP_BROWSER_TOGGLE_LSUB,  op_browser_toggle_lsub },
-  { OP_BROWSER_UNSUBSCRIBE,  op_browser_subscribe },
-  { OP_BROWSER_VIEW_FILE,    op_browser_view_file },
-  { OP_CATCHUP,              op_catchup },
-  { OP_CHANGE_DIRECTORY,     op_change_directory },
-  { OP_CHECK_NEW,            op_toggle_mailboxes },
-  { OP_CREATE_MAILBOX,       op_create_mailbox },
-  { OP_DELETE_MAILBOX,       op_delete_mailbox },
-  { OP_DESCEND_DIRECTORY,    op_generic_select_entry },
-  { OP_EXIT,                 op_quit },
-  { OP_GENERIC_SELECT_ENTRY, op_generic_select_entry },
-  { OP_GOTO_HOME,            op_change_directory },
-  { OP_GOTO_PARENT,          op_change_directory },
-  { OP_GOTO_ROOT,            op_change_directory },
-  { OP_LOAD_ACTIVE,          op_load_active },
-  { OP_MAILBOX_LIST,         op_mailbox_list },
-  { OP_QUIT,                 op_quit },
-  { OP_RENAME_MAILBOX,       op_rename_mailbox },
-  { OP_SORT,                 op_sort },
-  { OP_SORT_REVERSE,         op_sort },
-  { OP_SUBSCRIBE_PATTERN,    op_subscribe_pattern },
-  { OP_TOGGLE_MAILBOXES,     op_toggle_mailboxes },
-  { OP_UNCATCHUP,            op_catchup },
-  { OP_UNSUBSCRIBE_PATTERN,  op_subscribe_pattern },
+  { OP_BROWSER_GOTO_FOLDER,      op_toggle_mailboxes },
+  { OP_BROWSER_LIMIT,            op_browser_limit },
+  { OP_BROWSER_NEW_FILE,         op_browser_new_file },
+  { OP_BROWSER_SUBSCRIBE,        op_browser_subscribe },
+  { OP_BROWSER_TELL,             op_browser_tell },
+  { OP_BROWSER_TOGGLE_LSUB,      op_browser_toggle_lsub },
+  { OP_BROWSER_UNSUBSCRIBE,      op_browser_subscribe },
+  { OP_BROWSER_VIEW_FILE,        op_browser_view_file },
+  { OP_CATCHUP,                  op_catchup },
+  { OP_CHANGE_DIRECTORY,         op_change_directory },
+  { OP_CHECK_NEW,                op_toggle_mailboxes },
+  { OP_CREATE_MAILBOX,           op_create_mailbox },
+  { OP_DELETE_MAILBOX,           op_delete_mailbox },
+  { OP_DESCEND_DIRECTORY,        op_generic_select_entry },
+  { OP_GDL_EXIT,                 op_quit },
+  { OP_GDL_QUIT,                 op_quit },
+  { OP_GOTO_HOME,                op_change_directory },
+  { OP_GOTO_PARENT,              op_change_directory },
+  { OP_GOTO_ROOT,                op_change_directory },
+  { OP_GSL_ACTIVATE_ENTRY,       op_generic_select_entry },
+  { OP_GVW_SORT_ENTRIES,         op_sort },
+  { OP_GVW_SORT_ENTRIES_REVERSE, op_sort },
+  { OP_LOAD_ACTIVE,              op_load_active },
+  { OP_MAILBOX_LIST,             op_mailbox_list },
+  { OP_RENAME_MAILBOX,           op_rename_mailbox },
+  { OP_SUBSCRIBE_PATTERN,        op_subscribe_pattern },
+  { OP_TOGGLE_MAILBOXES,         op_toggle_mailboxes },
+  { OP_UNCATCHUP,                op_catchup },
+  { OP_UNSUBSCRIBE_PATTERN,      op_subscribe_pattern },
   { 0, NULL },
   // clang-format on
 };

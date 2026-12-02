@@ -163,7 +163,7 @@ struct Keymap *km_find_func(const struct MenuDefinition *md, int func)
 /**
  * km_get_op - Get the OpCode for a Function
  * @param func Function name, e.g. "exit"
- * @retval num OpCode, e.g. OP_EXIT
+ * @retval num OpCode, e.g. OP_GDL_EXIT
  */
 int km_get_op(const char *func)
 {
@@ -193,7 +193,7 @@ int km_get_op(const char *func)
  * km_get_op_menu - Get the OpCode for a Function from a Menu
  * @param mtype Menu Type, e.g. #MENU_INDEX
  * @param func  Function name, e.g. "exit"
- * @retval num OpCode, e.g. OP_EXIT
+ * @retval num OpCode, e.g. OP_GDL_EXIT
  */
 int km_get_op_menu(int mtype, const char *func)
 {

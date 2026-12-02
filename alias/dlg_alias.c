@@ -99,13 +99,13 @@
 /// Help Bar for the Alias dialog (address book)
 static const struct Mapping AliasHelp[] = {
   // clang-format off
-  { N_("Exit"),     OP_EXIT },
+  { N_("Exit"),     OP_GDL_EXIT },
   { N_("Del"),      OP_DELETE },
   { N_("Undel"),    OP_UNDELETE },
-  { N_("Sort"),     OP_SORT },
-  { N_("Rev-Sort"), OP_SORT_REVERSE },
-  { N_("Select"),   OP_GENERIC_SELECT_ENTRY },
-  { N_("Help"),     OP_HELP },
+  { N_("Sort"),     OP_GVW_SORT_ENTRIES },
+  { N_("Rev-Sort"), OP_GVW_SORT_ENTRIES_REVERSE },
+  { N_("Select"),   OP_GSL_ACTIVATE_ENTRY },
+  { N_("Help"),     OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -325,7 +325,7 @@ static bool dlg_alias(struct AliasMenuData *mdata)
   } while ((rc != FR_DONE) && (rc != FR_CONTINUE));
   // ---------------------------------------------------------------------------
 
-  if (op == OP_EXIT)
+  if (op == OP_GDL_EXIT)
   {
     ARRAY_FOREACH(avp, &mdata->ava)
     {

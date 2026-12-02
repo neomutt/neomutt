@@ -38,10 +38,9 @@
 #include "pattern_data.h"
 
 /**
- * op_generic_select_entry - Select the current entry - Implements ::pattern_function_t - @ingroup pattern_function_api
+ * op_activate_entry - Select the current entry - Implements ::pattern_function_t - @ingroup pattern_function_api
  */
-static int op_generic_select_entry(struct PatternFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_activate_entry(struct PatternFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PatternData *pd = fdata->pd;
   const int index = menu_get_index(pd->menu);
@@ -59,8 +58,8 @@ static int op_generic_select_entry(struct PatternFunctionData *fdata,
  * op_quit - Quit this menu - Implements ::pattern_function_t - @ingroup pattern_function_api
  *
  * This function handles:
- * - OP_EXIT
- * - OP_QUIT
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct PatternFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -77,9 +76,9 @@ static int op_quit(struct PatternFunctionData *fdata, const struct KeyEvent *eve
  */
 static const struct PatternFunction PatternFunctions[] = {
   // clang-format off
-  { OP_GENERIC_SELECT_ENTRY,   op_generic_select_entry },
-  { OP_QUIT,                   op_quit },
-  { OP_EXIT,                   op_quit },
+  { OP_GDL_EXIT,             op_quit },
+  { OP_GDL_QUIT,             op_quit },
+  { OP_GSL_ACTIVATE_ENTRY,   op_activate_entry },
   { 0, NULL },
   // clang-format on
 };

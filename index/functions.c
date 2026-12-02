@@ -104,10 +104,10 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
 #endif
   { "check-traditional-pgp",         OP_CHECK_TRADITIONAL },
   { "clear-flag",                    OP_MAIN_CLEAR_FLAG },
-  { "close-all-threads",             OP_MAIN_CLOSE_ALL_THREADS },
-  { "close-thread",                  OP_MAIN_CLOSE_THREAD },
-  { "collapse-all",                  OP_MAIN_COLLAPSE_ALL },
-  { "collapse-thread",               OP_MAIN_COLLAPSE_THREAD },
+  { "close-all-threads",             OP_GTR_FOLD_ALL_TREES },
+  { "close-thread",                  OP_GTR_FOLD_TREE },
+  { "collapse-all",                  OP_GTR_TOGGLE_ALL_TREES },
+  { "collapse-thread",               OP_GTR_TOGGLE_TREE },
   { "compose-to-sender",             OP_COMPOSE_TO_SENDER },
   { "copy-message",                  OP_COPY_MESSAGE },
   { "create-alias",                  OP_CREATE_ALIAS },
@@ -143,7 +143,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "group-reply",                   OP_GROUP_REPLY },
   { "imap-fetch-mail",               OP_MAIN_IMAP_FETCH },
   { "imap-logout-all",               OP_MAIN_IMAP_LOGOUT_ALL },
-  { "limit",                         OP_MAIN_LIMIT },
+  { "limit",                         OP_GVW_LIMIT_ENTRIES },
   { "limit-current-thread",          OP_LIMIT_CURRENT_THREAD },
   { "link-threads",                  OP_MAIN_LINK_THREADS },
   { "list-action",                   OP_LIST_ACTION },
@@ -160,25 +160,25 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "modify-tags-then-hide",         OP_MAIN_MODIFY_TAGS_THEN_HIDE },
   { "next-new",                      OP_MAIN_NEXT_NEW },
   { "next-new-then-unread",          OP_MAIN_NEXT_NEW_THEN_UNREAD },
-  { "next-subthread",                OP_MAIN_NEXT_SUBTHREAD },
-  { "next-thread",                   OP_MAIN_NEXT_THREAD },
+  { "next-subthread",                OP_GTR_SELECT_NEXT_SUBTREE },
+  { "next-thread",                   OP_GTR_SELECT_NEXT_TREE },
   { "next-undeleted",                OP_MAIN_NEXT_UNDELETED },
   { "next-unread",                   OP_MAIN_NEXT_UNREAD },
   { "next-unread-mailbox",           OP_MAIN_NEXT_UNREAD_MAILBOX },
-  { "open-all-threads",              OP_MAIN_OPEN_ALL_THREADS },
-  { "open-thread",                   OP_MAIN_OPEN_THREAD },
-  { "parent-message",                OP_MAIN_PARENT_MESSAGE },
-  { "pipe-entry",                    OP_PIPE },
-  { "pipe-message",                  OP_PIPE },
+  { "open-all-threads",              OP_GTR_UNFOLD_ALL_TREES },
+  { "open-thread",                   OP_GTR_UNFOLD_TREE },
+  { "parent-message",                OP_GTR_SELECT_TREE_PARENT_ENTRY },
+  { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
+  { "pipe-message",                  OP_GEN_PIPE_ENTRY },
   { "post-message",                  OP_POST },
   { "previous-new",                  OP_MAIN_PREV_NEW },
   { "previous-new-then-unread",      OP_MAIN_PREV_NEW_THEN_UNREAD },
-  { "previous-subthread",            OP_MAIN_PREV_SUBTHREAD },
-  { "previous-thread",               OP_MAIN_PREV_THREAD },
+  { "previous-subthread",            OP_GTR_SELECT_PREVIOUS_SUBTREE },
+  { "previous-thread",               OP_GTR_SELECT_PREVIOUS_TREE },
   { "previous-undeleted",            OP_MAIN_PREV_UNDELETED },
   { "previous-unread",               OP_MAIN_PREV_UNREAD },
   { "previous-unread-mailbox",       OP_MAIN_PREV_UNREAD_MAILBOX },
-  { "print-message",                 OP_PRINT },
+  { "print-message",                 OP_GEN_PRINT_ENTRY },
   { "purge-message",                 OP_PURGE_MESSAGE },
   { "purge-pattern",                 OP_PURGE_PATTERN },
   { "purge-subthread",               OP_PURGE_SUBTHREAD },
@@ -191,16 +191,16 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "reconstruct-thread",            OP_RECONSTRUCT_THREAD },
   { "reply",                         OP_REPLY },
   { "resend-message",                OP_RESEND },
-  { "root-message",                  OP_MAIN_ROOT_MESSAGE },
+  { "root-message",                  OP_GTR_SELECT_TREE_ROOT_ENTRY },
   { "save-message",                  OP_SAVE },
   { "set-flag",                      OP_MAIN_SET_FLAG },
-  { "show-limit",                    OP_MAIN_SHOW_LIMIT },
-  { "sort-mailbox",                  OP_SORT },
-  { "sort-reverse",                  OP_SORT_REVERSE },
+  { "show-limit",                    OP_GVW_SHOW_LIMIT },
+  { "sort-mailbox",                  OP_GVW_SORT_ENTRIES },
+  { "sort-reverse",                  OP_GVW_SORT_ENTRIES_REVERSE },
   { "sync-mailbox",                  OP_MAIN_SYNC_FOLDER },
-  { "tag-pattern",                   OP_MAIN_TAG_PATTERN },
-  { "tag-subthread",                 OP_TAG_SUBTHREAD },
-  { "tag-thread",                    OP_TAG_THREAD },
+  { "tag-pattern",                   OP_GTG_TAG_PATTERN },
+  { "tag-subthread",                 OP_GTR_TOGGLE_TAG_SUBTREE },
+  { "tag-thread",                    OP_GTR_TOGGLE_TAG_TREE },
   { "toggle-new",                    OP_TOGGLE_NEW },
   { "toggle-read",                   OP_TOGGLE_READ },
   { "toggle-write",                  OP_TOGGLE_WRITE },
@@ -208,7 +208,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "undelete-pattern",              OP_MAIN_UNDELETE_PATTERN },
   { "undelete-subthread",            OP_UNDELETE_SUBTHREAD },
   { "undelete-thread",               OP_UNDELETE_THREAD },
-  { "untag-pattern",                 OP_MAIN_UNTAG_PATTERN },
+  { "untag-pattern",                 OP_GTG_UNTAG_PATTERN },
 #ifdef USE_NOTMUCH
   { "vfolder-from-query",            OP_MAIN_VFOLDER_FROM_QUERY },
   { "vfolder-from-query-readonly",   OP_MAIN_VFOLDER_FROM_QUERY_READONLY },
@@ -248,12 +248,32 @@ static const struct MenuOpSeq IndexDefaultBindings[] = { /* map: index */
   { OP_DISPLAY_MESSAGE,                    "\r" },             // <Return>
   { OP_EDIT_LABEL,                         "Y" },
   { OP_EDIT_OR_VIEW_RAW_MESSAGE,           "e" },
-  { OP_EXIT,                               "x" },
   { OP_EXTRACT_KEYS,                       "\013" },           // <Ctrl-K>
   { OP_FLAG_MESSAGE,                       "F" },
-  { OP_FORGET_PASSPHRASE,                  "\006" },           // <Ctrl-F>
   { OP_FORWARD_MESSAGE,                    "f" },
+  { OP_GDL_EXIT,                           "x" },
+  { OP_GDL_QUIT,                           "q" },
+  { OP_GEN_PIPE_ENTRY,                     "|" },
+  { OP_GEN_PRINT_ENTRY,                    "p" },
+  { OP_GGL_DISPLAY_LOG,                    "M" },
+  { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
   { OP_GROUP_REPLY,                        "g" },
+  { OP_GSL_SELECT_NEXT_ENTRY,              "J" },
+  { OP_GSL_SELECT_PREVIOUS_ENTRY,          "K" },
+  { OP_GTG_TAG_PATTERN,                    "T" },
+  { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
+  { OP_GTR_SELECT_NEXT_SUBTREE,            "\033n" },          // <Alt-n>
+  { OP_GTR_SELECT_NEXT_TREE,               "\016" },           // <Ctrl-N>
+  { OP_GTR_SELECT_PREVIOUS_SUBTREE,        "\033p" },          // <Alt-p>
+  { OP_GTR_SELECT_PREVIOUS_TREE,           "\020" },           // <Ctrl-P>
+  { OP_GTR_SELECT_TREE_PARENT_ENTRY,       "P" },
+  { OP_GTR_TOGGLE_ALL_TREES,               "\033V" },          // <Alt-V>
+  { OP_GTR_TOGGLE_TAG_TREE,                "\033t" },          // <Alt-t>
+  { OP_GTR_TOGGLE_TREE,                    "\033v" },          // <Alt-v>
+  { OP_GVW_LIMIT_ENTRIES,                  "l" },
+  { OP_GVW_SHOW_LIMIT,                     "\033l" },          // <Alt-l>
+  { OP_GVW_SORT_ENTRIES,                   "o" },
+  { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
   { OP_LIST_ACTION,                        "\033L" },          // <Alt-L>
   { OP_LIST_REPLY,                         "L" },
   { OP_MAIL,                               "m" },
@@ -266,46 +286,26 @@ static const struct MenuOpSeq IndexDefaultBindings[] = { /* map: index */
   { OP_MAIN_CHANGE_GROUP,                  "i" },
   { OP_MAIN_CHANGE_GROUP_READONLY,         "\033i" },          // <Alt-i>
   { OP_MAIN_CLEAR_FLAG,                    "W" },
-  { OP_MAIN_COLLAPSE_ALL,                  "\033V" },          // <Alt-V>
-  { OP_MAIN_COLLAPSE_THREAD,               "\033v" },          // <Alt-v>
   { OP_MAIN_DELETE_PATTERN,                "D" },
   { OP_MAIN_FETCH_MAIL,                    "G" },
-  { OP_MAIN_LIMIT,                         "l" },
   { OP_MAIN_LINK_THREADS,                  "&" },
   { OP_MAIN_NEXT_NEW_THEN_UNREAD,          "\t" },             // <Tab>
-  { OP_MAIN_NEXT_SUBTHREAD,                "\033n" },          // <Alt-n>
-  { OP_MAIN_NEXT_THREAD,                   "\016" },           // <Ctrl-N>
   { OP_MAIN_NEXT_UNDELETED,                "<down>" },
   { OP_MAIN_NEXT_UNDELETED,                "j" },
-  { OP_MAIN_PARENT_MESSAGE,                "P" },
   { OP_MAIN_PREV_NEW_THEN_UNREAD,          "\033\t" },         // <Alt-Tab>
-  { OP_MAIN_PREV_SUBTHREAD,                "\033p" },          // <Alt-p>
-  { OP_MAIN_PREV_THREAD,                   "\020" },           // <Ctrl-P>
   { OP_MAIN_PREV_UNDELETED,                "<up>" },
   { OP_MAIN_PREV_UNDELETED,                "k" },
   { OP_MAIN_READ_SUBTHREAD,                "\033r" },          // <Alt-r>
   { OP_MAIN_READ_THREAD,                   "\022" },           // <Ctrl-R>
   { OP_MAIN_SET_FLAG,                      "w" },
-  { OP_MAIN_SHOW_LIMIT,                    "\033l" },          // <Alt-l>
   { OP_MAIN_SYNC_FOLDER,                   "$" },
-  { OP_MAIN_TAG_PATTERN,                   "T" },
   { OP_MAIN_UNDELETE_PATTERN,              "U" },
-  { OP_MAIN_UNTAG_PATTERN,                 "\024" },           // <Ctrl-T>
   { OP_MARK_MSG,                           "~" },
-  { OP_NEXT_ENTRY,                         "J" },
-  { OP_PIPE,                               "|" },
-  { OP_PREV_ENTRY,                         "K" },
-  { OP_PRINT,                              "p" },
   { OP_QUERY,                              "Q" },
-  { OP_QUIT,                               "q" },
   { OP_RECALL_MESSAGE,                     "R" },
   { OP_REPLY,                              "r" },
   { OP_RESEND,                             "\033e" },          // <Alt-e>
   { OP_SAVE,                               "s" },
-  { OP_SHOW_LOG_MESSAGES,                  "M" },
-  { OP_SORT,                               "o" },
-  { OP_SORT_REVERSE,                       "O" },
-  { OP_TAG_THREAD,                         "\033t" },          // <Alt-t>
   { OP_TOGGLE_NEW,                         "N" },
   { OP_TOGGLE_WRITE,                       "%" },
   { OP_UNDELETE,                           "u" },
@@ -944,7 +944,7 @@ static int op_display_address(struct IndexFunctionData *fdata, const struct KeyE
  * This function handles:
  * - OP_DISPLAY_HEADERS
  * - OP_DISPLAY_MESSAGE
- * - OP_GENERIC_SELECT_ENTRY
+ * - OP_GSL_ACTIVATE_ENTRY
  */
 static int op_display_message(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -1698,8 +1698,8 @@ static int op_main_delete_pattern(struct IndexFunctionData *fdata, const struct 
  * op_main_limit - Limit view to a pattern/thread - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
+ * - OP_GVW_LIMIT_ENTRIES
  * - OP_LIMIT_CURRENT_THREAD
- * - OP_MAIN_LIMIT
  * - OP_TOGGLE_READ
  */
 static int op_main_limit(struct IndexFunctionData *fdata, const struct KeyEvent *event)
@@ -1733,7 +1733,7 @@ static int op_main_limit(struct IndexFunctionData *fdata, const struct KeyEvent 
   if (((op == OP_LIMIT_CURRENT_THREAD) &&
        mutt_limit_current_thread(shared->mailbox_view, shared->email)) ||
       (op == OP_TOGGLE_READ) ||
-      ((op == OP_MAIN_LIMIT) && (mutt_pattern_func(shared->mailbox_view, MUTT_LIMIT,
+      ((op == OP_GVW_LIMIT_ENTRIES) && (mutt_pattern_func(shared->mailbox_view, MUTT_LIMIT,
                                                    _("Limit to messages matching: ")) == 0)))
   {
     priv->menu->max = shared->mailbox->vcount;
@@ -2124,10 +2124,10 @@ static int op_main_next_new(struct IndexFunctionData *fdata, const struct KeyEve
  * op_main_next_thread - Jump to the next thread - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
- * - OP_MAIN_NEXT_SUBTHREAD
- * - OP_MAIN_NEXT_THREAD
- * - OP_MAIN_PREV_SUBTHREAD
- * - OP_MAIN_PREV_THREAD
+ * - OP_GTR_SELECT_NEXT_SUBTREE
+ * - OP_GTR_SELECT_NEXT_TREE
+ * - OP_GTR_SELECT_PREVIOUS_SUBTREE
+ * - OP_GTR_SELECT_PREVIOUS_TREE
  */
 static int op_main_next_thread(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -2135,8 +2135,8 @@ static int op_main_next_thread(struct IndexFunctionData *fdata, const struct Key
   struct IndexPrivateData *priv = fdata->priv;
   const int op = event->op;
   const int count = event->count;
-  const bool forwards = (op == OP_MAIN_NEXT_THREAD) || (op == OP_MAIN_NEXT_SUBTHREAD);
-  const bool subthreads = (op == OP_MAIN_NEXT_SUBTHREAD) || (op == OP_MAIN_PREV_SUBTHREAD);
+  const bool forwards = (op == OP_GTR_SELECT_NEXT_TREE) || (op == OP_GTR_SELECT_NEXT_SUBTREE);
+  const bool subthreads = (op == OP_GTR_SELECT_NEXT_SUBTREE) || (op == OP_GTR_SELECT_PREVIOUS_SUBTREE);
 
   if (count > 0)
   {
@@ -2422,8 +2422,8 @@ static int op_main_read_thread(struct IndexFunctionData *fdata, const struct Key
  * op_main_root_message - Jump to root message in thread - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
- * - OP_MAIN_PARENT_MESSAGE
- * - OP_MAIN_ROOT_MESSAGE
+ * - OP_GTR_SELECT_TREE_PARENT_ENTRY
+ * - OP_GTR_SELECT_TREE_ROOT_ENTRY
  *
  * When called with a count prefix, will jump N ancestors up the thread
  * (for parent-message, not for root-message which always goes to root).
@@ -2432,8 +2432,8 @@ static int op_main_root_message(struct IndexFunctionData *fdata, const struct Ke
 {
   struct IndexSharedData *shared = fdata->shared;
   struct IndexPrivateData *priv = fdata->priv;
-  int count = event->op == OP_MAIN_ROOT_MESSAGE ? 0 : MAX(event->count, 1);
-  int index = mutt_parent_message(shared->email, event->op == OP_MAIN_ROOT_MESSAGE, count);
+  int count = event->op == OP_GTR_SELECT_TREE_ROOT_ENTRY ? 0 : MAX(event->count, 1);
+  int index = mutt_parent_message(shared->email, event->op == OP_GTR_SELECT_TREE_ROOT_ENTRY, count);
   if (index != -1)
     menu_set_index(priv->menu, index);
 
@@ -2968,10 +2968,10 @@ static int op_save(struct IndexFunctionData *fdata, const struct KeyEvent *event
  * op_search - Search for a regular expression - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
- * - OP_SEARCH
- * - OP_SEARCH_NEXT
- * - OP_SEARCH_OPPOSITE
- * - OP_SEARCH_REVERSE
+ * - OP_GSR_SEARCH_BACKWARD
+ * - OP_GSR_SEARCH_FORWARD
+ * - OP_GSR_SEARCH_NEXT
+ * - OP_GSR_SEARCH_PREVIOUS
  */
 static int op_search(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -2980,17 +2980,17 @@ static int op_search(struct IndexFunctionData *fdata, const struct KeyEvent *eve
   SearchFlags flags = SEARCH_NONE;
   switch (event->op)
   {
-    case OP_SEARCH:
+    case OP_GSR_SEARCH_FORWARD:
       flags |= SEARCH_PROMPT;
       shared->search_state->reverse = false;
       break;
-    case OP_SEARCH_REVERSE:
+    case OP_GSR_SEARCH_BACKWARD:
       flags |= SEARCH_PROMPT;
       shared->search_state->reverse = true;
       break;
-    case OP_SEARCH_NEXT:
+    case OP_GSR_SEARCH_NEXT:
       break;
-    case OP_SEARCH_OPPOSITE:
+    case OP_GSR_SEARCH_PREVIOUS:
       flags |= SEARCH_OPPOSITE;
       break;
 
@@ -3014,14 +3014,14 @@ static int op_search(struct IndexFunctionData *fdata, const struct KeyEvent *eve
  * op_sort - Sort messages - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
- * - OP_SORT
- * - OP_SORT_REVERSE
+ * - OP_GVW_SORT_ENTRIES
+ * - OP_GVW_SORT_ENTRIES_REVERSE
  */
 static int op_sort(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
   struct IndexSharedData *shared = fdata->shared;
   struct IndexPrivateData *priv = fdata->priv;
-  if (!mutt_select_sort(event->op == OP_SORT_REVERSE))
+  if (!mutt_select_sort(event->op == OP_GVW_SORT_ENTRIES_REVERSE))
     return FR_ERROR;
 
   if (shared->mailbox && (shared->mailbox->msg_count != 0))
@@ -3079,8 +3079,8 @@ static int op_tag(struct IndexFunctionData *fdata, const struct KeyEvent *event)
  * op_tag_thread - Tag the current thread - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
- * - OP_TAG_SUBTHREAD
- * - OP_TAG_THREAD
+ * - OP_GTR_TOGGLE_TAG_SUBTREE
+ * - OP_GTR_TOGGLE_TAG_TREE
  */
 static int op_tag_thread(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -3091,10 +3091,10 @@ static int op_tag_thread(struct IndexFunctionData *fdata, const struct KeyEvent 
 
   const int op = event->op;
   int rc = mutt_thread_set_flag(shared->mailbox, shared->email, MUTT_TAG,
-                                !shared->email->tagged, (op != OP_TAG_THREAD));
+                                !shared->email->tagged, (op != OP_GTR_TOGGLE_TAG_TREE));
   if (rc != -1)
   {
-    const enum ResolveMethod rm = (op == OP_TAG_THREAD) ? RESOLVE_NEXT_THREAD :
+    const enum ResolveMethod rm = (op == OP_GTR_TOGGLE_TAG_TREE) ? RESOLVE_NEXT_THREAD :
                                                           RESOLVE_NEXT_SUBTHREAD;
     resolve_email(priv, shared, rm, 1);
     menu_queue_redraw(priv->menu, MENU_REDRAW_INDEX);
@@ -3940,20 +3940,50 @@ static const struct IndexFunction IndexFunctions[] = {
   { OP_EDIT_LABEL,                       op_edit_label,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_EDIT_OR_VIEW_RAW_MESSAGE,         op_edit_raw_message,         CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_EDIT_RAW_MESSAGE,                 op_edit_raw_message,         CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
-  { OP_END_COND,                         op_end_cond,                 CHECK_NONE },
-  { OP_EXIT,                             op_exit,                     CHECK_NONE },
   { OP_EXTRACT_KEYS,                     op_extract_keys,             CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_FLAG_MESSAGE,                     op_flag_message,             CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_FOLLOWUP,                         op_post,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_FORWARD_MESSAGE,                  op_forward_message,          CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_FORWARD_TO_GROUP,                 op_post,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GDL_EXIT,                         op_exit,                     CHECK_NONE },
+  { OP_GDL_QUIT,                         op_quit,                     CHECK_NONE },
+  { OP_GEN_PIPE_ENTRY,                   op_pipe,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GEN_PRINT_ENTRY,                  op_print,                    CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_GET_CHILDREN,                     op_get_children,             CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_GET_MESSAGE,                      op_get_message,              CHECK_ATTACH | CHECK_IN_MAILBOX },
   { OP_GET_PARENT,                       op_get_message,              CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_GENERIC_SELECT_ENTRY,             op_display_message,          CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_GROUP_CHAT_REPLY,                 op_group_reply,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_GROUP_REPLY,                      op_group_reply,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_JUMP,                             op_jump,                     CHECK_IN_MAILBOX },
+  { OP_GSL_ACTIVATE_ENTRY,               op_display_message,          CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GSL_SELECT_ENTRY_BY_NUMBER,       op_jump,                     CHECK_IN_MAILBOX },
+  { OP_GSL_SELECT_NEXT_ENTRY,            op_next_entry,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GSL_SELECT_PREVIOUS_ENTRY,        op_prev_entry,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GSR_SEARCH_BACKWARD,              op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GSR_SEARCH_FORWARD,               op_search,                   CHECK_IN_MAILBOX },
+  { OP_GSR_SEARCH_NEXT,                  op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GSR_SEARCH_PREVIOUS,              op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTG_APPLY_TO_TAGGED_END,          op_end_cond,                 CHECK_NONE },
+  { OP_GTG_TAG_PATTERN,                  op_main_tag_pattern,         CHECK_IN_MAILBOX },
+  { OP_GTG_TOGGLE_TAG,                   op_tag,                      CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTG_UNTAG_PATTERN,                op_main_untag_pattern,       CHECK_IN_MAILBOX },
+  { OP_GTR_FOLD_ALL_TREES,               op_main_close_all_threads,   CHECK_IN_MAILBOX },
+  { OP_GTR_FOLD_TREE,                    op_main_close_thread,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_NEXT_SUBTREE,          op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_NEXT_TREE,             op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_PREVIOUS_SUBTREE,      op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_PREVIOUS_TREE,         op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_TREE_PARENT_ENTRY,     op_main_root_message,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_SELECT_TREE_ROOT_ENTRY,       op_main_root_message,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_TOGGLE_ALL_TREES,             op_main_collapse_all,        CHECK_IN_MAILBOX },
+  { OP_GTR_TOGGLE_TAG_SUBTREE,           op_tag_thread,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_TOGGLE_TAG_TREE,              op_tag_thread,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_TOGGLE_TREE,                  op_main_collapse_thread,     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GTR_UNFOLD_ALL_TREES,             op_main_open_all_threads,    CHECK_IN_MAILBOX },
+  { OP_GTR_UNFOLD_TREE,                  op_main_open_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_GVW_LIMIT_ENTRIES,                op_main_limit,               CHECK_IN_MAILBOX },
+  { OP_GVW_SHOW_LIMIT,                   op_main_show_limit,          CHECK_IN_MAILBOX },
+  { OP_GVW_SORT_ENTRIES,                 op_sort,                     CHECK_NONE },
+  { OP_GVW_SORT_ENTRIES_REVERSE,         op_sort,                     CHECK_NONE },
   { OP_LIMIT_CURRENT_THREAD,             op_main_limit,               CHECK_IN_MAILBOX },
   { OP_LIST_ACTION,                      op_list_action,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_LIST_REPLY,                       op_list_reply,               CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
@@ -3970,71 +4000,41 @@ static const struct IndexFunction IndexFunctions[] = {
   { OP_MAIN_CHANGE_GROUP,                op_main_change_group,        CHECK_NONE },
   { OP_MAIN_CHANGE_GROUP_READONLY,       op_main_change_group,        CHECK_NONE },
   { OP_MAIN_CLEAR_FLAG,                  op_main_set_flag,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_CLOSE_ALL_THREADS,           op_main_close_all_threads,   CHECK_IN_MAILBOX },
-  { OP_MAIN_CLOSE_THREAD,                op_main_close_thread,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_COLLAPSE_ALL,                op_main_collapse_all,        CHECK_IN_MAILBOX },
-  { OP_MAIN_COLLAPSE_THREAD,             op_main_collapse_thread,     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_DELETE_PATTERN,              op_main_delete_pattern,      CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_READONLY },
   { OP_MAIN_FETCH_MAIL,                  op_main_fetch_mail,          CHECK_ATTACH },
   { OP_MAIN_IMAP_FETCH,                  op_main_imap_fetch,          CHECK_NONE },
   { OP_MAIN_IMAP_LOGOUT_ALL,             op_main_imap_logout_all,     CHECK_NONE },
-  { OP_MAIN_LIMIT,                       op_main_limit,               CHECK_IN_MAILBOX },
   { OP_MAIN_LINK_THREADS,                op_main_link_threads,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_MAIN_MODIFY_TAGS,                 op_main_modify_tags,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_MAIN_MODIFY_TAGS_THEN_HIDE,       op_main_modify_tags,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_MAIN_NEXT_NEW,                    op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_NEXT_NEW_THEN_UNREAD,        op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_NEXT_SUBTHREAD,              op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_NEXT_THREAD,                 op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_NEXT_UNDELETED,              op_main_next_undeleted,      CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_NEXT_UNREAD,                 op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_NEXT_UNREAD_MAILBOX,         op_main_next_unread_mailbox, CHECK_IN_MAILBOX },
-  { OP_MAIN_PREV_UNREAD_MAILBOX,         op_main_prev_unread_mailbox, CHECK_IN_MAILBOX },
-  { OP_MAIN_OPEN_ALL_THREADS,            op_main_open_all_threads,    CHECK_IN_MAILBOX },
-  { OP_MAIN_OPEN_THREAD,                 op_main_open_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_PARENT_MESSAGE,              op_main_root_message,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_PREV_NEW,                    op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_PREV_NEW_THEN_UNREAD,        op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_PREV_SUBTHREAD,              op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_PREV_THREAD,                 op_main_next_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_PREV_UNDELETED,              op_main_prev_undeleted,      CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_PREV_UNREAD,                 op_main_next_new,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_MAIN_PREV_UNREAD_MAILBOX,         op_main_prev_unread_mailbox, CHECK_IN_MAILBOX },
   { OP_MAIN_QUASI_DELETE,                op_main_quasi_delete,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_READ_SUBTHREAD,              op_main_read_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_MAIN_READ_THREAD,                 op_main_read_thread,         CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
-  { OP_MAIN_ROOT_MESSAGE,                op_main_root_message,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_MAIN_SET_FLAG,                    op_main_set_flag,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_MAIN_SHOW_LIMIT,                  op_main_show_limit,          CHECK_IN_MAILBOX },
   { OP_MAIN_SYNC_FOLDER,                 op_main_sync_folder,         CHECK_NONE },
-  { OP_MAIN_TAG_PATTERN,                 op_main_tag_pattern,         CHECK_IN_MAILBOX },
   { OP_MAIN_UNDELETE_PATTERN,            op_main_undelete_pattern,    CHECK_IN_MAILBOX | CHECK_READONLY },
-  { OP_MAIN_UNTAG_PATTERN,               op_main_untag_pattern,       CHECK_IN_MAILBOX },
   { OP_MARK_MSG,                         op_mark_msg,                 CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_NEXT_ENTRY,                       op_next_entry,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_PIPE,                             op_pipe,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_POST,                             op_post,                     CHECK_ATTACH | CHECK_IN_MAILBOX },
-  { OP_PREV_ENTRY,                       op_prev_entry,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_PRINT,                            op_print,                    CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_PURGE_MESSAGE,                    op_delete,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_PURGE_PATTERN,                    op_main_delete_pattern,      CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_READONLY },
   { OP_PURGE_SUBTHREAD,                  op_delete_thread,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_PURGE_THREAD,                     op_delete_thread,            CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_QUERY,                            op_query,                    CHECK_ATTACH },
-  { OP_QUIT,                             op_quit,                     CHECK_NONE },
   { OP_RECALL_MESSAGE,                   op_recall_message,           CHECK_ATTACH },
   { OP_RECONSTRUCT_THREAD,               op_get_children,             CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_REPLY,                            op_reply,                    CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_RESEND,                           op_resend,                   CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_SAVE,                             op_save,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_SEARCH,                           op_search,                   CHECK_IN_MAILBOX },
-  { OP_SEARCH_NEXT,                      op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_SEARCH_OPPOSITE,                  op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_SEARCH_REVERSE,                   op_search,                   CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_SORT,                             op_sort,                     CHECK_NONE },
-  { OP_SORT_REVERSE,                     op_sort,                     CHECK_NONE },
-  { OP_TAG,                              op_tag,                      CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_TAG_SUBTHREAD,                    op_tag_thread,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_TAG_THREAD,                       op_tag_thread,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_TOGGLE_NEW,                       op_toggle_new,               CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY | CHECK_VISIBLE },
   { OP_TOGGLE_READ,                      op_main_limit,               CHECK_IN_MAILBOX },
   { OP_TOGGLE_WRITE,                     op_toggle_write,             CHECK_IN_MAILBOX },

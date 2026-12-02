@@ -87,11 +87,11 @@
 /// Help Bar for the Postponed email selection dialog
 static const struct Mapping PostponeHelp[] = {
   // clang-format off
-  { N_("Exit"),  OP_EXIT },
+  { N_("Exit"),  OP_GDL_EXIT },
   { N_("Del"),   OP_DELETE },
   { N_("Undel"), OP_UNDELETE },
-  { N_("Tag"),   OP_TAG },
-  { N_("Help"),  OP_HELP },
+  { N_("Tag"),   OP_GTG_TOGGLE_TAG },
+  { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

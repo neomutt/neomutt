@@ -100,9 +100,9 @@ static int op_generic_select_entry(struct SmimeData *sd, const struct KeyEvent *
  */
 static const struct SmimeFunction SmimeFunctions[] = {
   // clang-format off
-  { OP_EXIT,                   op_quit },
-  { OP_GENERIC_SELECT_ENTRY,   op_generic_select_entry },
-  { OP_QUIT,                   op_quit },
+  { OP_GDL_EXIT,             op_quit },
+  { OP_GDL_QUIT,             op_quit },
+  { OP_GSL_ACTIVATE_ENTRY,   op_generic_select_entry },
   { 0, NULL },
   // clang-format on
 };

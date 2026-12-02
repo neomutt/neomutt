@@ -90,10 +90,10 @@
 /// Help Bar for the PGP key selection dialog
 static const struct Mapping PgpHelp[] = {
   // clang-format off
-  { N_("Exit"),      OP_EXIT },
-  { N_("Select"),    OP_GENERIC_SELECT_ENTRY },
+  { N_("Exit"),      OP_GDL_EXIT },
+  { N_("Select"),    OP_GSL_ACTIVATE_ENTRY },
   { N_("Check key"), OP_VERIFY_KEY },
-  { N_("Help"),      OP_HELP },
+  { N_("Help"),      OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

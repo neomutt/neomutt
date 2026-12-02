@@ -229,8 +229,8 @@ static const struct AutocryptFunction AutocryptFunctions[] = {
   { OP_AUTOCRYPT_DELETE_ACCT,    op_autocrypt_delete_acct },
   { OP_AUTOCRYPT_TOGGLE_ENABLED, op_autocrypt_toggle_enabled },
   { OP_AUTOCRYPT_TOGGLE_PREFER,  op_autocrypt_toggle_prefer },
-  { OP_EXIT,                     op_quit },
-  { OP_QUIT,                     op_quit },
+  { OP_GDL_EXIT,                 op_quit },
+  { OP_GDL_QUIT,                 op_quit },
   { 0, NULL },
   // clang-format on
 };

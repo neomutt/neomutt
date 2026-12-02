@@ -116,8 +116,8 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
   { "move-up",                       OP_ATTACH_MOVE_UP },
   { "new-mime",                      OP_ATTACH_NEW_MIME },
   { "pgp-menu",                      OP_COMPOSE_PGP_MENU },
-  { "pipe-entry",                    OP_PIPE },
-  { "pipe-message",                  OP_PIPE },
+  { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
+  { "pipe-message",                  OP_GEN_PIPE_ENTRY },
   { "postpone-message",              OP_COMPOSE_POSTPONE_MESSAGE },
   { "preview-scroll-half-down",      OP_PREVIEW_SCROLL_HALF_DOWN },
   { "preview-scroll-half-up",        OP_PREVIEW_SCROLL_HALF_UP },
@@ -167,7 +167,6 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_ATTACH_MOVE_DOWN,                   "+" },
   { OP_ATTACH_MOVE_UP,                     "-" },
   { OP_ATTACH_NEW_MIME,                    "n" },
-  { OP_PIPE,                               "|" },
   { OP_ATTACH_PRINT,                       "l" },
   { OP_ATTACH_RENAME_ATTACHMENT,           "\017" },           // <Ctrl-O>
   { OP_ATTACH_SAVE,                        "C" },
@@ -181,9 +180,9 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
 #ifdef USE_AUTOCRYPT
   { OP_COMPOSE_AUTOCRYPT_MENU,             "o" },
 #endif
+  { OP_COMPOSE_CHECK_SPELLING,             "i" },
   { OP_COMPOSE_EDIT_FILE,                  "\033e" },          // <Alt-e>
   { OP_COMPOSE_EDIT_MESSAGE,               "e" },
-  { OP_COMPOSE_CHECK_SPELLING,             "i" },
   { OP_COMPOSE_PGP_MENU,                   "p" },
   { OP_COMPOSE_POSTPONE_MESSAGE,           "P" },
   { OP_COMPOSE_RENAME_FILE,                "R" },
@@ -199,10 +198,11 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_ENVELOPE_EDIT_REPLY_TO,             "r" },
   { OP_ENVELOPE_EDIT_SUBJECT,              "s" },
   { OP_ENVELOPE_EDIT_TO,                   "t" },
+  { OP_GEN_PIPE_ENTRY,                     "|" },
+  { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
+  { OP_GTG_TOGGLE_TAG,                     "T" },
   { OP_PREVIEW_SCROLL_PAGE_DOWN,           "<pagedown>" },
   { OP_PREVIEW_SCROLL_PAGE_UP,             "<pageup>" },
-  { OP_FORGET_PASSPHRASE,                  "\006" },           // <Ctrl-F>
-  { OP_TAG,                                "T" },
   { 0, NULL },
 };
 // clang-format on
@@ -1680,7 +1680,7 @@ static int op_attach_edit_type(struct ComposeFunctionData *fdata, const struct K
  *
  * This function handles:
  * - OP_ATTACH_FILTER
- * - OP_PIPE
+ * - OP_GEN_PIPE_ENTRY
  */
 static int op_attach_filter(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -2794,18 +2794,18 @@ static const struct ComposeFunction ComposeFunctions[] = {
   { OP_ATTACH_VIEW_MAILCAP,        op_display_headers           },
   { OP_ATTACH_VIEW_PAGER,          op_display_headers           },
   { OP_ATTACH_VIEW_TEXT,           op_display_headers           },
+  { OP_COMPOSE_CHECK_SPELLING,     op_compose_check_spelling    },
   { OP_COMPOSE_EDIT_FILE,          op_compose_edit_file         },
   { OP_COMPOSE_EDIT_MESSAGE,       op_compose_edit_message      },
-  { OP_COMPOSE_CHECK_SPELLING,     op_compose_check_spelling    },
   { OP_COMPOSE_POSTPONE_MESSAGE,   op_compose_postpone_message  },
   { OP_COMPOSE_RENAME_FILE,        op_compose_rename_file       },
   { OP_COMPOSE_SEND_MESSAGE,       op_compose_send_message      },
   { OP_COMPOSE_WRITE_MESSAGE,      op_compose_write_message     },
   { OP_DISPLAY_HEADERS,            op_display_headers           },
   { OP_ENVELOPE_EDIT_HEADERS,      op_envelope_edit_headers     },
-  { OP_EXIT,                       op_quit                      },
-  { OP_PIPE,                       op_attach_filter             },
-  { OP_QUIT,                       op_quit                      },
+  { OP_GDL_EXIT,                   op_quit                      },
+  { OP_GDL_QUIT,                   op_quit                      },
+  { OP_GEN_PIPE_ENTRY,             op_attach_filter             },
   { 0, NULL },
   // clang-format on
 };

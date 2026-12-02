@@ -180,9 +180,10 @@ static bool compose_list_action(struct ListData *ld, const struct ListEntry *ent
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::mlist_function_t - @ingroup mlist_function_api
- * @param ld    Dialog state
- * @param event Event being handled
- * @retval enum #FunctionRetval
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct ListData *ld, const struct KeyEvent *event)
 {
@@ -192,9 +193,15 @@ static int op_quit(struct ListData *ld, const struct KeyEvent *event)
 
 /**
  * op_select_action - Execute the selected mailing-list action - Implements ::mlist_function_t - @ingroup mlist_function_api
- * @param ld    Dialog state
- * @param event Event being handled
- * @retval enum #FunctionRetval
+ *
+ * This function handles:
+ * - OP_GSL_ACTIVATE_ENTRY
+ * - OP_LIS_LIST_ARCHIVE
+ * - OP_LIS_LIST_HELP
+ * - OP_LIS_LIST_OWNER
+ * - OP_LIS_LIST_POST
+ * - OP_LIS_LIST_SUBSCRIBE
+ * - OP_LIS_LIST_UNSUBSCRIBE
  *
  * For a specific list opcode (e.g. OP_LIST_UNSUBSCRIBE) the matching action is used.
  * If there are several matches (e.g. mailto: and https: links), the first match
@@ -205,7 +212,7 @@ static int op_select_action(struct ListData *ld, const struct KeyEvent *event)
 {
   const struct ListEntry *entry = NULL;
 
-  if (event && (event->op != OP_GENERIC_SELECT_ENTRY))
+  if (event && (event->op != OP_GSL_ACTIVATE_ENTRY))
   {
     int first_match = -1;
     int num_matches = 0;
@@ -250,15 +257,15 @@ static int op_select_action(struct ListData *ld, const struct KeyEvent *event)
  */
 static const struct MlistFunction MlistFunctions[] = {
   // clang-format off
-  { OP_EXIT,                 op_quit          },
-  { OP_GENERIC_SELECT_ENTRY, op_select_action },
+  { OP_GDL_EXIT,             op_quit },
+  { OP_GDL_QUIT,             op_quit },
+  { OP_GSL_ACTIVATE_ENTRY,   op_select_action },
   { OP_LIST_ARCHIVE,         op_select_action },
   { OP_LIST_HELP,            op_select_action },
   { OP_LIST_OWNER,           op_select_action },
   { OP_LIST_POST,            op_select_action },
   { OP_LIST_SUBSCRIBE,       op_select_action },
   { OP_LIST_UNSUBSCRIBE,     op_select_action },
-  { OP_QUIT,                 op_quit          },
   { 0, NULL },
   // clang-format on
 };
