@@ -1,0 +1,95 @@
+# Shared preferences; identity and local paths are loaded from a private file.
+set header_cache_backend = "lmdb"
+source "~/.config/neomutt/local.rc"
+
+# NeoMutt reads three Lore Maildirs populated by neomutt-lei-sync.
+set use_from = yes
+set envelope_from = yes
+set sendmail_wait = 0
+set editor = "vim"
+set edit_headers = yes
+set charset = "utf-8"
+set send_charset = "us-ascii:utf-8"
+set text_flowed = no
+set reflow_text = no
+set wrap = 0
+set attribution = "On %d, %n wrote:"
+set reply_self = no
+# Keep the sender eligible for direct replies instead of relying on list delivery.
+set followup_to = no
+set metoo = no
+set include = yes
+set forward_quote = yes
+set abort_unmodified = yes
+
+set mbox_type = Maildir
+# Reuse parsed headers when switching Maildirs; validate changed files.
+set maildir_header_cache_verify = yes
+set spool_file = "+linux-me"
+set record = "+sent"
+set postponed = "+drafts"
+set copy = yes
+set move = no
+set mail_check = 10
+set mail_check_stats = yes
+set maildir_check_cur = yes
+set timeout = 10
+
+mailboxes +linux-mm +linux-cxl +linux-me +sent
+subscribe linux-mm@kvack.org linux-cxl@vger.kernel.org
+alias linux-mm linux-mm@kvack.org
+alias linux-cxl linux-cxl@vger.kernel.org
+
+set use_threads = threads
+set sort = reverse-last-date
+set sort_aux = date
+set index_format = "%4C %Z %{%b %d} %-20.20n %<M?[collapsed: %M] >%s"
+set strict_threads = yes
+set collapse_unread = yes
+set pager_index_lines = 8
+# Local NeoMutt extension: show the original message file in the reading status bar.
+set pager_format = "%{message-path}"
+set menu_scroll = yes
+set menu_move_off = no
+set sidebar_visible = yes
+set sidebar_width = 26
+set sidebar_short_path = yes
+set sidebar_format = "%B%* %?N?%N/?%S"
+
+bind index j next-entry
+bind index k previous-entry
+bind index v collapse-thread
+bind index z next-page
+macro index J "<half-down><middle-page>" "Scroll half a page down and select the center row"
+# Select the page top first so half-up reaches the first entry at the boundary.
+macro index K "<top-page><half-up>" "Scroll half a page up, reaching the first entry at the top"
+bind index \Cr recall-message
+bind pager j next-line
+bind pager k previous-line
+bind index,pager \Cp sidebar-prev
+bind index,pager \Cn sidebar-next
+bind index,pager \Co sidebar-open
+bind index,pager r group-reply
+bind index,pager R group-reply
+# t copies the current thread to the personal inbox; T tags individual messages.
+bind index,pager T tag-entry
+macro index,pager t "<copy-thread><kill-line>+linux-me<enter>y" "Copy the entire current thread to linux-me"
+
+set color_directcolor = no
+color normal default default
+color status black color117
+color indicator black color186
+color sidebar_indicator black color117
+color sidebar_highlight black color117
+color tree white default
+color quoted green default
+color quoted1 cyan default
+color signature brightblack default
+# Collapsed threads are white; expanded rows keep their message colors.
+color index color114 default "~U !~P !~F !~v !~<(~P)"
+color index color245 default "~R !~P !~F !~v !~<(~P)"
+# Direct replies to my messages use a lighter pink than my own messages.
+color index color225 default "~<(~P) !~P !~F !~v"
+color index color205 default "~P !~F !~v"
+color index color208 default "~F !~v"
+color index white default "~v"

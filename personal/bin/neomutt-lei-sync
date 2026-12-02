@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Initialize or update NeoMutt's three saved Lore searches using lei."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from neomutt_common import load_config
+CONFIG = load_config()
+LEI = CONFIG.get('lei', '/usr/bin/lei')
+
+
+def check_daemon():
+    pid = subprocess.check_output([LEI, 'daemon-pid'], text=True).strip()
+    try:
+        group = Path('/proc', pid, 'cgroup').read_text()
+    except OSError:
+        return
+    if 'sandbox' in group.lower():
+        raise ValueError(
+            'The existing lei daemon is running inside an AI sandbox, so it inherits '
+            'the agent proxy restrictions even when called from your normal shell. '
+            'When no other lei job is running, run "lei daemon-kill" from your normal '
+            'shell, then run "neomutt-lei-sync" there again. Mail and saved searches '
+            'are retained. Do not restart it from Codex.'
+        )
+
+
+def commands(config, names, since, full_history):
+    result = subprocess.run([LEI, 'ls-search', '-l'],
+                            capture_output=True, text=True, check=True)
+    saved = json.loads(result.stdout or '[]')
+    existing = {entry['output'].removeprefix('maildir:') for entry in saved}
+    root = Path(config['root'])
+    for name in names:
+        spec = config['mailboxes'][name]
+        output = root / name
+        proxy = ['--proxy', config['proxy']] if config.get('proxy') else []
+        if str(output) in existing and since is None and not full_history:
+            cmd = [LEI, 'up', *proxy, str(output)]
+        else:
+            query = spec['query']
+            if since is not None:
+                query = f'({query}) AND d:{since}..'
+            # No --threads: each folder contains only messages matching its query.
+            cmd = [LEI, 'q', *proxy, '--no-local',
+                   '--only', spec['source'], '--augment',
+                   '--output', 'maildir:' + str(output), *shlex.split(query)]
+        yield name, output, cmd
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--since', help='Initial/revised lower date bound, e.g. 30.days.ago or 2026-01-01')
+    scope.add_argument('--all-history', action='store_true', help='Run the full query again, retaining existing mail')
+    parser.add_argument('--dry-run', action='store_true', help='Print commands without fetching mail')
+    parser.add_argument('mailboxes', nargs='*', help='Folders to update (default: all three)')
+    args = parser.parse_args()
+    config = CONFIG
+    names = args.mailboxes or list(config['mailboxes'])
+    if any(name not in config['mailboxes'] for name in names):
+        parser.error('Mailboxes: ' + ', '.join(config['mailboxes']))
+    if args.since is not None and (not args.since or any(c.isspace() for c in args.since)):
+        parser.error('--since must be a single date expression, e.g. 30.days.ago')
+    root = Path(config['root'])
+    os.umask(0o077)
+    if args.dry_run:
+        for _, _, cmd in commands(config, names, args.since, args.all_history):
+            print(shlex.join(cmd))
+        return 0
+    check_daemon()
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (root / '.lei-sync.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        failed = False
+        for name, output, cmd in commands(config, names, args.since, args.all_history):
+            for sub in ('cur', 'new', 'tmp'):
+                (output / sub).mkdir(parents=True, exist_ok=True, mode=0o700)
+            print(f'{name}: ' + shlex.join(cmd), flush=True)
+            result = subprocess.run(cmd)
+            if result.returncode:
+                print(f'{name}: lei failed (exit {result.returncode}); check the proxy rejection reason.',
+                      file=sys.stderr, flush=True)
+                failed = True
+        tracker = Path(__file__).resolve().with_name('neomutt-track-threads')
+        if subprocess.run([str(tracker)]).returncode:
+            print('Thread follow-up flagging failed; run neomutt-track-threads to retry.',
+                  file=sys.stderr)
+            failed = True
+        return int(failed)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit(f'neomutt-lei-sync: {exc}')

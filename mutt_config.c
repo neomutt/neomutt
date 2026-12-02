@@ -354,6 +354,7 @@ const struct ExpandoDefinition IndexFormatDef[] = {
   { "T",  "to-chars",            ED_EMAIL,    ED_EMA_TO_CHARS,            NULL },
   { "u",  "username",            ED_ENVELOPE, ED_ENV_USERNAME,            NULL },
   { "v",  "first-name",          ED_ENVELOPE, ED_ENV_FIRST_NAME,          NULL },
+  { "V",  "message-path",        ED_EMAIL,    ED_EMA_MESSAGE_PATH,        NULL },
   { "W",  "organization",        ED_ENVELOPE, ED_ENV_ORGANIZATION,        NULL },
   { "x",  "x-comment-to",        ED_ENVELOPE, ED_ENV_X_COMMENT_TO,        NULL },
   { "X",  "attachment-count",    ED_EMAIL,    ED_EMA_ATTACHMENT_COUNT,    NULL },

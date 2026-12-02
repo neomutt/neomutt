@@ -1,0 +1,16 @@
+{
+  "mailboxes": {
+    "linux-mm": {
+      "source": "https://lore.kernel.org/linux-mm/",
+      "query": "d:.."
+    },
+    "linux-cxl": {
+      "source": "https://lore.kernel.org/linux-cxl/",
+      "query": "d:.."
+    },
+    "linux-me": {
+      "source": "https://lore.kernel.org/all/",
+      "query": "(tc:{email} OR f:{email})"
+    }
+  }
+}

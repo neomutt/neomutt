@@ -1,0 +1,16 @@
+# Allow only these public files. Runtime state and private profiles stay ignored.
+/*
+!/.gitignore
+!/README.md
+!/config/
+!/bin/
+/config/*
+!/config/neomuttrc
+!/config/lei-mailboxes.json
+!/config/local.example.json
+/bin/*
+!/bin/neomutt
+!/bin/neomutt-lei-sync
+!/bin/neomutt-track-threads
+!/bin/neomutt_common.py
+!/bin/install-personal-links

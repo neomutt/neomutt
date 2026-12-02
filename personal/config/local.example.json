@@ -1,0 +1,13 @@
+{
+  "realname": "Your Name",
+  "email": "you@example.invalid",
+  "aliases": {},
+  "root": "~/mail/neomutt",
+  "bin_dir": "~/.local/bin",
+  "real_binary": "~/.local/libexec/neomutt/neomutt.real",
+  "header_cache": "~/.cache/neomutt/headers/",
+  "lei_sync_db": "~/.local/share/lei/store/mail_sync.sqlite3",
+  "proxy": "",
+  "lei": "/usr/bin/lei",
+  "msmtp": "/usr/bin/msmtp"
+}

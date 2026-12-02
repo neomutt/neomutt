@@ -159,6 +159,7 @@ enum ExpandoDataEmail
   ED_EMA_THREAD_NUMBER,        ///< Email, mutt_messages_in_thread()
   ED_EMA_THREAD_TAGS,          ///< Email.tags
   ED_EMA_TO_CHARS,             ///< Email, User_is_recipient()
+  ED_EMA_MESSAGE_PATH,         ///< Full path of a local message file
 };
 
 /**

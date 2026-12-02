@@ -61,6 +61,36 @@
 #include "notmuch/lib.h"
 #endif
 
+/**
+ * email_message_path - Escaped path of a local message file - Implements ::get_string_t
+ */
+static void email_message_path(const struct ExpandoNode *node, void *data,
+                               MuttFormatFlags flags, struct Buffer *buf)
+{
+  const struct EmailFormatInfo *efi = data;
+  const struct Mailbox *m = efi->mailbox;
+  const struct Email *e = efi->email;
+
+  if (!m || !e || !e->path ||
+      ((m->type != MUTT_MAILDIR) && (m->type != MUTT_MH)))
+    return;
+
+  struct Buffer *path = buf_pool_get();
+  if (e->path[0] == '/')
+    buf_strcpy(path, e->path);
+  else
+    buf_printf(path, "%s/%s", m->realpath ? m->realpath : mailbox_path(m), e->path);
+
+  // Also escape commas and colons for paths copied into other tools.
+  for (const char *p = buf_string(path); *p; p++)
+  {
+    if (strchr(" \t\\'\"`$&;|<>()[]{}*?!#~,:", *p))
+      buf_addch(buf, '\\');
+    buf_addch(buf, *p);
+  }
+  buf_pool_release(&path);
+}
+
 static void mailbox_mailbox_name(const struct ExpandoNode *node, void *data,
                                  MuttFormatFlags flags, struct Buffer *buf);
 
@@ -1702,6 +1732,7 @@ const struct ExpandoRenderCallback IndexRenderCallbacks[] = {
   { ED_EMAIL,    ED_EMA_LINES,               NULL,                      email_lines },
   { ED_EMAIL,    ED_EMA_LIST_OR_SAVE_FOLDER, email_list_or_save_folder, NULL },
   { ED_EMAIL,    ED_EMA_MESSAGE_FLAGS,       email_message_flags,       NULL },
+  { ED_EMAIL,    ED_EMA_MESSAGE_PATH,        email_message_path,        NULL },
   { ED_EMAIL,    ED_EMA_NUMBER,              NULL,                      email_number },
   { ED_EMAIL,    ED_EMA_SCORE,               NULL,                      email_score },
   { ED_EMAIL,    ED_EMA_SIZE,                email_size,                email_size_num },

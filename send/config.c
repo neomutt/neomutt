@@ -145,6 +145,7 @@ static const struct ExpandoDefinition MsgIdFormatDef[] = {
   { "H", "hour",      ED_MSG_ID, ED_MSG_HOUR,      NULL },
   { "M", "minute",    ED_MSG_ID, ED_MSG_MINUTE,    NULL },
   { "m", "month",     ED_MSG_ID, ED_MSG_MONTH,     NULL },
+  { "n", "sequence",  ED_MSG_ID, ED_MSG_SEQUENCE,  NULL },
   { "p", "pid",       ED_MSG_ID, ED_MSG_PID,       NULL },
   { "r", "random_3",  ED_MSG_ID, ED_MSG_RANDOM_3,  NULL },
   { "S", "second",    ED_MSG_ID, ED_MSG_SECOND,    NULL },

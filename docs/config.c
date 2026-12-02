@@ -2269,6 +2269,7 @@
 ** .dt \fC%t\fP      .dd \fC%{to}\fP                  .dd \fC%{To:}\fP field (recipients)
 ** .dt \fC%u\fP      .dd \fC%{username}\fP            .dd User (login) name of the author
 ** .dt \fC%v\fP      .dd \fC%{first-name}\fP          .dd First name of the author, or the recipient if the message is from you
+** .dt \fC%V\fP      .dd \fC%{message-path}\fP        .dd Full message file path for local Maildir and MH mailboxes, with backslash escapes
 ** .dt \fC%W\fP      .dd \fC%{organization}\fP        .dd Name of organization of author (\fCOrganization:\fP field)
 ** .dt \fC%X\fP      .dd \fC%{attachment-count}\fP    .dd Number of MIME attachments (see the $$attachments section for possible speed effects)
 ** .dt \fC%x\fP      .dd \fC%{x-comment-to}\fP        .dd \fC%{X-Comment-To:}\fP field (if present)
@@ -2661,6 +2662,7 @@
 ** .dt %m          .dd \fC%{minute}\fP    .dd Current month number (GMT)
 ** .dt %M          .dd \fC%{month}\fP     .dd Current minute of the hour (GMT)
 ** .dt %p          .dd \fC%{pid}\fP       .dd Pid of the running mutt process
+** .dt %n          .dd \fC%{sequence}\fP  .dd Numeric message counter starting at 1 (local extension)
 ** .dt %r          .dd \fC%{random_3}\fP  .dd 3 bytes of pseudo-random data encoded in Base64
 ** .dt %S          .dd \fC%{second}\fP    .dd Current second of the minute (GMT)
 ** .dt %x          .dd \fC%{random_1}\fP  .dd 1 byte of pseudo-random data hex encoded (example: \fC1b\fP)

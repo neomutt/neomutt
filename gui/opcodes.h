@@ -185,6 +185,7 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_COMPOSE_WRITE_MESSAGE,              N_("Write the message to a folder")) \
   /* L10N: Help for Index function: <copy-message> */ \
   _fmt(OP_COPY_MESSAGE,                       N_("Copy a message to a file/mailbox")) \
+  _fmt(OP_COPY_THREAD,                        N_("Copy the current thread to a mailbox")) \
   /* L10N: Help for Index, Query function: <create-alias> */ \
   _fmt(OP_CREATE_ALIAS,                       N_("Create an alias from a message sender")) \
   /* L10N: Help for Browser function: <create-mailbox> */ \

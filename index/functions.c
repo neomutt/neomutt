@@ -110,6 +110,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "collapse-thread",               OP_MAIN_COLLAPSE_THREAD },
   { "compose-to-sender",             OP_COMPOSE_TO_SENDER },
   { "copy-message",                  OP_COPY_MESSAGE },
+  { "copy-thread",                   OP_COPY_THREAD },
   { "create-alias",                  OP_CREATE_ALIAS },
   { "decode-copy",                   OP_DECODE_COPY },
   { "decode-save",                   OP_DECODE_SAVE },
@@ -2913,10 +2914,46 @@ static int op_resend(struct IndexFunctionData *fdata, const struct KeyEvent *eve
 }
 
 /**
+ * ea_add_thread - Collect messages in the current thread, including collapsed rows
+ */
+static void ea_add_thread(struct EmailArray *ea, struct Email *e)
+{
+  if (!e || !e->thread)
+  {
+    if (e && !e->deleted)
+      ARRAY_ADD(ea, e);
+    return;
+  }
+
+  struct MuttThread *root = e->thread;
+  while (root->parent)
+    root = root->parent;
+
+  struct MuttThread *cur = root;
+  while (cur)
+  {
+    if (cur->message && !cur->message->deleted)
+      ARRAY_ADD(ea, cur->message);
+
+    if (cur->child)
+    {
+      cur = cur->child;
+      continue;
+    }
+    while ((cur != root) && !cur->next)
+      cur = cur->parent;
+    if (cur == root)
+      break;
+    cur = cur->next;
+  }
+}
+
+/**
  * op_save - Make decrypted copy - Implements ::index_function_t - @ingroup index_function_api
  *
  * This function handles:
  * - OP_COPY_MESSAGE
+ * - OP_COPY_THREAD
  * - OP_DECODE_COPY
  * - OP_DECODE_SAVE
  * - OP_DECRYPT_COPY
@@ -2932,8 +2969,11 @@ static int op_save(struct IndexFunctionData *fdata, const struct KeyEvent *event
     return FR_NOT_IMPL;
 
   struct EmailArray ea = ARRAY_HEAD_INITIALIZER;
-  ea_add_selection(&ea, shared->mailbox_view, shared->email, priv->tag_prefix,
-                   event->count);
+  if (op == OP_COPY_THREAD)
+    ea_add_thread(&ea, shared->email);
+  else
+    ea_add_selection(&ea, shared->mailbox_view, shared->email, priv->tag_prefix,
+                     event->count);
   if (ARRAY_EMPTY(&ea))
   {
     ARRAY_FREE(&ea);
@@ -3926,6 +3966,7 @@ static const struct IndexFunction IndexFunctions[] = {
   { OP_CHECK_TRADITIONAL,                op_check_traditional,        CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_COMPOSE_TO_SENDER,                op_compose_to_sender,        CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_COPY_MESSAGE,                     op_save,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_COPY_THREAD,                      op_save,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_CREATE_ALIAS,                     op_create_alias,             CHECK_NONE },
   { OP_DECODE_COPY,                      op_save,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_DECODE_SAVE,                      op_save,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },

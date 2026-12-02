@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Generate private NeoMutt settings and link the shared files into place."""
+from datetime import datetime
+from pathlib import Path
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from neomutt_common import config_dir, load_profile
+
+
+def mutt_quote(value):
+    value = str(value)
+    if '\n' in value or '\r' in value:
+        raise ValueError('Settings must not contain line breaks')
+    for char in ('\\', '"', '$', '`'):
+        value = value.replace(char, '\\' + char)
+    return '"' + value + '"'
+
+
+def render_local(profile):
+    import shlex
+    bin_dir = Path(profile['bin_dir'])
+    rows = ['# Generated private settings. Keep this file outside the repository.']
+    settings = {
+        'realname': profile['realname'],
+        'from': profile['email'],
+        'message_id_format': '<%Y%02m%02d%02H%02M%02S.%p-%n-' + profile['email'] + '>',
+        'folder': profile['root'],
+        'header_cache': profile['header_cache'],
+        'sendmail': shlex.quote(str(bin_dir / 'neomutt-track-threads')) + ' --sendmail',
+    }
+    rows.extend('set ' + key + ' = ' + mutt_quote(value) for key, value in settings.items())
+    rows.append('alternates ' + mutt_quote('^' + re.escape(profile['email']) + '$'))
+    for name, address in profile.get('aliases', {}).items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', name):
+            raise ValueError('Invalid alias name')
+        rows.append('alias ' + name + ' ' + mutt_quote(address))
+    sync = '<shell-escape>' + shlex.quote(str(bin_dir / 'neomutt-lei-sync')) + '<enter>'
+    rows.append('macro index,pager ,s ' + mutt_quote(sync) + ' "Update Lore mailboxes with lei"')
+    return '\n'.join(rows) + '\n'
+
+
+def main():
+    shared = Path(__file__).resolve().parent.parent
+    repository = shared.parent
+    directory = config_dir()
+    if directory.resolve().is_relative_to(repository):
+        raise ValueError('Private configuration must live outside the repository')
+    profile = load_profile()
+    directory.mkdir(parents=True, exist_ok=True)
+    backup = directory / 'backups' / ('link-install-' + datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
+    backup.mkdir(parents=True, mode=0o700)
+
+    def preserve(path):
+        if path.exists():
+            shutil.copy2(path, backup / path.name)
+
+    local = directory / 'local.rc'
+    preserve(local)
+    fd, temporary = tempfile.mkstemp(prefix='.local-', dir=directory)
+    try:
+        with os.fdopen(fd, 'w') as stream:
+            stream.write(render_local(profile))
+        os.chmod(temporary, 0o600)
+        os.replace(temporary, local)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+    links = [(directory / name, shared / 'config' / name)
+             for name in ('neomuttrc', 'lei-mailboxes.json')]
+    links += [(Path(profile['bin_dir']) / name, shared / 'bin' / name)
+              for name in ('neomutt', 'neomutt-lei-sync', 'neomutt-track-threads')]
+    for destination, source in links:
+        if destination.is_symlink() and destination.resolve() == source:
+            continue
+        if destination.is_dir():
+            raise ValueError('Refusing to replace a directory: ' + str(destination))
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        preserve(destination)
+        fd, temporary = tempfile.mkstemp(prefix='.link-', dir=destination.parent)
+        os.close(fd)
+        os.unlink(temporary)
+        try:
+            os.symlink(source, temporary)
+            os.replace(temporary, destination)
+        finally:
+            if os.path.lexists(temporary):
+                os.unlink(temporary)
+    print('Installed shared config/scripts as symlinks; private settings remain outside the repository.')
+    print('Backups:', backup)
+
+
+if __name__ == '__main__':
+    main()

@@ -50,6 +50,17 @@ static void msgid_counter(const struct ExpandoNode *node, void *data,
 }
 
 /**
+ * msgid_sequence - Numeric message counter - Implements ::get_string_t
+ */
+static void msgid_sequence(const struct ExpandoNode *node, void *data,
+                           MuttFormatFlags flags, struct Buffer *buf)
+{
+  static unsigned long Sequence = 0;
+
+  buf_printf(buf, "%lu", ++Sequence);
+}
+
+/**
  * msgid_day_num - Message Id: Day - Implements ::get_number_t - @ingroup expando_get_number_api
  */
 static long msgid_day_num(const struct ExpandoNode *node, void *data, MuttFormatFlags flags)
@@ -197,6 +208,7 @@ const struct ExpandoRenderCallback MsgIdRenderCallbacks[] = {
   { ED_MSG_ID, ED_MSG_RANDOM_12, msgid_random_12, NULL             },
   { ED_MSG_ID, ED_MSG_SECOND,    NULL,            msgid_second_num },
   { ED_MSG_ID, ED_MSG_YEAR,      NULL,            msgid_year_num   },
+  { ED_MSG_ID, ED_MSG_SEQUENCE,  msgid_sequence,  NULL             },
   { -1, -1, NULL, NULL },
   // clang-format on
 };

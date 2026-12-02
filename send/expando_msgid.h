@@ -55,6 +55,7 @@ enum ExpandoDataMsgId
   ED_MSG_RANDOM_12,     ///< 1 byte of pseudo-random data hex encoded (example: '1b')
   ED_MSG_SECOND,        ///< Current year using 4 digits (GMT)
   ED_MSG_YEAR,          ///< 4 byte timestamp + 8 bytes of pseudo-random data encoded in Base64
+  ED_MSG_SEQUENCE,      ///< Numeric message counter starting at 1
 };
 
 extern const struct ExpandoRenderCallback MsgIdRenderCallbacks[];

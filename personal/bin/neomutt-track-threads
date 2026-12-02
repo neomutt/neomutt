@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Flag local Lore conversations after successfully sending a reply."""
+import argparse
+from email.parser import BytesHeaderParser
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from neomutt_common import load_config
+CONFIG = load_config()
+LEI = CONFIG.get('lei', '/usr/bin/lei')
+MSMTP = CONFIG.get('msmtp', '/usr/bin/msmtp')
+SYNC_DB = Path(CONFIG['lei_sync_db'])
+
+
+def run_lei(args):
+    return subprocess.run([LEI, *args], check=True, capture_output=True, text=True).stdout
+
+
+def reply_ids(raw):
+    headers = BytesHeaderParser().parsebytes(raw)
+    parents = re.findall(r'<([^<>\s]+)>', ' '.join(headers.get_all('In-Reply-To', [])))
+    references = re.findall(r'<([^<>\s]+)>', ' '.join(headers.get_all('References', [])))
+    if not parents:
+        return None
+    return (references[0] if references else parents[-1]), parents[-1]
+
+
+def write_state(path, state):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(state, indent=2) + '\n')
+    tmp.chmod(0o600)
+    tmp.replace(path)
+
+
+def matching_blobs(state):
+    anchors = sorted({anchor for values in state.values() for anchor in values})
+    blobs = set()
+    for offset in range(0, len(anchors), 50):
+        # JSON quoting is also Xapian's quoted-term syntax, not shell quoting.
+        terms = ['mid:' + json.dumps(mid) for mid in anchors[offset:offset + 50]]
+        result = json.loads(run_lei([
+            'q', '--no-remote', '--no-external', '--no-save', '--threads',
+            '--format=json', '--output=-', '(' + ' OR '.join(terms) + ')'
+        ]))
+        for message in result:
+            if message and re.fullmatch(r'[0-9a-f]{40}', message.get('blob', '')):
+                blobs.add(message['blob'])
+    return blobs
+
+
+def local_copies(root, names, blobs):
+    if not blobs or not SYNC_DB.exists():
+        return []
+    db = sqlite3.connect(f'file:{SYNC_DB}?mode=ro', uri=True)
+    try:
+        allowed = {'maildir:' + str(root / name) for name in names}
+        folders = {}
+        for fid, loc in db.execute('SELECT fid, loc FROM folders'):
+            loc = loc.decode() if isinstance(loc, bytes) else loc
+            if loc in allowed:
+                folders[fid] = loc
+        found = []
+        for blob in blobs:
+            for fid, name in db.execute('SELECT fid, name FROM blob2name WHERE oidbin = ?',
+                                       (bytes.fromhex(blob),)):
+                if fid in folders:
+                    name = name.decode() if isinstance(name, bytes) else name
+                    found.append((folders[fid], blob, name))
+        return found
+    finally:
+        db.close()
+
+
+def flag_copies(copies):
+    changed = []
+    indexes = {}
+    for folder, blob, old_name in copies:
+        path = Path(folder.removeprefix('maildir:'))
+        source = next((path / sub / old_name for sub in ('new', 'cur')
+                       if (path / sub / old_name).is_file()), None)
+        if source is None:
+            # A read/flag action may have renamed the file before lei's watcher
+            # updated its mapping. Resolve that name once per affected folder.
+            if path not in indexes:
+                indexes[path] = {
+                    p.name.split(':2,', 1)[0]: p for sub in ('new', 'cur')
+                    for p in (path / sub).iterdir() if p.is_file()
+                }
+            source = indexes[path].get(old_name.split(':2,', 1)[0])
+        if source is None:
+            continue  # A locally deleted message is never recreated.
+        base, _, flags = source.name.partition(':2,')
+        if 'F' in flags:
+            continue
+        new_name = base + ':2,' + ''.join(sorted(set(flags) | {'F'}))
+        destination = source.with_name(new_name)
+        if destination.exists():
+            raise ValueError('Conflicting Maildir flag destination')
+        try:
+            source.rename(destination)
+        except FileNotFoundError:
+            continue  # Another mail client changed it concurrently; retry later.
+        changed.append([folder, blob, old_name, new_name])
+    if changed:
+        # Keep lei's filename mapping synchronized using its own locking API.
+        perl = (
+            'use JSON::PP; local $/; my $rows=decode_json(<STDIN>); '
+            'my $lms=PublicInbox::LeiMailSync->new($ARGV[0]); '
+            '$lms->lms_write_prepare; for my $r (@$rows) { '
+            'my ($folder,$blob,$old,$new)=@$r; '
+            '$lms->mv_src($folder,pack("H*",$blob),\\$old,$new); } '
+            '$lms->lms_pause;'
+        )
+        subprocess.run(['perl', '-MPublicInbox::LeiMailSync', '-e', perl, str(SYNC_DB)],
+                       input=json.dumps(changed), text=True, check=True,
+                       capture_output=True)
+    return len(changed)
+
+
+def track(raw=None, dry_run=False):
+    config = CONFIG
+    root = Path(config['root'])
+    root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    state_path = root / '.tracked-threads.json'
+    with (root / '.thread-track.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        if raw is not None:
+            ids = reply_ids(raw)
+            if ids is None:
+                return 0
+            root_id, parent = ids
+            state[root_id] = sorted(set(state.get(root_id, [])) | {root_id, parent})
+            # Persist before applying so a temporary indexing error can be retried.
+            write_state(state_path, state)
+        if not state:
+            return 0
+        blobs = matching_blobs(state)
+        copies = local_copies(root, config['mailboxes'], blobs)
+        if dry_run:
+            print(f'{len(state)} tracked conversations; {len(copies)} indexed local copies')
+            return 0
+        # Add only the flagged keyword; preserve seen, answered, and other flags.
+        for offset in range(0, len(blobs), 50):
+            batch = sorted(blobs)[offset:offset + 50]
+            run_lei(['tag', '+kw:flagged', *['--oid=' + blob for blob in batch]])
+        return flag_copies(copies)
+
+
+def sendmail(args):
+    raw = sys.stdin.buffer.read()
+    result = subprocess.run([MSMTP, *args], input=raw)
+    if result.returncode:
+        return result.returncode  # Failed sends do not track or flag anything.
+    try:
+        count = track(raw)
+        if count:
+            print(f'Follow-up: flagged {count} messages in your replied-to conversation.',
+                  file=sys.stderr)
+    except Exception as exc:
+        # Mail has already been accepted. Never report a sending failure here,
+        # because retrying would send the same reply twice.
+        print(f'Mail was sent; thread flagging will need a retry: {exc}', file=sys.stderr)
+    return 0
+
+
+def main():
+    os.umask(0o077)
+    if sys.argv[1:2] == ['--sendmail']:
+        return sendmail(sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
+    count = track(dry_run=args.dry_run)
+    if not args.dry_run:
+        print(f'Follow-up: flagged {count} newly tracked messages.')
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit(f'neomutt-track-threads: {exc}')
