@@ -385,8 +385,8 @@ void set_default_bindings(const struct MenuDefinition *md)
   const struct MenuDefinition *md_editor = editor_get_menu_definition();
   if (!md || (md == md_editor))
   {
-    km_bind(md_editor, "<backspace>", OP_EDITOR_BACKSPACE, NULL, NULL, NULL);
-    km_bind(md_editor, "\177", OP_EDITOR_BACKSPACE, NULL, NULL, NULL);
+    km_bind(md_editor, "<backspace>", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
+    km_bind(md_editor, "\177", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
     success = true;
   }
 

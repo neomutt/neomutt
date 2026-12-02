@@ -52,7 +52,7 @@ static bool is_pattern_prefix(wchar_t c)
  */
 static enum FunctionRetval complete_pattern(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   size_t i = wdata->state->curpos;
