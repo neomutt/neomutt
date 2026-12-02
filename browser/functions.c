@@ -1484,10 +1484,7 @@ static const struct BrowserFunction BrowserFunctions[] = {
 };
 
 /**
- * browser_function_dispatcher - Perform a Browser function
- * @param win   Window for the Browser
- * @param event Event to process
- * @retval num #FunctionRetval, e.g. #FR_SUCCESS
+ * browser_function_dispatcher - Perform a Browser function - Implements ::function_dispatcher_t - @ingroup dispatcher_api
  */
 int browser_function_dispatcher(struct MuttWindow *win, const struct KeyEvent *event)
 {
