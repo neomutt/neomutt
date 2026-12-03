@@ -684,56 +684,56 @@ const char *opcodes_get_name       (int op);
 
 // Sidebar Functions - Handled by sb_function_dispatcher()
 #define OPS_SIDEBAR(_fmt) \
-  /* L10N: Help for Sidebar Function: <sidebar-first> */ \
-  _fmt(OP_SIDEBAR_FIRST,                          N_("Move the highlight to the first mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-last> */ \
-  _fmt(OP_SIDEBAR_LAST,                           N_("Move the highlight to the last mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-next> */ \
-  _fmt(OP_SIDEBAR_NEXT,                           N_("Move the highlight to next mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-next-new> */ \
-  _fmt(OP_SIDEBAR_NEXT_NEW,                       N_("Move the highlight to next mailbox with new mail")) \
-  /* L10N: Help for Sidebar Function: <sidebar-open> */ \
-  _fmt(OP_SIDEBAR_OPEN,                           N_("Open highlighted mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-page-down> */ \
-  _fmt(OP_SIDEBAR_PAGE_DOWN,                      N_("Scroll the sidebar down 1 page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-page-up> */ \
-  _fmt(OP_SIDEBAR_PAGE_UP,                        N_("Scroll the sidebar up 1 page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-prev> */ \
-  _fmt(OP_SIDEBAR_PREV,                           N_("Move the highlight to previous mailbox")) \
-  /* L10N: Help for Sidebar Function: <sidebar-prev-new> */ \
-  _fmt(OP_SIDEBAR_PREV_NEW,                       N_("Move the highlight to previous mailbox with new mail")) \
+  /* L10N: Help for Sidebar Function: <sidebar-activate-entry> */ \
+  _fmt(OP_SID_ACTIVATE_ENTRY,                     N_("Open the highlighted mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-scroll-end> */ \
+  _fmt(OP_SID_SCROLL_END,                         N_("Scroll to the bottom")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-half-down> */ \
-  _fmt(OP_SIDEBAR_SCROLL_HALF_DOWN,               N_("Scroll down 1/2 page")) \
+  _fmt(OP_SID_SCROLL_HALF_DOWN,                   N_("Scroll down half a page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-half-up> */ \
-  _fmt(OP_SIDEBAR_SCROLL_HALF_UP,                 N_("Scroll up 1/2 page")) \
+  _fmt(OP_SID_SCROLL_HALF_UP,                     N_("Scroll up half a page")) \
+  /* L10N: Help for Sidebar Function: <sidebar-scroll-home> */ \
+  _fmt(OP_SID_SCROLL_HOME,                        N_("Scroll to the top")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-line-down> */ \
-  _fmt(OP_SIDEBAR_SCROLL_LINE_DOWN,               N_("Scroll down one line")) \
+  _fmt(OP_SID_SCROLL_LINE_DOWN,                   N_("Scroll down one line")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-line-up> */ \
-  _fmt(OP_SIDEBAR_SCROLL_LINE_UP,                 N_("Scroll up one line")) \
+  _fmt(OP_SID_SCROLL_LINE_UP,                     N_("Scroll up one line")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-page-down> */ \
-  _fmt(OP_SIDEBAR_SCROLL_PAGE_DOWN,               N_("Scroll the sidebar down 1 page")) \
+  _fmt(OP_SID_SCROLL_PAGE_DOWN,                   N_("Scroll down one page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-page-up> */ \
-  _fmt(OP_SIDEBAR_SCROLL_PAGE_UP,                 N_("Scroll the sidebar up 1 page")) \
+  _fmt(OP_SID_SCROLL_PAGE_UP,                     N_("Scroll up one page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-bottom> */ \
-  _fmt(OP_SIDEBAR_SCROLL_SELECTION_TO_BOTTOM,     N_("Move entry to bottom of screen")) \
+  _fmt(OP_SID_SCROLL_SELECTION_TO_BOTTOM,         N_("Scroll the highlight to the bottom of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle> */ \
-  _fmt(OP_SIDEBAR_SCROLL_SELECTION_TO_MIDDLE,     N_("Move entry to middle of screen")) \
+  _fmt(OP_SID_SCROLL_SELECTION_TO_MIDDLE,         N_("Scroll the highlight to the middle of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top> */ \
-  _fmt(OP_SIDEBAR_SCROLL_SELECTION_TO_TOP,        N_("Move entry to top of screen")) \
+  _fmt(OP_SID_SCROLL_SELECTION_TO_TOP,            N_("Scroll the highlight to the top of the page")) \
+  /* L10N: Help for Sidebar Function: <sidebar-search> */ \
+  _fmt(OP_SID_SEARCH,                             N_("Fuzzy search the sidebar")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-entry-by-number> */ \
-  _fmt(OP_SIDEBAR_SELECT_ENTRY_BY_NUMBER,         N_("Jump to a specific mailbox")) \
+  _fmt(OP_SID_SELECT_ENTRY_BY_NUMBER,             N_("Select a mailbox by its index number")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-first-entry> */ \
+  _fmt(OP_SID_SELECT_FIRST_ENTRY,                 N_("Highlight the first mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-last-entry> */ \
+  _fmt(OP_SID_SELECT_LAST_ENTRY,                  N_("Highlight the last mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-next-entry> */ \
+  _fmt(OP_SID_SELECT_NEXT_ENTRY,                  N_("Highlight the next mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-next-new-entry> */ \
+  _fmt(OP_SID_SELECT_NEXT_NEW_ENTRY,              N_("Highlight the next mailbox with new mail")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-bottom> */ \
-  _fmt(OP_SIDEBAR_SELECT_PAGE_BOTTOM,             N_("Move the highlight to the bottom of the page")) \
+  _fmt(OP_SID_SELECT_PAGE_BOTTOM,                 N_("Highlight the mailbox at the bottom of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-middle> */ \
-  _fmt(OP_SIDEBAR_SELECT_PAGE_MIDDLE,             N_("Move the highlight to the middle of the page")) \
+  _fmt(OP_SID_SELECT_PAGE_MIDDLE,                 N_("Highlight the mailbox in the middle of the page")) \
   /* L10N: Help for Sidebar Function: <sidebar-select-page-top> */ \
-  _fmt(OP_SIDEBAR_SELECT_PAGE_TOP,                N_("Move the highlight to the top of the page")) \
-  /* L10N: Help for Sidebar Function: <sidebar-start-search> */ \
-  _fmt(OP_SIDEBAR_START_SEARCH,                   N_("Fuzzy search the sidebar")) \
+  _fmt(OP_SID_SELECT_PAGE_TOP,                    N_("Highlight the mailbox at the top of the page")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-previous-entry> */ \
+  _fmt(OP_SID_SELECT_PREVIOUS_ENTRY,              N_("Highlight the previous mailbox")) \
+  /* L10N: Help for Sidebar Function: <sidebar-select-previous-new-entry> */ \
+  _fmt(OP_SID_SELECT_PREVIOUS_NEW_ENTRY,          N_("Highlight the previous mailbox with new mail")) \
   /* L10N: Help for Sidebar Function: <sidebar-toggle-virtual> */ \
-  _fmt(OP_SIDEBAR_TOGGLE_VIRTUAL,                 N_("Toggle between mailboxes and virtual mailboxes")) \
+  _fmt(OP_SID_TOGGLE_VIRTUAL,                     N_("Toggle between mailboxes and virtual mailboxes")) \
   /* L10N: Help for Sidebar Function: <sidebar-toggle-visible> */ \
-  _fmt(OP_SIDEBAR_TOGGLE_VISIBLE,                 N_("Make the sidebar (in)visible")) \
+  _fmt(OP_SID_TOGGLE_VISIBLE,                     N_("Show/hide the sidebar")) \
 
 // Smime Functions - Handled by smime_function_dispatcher()
 #define OPS_SMIME(_fmt) \
