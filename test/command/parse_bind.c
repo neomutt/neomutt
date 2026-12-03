@@ -50,7 +50,7 @@ static const struct CommandTest Tests[] = {
 static const struct MenuFuncOp OpIndex[] = {
   // clang-format off
   { "next-undeleted",         OP_MAIN_NEXT_UNDELETED },
-  { "sidebar-toggle-visible", OP_SIDEBAR_TOGGLE_VISIBLE },
+  { "sidebar-toggle-visible", OP_SID_TOGGLE_VISIBLE },
   { NULL, 0 },
   // clang-format on
 };
@@ -58,7 +58,7 @@ static const struct MenuFuncOp OpIndex[] = {
 static const struct MenuFuncOp OpPager[] = {
   // clang-format off
   { "next-undeleted",         OP_MAIN_NEXT_UNDELETED },
-  { "sidebar-toggle-visible", OP_SIDEBAR_TOGGLE_VISIBLE },
+  { "sidebar-toggle-visible", OP_SID_TOGGLE_VISIBLE },
   { "help",                   OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on

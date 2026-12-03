@@ -67,7 +67,7 @@ const struct MenuFuncOp OpIndex[] = {
   { "next-undeleted", OP_MAIN_NEXT_UNDELETED },
   { "previous-line", OP_GSC_SCROLL_LINE_UP },
   { "previous-unread", OP_MAIN_PREV_UNREAD },
-  { "sidebar-toggle-visible", OP_SIDEBAR_TOGGLE_VISIBLE },
+  { "sidebar-toggle-visible", OP_SID_TOGGLE_VISIBLE },
   { NULL, OP_NULL },
 };
 
@@ -77,7 +77,7 @@ const struct MenuFuncOp OpPager[] = {
   { "next-page", OP_GSC_SCROLL_PAGE_DOWN },
   { "next-undeleted", OP_MAIN_NEXT_UNDELETED },
   { "previous-line", OP_GSC_SCROLL_LINE_UP },
-  { "sidebar-toggle-visible", OP_SIDEBAR_TOGGLE_VISIBLE },
+  { "sidebar-toggle-visible", OP_SID_TOGGLE_VISIBLE },
   { NULL, OP_NULL },
 };
 
