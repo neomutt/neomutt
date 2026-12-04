@@ -77,71 +77,101 @@
  * OpCompose - Functions for the Compose Menu
  */
 static const struct MenuFuncOp OpCompose[] = { /* map: compose */
-  { "attach-file",                   OP_ATTACH_ATTACH_FILE },
-  { "attach-key",                    OP_ATTACH_ATTACH_KEY },
-  { "attach-message",                OP_ATTACH_ATTACH_MESSAGE },
-  { "attach-news-message",           OP_ATTACH_ATTACH_NEWS_MESSAGE },
+  { "edit-bcc",                      OP_COE_EDIT_BCC },
+  { "edit-cc",                       OP_COE_EDIT_CC },
+  { "edit-followup-to",              OP_COE_EDIT_FOLLOWUP_TO },
+  { "edit-from",                     OP_COE_EDIT_FROM },
+  { "edit-newsgroups",               OP_COE_EDIT_NEWSGROUPS },
+  { "edit-reply-to",                 OP_COE_EDIT_REPLY_TO },
+  { "edit-sent-mailbox",             OP_COE_EDIT_SENT_MAILBOX },
+  { "edit-subject",                  OP_COE_EDIT_SUBJECT },
+  { "edit-to",                       OP_COE_EDIT_TO },
+  { "edit-x-comment-to",             OP_COE_EDIT_X_COMMENT_TO },
+
+  { "check-spelling",                OP_COM_CHECK_SPELLING },
+  { "display-message-headers",       OP_IND_DISPLAY_MESSAGE_HEADERS },
+  { "edit-file",                     OP_COM_EDIT_FILE },
+  { "edit-headers",                  OP_COM_EDIT_HEADERS },
+  { "edit-message",                  OP_COM_EDIT_MESSAGE },
+  { "postpone-message",              OP_COM_POSTPONE_MESSAGE },
+  { "rename-file-on-disk",           OP_COM_RENAME_FILE_ON_DISK },
+  { "save-message-copy",             OP_COM_SAVE_MESSAGE_COPY },
+  { "send-message",                  OP_COM_SEND_MESSAGE },
 #ifdef USE_AUTOCRYPT
-  { "autocrypt-menu",                OP_COMPOSE_AUTOCRYPT_MENU },
+  { "view-autocrypt-options",        OP_COM_VIEW_AUTOCRYPT_OPTIONS },
 #endif
-  { "copy-file",                     OP_ATTACH_SAVE },
-  { "detach-file",                   OP_ATTACH_DETACH },
-  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS },
-  { "edit-bcc",                      OP_ENVELOPE_EDIT_BCC },
-  { "edit-cc",                       OP_ENVELOPE_EDIT_CC },
-  { "edit-content-id",               OP_ATTACH_EDIT_CONTENT_ID },
-  { "edit-description",              OP_ATTACH_EDIT_DESCRIPTION },
-  { "edit-encoding",                 OP_ATTACH_EDIT_ENCODING },
-  { "edit-fcc",                      OP_ENVELOPE_EDIT_FCC },
-  { "edit-file",                     OP_COMPOSE_EDIT_FILE },
-  { "edit-followup-to",              OP_ENVELOPE_EDIT_FOLLOWUP_TO },
-  { "edit-from",                     OP_ENVELOPE_EDIT_FROM },
-  { "edit-headers",                  OP_ENVELOPE_EDIT_HEADERS },
-  { "edit-language",                 OP_ATTACH_EDIT_LANGUAGE },
-  { "edit-message",                  OP_COMPOSE_EDIT_MESSAGE },
-  { "edit-mime",                     OP_ATTACH_EDIT_MIME },
-  { "edit-newsgroups",               OP_ENVELOPE_EDIT_NEWSGROUPS },
-  { "edit-reply-to",                 OP_ENVELOPE_EDIT_REPLY_TO },
-  { "edit-subject",                  OP_ENVELOPE_EDIT_SUBJECT },
-  { "edit-to",                       OP_ENVELOPE_EDIT_TO },
-  { "edit-type",                     OP_ATTACH_EDIT_TYPE },
-  { "edit-x-comment-to",             OP_ENVELOPE_EDIT_X_COMMENT_TO },
-  { "filter-entry",                  OP_ATTACH_FILTER },
-  { "get-attachment",                OP_ATTACH_GET_ATTACHMENT },
-  { "group-alternatives",            OP_ATTACH_GROUP_ALTS },
-  { "group-multilingual",            OP_ATTACH_GROUP_LINGUAL },
-  { "group-related",                 OP_ATTACH_GROUP_RELATED },
-  { "ispell",                        OP_COMPOSE_CHECK_SPELLING },
-  { "move-down",                     OP_ATTACH_MOVE_DOWN },
-  { "move-up",                       OP_ATTACH_MOVE_UP },
-  { "new-mime",                      OP_ATTACH_NEW_MIME },
-  { "pgp-menu",                      OP_COMPOSE_PGP_MENU },
-  { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
-  { "pipe-message",                  OP_GEN_PIPE_ENTRY },
-  { "postpone-message",              OP_COMPOSE_POSTPONE_MESSAGE },
-  { "preview-scroll-half-down",      OP_PREVIEW_SCROLL_HALF_DOWN },
-  { "preview-scroll-half-up",        OP_PREVIEW_SCROLL_HALF_UP },
-  { "preview-scroll-line-down",      OP_PREVIEW_SCROLL_LINE_DOWN },
-  { "preview-scroll-line-up",        OP_PREVIEW_SCROLL_LINE_UP },
-  { "preview-scroll-page-down",      OP_PREVIEW_SCROLL_PAGE_DOWN },
-  { "preview-scroll-page-up",        OP_PREVIEW_SCROLL_PAGE_UP },
-  { "preview-select-first-entry",    OP_PREVIEW_SELECT_FIRST_ENTRY },
-  { "preview-select-last-entry",     OP_PREVIEW_SELECT_LAST_ENTRY },
-  { "print-entry",                   OP_ATTACH_PRINT },
-  { "rename-attachment",             OP_ATTACH_RENAME_ATTACHMENT },
-  { "rename-file",                   OP_COMPOSE_RENAME_FILE },
-  { "send-message",                  OP_COMPOSE_SEND_MESSAGE },
-  { "smime-menu",                    OP_COMPOSE_SMIME_MENU },
-  { "toggle-disposition",            OP_ATTACH_TOGGLE_DISPOSITION },
-  { "toggle-recode",                 OP_ATTACH_TOGGLE_RECODE },
-  { "toggle-unlink",                 OP_ATTACH_TOGGLE_UNLINK },
-  { "ungroup-attachment",            OP_ATTACH_UNGROUP },
-  { "update-encoding",               OP_ATTACH_UPDATE_ENCODING },
-  { "view-attach",                   OP_ATTACH_VIEW },
-  { "view-mailcap",                  OP_ATTACH_VIEW_MAILCAP },
-  { "view-pager",                    OP_ATTACH_VIEW_PAGER },
-  { "view-text",                     OP_ATTACH_VIEW_TEXT },
-  { "write-fcc",                     OP_COMPOSE_WRITE_MESSAGE },
+  { "view-pgp-options",              OP_COM_VIEW_PGP_OPTIONS },
+  { "view-smime-options",            OP_COM_VIEW_SMIME_OPTIONS },
+
+  { "preview-scroll-end",            OP_COP_PREVIEW_SCROLL_END },
+  { "preview-scroll-half-down",      OP_COP_PREVIEW_SCROLL_HALF_DOWN },
+  { "preview-scroll-half-up",        OP_COP_PREVIEW_SCROLL_HALF_UP },
+  { "preview-scroll-home",           OP_COP_PREVIEW_SCROLL_HOME },
+  { "preview-scroll-line-down",      OP_COP_PREVIEW_SCROLL_LINE_DOWN },
+  { "preview-scroll-line-up",        OP_COP_PREVIEW_SCROLL_LINE_UP },
+  { "preview-scroll-page-down",      OP_COP_PREVIEW_SCROLL_PAGE_DOWN },
+  { "preview-scroll-page-up",        OP_COP_PREVIEW_SCROLL_PAGE_UP },
+
+  { "attach-file",                   OP_ATT_ATTACH_FILE },
+  { "attach-message",                OP_ATT_ATTACH_MESSAGE },
+  { "attach-new-mime",               OP_ATT_ATTACH_NEW_MIME },
+  { "attach-news-message",           OP_ATT_ATTACH_NEWS_MESSAGE },
+  { "attach-pgp-key",                OP_ATTACH_ATTACH_KEY },
+  { "detach-file",                   OP_ATT_DETACH_FILE },
+  { "display-attachment-default",    OP_ATTACH_VIEW },
+  { "display-attachment-mailcap",    OP_ATTACH_VIEW_MAILCAP },
+  { "display-attachment-pager",      OP_ATTACH_VIEW_PAGER },
+  { "display-attachment-text",       OP_ATTACH_VIEW_TEXT },
+  { "edit-attachment-name",          OP_ATT_EDIT_ATTACHMENT_NAME },
+  { "edit-content-description",      OP_ATT_EDIT_CONTENT_DESCRIPTION },
+  { "edit-content-id",               OP_ATT_EDIT_CONTENT_ID },
+  { "edit-content-language",         OP_ATT_EDIT_CONTENT_LANGUAGE },
+  { "edit-content-transfer-encoding",OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING },
+  { "edit-content-type",             OP_ATTACH_EDIT_TYPE },
+  { "edit-mime",                     OP_ATT_EDIT_MIME },
+  { "filter-attachment",             OP_ATT_FILTER_ATTACHMENT },
+  { "get-attachment",                OP_ATT_COPY_ATTACHMENT },
+  { "group-alternatives",            OP_ATT_GROUP_ALTERNATIVES },
+  { "group-multilingual",            OP_ATT_GROUP_MULTILINGUAL },
+  { "group-related",                 OP_ATT_GROUP_RELATED },
+  { "move-attachment-down",          OP_ATT_MOVE_ATTACHMENT_DOWN },
+  { "move-attachment-up",            OP_ATT_MOVE_ATTACHMENT_UP },
+  { "save-attachment",               OP_ATTACH_SAVE },
+  { "toggle-disposition",            OP_ATT_TOGGLE_DISPOSITION },
+  { "toggle-recode",                 OP_ATT_TOGGLE_RECODE },
+  { "toggle-unlink",                 OP_ATT_TOGGLE_UNLINK },
+  { "ungroup-attachments",           OP_ATT_UNGROUP_ATTACHMENTS },
+  { "update-encoding",               OP_ATT_UPDATE_ENCODING },
+
+  // Deprecated
+  { "attach-key",                    OP_ATTACH_ATTACH_KEY,                 MFF_DEPRECATED },
+  { "autocrypt-menu",                OP_COM_VIEW_AUTOCRYPT_OPTIONS,         MFF_DEPRECATED },
+  { "copy-file",                     OP_ATTACH_SAVE,                MFF_DEPRECATED },
+  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS,        MFF_DEPRECATED },
+  { "edit-description",              OP_ATT_EDIT_CONTENT_DESCRIPTION,       MFF_DEPRECATED },
+  { "edit-encoding",                 OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, MFF_DEPRECATED },
+  { "edit-fcc",                      OP_COE_EDIT_SENT_MAILBOX,              MFF_DEPRECATED },
+  { "edit-language",                 OP_ATT_EDIT_CONTENT_LANGUAGE,          MFF_DEPRECATED },
+  { "edit-mime",                     OP_ATT_EDIT_MIME,                      MFF_DEPRECATED },
+  { "edit-type",                     OP_ATT_EDIT_CONTENT_ID,                MFF_DEPRECATED },
+  { "filter-entry",                  OP_ATT_FILTER_ATTACHMENT,              MFF_DEPRECATED },
+  { "ispell",                        OP_COM_CHECK_SPELLING,                 MFF_DEPRECATED },
+  { "move-down",                     OP_ATT_MOVE_ATTACHMENT_DOWN,           MFF_DEPRECATED },
+  { "move-up",                       OP_ATT_MOVE_ATTACHMENT_UP,             MFF_DEPRECATED },
+  { "new-mime",                      OP_ATT_ATTACH_NEW_MIME,                MFF_DEPRECATED },
+  { "pgp-menu",                      OP_COM_VIEW_PGP_OPTIONS,               MFF_DEPRECATED },
+  { "pipe-message",                  OP_GEN_PIPE_ENTRY,                     MFF_DEPRECATED },
+  { "preview-select-first-entry",    OP_COP_PREVIEW_SCROLL_HOME,            MFF_DEPRECATED },
+  { "preview-select-last-entry",     OP_COP_PREVIEW_SCROLL_END,             MFF_DEPRECATED },
+  { "rename-attachment",             OP_ATT_EDIT_ATTACHMENT_NAME,           MFF_DEPRECATED },
+  { "rename-file",                   OP_COM_RENAME_FILE_ON_DISK,            MFF_DEPRECATED },
+  { "smime-menu",                    OP_COM_VIEW_SMIME_OPTIONS,             MFF_DEPRECATED },
+  { "ungroup-attachment",            OP_ATT_UNGROUP_ATTACHMENTS,            MFF_DEPRECATED },
+  { "view-attach",                   OP_ATTACH_VIEW,     MFF_DEPRECATED },
+  { "view-mailcap",                  OP_ATTACH_VIEW_MAILCAP,     MFF_DEPRECATED },
+  { "view-pager",                    OP_ATTACH_VIEW_PAGER,       MFF_DEPRECATED },
+  { "view-text",                     OP_ATTACH_VIEW_TEXT,        MFF_DEPRECATED },
+  { "write-fcc",                     OP_COM_SAVE_MESSAGE_COPY,              MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -149,60 +179,60 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
  * ComposeDefaultBindings - Key bindings for the Compose Menu
  */
 static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
-  { OP_ATTACH_ATTACH_FILE,                 "a" },
-  { OP_ATTACH_ATTACH_KEY,                  "\033k" },          // <Alt-k>
-  { OP_ATTACH_ATTACH_MESSAGE,              "A" },
-  { OP_ATTACH_DETACH,                      "D" },
-  { OP_ATTACH_EDIT_CONTENT_ID,             "\033i" },          // <Alt-i>
-  { OP_ATTACH_EDIT_DESCRIPTION,            "d" },
-  { OP_ATTACH_EDIT_ENCODING,               "\005" },           // <Ctrl-E>
-  { OP_ATTACH_EDIT_LANGUAGE,               "\014" },           // <Ctrl-L>
-  { OP_ATTACH_EDIT_MIME,                   "m" },
-  { OP_ATTACH_EDIT_TYPE,                   "\024" },           // <Ctrl-T>
-  { OP_ATTACH_FILTER,                      "F" },
-  { OP_ATTACH_GET_ATTACHMENT,              "G" },
-  { OP_ATTACH_GROUP_ALTS,                  "&" },
-  { OP_ATTACH_GROUP_LINGUAL,               "^" },
-  { OP_ATTACH_GROUP_RELATED,               "%" },
-  { OP_ATTACH_MOVE_DOWN,                   "+" },
-  { OP_ATTACH_MOVE_UP,                     "-" },
-  { OP_ATTACH_NEW_MIME,                    "n" },
-  { OP_ATTACH_PRINT,                       "l" },
-  { OP_ATTACH_RENAME_ATTACHMENT,           "\017" },           // <Ctrl-O>
-  { OP_ATTACH_SAVE,                        "C" },
-  { OP_ATTACH_TOGGLE_DISPOSITION,          "\004" },           // <Ctrl-D>
-  { OP_ATTACH_TOGGLE_UNLINK,               "u" },
-  { OP_ATTACH_UNGROUP,                     "#" },
-  { OP_ATTACH_UPDATE_ENCODING,             "U" },
-  { OP_ATTACH_VIEW,                        "<keypadenter>" },
-  { OP_ATTACH_VIEW,                        "\n" },             // <Enter>
-  { OP_ATTACH_VIEW,                        "\r" },             // <Return>
+  { OP_ATT_ATTACH_FILE,                    "a" },
+  { OP_ATT_ATTACH_MESSAGE,                 "A" },
+  { OP_ATT_ATTACH_NEW_MIME,                "n" },
+  { OP_ATTACH_ATTACH_KEY,                 "\033k" },          // <Alt-k>
+  { OP_ATT_COPY_ATTACHMENT,                "G" },
+  { OP_ATT_DETACH_FILE,                    "D" },
+  { OP_ATTACH_VIEW,     "<keypadenter>" },
+  { OP_ATTACH_VIEW,     "\n" },             // <Enter>
+  { OP_ATTACH_VIEW,     "\r" },             // <Return>
+  { OP_ATT_EDIT_ATTACHMENT_NAME,           "\017" },           // <Ctrl-O>
+  { OP_ATT_EDIT_CONTENT_DESCRIPTION,       "d" },
+  { OP_ATT_EDIT_CONTENT_ID,                "\033i" },          // <Alt-i>
+  { OP_ATT_EDIT_CONTENT_LANGUAGE,          "\014" },           // <Ctrl-L>
+  { OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, "\005" },           // <Ctrl-E>
+  { OP_ATTACH_EDIT_TYPE,              "\024" },           // <Ctrl-T>
+  { OP_ATT_EDIT_MIME,                      "m" },
+  { OP_ATT_FILTER_ATTACHMENT,              "F" },
+  { OP_ATT_GROUP_ALTERNATIVES,             "&" },
+  { OP_ATT_GROUP_MULTILINGUAL,             "^" },
+  { OP_ATT_GROUP_RELATED,                  "%" },
+  { OP_ATT_MOVE_ATTACHMENT_DOWN,           "+" },
+  { OP_ATT_MOVE_ATTACHMENT_UP,             "-" },
+  { OP_ATTACH_SAVE,                "C" },
+  { OP_ATT_TOGGLE_DISPOSITION,             "\004" },           // <Ctrl-D>
+  { OP_ATT_TOGGLE_UNLINK,                  "u" },
+  { OP_ATT_UNGROUP_ATTACHMENTS,            "#" },
+  { OP_ATT_UPDATE_ENCODING,                "U" },
+  { OP_COE_EDIT_BCC,                       "b" },
+  { OP_COE_EDIT_CC,                        "c" },
+  { OP_COE_EDIT_FROM,                      "\033f" },          // <Alt-f>
+  { OP_COE_EDIT_REPLY_TO,                  "r" },
+  { OP_COE_EDIT_SENT_MAILBOX,              "f" },
+  { OP_COE_EDIT_SUBJECT,                   "s" },
+  { OP_COE_EDIT_TO,                        "t" },
+  { OP_COM_CHECK_SPELLING,                 "i" },
+  { OP_COM_EDIT_FILE,                      "\033e" },          // <Alt-e>
+  { OP_COM_EDIT_HEADERS,                   "E" },
+  { OP_COM_EDIT_MESSAGE,                   "e" },
+  { OP_COM_POSTPONE_MESSAGE,               "P" },
+  { OP_COM_RENAME_FILE_ON_DISK,            "R" },
+  { OP_COM_SAVE_MESSAGE_COPY,              "w" },
+  { OP_COM_SEND_MESSAGE,                   "y" },
 #ifdef USE_AUTOCRYPT
-  { OP_COMPOSE_AUTOCRYPT_MENU,             "o" },
+  { OP_COM_VIEW_AUTOCRYPT_OPTIONS,         "o" },
 #endif
-  { OP_COMPOSE_CHECK_SPELLING,             "i" },
-  { OP_COMPOSE_EDIT_FILE,                  "\033e" },          // <Alt-e>
-  { OP_COMPOSE_EDIT_MESSAGE,               "e" },
-  { OP_COMPOSE_PGP_MENU,                   "p" },
-  { OP_COMPOSE_POSTPONE_MESSAGE,           "P" },
-  { OP_COMPOSE_RENAME_FILE,                "R" },
-  { OP_COMPOSE_SEND_MESSAGE,               "y" },
-  { OP_COMPOSE_SMIME_MENU,                 "S" },
-  { OP_COMPOSE_WRITE_MESSAGE,              "w" },
-  { OP_IND_DISPLAY_MESSAGE_HEADERS,        "h" },
-  { OP_ENVELOPE_EDIT_BCC,                  "b" },
-  { OP_ENVELOPE_EDIT_CC,                   "c" },
-  { OP_ENVELOPE_EDIT_FCC,                  "f" },
-  { OP_ENVELOPE_EDIT_FROM,                 "\033f" },          // <Alt-f>
-  { OP_ENVELOPE_EDIT_HEADERS,              "E" },
-  { OP_ENVELOPE_EDIT_REPLY_TO,             "r" },
-  { OP_ENVELOPE_EDIT_SUBJECT,              "s" },
-  { OP_ENVELOPE_EDIT_TO,                   "t" },
+  { OP_COM_VIEW_PGP_OPTIONS,               "p" },
+  { OP_COM_VIEW_SMIME_OPTIONS,             "S" },
+  { OP_COP_PREVIEW_SCROLL_PAGE_DOWN,       "<pagedown>" },
+  { OP_COP_PREVIEW_SCROLL_PAGE_UP,         "<pageup>" },
   { OP_GEN_PIPE_ENTRY,                     "|" },
+  { OP_GEN_PRINT_ENTRY,                    "l" },
   { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
   { OP_GTG_TOGGLE_TAG,                     "T" },
-  { OP_PREVIEW_SCROLL_PAGE_DOWN,           "<pagedown>" },
-  { OP_PREVIEW_SCROLL_PAGE_UP,             "<pageup>" },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS,        "h" },
   { 0, NULL },
 };
 // clang-format on
@@ -1019,9 +1049,9 @@ static int group_attachments(struct ComposeSharedData *shared, char *subtype,
 // -----------------------------------------------------------------------------
 
 /**
- * op_attach_attach_file - Attach files to this message - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_attach_file - Attach files to this message - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_attach_file(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_attach_file(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   char *prompt = _("Attach file");
@@ -1085,9 +1115,9 @@ static int op_attach_attach_file(struct ComposeFunctionData *fdata, const struct
 }
 
 /**
- * op_attach_attach_key - Attach a PGP public key - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_attach_pgp_key - Attach a PGP public key - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_attach_key(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_attach_pgp_key(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (!(WithCrypto & APPLICATION_PGP))
@@ -1110,14 +1140,13 @@ static int op_attach_attach_key(struct ComposeFunctionData *fdata, const struct 
 }
 
 /**
- * op_attach_attach_message - Attach messages to this message - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_attach_message - Attach messages to this message - Implements ::compose_function_t - @ingroup compose_function_api
  *
  * This function handles:
- * - OP_ATTACH_ATTACH_MESSAGE
- * - OP_ATTACH_ATTACH_NEWS_MESSAGE
+ * - OP_ATT_ATTACH_MESSAGE
+ * - OP_ATT_ATTACH_NEWS_MESSAGE
  */
-static int op_attach_attach_message(struct ComposeFunctionData *fdata,
-                                    const struct KeyEvent *event)
+static int op_attach_message(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct NntpModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_NNTP);
   struct ComposeSharedData *shared = fdata->shared;
@@ -1125,7 +1154,7 @@ static int op_attach_attach_message(struct ComposeFunctionData *fdata,
 
   OptNews = false;
   const int op = event->op;
-  if (shared->mailbox && (op == OP_ATTACH_ATTACH_NEWS_MESSAGE))
+  if (shared->mailbox && (op == OP_ATT_ATTACH_NEWS_MESSAGE))
   {
     const char *const c_news_server = cs_subset_string(shared->sub, "news_server");
     mod_data->current_news_srv = nntp_select_server(shared->mailbox, c_news_server, false);
@@ -1139,7 +1168,7 @@ static int op_attach_attach_message(struct ComposeFunctionData *fdata,
   struct Buffer *fname = buf_pool_get();
   if (shared->mailbox)
   {
-    if ((op == OP_ATTACH_ATTACH_MESSAGE) ^ (shared->mailbox->type == MUTT_NNTP))
+    if ((op == OP_ATT_ATTACH_MESSAGE) ^ (shared->mailbox->type == MUTT_NNTP))
     {
       buf_strcpy(fname, mailbox_path(shared->mailbox));
       pretty_mailbox(fname);
@@ -1266,9 +1295,9 @@ static int op_attach_attach_message(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_detach - Delete the current entry - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_detach_file - Delete the current entry - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_detach(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_detach_file(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1356,10 +1385,9 @@ static int op_attach_detach(struct ComposeFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_attach_edit_content_id - Edit the 'Content-ID' of the attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_content_id - Edit the 'Content-ID' of the attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_content_id(struct ComposeFunctionData *fdata,
-                                     const struct KeyEvent *event)
+static int op_edit_content_id(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1444,10 +1472,10 @@ static int op_attach_edit_content_id(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_edit_description - Edit attachment description - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_content_description - Edit attachment description - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_description(struct ComposeFunctionData *fdata,
-                                      const struct KeyEvent *event)
+static int op_edit_content_description(struct ComposeFunctionData *fdata,
+                                       const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1495,10 +1523,10 @@ static int op_attach_edit_description(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_edit_encoding - Edit attachment transfer-encoding - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_content_transfer_encoding - Edit attachment transfer-encoding - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_encoding(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_edit_content_transfer_encoding(struct ComposeFunctionData *fdata,
+                                             const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1558,10 +1586,10 @@ static int op_attach_edit_encoding(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_edit_language - Edit the 'Content-Language' of the attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_content_language - Edit the 'Content-Language' of the attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_language(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_edit_content_language(struct ComposeFunctionData *fdata,
+                                    const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1614,9 +1642,9 @@ static int op_attach_edit_language(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_edit_mime - Edit attachment using mailcap entry - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_mime - Edit attachment using mailcap entry - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_mime(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_edit_mime(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1655,9 +1683,9 @@ done:
 }
 
 /**
- * op_attach_edit_type - Edit attachment content type - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_content_type - Edit attachment content type - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_edit_type(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_edit_content_type(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (!check_count(shared->adata->actx))
@@ -1676,13 +1704,13 @@ static int op_attach_edit_type(struct ComposeFunctionData *fdata, const struct K
 }
 
 /**
- * op_attach_filter - Filter attachment through a shell command - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_filter_attachment - Filter attachment through a shell command - Implements ::compose_function_t - @ingroup compose_function_api
  *
  * This function handles:
- * - OP_ATTACH_FILTER
+ * - OP_ATT_FILTER_ATTACHMENT
  * - OP_GEN_PIPE_ENTRY
  */
-static int op_attach_filter(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_filter_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1706,8 +1734,8 @@ static int op_attach_filter(struct ComposeFunctionData *fdata, const struct KeyE
   }
 
   const int op = event->op;
-  mutt_pipe_attachment_list(&aa, (op == OP_ATTACH_FILTER));
-  if (op == OP_ATTACH_FILTER) /* cte might have changed */
+  mutt_pipe_attachment_list(&aa, (op == OP_ATT_FILTER_ATTACHMENT));
+  if (op == OP_ATT_FILTER_ATTACHMENT) /* cte might have changed */
   {
     menu_queue_redraw(menu, selection_redraw_flags(ARRAY_SIZE(&aa)));
   }
@@ -1719,10 +1747,9 @@ static int op_attach_filter(struct ComposeFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_attach_get_attachment - Get a temporary copy of an attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_copy_attachment - Get a temporary copy of an attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_get_attachment(struct ComposeFunctionData *fdata,
-                                    const struct KeyEvent *event)
+static int op_copy_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -1765,9 +1792,9 @@ done:
 }
 
 /**
- * op_attach_group_alts - Group selected attachments as 'multipart/alternative' - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_group_alternatives - Group selected attachments as 'multipart/alternative' - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_group_alts(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_group_alternatives(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct BodyArray ba = ARRAY_HEAD_INITIALIZER;
@@ -1786,10 +1813,9 @@ static int op_attach_group_alts(struct ComposeFunctionData *fdata, const struct 
 }
 
 /**
- * op_attach_group_lingual - Group selected attachments as 'multipart/multilingual' - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_group_multilingual - Group selected attachments as 'multipart/multilingual' - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_group_lingual(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_group_multilingual(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct BodyArray ba = ARRAY_HEAD_INITIALIZER;
@@ -1827,10 +1853,9 @@ static int op_attach_group_lingual(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_group_related - Group selected attachments as 'multipart/related' - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_group_related - Group selected attachments as 'multipart/related' - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_group_related(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_group_related(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct BodyArray ba = ARRAY_HEAD_INITIALIZER;
@@ -1862,9 +1887,10 @@ static int op_attach_group_related(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_move_down - Move an attachment down in the attachment list - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_move_attachment_down - Move an attachment down in the attachment list - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_move_down(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_move_attachment_down(struct ComposeFunctionData *fdata,
+                                   const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (shared->adata->menu->tag_prefix || (event->count > 1))
@@ -1922,9 +1948,9 @@ static int op_attach_move_down(struct ComposeFunctionData *fdata, const struct K
 }
 
 /**
- * op_attach_move_up - Move an attachment up in the attachment list - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_move_attachment_up - Move an attachment up in the attachment list - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_move_up(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_move_attachment_up(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (shared->adata->menu->tag_prefix || (event->count > 1))
@@ -2044,9 +2070,9 @@ done:
 }
 
 /**
- * op_attach_print - Print the current entry - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_print_attachment - Print the current entry - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_print(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_print_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -2077,10 +2103,10 @@ static int op_attach_print(struct ComposeFunctionData *fdata, const struct KeyEv
 }
 
 /**
- * op_attach_rename_attachment - Send attachment with a different name - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_attachment_name - Send attachment with a different name - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_rename_attachment(struct ComposeFunctionData *fdata,
-                                       const struct KeyEvent *event)
+static int op_edit_attachment_name(struct ComposeFunctionData *fdata,
+                                   const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (!check_count(shared->adata->actx))
@@ -2108,9 +2134,9 @@ static int op_attach_rename_attachment(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_save - Save message/attachment to a mailbox/file - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_save_attachment - Save message/attachment to a mailbox/file - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_save(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_save_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -2141,10 +2167,9 @@ static int op_attach_save(struct ComposeFunctionData *fdata, const struct KeyEve
 }
 
 /**
- * op_attach_toggle_disposition - Toggle disposition between inline/attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_toggle_disposition - Toggle disposition between inline/attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_toggle_disposition(struct ComposeFunctionData *fdata,
-                                        const struct KeyEvent *event)
+static int op_toggle_disposition(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   /* toggle the content-disposition between inline/attachment */
@@ -2178,10 +2203,9 @@ static int op_attach_toggle_disposition(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_toggle_recode - Toggle recoding of this attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_toggle_recode - Toggle recoding of this attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_toggle_recode(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_toggle_recode(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -2233,10 +2257,9 @@ static int op_attach_toggle_recode(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_toggle_unlink - Toggle whether to delete file after sending it - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_toggle_unlink - Toggle whether to delete file after sending it - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_toggle_unlink(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_toggle_unlink(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -2269,9 +2292,10 @@ static int op_attach_toggle_unlink(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_attach_ungroup - Ungroup a 'multipart' attachment - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_ungroup_attachments - Ungroup a 'multipart' attachment - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_ungroup(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_ungroup_attachments(struct ComposeFunctionData *fdata,
+                                  const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (shared->adata->actx->idx[shared->adata->menu->current]->body->type != TYPE_MULTIPART)
@@ -2332,10 +2356,9 @@ static int op_attach_ungroup(struct ComposeFunctionData *fdata, const struct Key
 }
 
 /**
- * op_attach_update_encoding - Update an attachment's encoding info - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_update_encoding - Update an attachment's encoding info - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_attach_update_encoding(struct ComposeFunctionData *fdata,
-                                     const struct KeyEvent *event)
+static int op_update_encoding(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   struct AttachCtx *actx = shared->adata->actx;
@@ -2371,10 +2394,9 @@ done:
 // -----------------------------------------------------------------------------
 
 /**
- * op_envelope_edit_headers - Edit the message with headers - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_headers - Edit the message with headers - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_envelope_edit_headers(struct ComposeFunctionData *fdata,
-                                    const struct KeyEvent *event)
+static int op_edit_headers(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   mutt_rfc3676_space_unstuff(shared->email);
@@ -2421,9 +2443,9 @@ static int op_envelope_edit_headers(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_compose_edit_file - Edit the file to be attached - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_file - Edit the file to be attached - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_edit_file(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_edit_file(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (!check_count(shared->adata->actx))
@@ -2446,10 +2468,9 @@ static int op_compose_edit_file(struct ComposeFunctionData *fdata, const struct 
 }
 
 /**
- * op_compose_edit_message - Edit the message - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_edit_message - Edit the message - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_edit_message(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_edit_message(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   const bool c_edit_headers = cs_subset_bool(shared->sub, "edit_headers");
@@ -2466,7 +2487,7 @@ static int op_compose_edit_message(struct ComposeFunctionData *fdata,
     return FR_SUCCESS;
   }
 
-  return op_envelope_edit_headers(fdata, event);
+  return op_edit_headers(fdata, event);
 }
 
 /**
@@ -2489,10 +2510,9 @@ static void spelling_command_file(const struct ExpandoNode *node, void *data,
 }
 
 /**
- * op_compose_check_spelling - Check the spelling of the message - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_check_spelling - Check the spelling of the message - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_check_spelling(struct ComposeFunctionData *fdata,
-                                     const struct KeyEvent *event)
+static int op_check_spelling(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   endwin();
@@ -2528,10 +2548,9 @@ static int op_compose_check_spelling(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_compose_postpone_message - Save this message to send later - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_postpone_message - Save this message to send later - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_postpone_message(struct ComposeFunctionData *fdata,
-                                       const struct KeyEvent *event)
+static int op_postpone_message(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (check_attachments(shared->adata->actx, shared->sub) != 0)
@@ -2545,9 +2564,9 @@ static int op_compose_postpone_message(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_compose_rename_file - Rename/move an attached file - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_rename_file_on_disk - Rename/move an attached file - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_rename_file(struct ComposeFunctionData *fdata,
+static int op_rename_file_on_disk(struct ComposeFunctionData *fdata,
                                   const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
@@ -2596,10 +2615,9 @@ static int op_compose_rename_file(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_compose_send_message - Send the message - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_send_message - Send the message - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_send_message(struct ComposeFunctionData *fdata,
-                                   const struct KeyEvent *event)
+static int op_send_message(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   /* Note: We don't invoke send2-hook here, since we want to leave
@@ -2625,10 +2643,9 @@ static int op_compose_send_message(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_compose_write_message - Write the message to a folder - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_save_message_copy - Write the message to a folder - Implements ::compose_function_t - @ingroup compose_function_api
  */
-static int op_compose_write_message(struct ComposeFunctionData *fdata,
-                                    const struct KeyEvent *event)
+static int op_save_message_copy(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   int rc = FR_NO_ACTION;
@@ -2662,7 +2679,7 @@ static int op_compose_write_message(struct ComposeFunctionData *fdata,
 }
 
 /**
- * op_display_headers - Display message and toggle header weeding - Implements ::compose_function_t - @ingroup compose_function_api
+ * op_display_attachment - Display message and toggle header weeding - Implements ::compose_function_t - @ingroup compose_function_api
  *
  * This function handles:
  * - OP_ATTACH_VIEW
@@ -2671,7 +2688,7 @@ static int op_compose_write_message(struct ComposeFunctionData *fdata,
  * - OP_ATTACH_VIEW_TEXT
  * - OP_IND_DISPLAY_MESSAGE_HEADERS
  */
-static int op_display_headers(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
   struct ComposeSharedData *shared = fdata->shared;
   if (!check_count(shared->adata->actx))
@@ -2722,6 +2739,10 @@ static int op_display_headers(struct ComposeFunctionData *fdata, const struct Ke
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::compose_function_t - @ingroup compose_function_api
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -2753,7 +2774,7 @@ static int op_quit(struct ComposeFunctionData *fdata, const struct KeyEvent *eve
     return FR_NO_ACTION;
   }
 
-  return op_compose_postpone_message(fdata, event);
+  return op_postpone_message(fdata, event);
 }
 
 // -----------------------------------------------------------------------------
@@ -2763,49 +2784,49 @@ static int op_quit(struct ComposeFunctionData *fdata, const struct KeyEvent *eve
  */
 static const struct ComposeFunction ComposeFunctions[] = {
   // clang-format off
-  { OP_ATTACH_ATTACH_FILE,          op_attach_attach_file        },
-  { OP_ATTACH_ATTACH_KEY,           op_attach_attach_key         },
-  { OP_ATTACH_ATTACH_MESSAGE,       op_attach_attach_message     },
-  { OP_ATTACH_ATTACH_NEWS_MESSAGE,  op_attach_attach_message     },
-  { OP_ATTACH_DETACH,               op_attach_detach             },
-  { OP_ATTACH_EDIT_CONTENT_ID,      op_attach_edit_content_id    },
-  { OP_ATTACH_EDIT_DESCRIPTION,     op_attach_edit_description   },
-  { OP_ATTACH_EDIT_ENCODING,        op_attach_edit_encoding      },
-  { OP_ATTACH_EDIT_LANGUAGE,        op_attach_edit_language      },
-  { OP_ATTACH_EDIT_MIME,            op_attach_edit_mime          },
-  { OP_ATTACH_EDIT_TYPE,            op_attach_edit_type          },
-  { OP_ATTACH_FILTER,               op_attach_filter             },
-  { OP_ATTACH_GET_ATTACHMENT,       op_attach_get_attachment     },
-  { OP_ATTACH_GROUP_ALTS,           op_attach_group_alts         },
-  { OP_ATTACH_GROUP_LINGUAL,        op_attach_group_lingual      },
-  { OP_ATTACH_GROUP_RELATED,        op_attach_group_related      },
-  { OP_ATTACH_MOVE_DOWN,            op_attach_move_down          },
-  { OP_ATTACH_MOVE_UP,              op_attach_move_up            },
-  { OP_ATTACH_NEW_MIME,             op_attach_new_mime           },
-  { OP_ATTACH_PRINT,                op_attach_print              },
-  { OP_ATTACH_RENAME_ATTACHMENT,    op_attach_rename_attachment  },
-  { OP_ATTACH_SAVE,                 op_attach_save               },
-  { OP_ATTACH_TOGGLE_DISPOSITION,   op_attach_toggle_disposition },
-  { OP_ATTACH_TOGGLE_RECODE,        op_attach_toggle_recode      },
-  { OP_ATTACH_TOGGLE_UNLINK,        op_attach_toggle_unlink      },
-  { OP_ATTACH_UNGROUP,              op_attach_ungroup            },
-  { OP_ATTACH_UPDATE_ENCODING,      op_attach_update_encoding    },
-  { OP_ATTACH_VIEW,                 op_display_headers           },
-  { OP_ATTACH_VIEW_MAILCAP,         op_display_headers           },
-  { OP_ATTACH_VIEW_PAGER,           op_display_headers           },
-  { OP_ATTACH_VIEW_TEXT,            op_display_headers           },
-  { OP_COMPOSE_CHECK_SPELLING,      op_compose_check_spelling    },
-  { OP_COMPOSE_EDIT_FILE,           op_compose_edit_file         },
-  { OP_COMPOSE_EDIT_MESSAGE,        op_compose_edit_message      },
-  { OP_COMPOSE_POSTPONE_MESSAGE,    op_compose_postpone_message  },
-  { OP_COMPOSE_RENAME_FILE,         op_compose_rename_file       },
-  { OP_COMPOSE_SEND_MESSAGE,        op_compose_send_message      },
-  { OP_COMPOSE_WRITE_MESSAGE,       op_compose_write_message     },
-  { OP_ENVELOPE_EDIT_HEADERS,       op_envelope_edit_headers     },
-  { OP_GDL_EXIT,                    op_quit                      },
-  { OP_GDL_QUIT,                    op_quit                      },
-  { OP_GEN_PIPE_ENTRY,              op_attach_filter             },
-  { OP_IND_DISPLAY_MESSAGE_HEADERS, op_display_headers           },
+  { OP_ATT_ATTACH_FILE,                    op_attach_file },
+  { OP_ATT_ATTACH_MESSAGE,                 op_attach_message },
+  { OP_ATT_ATTACH_NEWS_MESSAGE,            op_attach_message },
+  { OP_ATT_ATTACH_NEW_MIME,                op_attach_new_mime },
+  { OP_ATTACH_ATTACH_KEY,                  op_attach_pgp_key },
+  { OP_ATT_COPY_ATTACHMENT,                op_copy_attachment },
+  { OP_ATT_DETACH_FILE,                    op_detach_file },
+  { OP_ATTACH_VIEW,                        op_display_attachment },
+  { OP_ATTACH_VIEW_MAILCAP,                op_display_attachment },
+  { OP_ATTACH_VIEW_PAGER,                  op_display_attachment },
+  { OP_ATTACH_VIEW_TEXT,                   op_display_attachment },
+  { OP_ATT_EDIT_ATTACHMENT_NAME,           op_edit_attachment_name },
+  { OP_ATT_EDIT_CONTENT_DESCRIPTION,       op_edit_content_description },
+  { OP_ATT_EDIT_CONTENT_ID,                op_edit_content_id },
+  { OP_ATT_EDIT_CONTENT_LANGUAGE,          op_edit_content_language },
+  { OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, op_edit_content_transfer_encoding },
+  { OP_ATTACH_EDIT_TYPE,                   op_edit_content_type },
+  { OP_ATT_EDIT_MIME,                      op_edit_mime },
+  { OP_ATT_FILTER_ATTACHMENT,              op_filter_attachment },
+  { OP_ATT_GROUP_ALTERNATIVES,             op_group_alternatives },
+  { OP_ATT_GROUP_MULTILINGUAL,             op_group_multilingual },
+  { OP_ATT_GROUP_RELATED,                  op_group_related },
+  { OP_ATT_MOVE_ATTACHMENT_DOWN,           op_move_attachment_down },
+  { OP_ATT_MOVE_ATTACHMENT_UP,             op_move_attachment_up },
+  { OP_ATTACH_SAVE,                        op_save_attachment },
+  { OP_ATT_TOGGLE_DISPOSITION,             op_toggle_disposition },
+  { OP_ATT_TOGGLE_RECODE,                  op_toggle_recode },
+  { OP_ATT_TOGGLE_UNLINK,                  op_toggle_unlink },
+  { OP_ATT_UNGROUP_ATTACHMENTS,            op_ungroup_attachments },
+  { OP_ATT_UPDATE_ENCODING,                op_update_encoding },
+  { OP_COM_CHECK_SPELLING,                 op_check_spelling },
+  { OP_COM_EDIT_FILE,                      op_edit_file },
+  { OP_COM_EDIT_HEADERS,                   op_edit_headers },
+  { OP_COM_EDIT_MESSAGE,                   op_edit_message },
+  { OP_COM_POSTPONE_MESSAGE,               op_postpone_message },
+  { OP_COM_RENAME_FILE_ON_DISK,            op_rename_file_on_disk },
+  { OP_COM_SAVE_MESSAGE_COPY,              op_save_message_copy },
+  { OP_COM_SEND_MESSAGE,                   op_send_message },
+  { OP_GDL_EXIT,                           op_quit },
+  { OP_GDL_QUIT,                           op_quit },
+  { OP_GEN_PIPE_ENTRY,                     op_filter_attachment },
+  { OP_GEN_PRINT_ENTRY,                    op_print_attachment },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS,        op_display_attachment },
   { 0, NULL },
   // clang-format on
 };

@@ -93,16 +93,16 @@
 /// Help Bar for the Compose dialog
 static const struct Mapping ComposeHelp[] = {
   // clang-format off
-  { N_("Send"),        OP_COMPOSE_SEND_MESSAGE },
+  { N_("Send"),        OP_COM_SEND_MESSAGE },
   { N_("Abort"),       OP_GDL_EXIT },
   /* L10N: compose menu help line entry */
-  { N_("To"),          OP_ENVELOPE_EDIT_TO },
+  { N_("To"),          OP_COE_EDIT_TO },
   /* L10N: compose menu help line entry */
-  { N_("CC"),          OP_ENVELOPE_EDIT_CC },
+  { N_("CC"),          OP_COE_EDIT_CC },
   /* L10N: compose menu help line entry */
-  { N_("Subj"),        OP_ENVELOPE_EDIT_SUBJECT },
-  { N_("Attach file"), OP_ATTACH_ATTACH_FILE },
-  { N_("Descrip"),     OP_ATTACH_EDIT_DESCRIPTION },
+  { N_("Subj"),        OP_COE_EDIT_SUBJECT },
+  { N_("Attach file"), OP_ATT_ATTACH_FILE },
+  { N_("Descrip"),     OP_ATT_EDIT_CONTENT_DESCRIPTION },
   { N_("Help"),        OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
@@ -111,12 +111,12 @@ static const struct Mapping ComposeHelp[] = {
 /// Help Bar for the News Compose dialog
 static const struct Mapping ComposeNewsHelp[] = {
   // clang-format off
-  { N_("Send"),        OP_COMPOSE_SEND_MESSAGE },
+  { N_("Send"),        OP_COM_SEND_MESSAGE },
   { N_("Abort"),       OP_GDL_EXIT },
-  { N_("Newsgroups"),  OP_ENVELOPE_EDIT_NEWSGROUPS },
-  { N_("Subj"),        OP_ENVELOPE_EDIT_SUBJECT },
-  { N_("Attach file"), OP_ATTACH_ATTACH_FILE },
-  { N_("Descrip"),     OP_ATTACH_EDIT_DESCRIPTION },
+  { N_("Newsgroups"),  OP_COE_EDIT_NEWSGROUPS },
+  { N_("Subj"),        OP_COE_EDIT_SUBJECT },
+  { N_("Attach file"), OP_ATT_ATTACH_FILE },
+  { N_("Descrip"),     OP_ATT_EDIT_CONTENT_DESCRIPTION },
   { N_("Help"),        OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on

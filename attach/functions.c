@@ -59,9 +59,9 @@ static const char *Function_not_permitted_in_attach_message_mode = N_(
 static const struct MenuFuncOp OpAttach[] = { /* map: attach */
   { "bounce-message",                OP_INM_BOUNCE_MESSAGE },
   { "check-traditional-pgp",         OP_INM_TEST_FOR_INLINE_PGP },
-  { "collapse-parts",                OP_ATTACH_COLLAPSE },
+  { "collapse-parts",                OP_GTR_TOGGLE_TREE },
   { "compose-to-sender",             OP_INM_COMPOSE_TO_SENDER },
-  { "delete-entry",                  OP_ATTACH_DELETE },
+  { "delete-entry",                  OP_ATT_DELETE_ATTACHMENT },
   { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS },
   { "edit-type",                     OP_ATTACH_EDIT_TYPE },
   { "extract-keys",                  OP_INM_EXTRACT_KEYS },
@@ -79,7 +79,7 @@ static const struct MenuFuncOp OpAttach[] = { /* map: attach */
   { "reply",                         OP_INM_REPLY_TO_SENDER },
   { "resend-message",                OP_INM_RESEND_MESSAGE },
   { "save-entry",                    OP_ATTACH_SAVE },
-  { "undelete-entry",                OP_ATTACH_UNDELETE },
+  { "undelete-entry",                OP_ATT_UNDELETE_ATTACHMENT },
   { "view-attach",                   OP_ATTACH_VIEW },
   { "view-mailcap",                  OP_ATTACH_VIEW_MAILCAP },
   { "view-pager",                    OP_ATTACH_VIEW_PAGER },
@@ -91,12 +91,12 @@ static const struct MenuFuncOp OpAttach[] = { /* map: attach */
  * AttachDefaultBindings - Key bindings for the Attachment Menu
  */
 static const struct MenuOpSeq AttachDefaultBindings[] = { /* map: attach */
-  { OP_ATTACH_COLLAPSE,                    "v" },
-  { OP_ATTACH_DELETE,                      "d" },
+  { OP_GTR_TOGGLE_TREE,                    "v" },
+  { OP_ATT_DELETE_ATTACHMENT,                      "d" },
   { OP_ATTACH_EDIT_TYPE,                   "\005" },           // <Ctrl-E>
   { OP_ATTACH_PRINT,                       "p" },
   { OP_ATTACH_SAVE,                        "s" },
-  { OP_ATTACH_UNDELETE,                    "u" },
+  { OP_ATT_UNDELETE_ATTACHMENT,                    "u" },
   { OP_ATTACH_VIEW,                        "<keypadenter>" },
   { OP_ATTACH_VIEW,                        "\n" },             // <Enter>
   { OP_ATTACH_VIEW,                        "\r" },             // <Return>
@@ -780,12 +780,12 @@ static int op_forward_to_group(struct AttachFunctionData *fdata, const struct Ke
  */
 static const struct AttachFunction AttachFunctions[] = {
   // clang-format off
-  { OP_ATTACH_COLLAPSE,             op_attach_collapse     },
-  { OP_ATTACH_DELETE,               op_attach_delete       },
+  { OP_GTR_TOGGLE_TREE,             op_attach_collapse     },
+  { OP_ATT_DELETE_ATTACHMENT,               op_attach_delete       },
   { OP_ATTACH_EDIT_TYPE,            op_attach_edit_type    },
   { OP_ATTACH_PRINT,                op_attach_print        },
   { OP_ATTACH_SAVE,                 op_attach_save         },
-  { OP_ATTACH_UNDELETE,             op_attach_undelete     },
+  { OP_ATT_UNDELETE_ATTACHMENT,             op_attach_undelete     },
   { OP_ATTACH_VIEW,                 op_attach_view         },
   { OP_ATTACH_VIEW_MAILCAP,         op_attach_view_mailcap },
   { OP_ATTACH_VIEW_PAGER,           op_attach_view_pager   },
