@@ -50,6 +50,10 @@
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::pgp_function_t - @ingroup pgp_function_api
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct PgpData *pd, const struct KeyEvent *event)
 {
@@ -58,9 +62,9 @@ static int op_quit(struct PgpData *pd, const struct KeyEvent *event)
 }
 
 /**
- * op_generic_select_entry - Select the current entry - Implements ::pgp_function_t - @ingroup pgp_function_api
+ * op_activate_entry - Select the current entry - Implements ::pgp_function_t - @ingroup pgp_function_api
  */
-static int op_generic_select_entry(struct PgpData *pd, const struct KeyEvent *event)
+static int op_activate_entry(struct PgpData *pd, const struct KeyEvent *event)
 {
   /* XXX make error reporting more verbose */
 
@@ -119,9 +123,9 @@ static int op_generic_select_entry(struct PgpData *pd, const struct KeyEvent *ev
 }
 
 /**
- * op_verify_key - Verify a PGP public key - Implements ::pgp_function_t - @ingroup pgp_function_api
+ * op_display_details - Verify a PGP public key - Implements ::pgp_function_t - @ingroup pgp_function_api
  */
-static int op_verify_key(struct PgpData *pd, const struct KeyEvent *event)
+static int op_display_details(struct PgpData *pd, const struct KeyEvent *event)
 {
   FILE *fp_null = mutt_file_fopen("/dev/null", "w");
   if (!fp_null)
@@ -193,9 +197,9 @@ static int op_verify_key(struct PgpData *pd, const struct KeyEvent *event)
 }
 
 /**
- * op_view_id - View the key's user id - Implements ::pgp_function_t - @ingroup pgp_function_api
+ * op_show_identity - View the key's user id - Implements ::pgp_function_t - @ingroup pgp_function_api
  */
-static int op_view_id(struct PgpData *pd, const struct KeyEvent *event)
+static int op_show_identity(struct PgpData *pd, const struct KeyEvent *event)
 {
   const int index = menu_get_index(pd->menu);
   struct PgpUid **pkey = ARRAY_GET(pd->key_table, index);
@@ -213,11 +217,16 @@ static int op_view_id(struct PgpData *pd, const struct KeyEvent *event)
  */
 static const struct PgpFunction PgpFunctions[] = {
   // clang-format off
+  // Key
+  { OP_KEY_DISPLAY_DETAILS,    op_display_details },
+  { OP_KEY_SHOW_IDENTITY,      op_show_identity },
+
+  // Generic Dialog
   { OP_GDL_EXIT,               op_quit },
   { OP_GDL_QUIT,               op_quit },
-  { OP_GSL_ACTIVATE_ENTRY,     op_generic_select_entry },
-  { OP_VERIFY_KEY,             op_verify_key },
-  { OP_VIEW_ID,                op_view_id },
+
+  // Generic Select
+  { OP_GSL_ACTIVATE_ENTRY,     op_activate_entry },
   { 0, NULL },
   // clang-format on
 };
