@@ -71,9 +71,9 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
 
   // Deprecated
   { "bottom",                        OP_GSL_SELECT_LAST_ENTRY,          MFF_DEPRECATED },
-  { "buffy-list",                    OP_MAILBOX_LIST,                   MFF_DEPRECATED },
+  { "buffy-list",                    OP_IND_SHOW_MAILBOXES,             MFF_DEPRECATED },
   { "error-history",                 OP_GGL_DISPLAY_LOG,                MFF_DEPRECATED },
-  { "mark-as-new",                   OP_TOGGLE_NEW,                     MFF_DEPRECATED },
+  { "mark-as-new",                   OP_IND_TOGGLE_NEW_FLAG,            MFF_DEPRECATED },
   { "search-toggle",                 OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING, MFF_DEPRECATED },
   { "skip-quoted",                   OP_PAG_SKIP_QUOTED_TEXT,           MFF_DEPRECATED },
   { "tag-message",                   OP_GTG_TOGGLE_TAG,                 MFF_DEPRECATED },
@@ -86,21 +86,21 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
  * PagerDefaultBindings - Key bindings for the Pager Menu
  */
 static const struct MenuOpSeq PagerDefaultBindings[] = { /* map: pager */
-  { OP_GDL_EXIT,                           "q" },
-  { OP_GDL_QUIT,                           "Q" },
-  { OP_GSC_SCROLL_LINE_DOWN,               "<keypadenter>" },
-  { OP_GSC_SCROLL_LINE_DOWN,               "\n" },             // <Enter>
-  { OP_GSC_SCROLL_LINE_DOWN,               "\r" },             // <Return>
-  { OP_GSC_SCROLL_LINE_UP,                 "<backspace>" },
-  { OP_GSC_SCROLL_PAGE_DOWN,               " " },              // <Space>
-  { OP_GSC_SCROLL_PAGE_UP,                 "-" },
-  { OP_GSL_SELECT_FIRST_ENTRY,             "^" },
-  { OP_MAIN_NEXT_UNDELETED,                "<right>" },
-  { OP_MAIN_PREV_UNDELETED,                "<left>" },
-  { OP_PAG_TOGGLE_QUOTED_TEXT,             "T" },
-  { OP_PAG_SKIP_HEADERS,                   "H" },
-  { OP_PAG_SKIP_QUOTED_TEXT,               "S" },
-  { OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING,     "\\" },             // <Backslash>
+  { OP_GDL_EXIT,                            "q" },
+  { OP_GDL_QUIT,                            "Q" },
+  { OP_GSC_SCROLL_LINE_DOWN,                "<keypadenter>" },
+  { OP_GSC_SCROLL_LINE_DOWN,                "\n" },            // <Enter>
+  { OP_GSC_SCROLL_LINE_DOWN,                "\r" },            // <Return>
+  { OP_GSC_SCROLL_LINE_UP,                  "<backspace>" },
+  { OP_GSC_SCROLL_PAGE_DOWN,                " " },             // <Space>
+  { OP_GSC_SCROLL_PAGE_UP,                  "-" },
+  { OP_GSL_SELECT_FIRST_ENTRY,              "^" },
+  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,     "<right>" },
+  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY, "<left>" },
+  { OP_PAG_SKIP_HEADERS,                    "H" },
+  { OP_PAG_SKIP_QUOTED_TEXT,                "S" },
+  { OP_PAG_TOGGLE_QUOTED_TEXT,              "T" },
+  { OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING,      "\\" },            // <Backslash>
   { 0, NULL },
 };
 // clang-format on
@@ -1054,8 +1054,8 @@ static const struct PagerFunction PagerFunctions[] = {
   { OP_GSR_SEARCH_PREVIOUS,            op_pager_search_next },
 
   // Index
-  { OP_SAVE,                           op_move_message },
-  { OP_VIEW_ATTACHMENTS,               op_view_attachments },
+  { OP_IND_MOVE_MESSAGE,               op_move_message },
+  { OP_IND_VIEW_ATTACHMENTS,           op_view_attachments },
 
   // OpGeneric - Ignore
   { OP_GSC_SCROLL_SELECTION_TO_BOTTOM,  op_ignore },

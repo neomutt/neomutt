@@ -376,8 +376,8 @@ void set_default_bindings(const struct MenuDefinition *md)
   const struct MenuDefinition *md_index = index_get_menu_definition();
   if (!md || (md == md_index))
   {
-    km_bind(md_index, "<enter>", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
-    km_bind(md_index, "<return>", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
+    km_bind(md_index, "<enter>", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
+    km_bind(md_index, "<return>", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
     km_bind(md_index, "q", OP_GDL_EXIT, NULL, NULL, NULL);
     success = true;
   }

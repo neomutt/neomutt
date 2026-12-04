@@ -100,8 +100,8 @@
 static const struct Mapping AliasHelp[] = {
   // clang-format off
   { N_("Exit"),     OP_GDL_EXIT },
-  { N_("Del"),      OP_DELETE },
-  { N_("Undel"),    OP_UNDELETE },
+  { N_("Del"),      OP_IND_DELETE_MESSAGE },
+  { N_("Undel"),    OP_IND_UNDELETE_MESSAGE },
   { N_("Sort"),     OP_GVW_SORT_ENTRIES },
   { N_("Rev-Sort"), OP_GVW_SORT_ENTRIES_REVERSE },
   { N_("Select"),   OP_GSL_ACTIVATE_ENTRY },
