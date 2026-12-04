@@ -101,12 +101,12 @@
 static const struct Mapping IndexHelp[] = {
   // clang-format off
   { N_("Quit"),  OP_GDL_QUIT },
-  { N_("Del"),   OP_DELETE },
-  { N_("Undel"), OP_UNDELETE },
-  { N_("Save"),  OP_SAVE },
-  { N_("Mail"),  OP_MAIL },
-  { N_("Reply"), OP_REPLY },
-  { N_("Group"), OP_GROUP_REPLY },
+  { N_("Del"),   OP_IND_DELETE_MESSAGE },
+  { N_("Undel"), OP_IND_UNDELETE_MESSAGE },
+  { N_("Save"),  OP_IND_MOVE_MESSAGE },
+  { N_("Mail"),  OP_IND_COMPOSE_MESSAGE },
+  { N_("Reply"), OP_INM_REPLY_TO_SENDER },
+  { N_("Group"), OP_INM_REPLY_TO_ALL },
   { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
@@ -116,11 +116,11 @@ static const struct Mapping IndexHelp[] = {
 const struct Mapping IndexNewsHelp[] = {
   // clang-format off
   { N_("Quit"),     OP_GDL_QUIT },
-  { N_("Del"),      OP_DELETE },
-  { N_("Undel"),    OP_UNDELETE },
-  { N_("Save"),     OP_SAVE },
-  { N_("Post"),     OP_POST },
-  { N_("Followup"), OP_FOLLOWUP },
+  { N_("Del"),      OP_IND_DELETE_MESSAGE },
+  { N_("Undel"),    OP_IND_UNDELETE_MESSAGE },
+  { N_("Save"),     OP_IND_MOVE_MESSAGE },
+  { N_("Post"),     OP_IND_NNTP_POST_MESSAGE },
+  { N_("Followup"), OP_INM_NNTP_FOLLOWUP_MESSAGE },
   { N_("Catchup"),  OP_CATCHUP },
   { N_("Help"),     OP_GGL_DISPLAY_HELP },
   { NULL, 0 },

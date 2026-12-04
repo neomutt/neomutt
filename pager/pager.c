@@ -338,7 +338,7 @@ static int pager_config_observer(struct NotifyCallback *nc)
       // Close the Pager and let the Index handle the message
       struct PagerPrivateData *priv = win_pager->parent->wdata;
       priv->loop = PAGER_LOOP_QUIT;
-      mutt_push_macro_event(0, OP_DISPLAY_MESSAGE);
+      mutt_push_macro_event(0, OP_IND_DISPLAY_MESSAGE);
     }
   }
 

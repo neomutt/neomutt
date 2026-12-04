@@ -79,7 +79,7 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
   { "goto-parent",                   OP_GOTO_PARENT },
   { "goto-root",                     OP_GOTO_ROOT },
   { "limit",                         OP_BROWSER_LIMIT },
-  { "mailbox-list",                  OP_MAILBOX_LIST },
+  { "mailbox-list",                  OP_IND_SHOW_MAILBOXES },
   { "reload-active",                 OP_LOAD_ACTIVE },
   { "rename-mailbox",                OP_RENAME_MAILBOX },
   { "select-new",                    OP_BROWSER_NEW_FILE },
@@ -95,8 +95,8 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
   { "view-file",                     OP_BROWSER_VIEW_FILE },
 
   // Deprecated
-  { "enter-mask",                    OP_BROWSER_LIMIT, MFF_DEPRECATED },
-  { "buffy-list",                    OP_MAILBOX_LIST,  MFF_DEPRECATED },
+  { "enter-mask",                    OP_BROWSER_LIMIT,       MFF_DEPRECATED },
+  { "buffy-list",                    OP_IND_SHOW_MAILBOXES,  MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -118,7 +118,7 @@ static const struct MenuOpSeq BrowserDefaultBindings[] = { /* map: browser */
   { OP_GOTO_PARENT,                        "p" },
   { OP_GVW_SORT_ENTRIES,                   "o" },
   { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
-  { OP_MAILBOX_LIST,                       "." },
+  { OP_IND_SHOW_MAILBOXES,                 "." },
   { OP_RENAME_MAILBOX,                     "r" },
   { OP_TOGGLE_MAILBOXES,                   "\t" },             // <Tab>
   { 0, NULL },
@@ -1473,7 +1473,7 @@ static const struct BrowserFunction BrowserFunctions[] = {
   { OP_GVW_SORT_ENTRIES,         op_sort },
   { OP_GVW_SORT_ENTRIES_REVERSE, op_sort },
   { OP_LOAD_ACTIVE,              op_load_active },
-  { OP_MAILBOX_LIST,             op_mailbox_list },
+  { OP_IND_SHOW_MAILBOXES,       op_mailbox_list },
   { OP_RENAME_MAILBOX,           op_rename_mailbox },
   { OP_SUBSCRIBE_PATTERN,        op_subscribe_pattern },
   { OP_TOGGLE_MAILBOXES,         op_toggle_mailboxes },

@@ -939,7 +939,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
   {
     switch (op)
     {
-      case OP_DISPLAY_HEADERS:
+      case OP_IND_DISPLAY_MESSAGE_HEADERS:
         bool_str_toggle(NeoMutt->sub, "weed", NULL);
         FALLTHROUGH;
 
@@ -963,7 +963,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
       }
 
       case OP_GSL_SELECT_NEXT_ENTRY:
-      case OP_MAIN_NEXT_UNDELETED: /* hack */
+      case OP_IND_SELECT_NEXT_UNDELETED_ENTRY: /* hack */
       {
         const int index = menu_get_index(menu) + 1;
         if (index < menu->max)
@@ -979,7 +979,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
       }
 
       case OP_GSL_SELECT_PREVIOUS_ENTRY:
-      case OP_MAIN_PREV_UNDELETED: /* hack */
+      case OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY: /* hack */
       {
         const int index = menu_get_index(menu) - 1;
         if (index >= 0)
@@ -1040,7 +1040,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
         op = OP_ATTACH_VIEW;
         break;
       }
-      case OP_CHECK_TRADITIONAL:
+      case OP_INM_TEST_FOR_INLINE_PGP:
         if (!(WithCrypto & APPLICATION_PGP) || (e && e->security & PGP_TRADITIONAL_CHECKED))
         {
           op = OP_NULL;

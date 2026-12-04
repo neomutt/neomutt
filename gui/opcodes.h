@@ -442,200 +442,202 @@ const char *opcodes_get_name       (int op);
 
 // Index Functions - Handled by index_function_dispatcher()
 #define OPS_INDEX(_fmt) \
-  /* L10N: Help for Index Function: <alias-dialog> */ \
-  _fmt(OP_ALIAS_DIALOG,                           N_("Open the aliases dialog")) \
-  /* L10N: Help for Index Function: <autocrypt-acct-menu> */ \
-  _fmt(OP_AUTOCRYPT_ACCT_MENU,                    N_("Manage autocrypt accounts")) \
-  /* L10N: Help for Index Function: <copy-message> */ \
-  _fmt(OP_COPY_MESSAGE,                           N_("Copy a message to a file/mailbox")) \
-  /* L10N: Help for Index, Query Function: <create-alias> */ \
-  _fmt(OP_CREATE_ALIAS,                           N_("Create an alias from a message sender")) \
-  /* L10N: Help for Index Function: <decode-copy> */ \
-  _fmt(OP_DECODE_COPY,                            N_("Make decoded (text/plain) copy")) \
-  /* L10N: Help for Index Function: <decode-save> */ \
-  _fmt(OP_DECODE_SAVE,                            N_("Make decoded copy (text/plain) and delete")) \
-  /* L10N: Help for Index Function: <decrypt-copy> */ \
-  _fmt(OP_DECRYPT_COPY,                           N_("Make decrypted copy")) \
-  /* L10N: Help for Index Function: <decrypt-save> */ \
-  _fmt(OP_DECRYPT_SAVE,                           N_("Make decrypted copy and delete")) \
-  /* L10N: Help for Alias, Postpone, Index Function: <delete-entry> */ \
-  _fmt(OP_DELETE,                                 N_("Delete the current entry")) \
-  /* L10N: Help for Index Function: <delete-subthread> */ \
-  _fmt(OP_DELETE_SUBTHREAD,                       N_("Delete all messages in subthread")) \
-  /* L10N: Help for Index Function: <delete-thread> */ \
-  _fmt(OP_DELETE_THREAD,                          N_("Delete all messages in thread")) \
-  /* L10N: Help for Index Function: <display-address> */ \
-  _fmt(OP_DISPLAY_ADDRESS,                        N_("Display full address of sender")) \
-  /* L10N: Help for Attach, Compose, Index Function: <display-toggle-weed> */ \
-  _fmt(OP_DISPLAY_HEADERS,                        N_("Display message and toggle header weeding")) \
-  /* L10N: Help for Index Function: <display-message> */ \
-  _fmt(OP_DISPLAY_MESSAGE,                        N_("Display a message")) \
-  /* L10N: Help for Index Function: <edit-label> */ \
-  _fmt(OP_EDIT_LABEL,                             N_("Add, change, or delete a message's label")) \
-  /* L10N: Help for Index Function: <edit-or-view-raw-message> */ \
-  _fmt(OP_EDIT_OR_VIEW_RAW_MESSAGE,               N_("Edit the raw message if the mailbox is not read-only, otherwise view it")) \
-  /* L10N: Help for Index, Index Function: <edit> */ \
-  _fmt(OP_EDIT_RAW_MESSAGE,                       N_("Edit the raw message (edit and edit-raw-message are synonyms)")) \
-  /* L10N: Help for Index Function: <flag-message> */ \
-  _fmt(OP_FLAG_MESSAGE,                           N_("Toggle a message's 'important' flag")) \
-  /* L10N: Help for Index Function: <get-children> */ \
-  _fmt(OP_GET_CHILDREN,                           N_("Get all children of the current message")) \
-  /* L10N: Help for Index Function: <get-message> */ \
-  _fmt(OP_GET_MESSAGE,                            N_("Get message with Message-ID")) \
-  /* L10N: Help for Index Function: <get-parent> */ \
-  _fmt(OP_GET_PARENT,                             N_("Get parent of the current message")) \
-  /* L10N: Help for Index Function: <limit-current-thread> */ \
-  _fmt(OP_LIMIT_CURRENT_THREAD,                   N_("Limit view to current thread")) \
-  /* L10N: Help for Index Function: <list-action> */ \
-  _fmt(OP_LIST_ACTION,                            N_("Perform mailing list action")) \
-  /* L10N: Help for Alias, Index, Query Function: <mail> */ \
-  _fmt(OP_MAIL,                                   N_("Compose a new mail message")) \
-  /* L10N: Help for Browser, Index Function: <mailbox-list> */ \
-  _fmt(OP_MAILBOX_LIST,                           N_("List mailboxes with new mail")) \
-  /* L10N: Help for Index Function: <mail-key> */ \
-  _fmt(OP_MAIL_KEY,                               N_("Mail a PGP public key")) \
   /* L10N: Help for Index Function: <break-thread> */ \
-  _fmt(OP_MAIN_BREAK_THREAD,                      N_("Break the thread in two")) \
-  /* L10N: Help for Index Function: <browse-mailboxes> */ \
-  _fmt(OP_MAIN_BROWSE_MAILBOXES,                  N_("Browse mailboxes")) \
+  _fmt(OP_IND_BREAK_THREAD,                       N_("Break the thread in two, at the current message")) \
   /* L10N: Help for Index Function: <browse-mailboxes-readonly> */ \
-  _fmt(OP_MAIN_BROWSE_MAILBOXES_READONLY,         N_("Browse mailboxes in read only mode")) \
-  /* L10N: Help for Index Function: <change-folder> */ \
-  _fmt(OP_MAIN_CHANGE_FOLDER,                     N_("Open a different folder")) \
-  /* L10N: Help for Index Function: <change-folder-readonly> */ \
-  _fmt(OP_MAIN_CHANGE_FOLDER_READONLY,            N_("Open a different folder in read only mode")) \
-  /* L10N: Help for Index Function: <change-newsgroup> */ \
-  _fmt(OP_MAIN_CHANGE_GROUP,                      N_("Open a different newsgroup")) \
+  _fmt(OP_IND_BROWSE_MAILBOXES_READONLY,          N_("Browse mailboxes in read only mode")) \
+  /* L10N: Help for Index Function: <browse-mailboxes> */ \
+  _fmt(OP_IND_BROWSE_MAILBOXES,                   N_("Browse mailboxes")) \
+  /* L10N: Help for Index Function: <change-mailbox-readonly> */ \
+  _fmt(OP_IND_CHANGE_MAILBOX_READONLY,            N_("Open a different mailbox in read only mode")) \
+  /* L10N: Help for Index Function: <change-mailbox> */ \
+  _fmt(OP_IND_CHANGE_MAILBOX,                     N_("Open a different mailbox")) \
   /* L10N: Help for Index Function: <change-newsgroup-readonly> */ \
-  _fmt(OP_MAIN_CHANGE_GROUP_READONLY,             N_("Open a different newsgroup in read only mode")) \
-  /* L10N: Help for Index Function: <clear-flag> */ \
-  _fmt(OP_MAIN_CLEAR_FLAG,                        N_("Clear a status flag from a message")) \
+  _fmt(OP_IND_CHANGE_NEWSGROUP_READONLY,          N_("Open a different newsgroup in read only mode")) \
+  /* L10N: Help for Index Function: <change-newsgroup> */ \
+  _fmt(OP_IND_CHANGE_NEWSGROUP,                   N_("Open a different newsgroup")) \
+  /* L10N: Help for Index Function: <compose-message> */ \
+  _fmt(OP_IND_COMPOSE_MESSAGE,                    N_("Compose a new mail message")) \
+  /* L10N: Help for Index Function: <copy-message-decoded> */ \
+  _fmt(OP_IND_COPY_MESSAGE_DECODED,               N_("Copy the decoded (text/plain) message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <copy-message-decrypted> */ \
+  _fmt(OP_IND_COPY_MESSAGE_DECRYPTED,             N_("Copy the decrypted message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <copy-message> */ \
+  _fmt(OP_IND_COPY_MESSAGE,                       N_("Copy the message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <create-alias> */ \
+  _fmt(OP_IND_CREATE_ALIAS,                       N_("Create an alias from the message sender")) \
+  /* L10N: Help for Index Function: <create-message-hotkey> */ \
+  _fmt(OP_IND_CREATE_MESSAGE_HOTKEY,              N_("Create a hotkey macro for the current message")) \
+  /* L10N: Help for Index Function: <delete-message> */ \
+  _fmt(OP_IND_DELETE_MESSAGE,                     N_("Mark the current message for deletion (executed on exit or sync)")) \
   /* L10N: Help for Index Function: <delete-pattern> */ \
-  _fmt(OP_MAIN_DELETE_PATTERN,                    N_("Delete non-hidden messages matching a pattern")) \
-  /* L10N: Help for Index Function: <fetch-mail> */ \
-  _fmt(OP_MAIN_FETCH_MAIL,                        N_("Retrieve mail from POP server")) \
+  _fmt(OP_IND_DELETE_PATTERN,                     N_("Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)")) \
+  /* L10N: Help for Index Function: <delete-subthread> */ \
+  _fmt(OP_IND_DELETE_SUBTHREAD,                   N_("Mark all messages in the current subthread for deletion (executed on exit or sync")) \
+  /* L10N: Help for Index Function: <delete-thread> */ \
+  _fmt(OP_IND_DELETE_THREAD,                      N_("Mark all messages in the current thread for deletion (executed on exit or sync)")) \
+  /* L10N: Help for Index Function: <display-message-headers> */ \
+  _fmt(OP_IND_DISPLAY_MESSAGE_HEADERS,            N_("Display the current message and toggle ignored headers")) \
+  /* L10N: Help for Index Function: <display-message> */ \
+  _fmt(OP_IND_DISPLAY_MESSAGE,                    N_("Display the current message")) \
+  /* L10N: Help for Index Function: <edit-raw-message-readonly> */ \
+  _fmt(OP_IND_EDIT_RAW_MESSAGE_READONLY,          N_("Open the raw message read-only in an editor")) \
+  /* L10N: Help for Index Function: <edit-raw-message> */ \
+  _fmt(OP_IND_EDIT_RAW_MESSAGE,                   N_("Edit the raw message")) \
+  /* L10N: Help for Index Function: <edit-tags-then-hide> */ \
+  _fmt(OP_IND_EDIT_TAGS_THEN_HIDE,                N_("Edit tags and then hide the message (IMAP and Notmuch only)")) \
+  /* L10N: Help for Index Function: <edit-tags> */ \
+  _fmt(OP_IND_EDIT_TAGS,                          N_("Edit tags (IMAP and Notmuch only)")) \
+  /* L10N: Help for Index Function: <edit-x-label> */ \
+  _fmt(OP_IND_EDIT_X_LABEL,                       N_("Edit labels (the 'X-Label:' header)")) \
+  /* L10N: Help for Index Function: <hide-message> */ \
+  _fmt(OP_IND_HIDE_MESSAGE,                       N_("Mark the current message for hiding (executed on mailbox sync)")) \
   /* L10N: Help for Index Function: <imap-fetch-mail> */ \
-  _fmt(OP_MAIN_IMAP_FETCH,                        N_("Force retrieval of mail from IMAP server")) \
+  _fmt(OP_IND_IMAP_FETCH_MAIL,                    N_("Force retrieval of mail from IMAP server")) \
   /* L10N: Help for Index Function: <imap-logout-all> */ \
-  _fmt(OP_MAIN_IMAP_LOGOUT_ALL,                   N_("Logout from all IMAP servers")) \
+  _fmt(OP_IND_IMAP_LOGOUT_ALL,                    N_("Logout from all IMAP servers")) \
+  /* L10N: Help for Index Function: <limit-thread> */ \
+  _fmt(OP_IND_LIMIT_THREAD,                       N_("Show only messages belonging to the current thread")) \
   /* L10N: Help for Index Function: <link-threads> */ \
-  _fmt(OP_MAIN_LINK_THREADS,                      N_("Link tagged message to the current one")) \
-  /* L10N: Help for Index, Index Function: <modify-labels> */ \
-  _fmt(OP_MAIN_MODIFY_TAGS,                       N_("Modify (notmuch/imap) tags")) \
-  /* L10N: Help for Index, Index Function: <modify-labels-then-hide> */ \
-  _fmt(OP_MAIN_MODIFY_TAGS_THEN_HIDE,             N_("Modify (notmuch/imap) tags and then hide message")) \
-  /* L10N: Help for Index Function: <next-new> */ \
-  _fmt(OP_MAIN_NEXT_NEW,                          N_("Jump to the next new message")) \
-  /* L10N: Help for Index Function: <next-new-then-unread> */ \
-  _fmt(OP_MAIN_NEXT_NEW_THEN_UNREAD,              N_("Jump to the next new or unread message")) \
-  /* L10N: Help for Index Function: <next-undeleted> */ \
-  _fmt(OP_MAIN_NEXT_UNDELETED,                    N_("Move to the next undeleted message")) \
-  /* L10N: Help for Index Function: <next-unread> */ \
-  _fmt(OP_MAIN_NEXT_UNREAD,                       N_("Jump to the next unread message")) \
-  /* L10N: Help for Index Function: <next-unread-mailbox> */ \
-  _fmt(OP_MAIN_NEXT_UNREAD_MAILBOX,               N_("Open next mailbox with new mail")) \
-  /* L10N: Help for Index Function: <previous-new> */ \
-  _fmt(OP_MAIN_PREV_NEW,                          N_("Jump to the previous new message")) \
-  /* L10N: Help for Index Function: <previous-new-then-unread> */ \
-  _fmt(OP_MAIN_PREV_NEW_THEN_UNREAD,              N_("Jump to the previous new or unread message")) \
-  /* L10N: Help for Index Function: <previous-undeleted> */ \
-  _fmt(OP_MAIN_PREV_UNDELETED,                    N_("Move to the previous undeleted message")) \
-  /* L10N: Help for Index Function: <previous-unread> */ \
-  _fmt(OP_MAIN_PREV_UNREAD,                       N_("Jump to the previous unread message")) \
-  /* L10N: Help for Index Function: <previous-unread-mailbox> */ \
-  _fmt(OP_MAIN_PREV_UNREAD_MAILBOX,               N_("Open previous mailbox with new mail")) \
-  /* L10N: Help for Index Function: <quasi-delete> */ \
-  _fmt(OP_MAIN_QUASI_DELETE,                      N_("Delete from NeoMutt, don't touch on disk")) \
-  /* L10N: Help for Index Function: <read-subthread> */ \
-  _fmt(OP_MAIN_READ_SUBTHREAD,                    N_("Mark the current subthread as read")) \
-  /* L10N: Help for Index Function: <read-thread> */ \
-  _fmt(OP_MAIN_READ_THREAD,                       N_("Mark the current thread as read")) \
-  /* L10N: Help for Index Function: <set-flag> */ \
-  _fmt(OP_MAIN_SET_FLAG,                          N_("Set a status flag on a message")) \
-  /* L10N: Help for Index Function: <sync-mailbox> */ \
-  _fmt(OP_MAIN_SYNC_FOLDER,                       N_("Save changes to mailbox")) \
-  /* L10N: Help for Index Function: <undelete-pattern> */ \
-  _fmt(OP_MAIN_UNDELETE_PATTERN,                  N_("Undelete non-hidden messages matching a pattern")) \
-  /* L10N: Help for Index Function: <mark-message> */ \
-  _fmt(OP_MARK_MSG,                               N_("Create a hotkey macro for the current message")) \
-  /* L10N: Help for Index Function: <post-message> */ \
-  _fmt(OP_POST,                                   N_("Post message to newsgroup")) \
+  _fmt(OP_IND_LINK_THREADS,                       N_("Make the tagged messages children of the current message")) \
+  /* L10N: Help for Index Function: <mark-subthread-read> */ \
+  _fmt(OP_IND_MARK_SUBTHREAD_READ,                N_("Mark the current subthread as read")) \
+  /* L10N: Help for Index Function: <mark-thread-read> */ \
+  _fmt(OP_IND_MARK_THREAD_READ,                   N_("Mark the current thread as read")) \
+  /* L10N: Help for Index Function: <move-message-decoded> */ \
+  _fmt(OP_IND_MOVE_MESSAGE_DECODED,               N_("Move the decoded (text/plain) message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <move-message-decrypted> */ \
+  _fmt(OP_IND_MOVE_MESSAGE_DECRYPTED,             N_("Move the decrypted message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <move-message> */ \
+  _fmt(OP_IND_MOVE_MESSAGE,                       N_("Move the message to a mailbox/file")) \
+  /* L10N: Help for Index Function: <nntp-get-children> */ \
+  _fmt(OP_IND_NNTP_GET_CHILDREN,                  N_("Get all children of the current message")) \
+  /* L10N: Help for Index Function: <nntp-get-message> */ \
+  _fmt(OP_IND_NNTP_GET_MESSAGE,                   N_("Get message with 'Message-ID:'")) \
+  /* L10N: Help for Index Function: <nntp-get-parent> */ \
+  _fmt(OP_IND_NNTP_GET_PARENT,                    N_("Get parent of the current message")) \
+  /* L10N: Help for Index Function: <nntp-post-message> */ \
+  _fmt(OP_IND_NNTP_POST_MESSAGE,                  N_("Post message to newsgroup")) \
+  /* L10N: Help for Index Function: <nntp-reconstruct-thread> */ \
+  _fmt(OP_IND_NNTP_RECONSTRUCT_THREAD,            N_("Reconstruct thread containing current message")) \
+  /* L10N: Help for Index Function: <pop-fetch-mail> */ \
+  _fmt(OP_IND_POP_FETCH_MAIL,                     N_("Retrieve mail from POP server")) \
   /* L10N: Help for Index Function: <purge-message> */ \
-  _fmt(OP_PURGE_MESSAGE,                          N_("Delete the current entry, bypassing the trash folder")) \
+  _fmt(OP_IND_PURGE_MESSAGE,                      N_("Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)")) \
   /* L10N: Help for Index Function: <purge-pattern> */ \
-  _fmt(OP_PURGE_PATTERN,                          N_("Delete non-hidden messages matching a pattern, bypassing the trash folder")) \
+  _fmt(OP_IND_PURGE_PATTERN,                      N_("Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)")) \
   /* L10N: Help for Index Function: <purge-subthread> */ \
-  _fmt(OP_PURGE_SUBTHREAD,                        N_("Delete all messages in subthread, bypassing the trash folder")) \
+  _fmt(OP_IND_PURGE_SUBTHREAD,                    N_("Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)")) \
   /* L10N: Help for Index Function: <purge-thread> */ \
-  _fmt(OP_PURGE_THREAD,                           N_("Delete the current thread, bypassing the trash folder")) \
-  /* L10N: Help for Index, Query Function: <query> */ \
-  _fmt(OP_QUERY,                                  N_("Query external program for addresses")) \
-  /* L10N: Help for Index Function: <recall-message> */ \
-  _fmt(OP_RECALL_MESSAGE,                         N_("Recall a postponed message")) \
-  /* L10N: Help for Index Function: <reconstruct-thread> */ \
-  _fmt(OP_RECONSTRUCT_THREAD,                     N_("Reconstruct thread containing current message")) \
-  /* L10N: Help for Index Function: <save-message> */ \
-  _fmt(OP_SAVE,                                   N_("Save message/attachment to a mailbox/file")) \
-  /* L10N: Help for Index Function: <toggle-new> */ \
-  _fmt(OP_TOGGLE_NEW,                             N_("Toggle a message's 'new' flag")) \
-  /* L10N: Help for Index Function: <toggle-read> */ \
-  _fmt(OP_TOGGLE_READ,                            N_("Toggle view of read messages")) \
-  /* L10N: Help for Index Function: <toggle-write> */ \
-  _fmt(OP_TOGGLE_WRITE,                           N_("Toggle whether the mailbox will be rewritten")) \
-  /* L10N: Help for Alias, Postpone, Index Function: <undelete-entry> */ \
-  _fmt(OP_UNDELETE,                               N_("Undelete the current entry")) \
+  _fmt(OP_IND_PURGE_THREAD,                       N_("Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)")) \
+  /* L10N: Help for Index Function: <recall-draft-message> */ \
+  _fmt(OP_IND_RECALL_DRAFT_MESSAGE,               N_("Recall a postponed message")) \
+  /* L10N: Help for Index Function: <select-next-new-entry> */ \
+  _fmt(OP_IND_SELECT_NEXT_NEW_ENTRY,              N_("Select the next new message")) \
+  /* L10N: Help for Index Function: <select-next-new-or-unread-entry> */ \
+  _fmt(OP_IND_SELECT_NEXT_NEW_OR_UNREAD_ENTRY,    N_("Select the next new or unread message")) \
+  /* L10N: Help for Index Function: <select-next-undeleted-entry> */ \
+  _fmt(OP_IND_SELECT_NEXT_UNDELETED_ENTRY,        N_("Select the next undeleted message")) \
+  /* L10N: Help for Index Function: <select-next-unread-entry> */ \
+  _fmt(OP_IND_SELECT_NEXT_UNREAD_ENTRY,           N_("Select the next unread message")) \
+  /* L10N: Help for Index Function: <select-next-unread-mailbox> */ \
+  _fmt(OP_IND_SELECT_NEXT_UNREAD_MAILBOX,         N_("Open next mailbox with new mail")) \
+  /* L10N: Help for Index Function: <select-previous-new-entry> */ \
+  _fmt(OP_IND_SELECT_PREVIOUS_NEW_ENTRY,          N_("Select the previous new message")) \
+  /* L10N: Help for Index Function: <select-previous-new-or-unread-entry> */ \
+  _fmt(OP_IND_SELECT_PREVIOUS_NEW_OR_UNREAD_ENTRY, N_("Select the previous new or unread message")) \
+  /* L10N: Help for Index Function: <select-previous-undeleted-entry> */ \
+  _fmt(OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY,    N_("Select the previous undeleted message")) \
+  /* L10N: Help for Index Function: <select-previous-unread-entry> */ \
+  _fmt(OP_IND_SELECT_PREVIOUS_UNREAD_ENTRY,       N_("Select the previous unread message")) \
+  /* L10N: Help for Index Function: <select-previous-unread-mailbox> */ \
+  _fmt(OP_IND_SELECT_PREVIOUS_UNREAD_MAILBOX,     N_("Open previous mailbox with new mail")) \
+  /* L10N: Help for Index Function: <send-pgp-key> */ \
+  _fmt(OP_IND_SEND_PGP_KEY,                       N_("Mail a PGP public key")) \
+  /* L10N: Help for Index Function: <set-flag> */ \
+  _fmt(OP_IND_SET_FLAG,                           N_("Set a message flag, e.g. important, new, replied")) \
+  /* L10N: Help for Index Function: <show-mailboxes> */ \
+  _fmt(OP_IND_SHOW_MAILBOXES,                     N_("Show list of mailboxes with new mail")) \
+  /* L10N: Help for Index Function: <show-sender-address> */ \
+  _fmt(OP_IND_SHOW_SENDER_ADDRESS,                N_("Show the address of the sender")) \
+  /* L10N: Help for Index Function: <sync-mailbox> */ \
+  _fmt(OP_IND_SYNC_MAILBOX,                       N_("Commit pending changes to the mailbox, e.g. perform deletions")) \
+  /* L10N: Help for Index Function: <toggle-important-flag> */ \
+  _fmt(OP_IND_TOGGLE_IMPORTANT_FLAG,              N_("Toggle the 'important' flag of the current message")) \
+  /* L10N: Help for Index Function: <toggle-mailbox-readonly> */ \
+  _fmt(OP_IND_TOGGLE_MAILBOX_READONLY,            N_("Toggle whether the mailbox will be rewritten")) \
+  /* L10N: Help for Index Function: <toggle-new-flag> */ \
+  _fmt(OP_IND_TOGGLE_NEW_FLAG,                    N_("Toggle the 'new' flag of the current message")) \
+  /* L10N: Help for Index Function: <toggle-read-messages> */ \
+  _fmt(OP_IND_TOGGLE_READ_MESSAGES,               N_("Show/hide read messages (adjusts the limit pattern)")) \
+  /* L10N: Help for Index Function: <undelete-message> */ \
+  _fmt(OP_IND_UNDELETE_MESSAGE,                   N_("Unmark the current message for deletion")) \
+  /* L10N: Help for Index Function: <undelete-pattern> */ \
+  _fmt(OP_IND_UNDELETE_PATTERN,                   N_("Unmark non-hidden messages matching a pattern for deletion")) \
   /* L10N: Help for Index Function: <undelete-subthread> */ \
-  _fmt(OP_UNDELETE_SUBTHREAD,                     N_("Undelete all messages in subthread")) \
+  _fmt(OP_IND_UNDELETE_SUBTHREAD,                 N_("Unmark all messages in the current subthread for deletion")) \
   /* L10N: Help for Index Function: <undelete-thread> */ \
-  _fmt(OP_UNDELETE_THREAD,                        N_("Undelete all messages in thread")) \
+  _fmt(OP_IND_UNDELETE_THREAD,                    N_("Unmark all messages in the current thread for deletion")) \
+  /* L10N: Help for Index Function: <unset-flag> */ \
+  _fmt(OP_IND_UNSET_FLAG,                         N_("Unset a message flag, e.g. important, new, replied")) \
+  /* L10N: Help for Index Function: <view-address-query> */ \
+  _fmt(OP_IND_VIEW_ADDRESS_QUERY,                 N_("Look up contacts in an external address book")) \
+  /* L10N: Help for Index Function: <view-aliases> */ \
+  _fmt(OP_IND_VIEW_ALIASES,                       N_("Look up aliases in the (built-in) address book")) \
   /* L10N: Help for Index Function: <view-attachments> */ \
-  _fmt(OP_VIEW_ATTACHMENTS,                       N_("Show MIME attachments")) \
-  /* L10N: Help for Index Function: <view-raw-message> */ \
-  _fmt(OP_VIEW_RAW_MESSAGE,                       N_("Show the raw message")) \
+  _fmt(OP_IND_VIEW_ATTACHMENTS,                   N_("List the attachments of the current message")) \
+  /* L10N: Help for Index Function: <view-autocrypt-accounts> */ \
+  _fmt(OP_IND_VIEW_AUTOCRYPT_ACCOUNTS,            N_("Manage Autocrypt accounts")) \
+  /* L10N: Help for Index Function: <view-list-actions> */ \
+  _fmt(OP_IND_VIEW_LIST_ACTIONS,                  N_("Perform a mailing list action")) \
 
 // Index Mail Functions - Handled by index_function_dispatcher()
 #define OPS_INDEX_MAIL(_fmt) \
-  /* L10N: Help for Attach, Index Function: <bounce-message> */ \
-  _fmt(OP_BOUNCE_MESSAGE,                         N_("Remail a message to another user")) \
-  /* L10N: Help for Attach, Index Function: <check-traditional-pgp> */ \
-  _fmt(OP_CHECK_TRADITIONAL,                      N_("Check for classic PGP")) \
-  /* L10N: Help for Attach, Index Function: <compose-to-sender> */ \
-  _fmt(OP_COMPOSE_TO_SENDER,                      N_("Compose new message to the current message sender")) \
-  /* L10N: Help for Attach, Index Function: <extract-keys> */ \
-  _fmt(OP_EXTRACT_KEYS,                           N_("Extract supported public keys")) \
-  /* L10N: Help for Attach, Index Function: <followup-message> */ \
-  _fmt(OP_FOLLOWUP,                               N_("Followup to newsgroup")) \
-  /* L10N: Help for Attach, Index Function: <forward-message> */ \
-  _fmt(OP_FORWARD_MESSAGE,                        N_("Forward a message with comments")) \
-  /* L10N: Help for Attach, Index Function: <forward-to-group> */ \
-  _fmt(OP_FORWARD_TO_GROUP,                       N_("Forward to newsgroup")) \
-  /* L10N: Help for Attach, Index Function: <group-chat-reply> */ \
-  _fmt(OP_GROUP_CHAT_REPLY,                       N_("Reply to all recipients preserving To/Cc")) \
-  /* L10N: Help for Attach, Index Function: <group-reply> */ \
-  _fmt(OP_GROUP_REPLY,                            N_("Reply to all recipients")) \
-  /* L10N: Help for Attach, Index Function: <list-reply> */ \
-  _fmt(OP_LIST_REPLY,                             N_("Reply to specified mailing list")) \
-  /* L10N: Help for Attach, Index Function: <reply> */ \
-  _fmt(OP_REPLY,                                  N_("Reply to a message")) \
-  /* L10N: Help for Attach, Index Function: <resend-message> */ \
-  _fmt(OP_RESEND,                                 N_("Use the current message as a template for a new one")) \
+  /* L10N: Help for Index Mail Function: <bounce-message> */ \
+  _fmt(OP_INM_BOUNCE_MESSAGE,                     N_("Remail a message to another user")) \
+  /* L10N: Help for Index Mail Function: <compose-to-sender> */ \
+  _fmt(OP_INM_COMPOSE_TO_SENDER,                  N_("Compose new message to the current message sender")) \
+  /* L10N: Help for Index Mail Function: <extract-keys> */ \
+  _fmt(OP_INM_EXTRACT_KEYS,                       N_("Extract keys/certificates from the message and add them to the store")) \
+  /* L10N: Help for Index Mail Function: <forward-message> */ \
+  _fmt(OP_INM_FORWARD_MESSAGE,                    N_("Forward a message with comments")) \
+  /* L10N: Help for Index Mail Function: <nntp-followup-message> */ \
+  _fmt(OP_INM_NNTP_FOLLOWUP_MESSAGE,              N_("Followup to newsgroup")) \
+  /* L10N: Help for Index Mail Function: <nntp-forward-to-group> */ \
+  _fmt(OP_INM_NNTP_FORWARD_TO_GROUP,              N_("Forward to newsgroup")) \
+  /* L10N: Help for Index Mail Function: <reply-to-all> */ \
+  _fmt(OP_INM_REPLY_TO_ALL,                       N_("Reply to all recipients")) \
+  /* L10N: Help for Index Mail Function: <reply-to-group-chat> */ \
+  _fmt(OP_INM_REPLY_TO_GROUP_CHAT,                N_("Reply to all recipients preserving 'To:' and 'Cc:'")) \
+  /* L10N: Help for Index Mail Function: <reply-to-list> */ \
+  _fmt(OP_INM_REPLY_TO_LIST,                      N_("Reply to the mailing list")) \
+  /* L10N: Help for Index Mail Function: <reply-to-sender> */ \
+  _fmt(OP_INM_REPLY_TO_SENDER,                    N_("Reply to a message")) \
+  /* L10N: Help for Index Mail Function: <resend-message> */ \
+  _fmt(OP_INM_RESEND_MESSAGE,                     N_("Use the current message as a template for a new one")) \
+  /* L10N: Help for Index Mail Function: <test-for-inline-pgp> */ \
+  _fmt(OP_INM_TEST_FOR_INLINE_PGP,                N_("Check whether the email contains an inline PGP signature")) \
 
 // Index Notmuch Functions - Handled by index_function_dispatcher()
+#ifdef USE_NOTMUCH
 #define OPS_INDEX_NOTMUCH(_fmt) \
   /* L10N: Help for Index Notmuch Function: <change-vfolder> */ \
-  _fmt(OP_MAIN_CHANGE_VFOLDER,                    N_("Open a different virtual folder")) \
-  /* L10N: Help for Index Notmuch Function: <entire-thread> */ \
-  _fmt(OP_MAIN_ENTIRE_THREAD,                     N_("Read entire thread of the current message")) \
-  /* L10N: Help for Index Notmuch Function: <vfolder-from-query> */ \
-  _fmt(OP_MAIN_VFOLDER_FROM_QUERY,                N_("Generate virtual folder from query")) \
-  /* L10N: Help for Index Notmuch Function: <vfolder-from-query-readonly> */ \
-  _fmt(OP_MAIN_VFOLDER_FROM_QUERY_READONLY,       N_("Generate a read-only virtual folder from query")) \
-  /* L10N: Help for Index Notmuch Function: <vfolder-window-backward> */ \
-  _fmt(OP_MAIN_WINDOWED_VFOLDER_BACKWARD,         N_("Shifts virtual folder time window backwards")) \
-  /* L10N: Help for Index Notmuch Function: <vfolder-window-forward> */ \
-  _fmt(OP_MAIN_WINDOWED_VFOLDER_FORWARD,          N_("Shifts virtual folder time window forwards")) \
-  /* L10N: Help for Index Notmuch Function: <vfolder-window-reset> */ \
-  _fmt(OP_MAIN_WINDOWED_VFOLDER_RESET,            N_("Resets virtual folder time window to the present")) \
+  _fmt(OP_INN_CHANGE_VFOLDER,                     N_("Open a different virtual folder")) \
+  /* L10N: Help for Index Notmuch Function: <fetch-entire-thread> */ \
+  _fmt(OP_INN_FETCH_ENTIRE_THREAD,                N_("Read entire thread of the current message")) \
+  /* L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly> */ \
+  _fmt(OP_INN_VFOLDER_CREATE_FROM_QUERY_READONLY, N_("Generate a read-only virtual folder from a query")) \
+  /* L10N: Help for Index Notmuch Function: <vfolder-create-from-query> */ \
+  _fmt(OP_INN_VFOLDER_CREATE_FROM_QUERY,          N_("Generate a virtual folder from a query")) \
+  /* L10N: Help for Index Notmuch Function: <vfolder-reset-window> */ \
+  _fmt(OP_INN_VFOLDER_RESET_WINDOW,               N_("Reset the time window of the virtual folder to the present")) \
+  /* L10N: Help for Index Notmuch Function: <vfolder-shift-window-back> */ \
+  _fmt(OP_INN_VFOLDER_SHIFT_WINDOW_BACK,          N_("Shift the time window of the virtual folder backwards")) \
+  /* L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward> */ \
+  _fmt(OP_INN_VFOLDER_SHIFT_WINDOW_FORWARD,       N_("Shift the time window of the virtual folder forwards"))
+#else
+#define OPS_INDEX_NOTMUCH(_)
+#endif
 
 // Key Functions - Handled by index_function_dispatcher()
 #define OPS_KEY(_fmt) \
@@ -778,7 +780,7 @@ const char *opcodes_get_name       (int op);
 /**
  * enum MuttOps - All NeoMutt Opcodes
  *
- * Opcodes, e.g. OP_TOGGLE_NEW
+ * Opcodes, e.g. OP_IND_TOGGLE_NEW_FLAG
  */
 enum MuttOps {
 #define DEFINE_OPS(opcode, help_string) opcode,

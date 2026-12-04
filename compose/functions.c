@@ -86,7 +86,7 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
 #endif
   { "copy-file",                     OP_ATTACH_SAVE },
   { "detach-file",                   OP_ATTACH_DETACH },
-  { "display-toggle-weed",           OP_DISPLAY_HEADERS },
+  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS },
   { "edit-bcc",                      OP_ENVELOPE_EDIT_BCC },
   { "edit-cc",                       OP_ENVELOPE_EDIT_CC },
   { "edit-content-id",               OP_ATTACH_EDIT_CONTENT_ID },
@@ -189,7 +189,7 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_COMPOSE_SEND_MESSAGE,               "y" },
   { OP_COMPOSE_SMIME_MENU,                 "S" },
   { OP_COMPOSE_WRITE_MESSAGE,              "w" },
-  { OP_DISPLAY_HEADERS,                    "h" },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS,        "h" },
   { OP_ENVELOPE_EDIT_BCC,                  "b" },
   { OP_ENVELOPE_EDIT_CC,                   "c" },
   { OP_ENVELOPE_EDIT_FCC,                  "f" },
@@ -2669,7 +2669,7 @@ static int op_compose_write_message(struct ComposeFunctionData *fdata,
  * - OP_ATTACH_VIEW_MAILCAP
  * - OP_ATTACH_VIEW_PAGER
  * - OP_ATTACH_VIEW_TEXT
- * - OP_DISPLAY_HEADERS
+ * - OP_IND_DISPLAY_MESSAGE_HEADERS
  */
 static int op_display_headers(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -2683,7 +2683,7 @@ static int op_display_headers(struct ComposeFunctionData *fdata, const struct Ke
   switch (op)
   {
     case OP_ATTACH_VIEW:
-    case OP_DISPLAY_HEADERS:
+    case OP_IND_DISPLAY_MESSAGE_HEADERS:
       break;
 
     case OP_ATTACH_VIEW_MAILCAP:
@@ -2763,49 +2763,49 @@ static int op_quit(struct ComposeFunctionData *fdata, const struct KeyEvent *eve
  */
 static const struct ComposeFunction ComposeFunctions[] = {
   // clang-format off
-  { OP_ATTACH_ATTACH_FILE,         op_attach_attach_file        },
-  { OP_ATTACH_ATTACH_KEY,          op_attach_attach_key         },
-  { OP_ATTACH_ATTACH_MESSAGE,      op_attach_attach_message     },
-  { OP_ATTACH_ATTACH_NEWS_MESSAGE, op_attach_attach_message     },
-  { OP_ATTACH_DETACH,              op_attach_detach             },
-  { OP_ATTACH_EDIT_CONTENT_ID,     op_attach_edit_content_id    },
-  { OP_ATTACH_EDIT_DESCRIPTION,    op_attach_edit_description   },
-  { OP_ATTACH_EDIT_ENCODING,       op_attach_edit_encoding      },
-  { OP_ATTACH_EDIT_LANGUAGE,       op_attach_edit_language      },
-  { OP_ATTACH_EDIT_MIME,           op_attach_edit_mime          },
-  { OP_ATTACH_EDIT_TYPE,           op_attach_edit_type          },
-  { OP_ATTACH_FILTER,              op_attach_filter             },
-  { OP_ATTACH_GET_ATTACHMENT,      op_attach_get_attachment     },
-  { OP_ATTACH_GROUP_ALTS,          op_attach_group_alts         },
-  { OP_ATTACH_GROUP_LINGUAL,       op_attach_group_lingual      },
-  { OP_ATTACH_GROUP_RELATED,       op_attach_group_related      },
-  { OP_ATTACH_MOVE_DOWN,           op_attach_move_down          },
-  { OP_ATTACH_MOVE_UP,             op_attach_move_up            },
-  { OP_ATTACH_NEW_MIME,            op_attach_new_mime           },
-  { OP_ATTACH_PRINT,               op_attach_print              },
-  { OP_ATTACH_RENAME_ATTACHMENT,   op_attach_rename_attachment  },
-  { OP_ATTACH_SAVE,                op_attach_save               },
-  { OP_ATTACH_TOGGLE_DISPOSITION,  op_attach_toggle_disposition },
-  { OP_ATTACH_TOGGLE_RECODE,       op_attach_toggle_recode      },
-  { OP_ATTACH_TOGGLE_UNLINK,       op_attach_toggle_unlink      },
-  { OP_ATTACH_UNGROUP,             op_attach_ungroup            },
-  { OP_ATTACH_UPDATE_ENCODING,     op_attach_update_encoding    },
-  { OP_ATTACH_VIEW,                op_display_headers           },
-  { OP_ATTACH_VIEW_MAILCAP,        op_display_headers           },
-  { OP_ATTACH_VIEW_PAGER,          op_display_headers           },
-  { OP_ATTACH_VIEW_TEXT,           op_display_headers           },
-  { OP_COMPOSE_CHECK_SPELLING,     op_compose_check_spelling    },
-  { OP_COMPOSE_EDIT_FILE,          op_compose_edit_file         },
-  { OP_COMPOSE_EDIT_MESSAGE,       op_compose_edit_message      },
-  { OP_COMPOSE_POSTPONE_MESSAGE,   op_compose_postpone_message  },
-  { OP_COMPOSE_RENAME_FILE,        op_compose_rename_file       },
-  { OP_COMPOSE_SEND_MESSAGE,       op_compose_send_message      },
-  { OP_COMPOSE_WRITE_MESSAGE,      op_compose_write_message     },
-  { OP_DISPLAY_HEADERS,            op_display_headers           },
-  { OP_ENVELOPE_EDIT_HEADERS,      op_envelope_edit_headers     },
-  { OP_GDL_EXIT,                   op_quit                      },
-  { OP_GDL_QUIT,                   op_quit                      },
-  { OP_GEN_PIPE_ENTRY,             op_attach_filter             },
+  { OP_ATTACH_ATTACH_FILE,          op_attach_attach_file        },
+  { OP_ATTACH_ATTACH_KEY,           op_attach_attach_key         },
+  { OP_ATTACH_ATTACH_MESSAGE,       op_attach_attach_message     },
+  { OP_ATTACH_ATTACH_NEWS_MESSAGE,  op_attach_attach_message     },
+  { OP_ATTACH_DETACH,               op_attach_detach             },
+  { OP_ATTACH_EDIT_CONTENT_ID,      op_attach_edit_content_id    },
+  { OP_ATTACH_EDIT_DESCRIPTION,     op_attach_edit_description   },
+  { OP_ATTACH_EDIT_ENCODING,        op_attach_edit_encoding      },
+  { OP_ATTACH_EDIT_LANGUAGE,        op_attach_edit_language      },
+  { OP_ATTACH_EDIT_MIME,            op_attach_edit_mime          },
+  { OP_ATTACH_EDIT_TYPE,            op_attach_edit_type          },
+  { OP_ATTACH_FILTER,               op_attach_filter             },
+  { OP_ATTACH_GET_ATTACHMENT,       op_attach_get_attachment     },
+  { OP_ATTACH_GROUP_ALTS,           op_attach_group_alts         },
+  { OP_ATTACH_GROUP_LINGUAL,        op_attach_group_lingual      },
+  { OP_ATTACH_GROUP_RELATED,        op_attach_group_related      },
+  { OP_ATTACH_MOVE_DOWN,            op_attach_move_down          },
+  { OP_ATTACH_MOVE_UP,              op_attach_move_up            },
+  { OP_ATTACH_NEW_MIME,             op_attach_new_mime           },
+  { OP_ATTACH_PRINT,                op_attach_print              },
+  { OP_ATTACH_RENAME_ATTACHMENT,    op_attach_rename_attachment  },
+  { OP_ATTACH_SAVE,                 op_attach_save               },
+  { OP_ATTACH_TOGGLE_DISPOSITION,   op_attach_toggle_disposition },
+  { OP_ATTACH_TOGGLE_RECODE,        op_attach_toggle_recode      },
+  { OP_ATTACH_TOGGLE_UNLINK,        op_attach_toggle_unlink      },
+  { OP_ATTACH_UNGROUP,              op_attach_ungroup            },
+  { OP_ATTACH_UPDATE_ENCODING,      op_attach_update_encoding    },
+  { OP_ATTACH_VIEW,                 op_display_headers           },
+  { OP_ATTACH_VIEW_MAILCAP,         op_display_headers           },
+  { OP_ATTACH_VIEW_PAGER,           op_display_headers           },
+  { OP_ATTACH_VIEW_TEXT,            op_display_headers           },
+  { OP_COMPOSE_CHECK_SPELLING,      op_compose_check_spelling    },
+  { OP_COMPOSE_EDIT_FILE,           op_compose_edit_file         },
+  { OP_COMPOSE_EDIT_MESSAGE,        op_compose_edit_message      },
+  { OP_COMPOSE_POSTPONE_MESSAGE,    op_compose_postpone_message  },
+  { OP_COMPOSE_RENAME_FILE,         op_compose_rename_file       },
+  { OP_COMPOSE_SEND_MESSAGE,        op_compose_send_message      },
+  { OP_COMPOSE_WRITE_MESSAGE,       op_compose_write_message     },
+  { OP_ENVELOPE_EDIT_HEADERS,       op_envelope_edit_headers     },
+  { OP_GDL_EXIT,                    op_quit                      },
+  { OP_GDL_QUIT,                    op_quit                      },
+  { OP_GEN_PIPE_ENTRY,              op_attach_filter             },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS, op_display_headers           },
   { 0, NULL },
   // clang-format on
 };

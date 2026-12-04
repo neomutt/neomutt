@@ -53,13 +53,13 @@
  * OpAlias - Functions for the Alias Menu
  */
 static const struct MenuFuncOp OpAlias[] = { /* map: alias */
-  { "delete-entry",                  OP_DELETE },
+  { "delete-entry",                  OP_IND_DELETE_MESSAGE },
   { "limit",                         OP_GVW_LIMIT_ENTRIES },
-  { "mail",                          OP_MAIL },
+  { "mail",                          OP_IND_COMPOSE_MESSAGE },
   { "sort-alias",                    OP_GVW_SORT_ENTRIES },
   { "sort-alias-reverse",            OP_GVW_SORT_ENTRIES_REVERSE },
   { "tag-pattern",                   OP_GTG_TAG_PATTERN },
-  { "undelete-entry",                OP_UNDELETE },
+  { "undelete-entry",                OP_IND_UNDELETE_MESSAGE },
   { "untag-pattern",                 OP_GTG_UNTAG_PATTERN },
   { NULL, 0 },
 };
@@ -68,10 +68,10 @@ static const struct MenuFuncOp OpAlias[] = { /* map: alias */
  * OpQuery - Functions for the external Query Menu
  */
 const struct MenuFuncOp OpQuery[] = { /* map: query */
-  { "create-alias",                  OP_CREATE_ALIAS },
+  { "create-alias",                  OP_IND_CREATE_ALIAS },
   { "limit",                         OP_GVW_LIMIT_ENTRIES },
-  { "mail",                          OP_MAIL },
-  { "query",                         OP_QUERY },
+  { "mail",                          OP_IND_COMPOSE_MESSAGE },
+  { "query",                         OP_IND_VIEW_ADDRESS_QUERY },
   { "query-append",                  OP_QUERY_APPEND },
   { "sort",                          OP_GVW_SORT_ENTRIES },
   { "sort-reverse",                  OP_GVW_SORT_ENTRIES_REVERSE },
@@ -84,15 +84,15 @@ const struct MenuFuncOp OpQuery[] = { /* map: query */
  * AliasDefaultBindings - Key bindings for the Alias Menu
  */
 static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
-  { OP_DELETE,                             "d" },
+  { OP_IND_DELETE_MESSAGE,                 "d" },
   { OP_GTG_TAG_PATTERN,                    "T" },
   { OP_GTG_TOGGLE_TAG,                     "<space>" },
   { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
   { OP_GVW_LIMIT_ENTRIES,                  "l" },
   { OP_GVW_SORT_ENTRIES,                   "o" },
   { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
-  { OP_MAIL,                               "m" },
-  { OP_UNDELETE,                           "u" },
+  { OP_IND_COMPOSE_MESSAGE,                "m" },
+  { OP_IND_UNDELETE_MESSAGE,               "u" },
   { 0, NULL },
 };
 
@@ -100,15 +100,15 @@ static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
  * QueryDefaultBindings - Key bindings for the external Query Menu
  */
 static const struct MenuOpSeq QueryDefaultBindings[] = { /* map: query */
-  { OP_CREATE_ALIAS,                       "a" },
+  { OP_IND_CREATE_ALIAS,                   "a" },
   { OP_GTG_TAG_PATTERN,                    "T" },
   { OP_GTG_TOGGLE_TAG,                     "<space>" },
   { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
   { OP_GVW_LIMIT_ENTRIES,                  "l" },
   { OP_GVW_SORT_ENTRIES,                   "o" },
   { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
-  { OP_MAIL,                               "m" },
-  { OP_QUERY,                              "Q" },
+  { OP_IND_COMPOSE_MESSAGE,                "m" },
+  { OP_IND_VIEW_ADDRESS_QUERY,             "Q" },
   { OP_QUERY_APPEND,                       "A" },
   { 0, NULL },
 };
@@ -261,8 +261,8 @@ static void alias_apply_set_deleted(struct AliasViewPtrArray *avpa, bool deleted
  * op_delete - delete the current entry - Implements ::alias_function_t - @ingroup alias_function_api
  *
  * This function handles:
- * - OP_DELETE
- * - OP_UNDELETE
+ * - OP_IND_DELETE_MESSAGE
+ * - OP_IND_UNDELETE_MESSAGE
  *
  * Supports repeat-count: `5<delete-entry>` deletes the current entry and the
  * next 4. Overruns are silently capped at the end of the visible list.
@@ -271,7 +271,7 @@ static int op_delete(struct AliasFunctionData *fdata, const struct KeyEvent *eve
 {
   struct AliasMenuData *mdata = fdata->wdata;
   struct Menu *menu = mdata->menu;
-  const bool deleted = (event->op == OP_DELETE);
+  const bool deleted = (event->op == OP_IND_DELETE_MESSAGE);
 
   struct AliasViewPtrArray avpa = ARRAY_HEAD_INITIALIZER;
   alias_add_selection(&avpa, mdata, menu->tag_prefix, event->count);
@@ -459,7 +459,7 @@ static int op_main_untag_pattern(struct AliasFunctionData *fdata, const struct K
  * op_query - query external program for addresses - Implements ::alias_function_t - @ingroup alias_function_api
  *
  * This function handles:
- * - OP_QUERY
+ * - OP_IND_VIEW_ADDRESS_QUERY
  * - OP_QUERY_APPEND
  */
 static int op_query(struct AliasFunctionData *fdata, const struct KeyEvent *event)
@@ -473,7 +473,7 @@ static int op_query(struct AliasFunctionData *fdata, const struct KeyEvent *even
   }
 
   const int op = event->op;
-  if (op == OP_QUERY)
+  if (op == OP_IND_VIEW_ADDRESS_QUERY)
   {
     ARRAY_FREE(&mdata->ava);
     aliaslist_clear(mdata->aa);
@@ -490,7 +490,7 @@ static int op_query(struct AliasFunctionData *fdata, const struct KeyEvent *even
 
   if (ARRAY_EMPTY(&aa))
   {
-    if (op == OP_QUERY)
+    if (op == OP_IND_VIEW_ADDRESS_QUERY)
       menu->max = 0;
     return FR_NO_ACTION;
   }
@@ -615,8 +615,6 @@ static int op_sort(struct AliasFunctionData *fdata, const struct KeyEvent *event
  */
 static const struct AliasFunction AliasFunctions[] = {
   // clang-format off
-  { OP_CREATE_ALIAS,             op_create_alias },
-  { OP_DELETE,                   op_delete },
   { OP_GDL_EXIT,                 op_quit },
   { OP_GDL_QUIT,                 op_quit },
   { OP_GSL_ACTIVATE_ENTRY,       op_generic_select_entry },
@@ -629,10 +627,12 @@ static const struct AliasFunction AliasFunctions[] = {
   { OP_GVW_LIMIT_ENTRIES,        op_main_limit },
   { OP_GVW_SORT_ENTRIES,         op_sort },
   { OP_GVW_SORT_ENTRIES_REVERSE, op_sort },
-  { OP_MAIL,                     op_mail },
-  { OP_QUERY,                    op_query },
+  { OP_IND_COMPOSE_MESSAGE,      op_mail },
+  { OP_IND_CREATE_ALIAS,         op_create_alias },
+  { OP_IND_DELETE_MESSAGE,       op_delete },
+  { OP_IND_UNDELETE_MESSAGE,     op_delete },
+  { OP_IND_VIEW_ADDRESS_QUERY,   op_query },
   { OP_QUERY_APPEND,             op_query },
-  { OP_UNDELETE,                 op_delete },
   { 0, NULL },
   // clang-format on
 };

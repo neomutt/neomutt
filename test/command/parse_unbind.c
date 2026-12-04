@@ -209,7 +209,7 @@ static void test_parse_unmacro(void)
     TEST_CHECK(has_keymap("index", "x", OP_MACRO));
     TEST_CHECK(has_keymap("pager", "x", OP_MACRO));
     TEST_CHECK(has_keymap("index", "y", OP_MACRO));
-    TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
+    TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
 
     parse_error_reset(pe);
     buf_strcpy(line, commands[i]);
@@ -239,7 +239,7 @@ static void test_parse_unmacro(void)
         TEST_CHECK(!has_keymap("pager", "x", OP_MACRO));
     }
 
-    TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
+    TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
     km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
   }
 
@@ -256,49 +256,49 @@ static void test_parse_unbind_behaviour(void)
 
   TEST_CASE("unbind index y removes one regular binding from one menu");
   init_menus();
-  km_bind(menu_find_by_name("index"), "y", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
+  km_bind(menu_find_by_name("index"), "y", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
   km_bind(menu_find_by_name("pager"), "y", OP_GDL_EXIT, NULL, NULL, NULL);
   km_bind(menu_find_by_name("index"), "x", OP_MACRO, "<exit>", NULL, NULL);
-  TEST_CHECK(has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(has_keymap("pager", "y", OP_GDL_EXIT));
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
-  TEST_CHECK(has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   run_unbind_command(&UnBind, line, pc, pe, "index y");
-  TEST_CHECK(!has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(has_keymap("pager", "y", OP_GDL_EXIT));
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
-  TEST_CHECK(has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind index removes all regular bindings and restores fallbacks");
   init_menus();
-  km_bind(menu_find_by_name("index"), "y", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
+  km_bind(menu_find_by_name("index"), "y", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
   km_bind(menu_find_by_name("pager"), "y", OP_GDL_EXIT, NULL, NULL, NULL);
-  TEST_CHECK(has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(has_keymap("pager", "y", OP_GDL_EXIT));
-  TEST_CHECK(has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   run_unbind_command(&UnBind, line, pc, pe, "index");
-  TEST_CHECK(!has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(has_keymap("pager", "y", OP_GDL_EXIT));
-  TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
-  TEST_CHECK(!has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind * y removes one regular binding from all menus");
   init_menus();
   km_bind(menu_find_by_name("generic"), "y", OP_GGL_DISPLAY_HELP, NULL, NULL, NULL);
-  km_bind(menu_find_by_name("index"), "y", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
+  km_bind(menu_find_by_name("index"), "y", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
   km_bind(menu_find_by_name("pager"), "y", OP_GDL_EXIT, NULL, NULL, NULL);
   km_bind(menu_find_by_name("index"), "x", OP_MACRO, "<exit>", NULL, NULL);
   km_bind(menu_find_by_name("pager"), "x", OP_MACRO, "<exit>", NULL, NULL);
   TEST_CHECK(has_keymap("generic", "y", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(has_keymap("pager", "y", OP_GDL_EXIT));
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
   TEST_CHECK(has_keymap("pager", "x", OP_MACRO));
   run_unbind_command(&UnBind, line, pc, pe, "* y");
   TEST_CHECK(!has_keymap("generic", "y", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(!has_keymap("index", "y", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_keymap("index", "y", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(!has_keymap("pager", "y", OP_GDL_EXIT));
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
   TEST_CHECK(has_keymap("pager", "x", OP_MACRO));
@@ -319,14 +319,14 @@ static void test_parse_unbind_restore_defaults(void)
   TEST_CASE("unbind * restores fallback bindings");
   init_menus();
   TEST_CHECK(has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   parse_error_reset(pe);
   buf_strcpy(line, "*");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
-  TEST_CHECK(!has_binding("index", OP_MAIN_NEXT_UNDELETED));
+  TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_SELECT_NEXT_UNDELETED_ENTRY));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind * * removes fallback bindings too");
@@ -337,7 +337,7 @@ static void test_parse_unbind_restore_defaults(void)
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(!has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unmacro * does not remove bindings");
@@ -348,7 +348,7 @@ static void test_parse_unbind_restore_defaults(void)
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnMacro, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind * * does not remove macros");
@@ -360,7 +360,7 @@ static void test_parse_unbind_restore_defaults(void)
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind * restores fallback bindings after unbind * *");
@@ -370,13 +370,13 @@ static void test_parse_unbind_restore_defaults(void)
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(!has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   parse_error_reset(pe);
   buf_strcpy(line, "*");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(has_binding("generic", OP_GGL_DISPLAY_HELP));
-  TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind index * does not restore fallback bindings for one menu");
@@ -385,13 +385,13 @@ static void test_parse_unbind_restore_defaults(void)
   buf_strcpy(line, "* *");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(!has_binding("pager", OP_GDL_EXIT));
   parse_error_reset(pe);
   buf_strcpy(line, "index *");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(!has_binding("pager", OP_GDL_EXIT));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
@@ -401,13 +401,13 @@ static void test_parse_unbind_restore_defaults(void)
   buf_strcpy(line, "* *");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   TEST_CHECK(!has_binding("pager", OP_GDL_EXIT));
   parse_error_reset(pe);
   buf_strcpy(line, "index");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
-  TEST_CHECK(has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unmacro index * does not restore fallback bindings");
@@ -418,13 +418,13 @@ static void test_parse_unbind_restore_defaults(void)
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnBind, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(has_keymap("index", "x", OP_MACRO));
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   parse_error_reset(pe);
   buf_strcpy(line, "index *");
   buf_seek(line, 0);
   TEST_CHECK_NUM_EQ(parse_unbind(&UnMacro, line, pc, pe), MUTT_CMD_SUCCESS);
   TEST_CHECK(!has_keymap("index", "x", OP_MACRO));
-  TEST_CHECK(!has_binding("index", OP_DISPLAY_MESSAGE));
+  TEST_CHECK(!has_binding("index", OP_IND_DISPLAY_MESSAGE));
   km_cleanup(neomutt_get_module_data(NeoMutt, MODULE_ID_KEY));
 
   TEST_CASE("unbind index x does not remove macro x");

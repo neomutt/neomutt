@@ -57,27 +57,27 @@ static const char *Function_not_permitted_in_attach_message_mode = N_(
  * OpAttach - Functions for the Attach Menu
  */
 static const struct MenuFuncOp OpAttach[] = { /* map: attach */
-  { "bounce-message",                OP_BOUNCE_MESSAGE },
-  { "check-traditional-pgp",         OP_CHECK_TRADITIONAL },
+  { "bounce-message",                OP_INM_BOUNCE_MESSAGE },
+  { "check-traditional-pgp",         OP_INM_TEST_FOR_INLINE_PGP },
   { "collapse-parts",                OP_ATTACH_COLLAPSE },
-  { "compose-to-sender",             OP_COMPOSE_TO_SENDER },
+  { "compose-to-sender",             OP_INM_COMPOSE_TO_SENDER },
   { "delete-entry",                  OP_ATTACH_DELETE },
-  { "display-toggle-weed",           OP_DISPLAY_HEADERS },
+  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS },
   { "edit-type",                     OP_ATTACH_EDIT_TYPE },
-  { "extract-keys",                  OP_EXTRACT_KEYS },
-  { "followup-message",              OP_FOLLOWUP },
-  { "forward-message",               OP_FORWARD_MESSAGE },
-  { "forward-to-group",              OP_FORWARD_TO_GROUP },
-  { "group-chat-reply",              OP_GROUP_CHAT_REPLY },
-  { "group-reply",                   OP_GROUP_REPLY },
-  { "list-reply",                    OP_LIST_REPLY },
+  { "extract-keys",                  OP_INM_EXTRACT_KEYS },
+  { "followup-message",              OP_INM_NNTP_FOLLOWUP_MESSAGE },
+  { "forward-message",               OP_INM_FORWARD_MESSAGE },
+  { "forward-to-group",              OP_INM_NNTP_FORWARD_TO_GROUP },
+  { "group-chat-reply",              OP_INM_REPLY_TO_GROUP_CHAT },
+  { "group-reply",                   OP_INM_REPLY_TO_ALL },
+  { "list-reply",                    OP_INM_REPLY_TO_LIST },
   { "list-subscribe",                OP_LIST_SUBSCRIBE },
   { "list-unsubscribe",              OP_LIST_UNSUBSCRIBE },
   { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
   { "pipe-message",                  OP_GEN_PIPE_ENTRY },
   { "print-entry",                   OP_ATTACH_PRINT },
-  { "reply",                         OP_REPLY },
-  { "resend-message",                OP_RESEND },
+  { "reply",                         OP_INM_REPLY_TO_SENDER },
+  { "resend-message",                OP_INM_RESEND_MESSAGE },
   { "save-entry",                    OP_ATTACH_SAVE },
   { "undelete-entry",                OP_ATTACH_UNDELETE },
   { "view-attach",                   OP_ATTACH_VIEW },
@@ -102,17 +102,17 @@ static const struct MenuOpSeq AttachDefaultBindings[] = { /* map: attach */
   { OP_ATTACH_VIEW,                        "\r" },             // <Return>
   { OP_ATTACH_VIEW_MAILCAP,                "m" },
   { OP_ATTACH_VIEW_TEXT,                   "T" },
-  { OP_BOUNCE_MESSAGE,                     "b" },
-  { OP_CHECK_TRADITIONAL,                  "\033P" },          // <Alt-P>
-  { OP_DISPLAY_HEADERS,                    "h" },
-  { OP_EXTRACT_KEYS,                       "\013" },           // <Ctrl-K>
-  { OP_FORWARD_MESSAGE,                    "f" },
+  { OP_INM_BOUNCE_MESSAGE,                 "b" },
+  { OP_INM_TEST_FOR_INLINE_PGP,            "\033P" },          // <Alt-P>
+  { OP_IND_DISPLAY_MESSAGE_HEADERS,        "h" },
+  { OP_INM_EXTRACT_KEYS,                   "\013" },           // <Ctrl-K>
+  { OP_INM_FORWARD_MESSAGE,                "f" },
   { OP_GEN_PIPE_ENTRY,                     "|" },
   { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
-  { OP_GROUP_REPLY,                        "g" },
-  { OP_LIST_REPLY,                         "L" },
-  { OP_REPLY,                              "r" },
-  { OP_RESEND,                             "\033e" },          // <Alt-e>
+  { OP_INM_REPLY_TO_ALL,                   "g" },
+  { OP_INM_REPLY_TO_LIST,                  "L" },
+  { OP_INM_REPLY_TO_SENDER,                "r" },
+  { OP_INM_RESEND_MESSAGE,                 "\033e" },          // <Alt-e>
   { 0, NULL },
 };
 // clang-format on
@@ -496,7 +496,7 @@ static int op_attach_undelete(struct AttachFunctionData *fdata, const struct Key
  *
  * This function handles:
  * - OP_ATTACH_VIEW
- * - OP_DISPLAY_HEADERS
+ * - OP_IND_DISPLAY_MESSAGE_HEADERS
  */
 static int op_attach_view(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -680,10 +680,10 @@ static int op_list_unsubscribe(struct AttachFunctionData *fdata, const struct Ke
  * op_reply - reply to a message - Implements ::attach_function_t - @ingroup attach_function_api
  *
  * This function handles:
- * - OP_GROUP_CHAT_REPLY
- * - OP_GROUP_REPLY
- * - OP_LIST_REPLY
- * - OP_REPLY
+ * - OP_INM_REPLY_TO_GROUP_CHAT
+ * - OP_INM_REPLY_TO_ALL
+ * - OP_INM_REPLY_TO_LIST
+ * - OP_INM_REPLY_TO_SENDER
  */
 static int op_reply(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -693,11 +693,11 @@ static int op_reply(struct AttachFunctionData *fdata, const struct KeyEvent *eve
 
   const int op = event->op;
   SendFlags flags = SEND_REPLY;
-  if (op == OP_GROUP_REPLY)
+  if (op == OP_INM_REPLY_TO_ALL)
     flags |= SEND_GROUP_REPLY;
-  else if (op == OP_GROUP_CHAT_REPLY)
+  else if (op == OP_INM_REPLY_TO_GROUP_CHAT)
     flags |= SEND_GROUP_CHAT_REPLY;
-  else if (op == OP_LIST_REPLY)
+  else if (op == OP_INM_REPLY_TO_LIST)
     flags |= SEND_LIST_REPLY;
 
   struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
@@ -780,34 +780,34 @@ static int op_forward_to_group(struct AttachFunctionData *fdata, const struct Ke
  */
 static const struct AttachFunction AttachFunctions[] = {
   // clang-format off
-  { OP_ATTACH_COLLAPSE,     op_attach_collapse     },
-  { OP_ATTACH_DELETE,       op_attach_delete       },
-  { OP_ATTACH_EDIT_TYPE,    op_attach_edit_type    },
-  { OP_ATTACH_PRINT,        op_attach_print        },
-  { OP_ATTACH_SAVE,         op_attach_save         },
-  { OP_ATTACH_UNDELETE,     op_attach_undelete     },
-  { OP_ATTACH_VIEW,         op_attach_view         },
-  { OP_ATTACH_VIEW_MAILCAP, op_attach_view_mailcap },
-  { OP_ATTACH_VIEW_PAGER,   op_attach_view_pager   },
-  { OP_ATTACH_VIEW_TEXT,    op_attach_view_text    },
-  { OP_BOUNCE_MESSAGE,      op_bounce_message      },
-  { OP_CHECK_TRADITIONAL,   op_check_traditional   },
-  { OP_COMPOSE_TO_SENDER,   op_compose_to_sender   },
-  { OP_DISPLAY_HEADERS,     op_attach_view         },
-  { OP_EXTRACT_KEYS,        op_extract_keys        },
-  { OP_FOLLOWUP,            op_followup            },
-  { OP_FORWARD_MESSAGE,     op_forward_message     },
-  { OP_FORWARD_TO_GROUP,    op_forward_to_group    },
-  { OP_GDL_EXIT,            op_quit                },
-  { OP_GDL_QUIT,            op_quit                },
-  { OP_GEN_PIPE_ENTRY,      op_attach_pipe         },
-  { OP_GROUP_CHAT_REPLY,    op_reply               },
-  { OP_GROUP_REPLY,         op_reply               },
-  { OP_LIST_REPLY,          op_reply               },
-  { OP_LIST_SUBSCRIBE,      op_list_subscribe      },
-  { OP_LIST_UNSUBSCRIBE,    op_list_unsubscribe    },
-  { OP_REPLY,               op_reply               },
-  { OP_RESEND,              op_resend              },
+  { OP_ATTACH_COLLAPSE,             op_attach_collapse     },
+  { OP_ATTACH_DELETE,               op_attach_delete       },
+  { OP_ATTACH_EDIT_TYPE,            op_attach_edit_type    },
+  { OP_ATTACH_PRINT,                op_attach_print        },
+  { OP_ATTACH_SAVE,                 op_attach_save         },
+  { OP_ATTACH_UNDELETE,             op_attach_undelete     },
+  { OP_ATTACH_VIEW,                 op_attach_view         },
+  { OP_ATTACH_VIEW_MAILCAP,         op_attach_view_mailcap },
+  { OP_ATTACH_VIEW_PAGER,           op_attach_view_pager   },
+  { OP_ATTACH_VIEW_TEXT,            op_attach_view_text    },
+  { OP_GDL_EXIT,                    op_quit                },
+  { OP_GDL_QUIT,                    op_quit                },
+  { OP_GEN_PIPE_ENTRY,              op_attach_pipe         },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS, op_attach_view         },
+  { OP_INM_BOUNCE_MESSAGE,          op_bounce_message      },
+  { OP_INM_COMPOSE_TO_SENDER,       op_compose_to_sender   },
+  { OP_INM_EXTRACT_KEYS,            op_extract_keys        },
+  { OP_INM_FORWARD_MESSAGE,         op_forward_message     },
+  { OP_INM_NNTP_FOLLOWUP_MESSAGE,   op_followup            },
+  { OP_INM_NNTP_FORWARD_TO_GROUP,   op_forward_to_group    },
+  { OP_INM_REPLY_TO_ALL,            op_reply               },
+  { OP_INM_REPLY_TO_GROUP_CHAT,     op_reply               },
+  { OP_INM_REPLY_TO_LIST,           op_reply               },
+  { OP_INM_REPLY_TO_SENDER,         op_reply               },
+  { OP_INM_RESEND_MESSAGE,          op_resend              },
+  { OP_INM_TEST_FOR_INLINE_PGP,     op_check_traditional   },
+  { OP_LIST_SUBSCRIBE,              op_list_subscribe      },
+  { OP_LIST_UNSUBSCRIBE,            op_list_unsubscribe    },
   { 0, NULL },
   // clang-format on
 };

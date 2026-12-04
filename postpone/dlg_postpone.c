@@ -88,8 +88,8 @@
 static const struct Mapping PostponeHelp[] = {
   // clang-format off
   { N_("Exit"),  OP_GDL_EXIT },
-  { N_("Del"),   OP_DELETE },
-  { N_("Undel"), OP_UNDELETE },
+  { N_("Del"),   OP_IND_DELETE_MESSAGE },
+  { N_("Undel"), OP_IND_UNDELETE_MESSAGE },
   { N_("Tag"),   OP_GTG_TOGGLE_TAG },
   { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
