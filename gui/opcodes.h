@@ -661,14 +661,14 @@ const char *opcodes_get_name       (int op);
 
 // Pager Functions - Handled by pager_function_dispatcher()
 #define OPS_PAGER(_fmt) \
-  /* L10N: Help for Pager Function: <toggle-quoted> */ \
-  _fmt(OP_PAGER_HIDE_QUOTED,                      N_("Toggle display of quoted text")) \
   /* L10N: Help for Pager Function: <skip-headers> */ \
-  _fmt(OP_PAGER_SKIP_HEADERS,                     N_("Jump to first line after headers")) \
-  /* L10N: Help for Pager Function: <skip-quoted> */ \
-  _fmt(OP_PAGER_SKIP_QUOTED,                      N_("Skip beyond quoted text")) \
-  /* L10N: Help for Pager Function: <search-toggle> */ \
-  _fmt(OP_SEARCH_TOGGLE,                          N_("Toggle search pattern coloring")) \
+  _fmt(OP_PAG_SKIP_HEADERS,                       N_("Scroll to first line after the headers")) \
+  /* L10N: Help for Pager Function: <skip-quoted-text> */ \
+  _fmt(OP_PAG_SKIP_QUOTED_TEXT,                   N_("Scroll past the next quoted block")) \
+  /* L10N: Help for Pager Function: <toggle-quoted-text> */ \
+  _fmt(OP_PAG_TOGGLE_QUOTED_TEXT,                 N_("Show/hide quoted text")) \
+  /* L10N: Help for Pager Function: <toggle-search-highlighting> */ \
+  _fmt(OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING,         N_("Show/hide highlighting of search matches")) \
 
 // Pgp Functions - Handled by pgp_function_dispatcher()
 #define OPS_PGP(_fmt) \
