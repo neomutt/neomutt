@@ -639,10 +639,10 @@ const char *opcodes_get_name       (int op);
 
 // Key Functions - Handled by index_function_dispatcher()
 #define OPS_KEY(_fmt) \
-  /* L10N: Help for Pgp, Smime Function: <verify-key> */ \
-  _fmt(OP_VERIFY_KEY,                             N_("Verify a public key")) \
-  /* L10N: Help for Pgp, Smime Function: <view-name> */ \
-  _fmt(OP_VIEW_ID,                                N_("View the key's user id")) \
+  /* L10N: Help for Pgp, Smime Function: <display-details> */ \
+  _fmt(OP_KEY_DISPLAY_DETAILS,                    N_("Display key/certificate info")) \
+  /* L10N: Help for Pgp, Smime Function: <show-identity> */ \
+  _fmt(OP_KEY_SHOW_IDENTITY,                      N_("Show the identity of the key/certificate")) \
 
 // List Functions - Handled by mlist_function_dispatcher()
 #define OPS_LIST(_fmt) \
