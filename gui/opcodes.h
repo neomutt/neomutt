@@ -37,6 +37,12 @@ const char *opcodes_get_name       (int op);
 
 // Alias Functions - Handled by alias_function_dispatcher()
 #define OPS_ALIAS(_fmt) \
+  /* L10N: Help for Alias Function: <compose-message> */ \
+  _fmt(OP_ALI_COMPOSE_MESSAGE,                    N_("Compose a new mail message to the selected alias")) \
+  /* L10N: Help for Alias Function: <delete-alias> */ \
+  _fmt(OP_ALI_DELETE_ALIAS,                       N_("Mark the selected alias for deletion (executed on exit)")) \
+  /* L10N: Help for Alias Function: <undelete-alias> */ \
+  _fmt(OP_ALI_UNDELETE_ALIAS,                     N_("Unmark the selected alias for deletion")) \
 
 // Attach Functions - Handled by attach_function_dispatcher()
 #define OPS_ATTACH(_fmt) \
@@ -681,8 +687,14 @@ const char *opcodes_get_name       (int op);
 
 // Query Functions - Handled by alias_function_dispatcher()
 #define OPS_QUERY(_fmt) \
-  /* L10N: Help for Query Function: <query-append> */ \
-  _fmt(OP_QUERY_APPEND,                           N_("Append new query results to current results")) \
+  /* L10N: Help for Query Function: <append-address-query> */ \
+  _fmt(OP_QUE_APPEND_ADDRESS_QUERY,               N_("Append more contacts from an external address book")) \
+  /* L10N: Help for Query Function: <compose-message> */ \
+  _fmt(OP_QUE_COMPOSE_MESSAGE,                    N_("Compose a new mail message to the selected contact")) \
+  /* L10N: Help for Query Function: <create-alias> */ \
+  _fmt(OP_QUE_CREATE_ALIAS,                       N_("Create an alias from the selected contact")) \
+  /* L10N: Help for Query Function: <view-address-query> */ \
+  _fmt(OP_QUE_VIEW_ADDRESS_QUERY,                 N_("Replace the contacts with a new external address book lookup")) \
 
 // Sidebar Functions - Handled by sb_function_dispatcher()
 #define OPS_SIDEBAR(_fmt) \

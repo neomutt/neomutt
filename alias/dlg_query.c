@@ -99,9 +99,9 @@
 static const struct Mapping QueryHelp[] = {
   // clang-format off
   { N_("Exit"),       OP_GDL_EXIT },
-  { N_("Mail"),       OP_IND_COMPOSE_MESSAGE },
-  { N_("New Query"),  OP_IND_VIEW_ADDRESS_QUERY },
-  { N_("Make Alias"), OP_IND_CREATE_ALIAS },
+  { N_("Mail"),       OP_QUE_COMPOSE_MESSAGE },
+  { N_("New Query"),  OP_QUE_VIEW_ADDRESS_QUERY },
+  { N_("Make Alias"), OP_QUE_CREATE_ALIAS },
   { N_("Sort"),       OP_GVW_SORT_ENTRIES },
   { N_("Rev-Sort"),   OP_GVW_SORT_ENTRIES_REVERSE },
   { N_("Search"),     OP_GSR_SEARCH_FORWARD },
