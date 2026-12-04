@@ -43,12 +43,12 @@
 static const struct Mapping MlistHelp[] = {
   // clang-format off
   { N_("Exit"),        OP_GDL_EXIT },
-  { N_("Archive"),     OP_LIST_ARCHIVE },
-  { N_("Help"),        OP_LIST_HELP },
-  { N_("Owner"),       OP_LIST_OWNER },
-  { N_("Post"),        OP_LIST_POST },
-  { N_("Subscribe"),   OP_LIST_SUBSCRIBE },
-  { N_("Unsubscribe"), OP_LIST_UNSUBSCRIBE },
+  { N_("Archive"),     OP_LIS_LIST_ARCHIVE },
+  { N_("Help"),        OP_LIS_LIST_HELP },
+  { N_("Owner"),       OP_LIS_LIST_OWNER },
+  { N_("Post"),        OP_LIS_LIST_POST },
+  { N_("Subscribe"),   OP_LIS_LIST_SUBSCRIBE },
+  { N_("Unsubscribe"), OP_LIS_LIST_UNSUBSCRIBE },
   { NULL, 0 },
   // clang-format on
 };

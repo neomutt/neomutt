@@ -655,17 +655,17 @@ const char *opcodes_get_name       (int op);
 // List Functions - Handled by mlist_function_dispatcher()
 #define OPS_LIST(_fmt) \
   /* L10N: Help for List Function: <list-archive> */ \
-  _fmt(OP_LIST_ARCHIVE,                           N_("Retrieve list archive information")) \
+  _fmt(OP_LIS_LIST_ARCHIVE,                       N_("Open the mailing list archive")) \
   /* L10N: Help for List Function: <list-help> */ \
-  _fmt(OP_LIST_HELP,                              N_("Retrieve list help")) \
+  _fmt(OP_LIS_LIST_HELP,                          N_("Get mailing list help")) \
   /* L10N: Help for List Function: <list-owner> */ \
-  _fmt(OP_LIST_OWNER,                             N_("Contact list owner")) \
+  _fmt(OP_LIS_LIST_OWNER,                         N_("Contact the mailing list owner")) \
   /* L10N: Help for List Function: <list-post> */ \
-  _fmt(OP_LIST_POST,                              N_("Post to mailing list")) \
-  /* L10N: Help for Attach, Index, List Function: <list-subscribe> */ \
-  _fmt(OP_LIST_SUBSCRIBE,                         N_("Subscribe to a mailing list")) \
-  /* L10N: Help for Attach, Index, List Function: <list-unsubscribe> */ \
-  _fmt(OP_LIST_UNSUBSCRIBE,                       N_("Unsubscribe from a mailing list")) \
+  _fmt(OP_LIS_LIST_POST,                          N_("Post to the mailing list")) \
+  /* L10N: Help for List Function: <list-subscribe> */ \
+  _fmt(OP_LIS_LIST_SUBSCRIBE,                     N_("Subscribe to the mailing list")) \
+  /* L10N: Help for List Function: <list-unsubscribe> */ \
+  _fmt(OP_LIS_LIST_UNSUBSCRIBE,                   N_("Unsubscribe from the mailing list")) \
 
 // Pager Functions - Handled by pager_function_dispatcher()
 #define OPS_PAGER(_fmt) \

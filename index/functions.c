@@ -191,8 +191,8 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
 
   // Misc
   { "edit-content-type",                   OP_ATTACH_EDIT_TYPE },
-  { "list-subscribe",                      OP_LIST_SUBSCRIBE },
-  { "list-unsubscribe",                    OP_LIST_UNSUBSCRIBE },
+  { "list-subscribe",                      OP_LIS_LIST_SUBSCRIBE },
+  { "list-unsubscribe",                    OP_LIS_LIST_UNSUBSCRIBE },
   { "nntp-mark-newsgroup-read",            OP_CATCHUP },
 
   // Deprecated
@@ -4115,8 +4115,8 @@ static const struct IndexFunction IndexFunctions[] = {
   { OP_INN_VFOLDER_SHIFT_WINDOW_BACK,           op_vfolder_window,                 CHECK_IN_MAILBOX },
   { OP_INN_VFOLDER_SHIFT_WINDOW_FORWARD,        op_vfolder_window,                 CHECK_IN_MAILBOX },
 #endif
-  { OP_LIST_SUBSCRIBE,                          op_list_subscribe,                 CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_LIST_UNSUBSCRIBE,                        op_list_unsubscribe,               CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_LIS_LIST_SUBSCRIBE,                      op_list_subscribe,                 CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_LIS_LIST_UNSUBSCRIBE,                    op_list_unsubscribe,               CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { 0, NULL, CHECK_NONE },
   // clang-format on
 };

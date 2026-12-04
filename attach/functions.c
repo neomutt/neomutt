@@ -71,8 +71,8 @@ static const struct MenuFuncOp OpAttach[] = { /* map: attach */
   { "group-chat-reply",              OP_INM_REPLY_TO_GROUP_CHAT },
   { "group-reply",                   OP_INM_REPLY_TO_ALL },
   { "list-reply",                    OP_INM_REPLY_TO_LIST },
-  { "list-subscribe",                OP_LIST_SUBSCRIBE },
-  { "list-unsubscribe",              OP_LIST_UNSUBSCRIBE },
+  { "list-subscribe",                OP_LIS_LIST_SUBSCRIBE },
+  { "list-unsubscribe",              OP_LIS_LIST_UNSUBSCRIBE },
   { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
   { "pipe-message",                  OP_GEN_PIPE_ENTRY },
   { "print-entry",                   OP_ATTACH_PRINT },
@@ -806,8 +806,8 @@ static const struct AttachFunction AttachFunctions[] = {
   { OP_INM_REPLY_TO_SENDER,         op_reply               },
   { OP_INM_RESEND_MESSAGE,          op_resend              },
   { OP_INM_TEST_FOR_INLINE_PGP,     op_check_traditional   },
-  { OP_LIST_SUBSCRIBE,              op_list_subscribe      },
-  { OP_LIST_UNSUBSCRIBE,            op_list_unsubscribe    },
+  { OP_LIS_LIST_SUBSCRIBE,          op_list_subscribe      },
+  { OP_LIS_LIST_UNSUBSCRIBE,        op_list_unsubscribe    },
   { 0, NULL },
   // clang-format on
 };
