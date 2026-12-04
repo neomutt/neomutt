@@ -221,9 +221,10 @@ static int op_envelope_edit_cc(struct EnvelopeWindowData *wdata, const struct Ke
 }
 
 /**
- * op_envelope_edit_fcc - Enter a file to save a copy of this message in - Implements ::envelope_function_t - @ingroup envelope_function_api
+ * op_envelope_edit_sent_mailbox - Enter a file to save a copy of this message in - Implements ::envelope_function_t - @ingroup envelope_function_api
  */
-static int op_envelope_edit_fcc(struct EnvelopeWindowData *wdata, const struct KeyEvent *event)
+static int op_envelope_edit_sent_mailbox(struct EnvelopeWindowData *wdata,
+                                         const struct KeyEvent *event)
 {
   int rc = FR_NO_ACTION;
   struct Buffer *fname = buf_pool_get();
@@ -318,9 +319,9 @@ static int op_envelope_edit_to(struct EnvelopeWindowData *wdata, const struct Ke
 }
 
 /**
- * op_compose_pgp_menu - Show PGP options - Implements ::envelope_function_t - @ingroup envelope_function_api
+ * op_view_pgp_options - Show PGP options - Implements ::envelope_function_t - @ingroup envelope_function_api
  */
-static int op_compose_pgp_menu(struct EnvelopeWindowData *wdata, const struct KeyEvent *event)
+static int op_view_pgp_options(struct EnvelopeWindowData *wdata, const struct KeyEvent *event)
 {
   const SecurityFlags old_flags = wdata->email->security;
   if (!(WithCrypto & APPLICATION_PGP))
@@ -356,9 +357,9 @@ static int op_compose_pgp_menu(struct EnvelopeWindowData *wdata, const struct Ke
 }
 
 /**
- * op_compose_smime_menu - Show S/MIME options - Implements ::envelope_function_t - @ingroup envelope_function_api
+ * op_view_smime_options - Show S/MIME options - Implements ::envelope_function_t - @ingroup envelope_function_api
  */
-static int op_compose_smime_menu(struct EnvelopeWindowData *wdata, const struct KeyEvent *event)
+static int op_view_smime_options(struct EnvelopeWindowData *wdata, const struct KeyEvent *event)
 {
   const SecurityFlags old_flags = wdata->email->security;
   if (!(WithCrypto & APPLICATION_SMIME))
@@ -396,9 +397,9 @@ static int op_compose_smime_menu(struct EnvelopeWindowData *wdata, const struct 
 
 #ifdef USE_AUTOCRYPT
 /**
- * op_compose_autocrypt_menu - Show autocrypt compose menu options - Implements ::envelope_function_t - @ingroup envelope_function_api
+ * op_view_autocrypt_options - Show autocrypt compose menu options - Implements ::envelope_function_t - @ingroup envelope_function_api
  */
-static int op_compose_autocrypt_menu(struct EnvelopeWindowData *wdata,
+static int op_view_autocrypt_options(struct EnvelopeWindowData *wdata,
                                      const struct KeyEvent *event)
 {
   const SecurityFlags old_flags = wdata->email->security;
@@ -514,21 +515,21 @@ static int op_envelope_edit_x_comment_to(struct EnvelopeWindowData *wdata,
  */
 static const struct EnvelopeFunction EnvelopeFunctions[] = {
 // clang-format off
+  { OP_COE_EDIT_BCC,                      op_envelope_edit_bcc },
+  { OP_COE_EDIT_CC,                       op_envelope_edit_cc },
+  { OP_COE_EDIT_FOLLOWUP_TO,              op_envelope_edit_followup_to },
+  { OP_COE_EDIT_FROM,                     op_envelope_edit_from },
+  { OP_COE_EDIT_NEWSGROUPS,               op_envelope_edit_newsgroups },
+  { OP_COE_EDIT_REPLY_TO,                 op_envelope_edit_reply_to },
+  { OP_COE_EDIT_SENT_MAILBOX,             op_envelope_edit_sent_mailbox },
+  { OP_COE_EDIT_SUBJECT,                  op_envelope_edit_subject },
+  { OP_COE_EDIT_TO,                       op_envelope_edit_to },
+  { OP_COE_EDIT_X_COMMENT_TO,             op_envelope_edit_x_comment_to },
 #ifdef USE_AUTOCRYPT
-  { OP_COMPOSE_AUTOCRYPT_MENU,            op_compose_autocrypt_menu },
+  { OP_COM_VIEW_AUTOCRYPT_OPTIONS,        op_view_autocrypt_options },
 #endif
-  { OP_COMPOSE_PGP_MENU,                  op_compose_pgp_menu },
-  { OP_COMPOSE_SMIME_MENU,                op_compose_smime_menu },
-  { OP_ENVELOPE_EDIT_BCC,                 op_envelope_edit_bcc },
-  { OP_ENVELOPE_EDIT_CC,                  op_envelope_edit_cc },
-  { OP_ENVELOPE_EDIT_FCC,                 op_envelope_edit_fcc },
-  { OP_ENVELOPE_EDIT_FOLLOWUP_TO,         op_envelope_edit_followup_to },
-  { OP_ENVELOPE_EDIT_FROM,                op_envelope_edit_from },
-  { OP_ENVELOPE_EDIT_NEWSGROUPS,          op_envelope_edit_newsgroups },
-  { OP_ENVELOPE_EDIT_REPLY_TO,            op_envelope_edit_reply_to },
-  { OP_ENVELOPE_EDIT_SUBJECT,             op_envelope_edit_subject },
-  { OP_ENVELOPE_EDIT_TO,                  op_envelope_edit_to },
-  { OP_ENVELOPE_EDIT_X_COMMENT_TO,        op_envelope_edit_x_comment_to },
+  { OP_COM_VIEW_PGP_OPTIONS,              op_view_pgp_options },
+  { OP_COM_VIEW_SMIME_OPTIONS,            op_view_smime_options },
   { 0, NULL },
   // clang-format on
 };

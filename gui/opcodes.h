@@ -46,58 +46,56 @@ const char *opcodes_get_name       (int op);
 
 // Attach Functions - Handled by attach_function_dispatcher()
 #define OPS_ATTACH(_fmt) \
-  /* L10N: Help for Compose Function: <attach-file> */ \
-  _fmt(OP_ATTACH_ATTACH_FILE,                     N_("Attach files to this message")) \
-  /* L10N: Help for Compose Function: <attach-message> */ \
-  _fmt(OP_ATTACH_ATTACH_MESSAGE,                  N_("Attach messages to this message")) \
-  /* L10N: Help for Compose Function: <attach-news-message> */ \
-  _fmt(OP_ATTACH_ATTACH_NEWS_MESSAGE,             N_("Attach news articles to this message")) \
-  /* L10N: Help for Attach Function: <collapse-parts> */ \
-  _fmt(OP_ATTACH_COLLAPSE,                        N_("Toggle display of subparts")) \
-  /* L10N: Help for Attach Function: <delete-entry> */ \
-  _fmt(OP_ATTACH_DELETE,                          N_("Delete the current entry")) \
-  /* L10N: Help for Compose Function: <detach-file> */ \
-  _fmt(OP_ATTACH_DETACH,                          N_("Delete the current entry")) \
-  /* L10N: Help for Compose Function: <edit-content-id> */ \
-  _fmt(OP_ATTACH_EDIT_CONTENT_ID,                 N_("Edit the 'Content-ID' of the attachment")) \
-  /* L10N: Help for Compose Function: <edit-description> */ \
-  _fmt(OP_ATTACH_EDIT_DESCRIPTION,                N_("Edit attachment description")) \
-  /* L10N: Help for Compose Function: <edit-encoding> */ \
-  _fmt(OP_ATTACH_EDIT_ENCODING,                   N_("Edit attachment transfer-encoding")) \
-  /* L10N: Help for Compose Function: <edit-language> */ \
-  _fmt(OP_ATTACH_EDIT_LANGUAGE,                   N_("Edit the 'Content-Language' of the attachment")) \
-  /* L10N: Help for Compose Function: <edit-mime> */ \
-  _fmt(OP_ATTACH_EDIT_MIME,                       N_("Edit attachment using mailcap entry")) \
-  /* L10N: Help for Compose Function: <filter-entry> */ \
-  _fmt(OP_ATTACH_FILTER,                          N_("Filter attachment through a shell command")) \
-  /* L10N: Help for Compose Function: <get-attachment> */ \
-  _fmt(OP_ATTACH_GET_ATTACHMENT,                  N_("Get a temporary copy of an attachment")) \
-  /* L10N: Help for Compose Function: <group-alternatives> */ \
-  _fmt(OP_ATTACH_GROUP_ALTS,                      N_("Group tagged attachments as 'multipart/alternative'")) \
-  /* L10N: Help for Compose Function: <group-multilingual> */ \
-  _fmt(OP_ATTACH_GROUP_LINGUAL,                   N_("Group tagged attachments as 'multipart/multilingual'")) \
-  /* L10N: Help for Compose Function: <group-related> */ \
-  _fmt(OP_ATTACH_GROUP_RELATED,                   N_("Group tagged attachments as 'multipart/related'")) \
-  /* L10N: Help for Compose Function: <move-down> */ \
-  _fmt(OP_ATTACH_MOVE_DOWN,                       N_("Move an attachment down in the attachment list")) \
-  /* L10N: Help for Compose Function: <move-up> */ \
-  _fmt(OP_ATTACH_MOVE_UP,                         N_("Move an attachment up in the attachment list")) \
-  /* L10N: Help for Compose Function: <new-mime> */ \
-  _fmt(OP_ATTACH_NEW_MIME,                        N_("Compose new attachment using mailcap entry")) \
-  /* L10N: Help for Compose Function: <rename-attachment> */ \
-  _fmt(OP_ATTACH_RENAME_ATTACHMENT,               N_("Send attachment with a different name")) \
-  /* L10N: Help for Compose Function: <toggle-disposition> */ \
-  _fmt(OP_ATTACH_TOGGLE_DISPOSITION,              N_("Toggle disposition between inline/attachment")) \
-  /* L10N: Help for Compose Function: <toggle-recode> */ \
-  _fmt(OP_ATTACH_TOGGLE_RECODE,                   N_("Toggle recoding of this attachment")) \
-  /* L10N: Help for Compose Function: <toggle-unlink> */ \
-  _fmt(OP_ATTACH_TOGGLE_UNLINK,                   N_("Toggle whether to delete file after sending it")) \
-  /* L10N: Help for Attach Function: <undelete-entry> */ \
-  _fmt(OP_ATTACH_UNDELETE,                        N_("Undelete the current entry")) \
-  /* L10N: Help for Compose Function: <ungroup-attachment> */ \
-  _fmt(OP_ATTACH_UNGROUP,                         N_("Ungroup 'multipart' attachment")) \
-  /* L10N: Help for Compose Function: <update-encoding> */ \
-  _fmt(OP_ATTACH_UPDATE_ENCODING,                 N_("Update an attachment's encoding info")) \
+  /* L10N: Help for Attach Function: <attach-file> */ \
+  _fmt(OP_ATT_ATTACH_FILE,                        N_("Attach files to this message")) \
+  /* L10N: Help for Attach Function: <attach-message> */ \
+  _fmt(OP_ATT_ATTACH_MESSAGE,                     N_("Attach messages to this message")) \
+  /* L10N: Help for Attach Function: <attach-new-mime> */ \
+  _fmt(OP_ATT_ATTACH_NEW_MIME,                    N_("Compose new attachment using mailcap entry")) \
+  /* L10N: Help for Attach Function: <attach-news-message> */ \
+  _fmt(OP_ATT_ATTACH_NEWS_MESSAGE,                N_("Attach news articles to this message")) \
+  /* L10N: Help for Attach Function: <copy-attachment> */ \
+  _fmt(OP_ATT_COPY_ATTACHMENT,                    N_("Make a temporary copy of an attachment")) \
+  /* L10N: Help for Attach Function: <delete-attachment> */ \
+  _fmt(OP_ATT_DELETE_ATTACHMENT,                  N_("Mark the current attachment for deletion (executed on mailbox exit or sync)")) \
+  /* L10N: Help for Attach Function: <detach-file> */ \
+  _fmt(OP_ATT_DETACH_FILE,                        N_("Delete the current entry")) \
+  /* L10N: Help for Attach Function: <edit-attachment-name> */ \
+  _fmt(OP_ATT_EDIT_ATTACHMENT_NAME,               N_("Rename the current attachment; does not rename the file on disk")) \
+  /* L10N: Help for Attach Function: <edit-content-description> */ \
+  _fmt(OP_ATT_EDIT_CONTENT_DESCRIPTION,           N_("Edit the 'Content-Description:' of the current attachment")) \
+  /* L10N: Help for Attach Function: <edit-content-id> */ \
+  _fmt(OP_ATT_EDIT_CONTENT_ID,                    N_("Edit the 'Content-ID:' of the current attachment")) \
+  /* L10N: Help for Attach Function: <edit-content-language> */ \
+  _fmt(OP_ATT_EDIT_CONTENT_LANGUAGE,              N_("Edit the 'Content-Language:' of the current attachment")) \
+  /* L10N: Help for Attach Function: <edit-content-transfer-encoding> */ \
+  _fmt(OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING,     N_("Edit the 'Content-Transfer-Encoding:' of the current attachment")) \
+  /* L10N: Help for Attach Function: <edit-mime> */ \
+  _fmt(OP_ATT_EDIT_MIME,                          N_("Edit attachment using mailcap entry")) \
+  /* L10N: Help for Attach Function: <filter-attachment> */ \
+  _fmt(OP_ATT_FILTER_ATTACHMENT,                  N_("Filter attachment through a shell command")) \
+  /* L10N: Help for Attach Function: <group-alternatives> */ \
+  _fmt(OP_ATT_GROUP_ALTERNATIVES,                 N_("Group tagged attachments into a new 'multipart/alternative'")) \
+  /* L10N: Help for Attach Function: <group-multilingual> */ \
+  _fmt(OP_ATT_GROUP_MULTILINGUAL,                 N_("Group tagged attachments into a new 'multipart/multilingual'")) \
+  /* L10N: Help for Attach Function: <group-related> */ \
+  _fmt(OP_ATT_GROUP_RELATED,                      N_("Group tagged attachments into a new 'multipart/related'")) \
+  /* L10N: Help for Attach Function: <move-attachment-down> */ \
+  _fmt(OP_ATT_MOVE_ATTACHMENT_DOWN,               N_("Move the current attachment down in the attachment list")) \
+  /* L10N: Help for Attach Function: <move-attachment-up> */ \
+  _fmt(OP_ATT_MOVE_ATTACHMENT_UP,                 N_("Move the current attachment up in the attachment listi")) \
+  /* L10N: Help for Attach Function: <toggle-disposition> */ \
+  _fmt(OP_ATT_TOGGLE_DISPOSITION,                 N_("Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'")) \
+  /* L10N: Help for Attach Function: <toggle-recode> */ \
+  _fmt(OP_ATT_TOGGLE_RECODE,                      N_("Toggle recoding of this attachment")) \
+  /* L10N: Help for Attach Function: <toggle-unlink> */ \
+  _fmt(OP_ATT_TOGGLE_UNLINK,                      N_("Toggle whether to delete file after sending it")) \
+  /* L10N: Help for Attach Function: <undelete-attachment> */ \
+  _fmt(OP_ATT_UNDELETE_ATTACHMENT,                N_("Unmark the current attachment for deletion")) \
+  /* L10N: Help for Attach Function: <ungroup-attachments> */ \
+  _fmt(OP_ATT_UNGROUP_ATTACHMENTS,                N_("Ungroup the children of the current 'multipart' attachment")) \
+  /* L10N: Help for Attach Function: <update-encoding> */ \
+  _fmt(OP_ATT_UPDATE_ENCODING,                    N_("Update an attachment's encoding info")) \
 
 // Attach Shared Functions - Handled by attach_function_dispatcher()
 #define OPS_ATTACH_SHARED(_fmt) \
@@ -126,8 +124,6 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_AUTOCRYPT_TOGGLE_ENABLED,               N_("Toggle the current account enabled/disabled")) \
   /* L10N: Help for Autocrypt Function: <toggle-prefer-encrypt> */ \
   _fmt(OP_AUTOCRYPT_TOGGLE_PREFER,                N_("Toggle the current account prefer-encrypt flag")) \
-  /* L10N: Help for Compose Function: <autocrypt-menu> */ \
-  _fmt(OP_COMPOSE_AUTOCRYPT_MENU,                 N_("Show autocrypt compose menu options")) \
 
 // Browser Functions - Handled by browser_function_dispatcher()
 #define OPS_BROWSER(_fmt) \
@@ -180,64 +176,66 @@ const char *opcodes_get_name       (int op);
 
 // Compose Functions - Handled by compose_function_dispatcher()
 #define OPS_COMPOSE(_fmt) \
-  /* L10N: Help for Compose Function: <ispell> */ \
-  _fmt(OP_COMPOSE_CHECK_SPELLING,                 N_("Check the spelling of the message")) \
+  /* L10N: Help for Compose Function: <check-spelling> */ \
+  _fmt(OP_COM_CHECK_SPELLING,                     N_("Check the spelling of the message")) \
   /* L10N: Help for Compose Function: <edit-file> */ \
-  _fmt(OP_COMPOSE_EDIT_FILE,                      N_("Edit the file to be attached")) \
+  _fmt(OP_COM_EDIT_FILE,                          N_("Edit the file to be attached")) \
+  /* L10N: Help for Compose Function: <edit-headers> */ \
+  _fmt(OP_COM_EDIT_HEADERS,                       N_("Edit this message with headers")) \
   /* L10N: Help for Compose Function: <edit-message> */ \
-  _fmt(OP_COMPOSE_EDIT_MESSAGE,                   N_("Edit the message")) \
+  _fmt(OP_COM_EDIT_MESSAGE,                       N_("Edit this message")) \
   /* L10N: Help for Compose Function: <postpone-message> */ \
-  _fmt(OP_COMPOSE_POSTPONE_MESSAGE,               N_("Save this message to send later")) \
-  /* L10N: Help for Compose Function: <rename-file> */ \
-  _fmt(OP_COMPOSE_RENAME_FILE,                    N_("Rename/move an attached file")) \
+  _fmt(OP_COM_POSTPONE_MESSAGE,                   N_("Save this message as draft and leave the Compose Dialog")) \
+  /* L10N: Help for Compose Function: <rename-file-on-disk> */ \
+  _fmt(OP_COM_RENAME_FILE_ON_DISK,                N_("Rename/move an attached file")) \
+  /* L10N: Help for Compose Function: <save-message-copy> */ \
+  _fmt(OP_COM_SAVE_MESSAGE_COPY,                  N_("Save a copy of this message to a mailbox")) \
   /* L10N: Help for Compose Function: <send-message> */ \
-  _fmt(OP_COMPOSE_SEND_MESSAGE,                   N_("Send the message")) \
-  /* L10N: Help for Compose Function: <write-fcc> */ \
-  _fmt(OP_COMPOSE_WRITE_MESSAGE,                  N_("Write the message to a folder")) \
+  _fmt(OP_COM_SEND_MESSAGE,                       N_("Send this message")) \
+  /* L10N: Help for Compose Function: <view-autocrypt-options> */ \
+  _fmt(OP_COM_VIEW_AUTOCRYPT_OPTIONS,             N_("Show Autocrypt options")) \
 
 // Compose Envelope Functions - Handled by env_function_dispatcher()
 #define OPS_COMPOSE_ENVELOPE(_fmt) \
   /* L10N: Help for Compose Envelope Function: <edit-bcc> */ \
-  _fmt(OP_ENVELOPE_EDIT_BCC,                      N_("Edit the BCC list")) \
+  _fmt(OP_COE_EDIT_BCC,                           N_("Edit the 'Bcc:' address list")) \
   /* L10N: Help for Compose Envelope Function: <edit-cc> */ \
-  _fmt(OP_ENVELOPE_EDIT_CC,                       N_("Edit the CC list")) \
-  /* L10N: Help for Compose Envelope Function: <edit-fcc> */ \
-  _fmt(OP_ENVELOPE_EDIT_FCC,                      N_("Enter a file to save a copy of this message in")) \
+  _fmt(OP_COE_EDIT_CC,                            N_("Edit the 'Cc:' address list")) \
   /* L10N: Help for Compose Envelope Function: <edit-followup-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_FOLLOWUP_TO,              N_("Edit the Followup-To field")) \
+  _fmt(OP_COE_EDIT_FOLLOWUP_TO,                   N_("Edit the 'Followup-To:' newsgroups list (NNTP only)")) \
   /* L10N: Help for Compose Envelope Function: <edit-from> */ \
-  _fmt(OP_ENVELOPE_EDIT_FROM,                     N_("Edit the from field")) \
-  /* L10N: Help for Compose Envelope Function: <edit-headers> */ \
-  _fmt(OP_ENVELOPE_EDIT_HEADERS,                  N_("Edit the message with headers")) \
+  _fmt(OP_COE_EDIT_FROM,                          N_("Edit the 'From:' address")) \
   /* L10N: Help for Compose Envelope Function: <edit-newsgroups> */ \
-  _fmt(OP_ENVELOPE_EDIT_NEWSGROUPS,               N_("Edit the newsgroups list")) \
+  _fmt(OP_COE_EDIT_NEWSGROUPS,                    N_("Edit the newsgroups list (NNTP only)")) \
   /* L10N: Help for Compose Envelope Function: <edit-reply-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_REPLY_TO,                 N_("Edit the Reply-To field")) \
+  _fmt(OP_COE_EDIT_REPLY_TO,                      N_("Edit the 'Reply-to:' address")) \
+  /* L10N: Help for Compose Envelope Function: <edit-sent-mailbox> */ \
+  _fmt(OP_COE_EDIT_SENT_MAILBOX,                  N_("Choose the mailbox where the sent message will be saved")) \
   /* L10N: Help for Compose Envelope Function: <edit-subject> */ \
-  _fmt(OP_ENVELOPE_EDIT_SUBJECT,                  N_("Edit the subject of this message")) \
+  _fmt(OP_COE_EDIT_SUBJECT,                       N_("Edit the 'Subject:' of this message")) \
   /* L10N: Help for Compose Envelope Function: <edit-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_TO,                       N_("Edit the TO list")) \
+  _fmt(OP_COE_EDIT_TO,                            N_("Edit the 'To:' address list")) \
   /* L10N: Help for Compose Envelope Function: <edit-x-comment-to> */ \
-  _fmt(OP_ENVELOPE_EDIT_X_COMMENT_TO,             N_("Edit the X-Comment-To field")) \
+  _fmt(OP_COE_EDIT_X_COMMENT_TO,                  N_("Edit the 'X-Comment-To:' field (NNTP only)")) \
 
 // Compose Preview Functions - Handled by preview_function_dispatcher()
 #define OPS_COMPOSE_PREVIEW(_fmt) \
+  /* L10N: Help for Compose Function: <preview-scroll-end> */ \
+  _fmt(OP_COP_PREVIEW_SCROLL_END,                 N_("Scroll to the bottom in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-half-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_HALF_DOWN,               N_("Scroll down half a page")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_HALF_DOWN,           N_("Scroll down half a page in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-half-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_HALF_UP,                 N_("Scroll up half a page")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_HALF_UP,             N_("Scroll up half a page in the preview")) \
+  /* L10N: Help for Compose Function: <preview-scroll-home> */ \
+  _fmt(OP_COP_PREVIEW_SCROLL_HOME,                N_("Scroll to the top in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-line-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_LINE_DOWN,               N_("Scroll down one line")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_LINE_DOWN,           N_("Scroll down one line in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-line-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_LINE_UP,                 N_("Scroll up one line")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_LINE_UP,             N_("Scroll up one line in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-page-down> */ \
-  _fmt(OP_PREVIEW_SCROLL_PAGE_DOWN,               N_("Show the next page of the message")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_PAGE_DOWN,           N_("Scroll down one page in the preview")) \
   /* L10N: Help for Compose Function: <preview-scroll-page-up> */ \
-  _fmt(OP_PREVIEW_SCROLL_PAGE_UP,                 N_("Show the previous page of the message")) \
-  /* L10N: Help for Compose Function: <preview-select-first-entry> */ \
-  _fmt(OP_PREVIEW_SELECT_FIRST_ENTRY,             N_("Move to the first entry")) \
-  /* L10N: Help for Compose Function: <preview-select-last-entry> */ \
-  _fmt(OP_PREVIEW_SELECT_LAST_ENTRY,              N_("Move to the last entry")) \
+  _fmt(OP_COP_PREVIEW_SCROLL_PAGE_UP,             N_("Scroll up one page in the preview")) \
 
 // Editor Functions - Handled by enter_function_dispatcher()
 #define OPS_EDITOR(_fmt) \
@@ -682,8 +680,8 @@ const char *opcodes_get_name       (int op);
 #define OPS_PGP(_fmt) \
   /* L10N: Help for Compose Function: <attach-key> */ \
   _fmt(OP_ATTACH_ATTACH_KEY,                      N_("Attach a PGP public key")) \
-  /* L10N: Help for Compose Function: <pgp-menu> */ \
-  _fmt(OP_COMPOSE_PGP_MENU,                       N_("Show PGP options")) \
+  /* L10N: Help for Compose Function: <view-pgp-options> */ \
+  _fmt(OP_COM_VIEW_PGP_OPTIONS,                   N_("Show PGP options")) \
 
 // Query Functions - Handled by alias_function_dispatcher()
 #define OPS_QUERY(_fmt) \
@@ -751,8 +749,8 @@ const char *opcodes_get_name       (int op);
 
 // Smime Functions - Handled by smime_function_dispatcher()
 #define OPS_SMIME(_fmt) \
-  /* L10N: Help for Compose Function: <smime-menu> */ \
-  _fmt(OP_COMPOSE_SMIME_MENU,                     N_("Show S/MIME options")) \
+  /* L10N: Help for Compose Function: <view-smime-options> */ \
+  _fmt(OP_COM_VIEW_SMIME_OPTIONS,                 N_("Show S/MIME options")) \
 
 #define OPS(_fmt) \
   _fmt(OP_NULL,                                   N_("Null operation")) \

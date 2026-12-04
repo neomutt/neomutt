@@ -47,7 +47,7 @@ typedef int (*envelope_function_t)(struct EnvelopeWindowData *wdata, const struc
  */
 struct EnvelopeFunction
 {
-  int op;                       ///< Op code, e.g. OP_ENVELOPE_EDIT_FROM
+  int op;                       ///< Op code, e.g. OP_COE_EDIT_FROM
   envelope_function_t function; ///< Function to call
 };
 

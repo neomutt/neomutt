@@ -551,14 +551,14 @@ static int preview_select_last_entry(struct PreviewWindowData *wdata,
  */
 static const struct PreviewFunction PreviewFunctions[] = {
   // clang-format off
-  { OP_PREVIEW_SCROLL_HALF_DOWN,     preview_scroll_half_down   },
-  { OP_PREVIEW_SCROLL_HALF_UP,       preview_scroll_half_up     },
-  { OP_PREVIEW_SCROLL_LINE_DOWN,     preview_scroll_line_down   },
-  { OP_PREVIEW_SCROLL_LINE_UP,       preview_scroll_line_up     },
-  { OP_PREVIEW_SCROLL_PAGE_DOWN,     preview_scroll_page_down   },
-  { OP_PREVIEW_SCROLL_PAGE_UP,       preview_scroll_page_up     },
-  { OP_PREVIEW_SELECT_FIRST_ENTRY,   preview_select_first_entry },
-  { OP_PREVIEW_SELECT_LAST_ENTRY,    preview_select_last_entry  },
+  { OP_COP_PREVIEW_SCROLL_END,       preview_select_last_entry },
+  { OP_COP_PREVIEW_SCROLL_HALF_DOWN, preview_scroll_half_down },
+  { OP_COP_PREVIEW_SCROLL_HALF_UP,   preview_scroll_half_up },
+  { OP_COP_PREVIEW_SCROLL_HOME,      preview_select_first_entry },
+  { OP_COP_PREVIEW_SCROLL_LINE_DOWN, preview_scroll_line_down },
+  { OP_COP_PREVIEW_SCROLL_LINE_UP,   preview_scroll_line_up },
+  { OP_COP_PREVIEW_SCROLL_PAGE_DOWN, preview_scroll_page_down },
+  { OP_COP_PREVIEW_SCROLL_PAGE_UP,   preview_scroll_page_up },
   { 0, NULL },
   // clang-format on
 };
