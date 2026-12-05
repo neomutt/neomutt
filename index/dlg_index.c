@@ -121,7 +121,7 @@ const struct Mapping IndexNewsHelp[] = {
   { N_("Save"),     OP_IND_MOVE_MESSAGE },
   { N_("Post"),     OP_IND_NNTP_POST_MESSAGE },
   { N_("Followup"), OP_INM_NNTP_FOLLOWUP_MESSAGE },
-  { N_("Catchup"),  OP_CATCHUP },
+  { N_("Catchup"),  OP_BRO_NNTP_MARK_NEWSGROUP_READ },
   { N_("Help"),     OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
