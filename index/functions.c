@@ -193,13 +193,13 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "edit-content-type",                   OP_ATTACH_EDIT_TYPE },
   { "list-subscribe",                      OP_LIS_LIST_SUBSCRIBE },
   { "list-unsubscribe",                    OP_LIS_LIST_UNSUBSCRIBE },
-  { "nntp-mark-newsgroup-read",            OP_CATCHUP },
+  { "nntp-mark-newsgroup-read",            OP_BRO_NNTP_MARK_NEWSGROUP_READ },
 
   // Deprecated
   { "alias-dialog",                        OP_IND_VIEW_ALIASES,                        MFF_DEPRECATED },
   { "autocrypt-acct-menu",                 OP_IND_VIEW_AUTOCRYPT_ACCOUNTS,             MFF_DEPRECATED },
   { "buffy-list",                          OP_IND_SHOW_MAILBOXES,                      MFF_DEPRECATED },
-  { "catchup",                             OP_CATCHUP,                                 MFF_DEPRECATED },
+  { "catchup",                             OP_BRO_NNTP_MARK_NEWSGROUP_READ,            MFF_DEPRECATED },
   { "clear-flag",                          OP_IND_UNSET_FLAG,                          MFF_DEPRECATED },
   { "close-all-threads",                   OP_GTR_FOLD_ALL_TREES,                      MFF_DEPRECATED },
   { "close-thread",                        OP_GTR_FOLD_TREE,                           MFF_DEPRECATED },
@@ -3984,7 +3984,7 @@ static bool prereq(struct IndexSharedData *shared, struct Menu *menu, CheckFlags
 static const struct IndexFunction IndexFunctions[] = {
   // clang-format off
   { OP_ATTACH_EDIT_TYPE,                        op_edit_content_type,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
-  { OP_CATCHUP,                                 op_nntp_mark_newsgroup_read,       CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY },
+  { OP_BRO_NNTP_MARK_NEWSGROUP_READ,            op_nntp_mark_newsgroup_read,       CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY },
   { OP_GDL_EXIT,                                op_exit,                           CHECK_NONE },
   { OP_GDL_QUIT,                                op_quit,                           CHECK_NONE },
   { OP_GEN_PIPE_ENTRY,                          op_pipe_entry,                     CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },

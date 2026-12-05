@@ -127,52 +127,50 @@ const char *opcodes_get_name       (int op);
 
 // Browser Functions - Handled by browser_function_dispatcher()
 #define OPS_BROWSER(_fmt) \
-  /* L10N: Help for Browser Function: <goto-folder> */ \
-  _fmt(OP_BROWSER_GOTO_FOLDER,                    N_("Swap the current folder position with $folder if it exists")) \
-  /* L10N: Help for Browser Function: <limit> */ \
-  _fmt(OP_BROWSER_LIMIT,                          N_("Limit the browser to matching files")) \
-  /* L10N: Help for Browser Function: <select-new> */ \
-  _fmt(OP_BROWSER_NEW_FILE,                       N_("Select a new file in this directory")) \
-  /* L10N: Help for Browser Function: <subscribe> */ \
-  _fmt(OP_BROWSER_SUBSCRIBE,                      N_("Subscribe to current mbox (IMAP/NNTP only)")) \
-  /* L10N: Help for Browser Function: <display-filename> */ \
-  _fmt(OP_BROWSER_TELL,                           N_("Display the currently selected file's name")) \
-  /* L10N: Help for Browser Function: <toggle-subscribed> */ \
-  _fmt(OP_BROWSER_TOGGLE_LSUB,                    N_("Toggle view all/subscribed mailboxes (IMAP only)")) \
-  /* L10N: Help for Browser Function: <unsubscribe> */ \
-  _fmt(OP_BROWSER_UNSUBSCRIBE,                    N_("Unsubscribe from current mbox (IMAP/NNTP only)")) \
-  /* L10N: Help for Browser Function: <view-file> */ \
-  _fmt(OP_BROWSER_VIEW_FILE,                      N_("View file")) \
-  /* L10N: Help for Browser, Index Function: <catchup> */ \
-  _fmt(OP_CATCHUP,                                N_("Mark all articles in newsgroup as read")) \
-  /* L10N: Help for Browser Function: <change-dir> */ \
-  _fmt(OP_CHANGE_DIRECTORY,                       N_("Change directories")) \
-  /* L10N: Help for Browser Function: <check-new> */ \
-  _fmt(OP_CHECK_NEW,                              N_("Check mailboxes for new mail")) \
+  /* L10N: Help for Browser Function: <choose-entry> */ \
+  _fmt(OP_BRO_CHOOSE_ENTRY,                       N_("Choose the currently selected entry")) \
   /* L10N: Help for Browser Function: <create-mailbox> */ \
-  _fmt(OP_CREATE_MAILBOX,                         N_("Create a new mailbox (IMAP only)")) \
+  _fmt(OP_BRO_CREATE_MAILBOX,                     N_("Create a new mailbox (IMAP only)")) \
   /* L10N: Help for Browser Function: <delete-mailbox> */ \
-  _fmt(OP_DELETE_MAILBOX,                         N_("Delete the current mailbox (IMAP only)")) \
-  /* L10N: Help for Browser Function: <descend-directory> */ \
-  _fmt(OP_DESCEND_DIRECTORY,                      N_("Descend into a directory")) \
+  _fmt(OP_BRO_DELETE_MAILBOX,                     N_("Delete the current mailbox (IMAP only)")) \
+  /* L10N: Help for Browser Function: <display-file> */ \
+  _fmt(OP_BRO_DISPLAY_FILE,                       N_("Display the current file")) \
+  /* L10N: Help for Browser Function: <enter-new-filename> */ \
+  _fmt(OP_BRO_ENTER_NEW_FILENAME,                 N_("Enter a new filename to use")) \
+  /* L10N: Help for Browser Function: <goto-directory> */ \
+  _fmt(OP_BRO_GOTO_DIRECTORY,                     N_("Change the directory to a different one")) \
+  /* L10N: Help for Browser Function: <goto-folder> */ \
+  _fmt(OP_BRO_GOTO_FOLDER,                        N_("Change the directory to '$folder'")) \
   /* L10N: Help for Browser Function: <goto-home> */ \
-  _fmt(OP_GOTO_HOME,                              N_("Go to home directory")) \
+  _fmt(OP_BRO_GOTO_HOME,                          N_("Change the directory to the home directory")) \
   /* L10N: Help for Browser Function: <goto-parent> */ \
-  _fmt(OP_GOTO_PARENT,                            N_("Go to parent directory")) \
+  _fmt(OP_BRO_GOTO_PARENT,                        N_("Change the directory to the parent directory")) \
   /* L10N: Help for Browser Function: <goto-root> */ \
-  _fmt(OP_GOTO_ROOT,                              N_("Go to root directory")) \
+  _fmt(OP_BRO_GOTO_ROOT,                          N_("Change the directory to the root directory")) \
+  /* L10N: Help for Browser Function: <goto-selected-directory> */ \
+  _fmt(OP_BRO_GOTO_SELECTED_DIRECTORY,            N_("Change the directory to the selected one")) \
+  /* L10N: Help for Browser Function: <nntp-mark-newsgroup-read> */ \
+  _fmt(OP_BRO_NNTP_MARK_NEWSGROUP_READ,           N_("Mark all articles in newsgroup as read")) \
+  /* L10N: Help for Browser Function: <nntp-mark-newsgroup-unread> */ \
+  _fmt(OP_BRO_NNTP_MARK_NEWSGROUP_UNREAD,         N_("Mark all articles in newsgroup as unread")) \
   /* L10N: Help for Browser Function: <reload-active> */ \
-  _fmt(OP_LOAD_ACTIVE,                            N_("Load list of all newsgroups from NNTP server")) \
+  _fmt(OP_BRO_RELOAD_ACTIVE,                      N_("Load list of all newsgroups from NNTP server")) \
   /* L10N: Help for Browser Function: <rename-mailbox> */ \
-  _fmt(OP_RENAME_MAILBOX,                         N_("Rename the current mailbox (IMAP only)")) \
+  _fmt(OP_BRO_RENAME_MAILBOX,                     N_("Rename the current mailbox (IMAP only)")) \
+  /* L10N: Help for Browser Function: <show-full-path> */ \
+  _fmt(OP_BRO_SHOW_FULL_PATH,                     N_("Show the absolute path of the current entry")) \
   /* L10N: Help for Browser Function: <subscribe-pattern> */ \
-  _fmt(OP_SUBSCRIBE_PATTERN,                      N_("Subscribe to newsgroups matching a pattern")) \
+  _fmt(OP_BRO_SUBSCRIBE_PATTERN,                  N_("Subscribe to newsgroups matching a pattern")) \
+  /* L10N: Help for Browser Function: <subscribe> */ \
+  _fmt(OP_BRO_SUBSCRIBE,                          N_("Subscribe to current mbox (IMAP/NNTP only)")) \
   /* L10N: Help for Browser Function: <toggle-mailboxes> */ \
-  _fmt(OP_TOGGLE_MAILBOXES,                       N_("Toggle whether to browse mailboxes or all files")) \
-  /* L10N: Help for Browser Function: <uncatchup> */ \
-  _fmt(OP_UNCATCHUP,                              N_("Mark all articles in newsgroup as unread")) \
+  _fmt(OP_BRO_TOGGLE_MAILBOXES,                   N_("Toggle whether to browse mailboxes or all files")) \
+  /* L10N: Help for Browser Function: <toggle-subscribed> */ \
+  _fmt(OP_BRO_TOGGLE_SUBSCRIBED,                  N_("Toggle view all/subscribed mailboxes (IMAP only)")) \
   /* L10N: Help for Browser Function: <unsubscribe-pattern> */ \
-  _fmt(OP_UNSUBSCRIBE_PATTERN,                    N_("Unsubscribe from newsgroups matching a pattern")) \
+  _fmt(OP_BRO_UNSUBSCRIBE_PATTERN,                N_("Unsubscribe from newsgroups matching a pattern")) \
+  /* L10N: Help for Browser Function: <unsubscribe> */ \
+  _fmt(OP_BRO_UNSUBSCRIBE,                        N_("Unsubscribe from current mbox (IMAP/NNTP only)")) \
 
 // Compose Functions - Handled by compose_function_dispatcher()
 #define OPS_COMPOSE(_fmt) \
