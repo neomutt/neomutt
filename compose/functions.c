@@ -116,18 +116,18 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
   { "attach-message",                OP_ATT_ATTACH_MESSAGE },
   { "attach-new-mime",               OP_ATT_ATTACH_NEW_MIME },
   { "attach-news-message",           OP_ATT_ATTACH_NEWS_MESSAGE },
-  { "attach-pgp-key",                OP_ATTACH_ATTACH_KEY },
+  { "attach-pgp-key",                OP_ATT_ATTACH_PGP_KEY },
   { "detach-file",                   OP_ATT_DETACH_FILE },
-  { "display-attachment-default",    OP_ATTACH_VIEW },
-  { "display-attachment-mailcap",    OP_ATTACH_VIEW_MAILCAP },
-  { "display-attachment-pager",      OP_ATTACH_VIEW_PAGER },
-  { "display-attachment-text",       OP_ATTACH_VIEW_TEXT },
+  { "display-attachment-default",    OP_ATT_DISPLAY_ATTACHMENT_DEFAULT },
+  { "display-attachment-mailcap",    OP_ATT_DISPLAY_ATTACHMENT_MAILCAP },
+  { "display-attachment-pager",      OP_ATT_DISPLAY_ATTACHMENT_PAGER },
+  { "display-attachment-text",       OP_ATT_DISPLAY_ATTACHMENT_TEXT },
   { "edit-attachment-name",          OP_ATT_EDIT_ATTACHMENT_NAME },
   { "edit-content-description",      OP_ATT_EDIT_CONTENT_DESCRIPTION },
   { "edit-content-id",               OP_ATT_EDIT_CONTENT_ID },
   { "edit-content-language",         OP_ATT_EDIT_CONTENT_LANGUAGE },
   { "edit-content-transfer-encoding",OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING },
-  { "edit-content-type",             OP_ATTACH_EDIT_TYPE },
+  { "edit-content-type",             OP_ATT_EDIT_CONTENT_TYPE },
   { "edit-mime",                     OP_ATT_EDIT_MIME },
   { "filter-attachment",             OP_ATT_FILTER_ATTACHMENT },
   { "get-attachment",                OP_ATT_COPY_ATTACHMENT },
@@ -136,7 +136,7 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
   { "group-related",                 OP_ATT_GROUP_RELATED },
   { "move-attachment-down",          OP_ATT_MOVE_ATTACHMENT_DOWN },
   { "move-attachment-up",            OP_ATT_MOVE_ATTACHMENT_UP },
-  { "save-attachment",               OP_ATTACH_SAVE },
+  { "save-attachment",               OP_ATT_SAVE_ATTACHMENT },
   { "toggle-disposition",            OP_ATT_TOGGLE_DISPOSITION },
   { "toggle-recode",                 OP_ATT_TOGGLE_RECODE },
   { "toggle-unlink",                 OP_ATT_TOGGLE_UNLINK },
@@ -144,9 +144,9 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
   { "update-encoding",               OP_ATT_UPDATE_ENCODING },
 
   // Deprecated
-  { "attach-key",                    OP_ATTACH_ATTACH_KEY,                 MFF_DEPRECATED },
+  { "attach-key",                    OP_ATT_ATTACH_PGP_KEY,                 MFF_DEPRECATED },
   { "autocrypt-menu",                OP_COM_VIEW_AUTOCRYPT_OPTIONS,         MFF_DEPRECATED },
-  { "copy-file",                     OP_ATTACH_SAVE,                MFF_DEPRECATED },
+  { "copy-file",                     OP_ATT_SAVE_ATTACHMENT,                MFF_DEPRECATED },
   { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS,        MFF_DEPRECATED },
   { "edit-description",              OP_ATT_EDIT_CONTENT_DESCRIPTION,       MFF_DEPRECATED },
   { "edit-encoding",                 OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, MFF_DEPRECATED },
@@ -167,10 +167,10 @@ static const struct MenuFuncOp OpCompose[] = { /* map: compose */
   { "rename-file",                   OP_COM_RENAME_FILE_ON_DISK,            MFF_DEPRECATED },
   { "smime-menu",                    OP_COM_VIEW_SMIME_OPTIONS,             MFF_DEPRECATED },
   { "ungroup-attachment",            OP_ATT_UNGROUP_ATTACHMENTS,            MFF_DEPRECATED },
-  { "view-attach",                   OP_ATTACH_VIEW,     MFF_DEPRECATED },
-  { "view-mailcap",                  OP_ATTACH_VIEW_MAILCAP,     MFF_DEPRECATED },
-  { "view-pager",                    OP_ATTACH_VIEW_PAGER,       MFF_DEPRECATED },
-  { "view-text",                     OP_ATTACH_VIEW_TEXT,        MFF_DEPRECATED },
+  { "view-attach",                   OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     MFF_DEPRECATED },
+  { "view-mailcap",                  OP_ATT_DISPLAY_ATTACHMENT_MAILCAP,     MFF_DEPRECATED },
+  { "view-pager",                    OP_ATT_DISPLAY_ATTACHMENT_PAGER,       MFF_DEPRECATED },
+  { "view-text",                     OP_ATT_DISPLAY_ATTACHMENT_TEXT,        MFF_DEPRECATED },
   { "write-fcc",                     OP_COM_SAVE_MESSAGE_COPY,              MFF_DEPRECATED },
   { NULL, 0 },
 };
@@ -182,18 +182,18 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_ATT_ATTACH_FILE,                    "a" },
   { OP_ATT_ATTACH_MESSAGE,                 "A" },
   { OP_ATT_ATTACH_NEW_MIME,                "n" },
-  { OP_ATTACH_ATTACH_KEY,                 "\033k" },          // <Alt-k>
+  { OP_ATT_ATTACH_PGP_KEY,                 "\033k" },          // <Alt-k>
   { OP_ATT_COPY_ATTACHMENT,                "G" },
   { OP_ATT_DETACH_FILE,                    "D" },
-  { OP_ATTACH_VIEW,     "<keypadenter>" },
-  { OP_ATTACH_VIEW,     "\n" },             // <Enter>
-  { OP_ATTACH_VIEW,     "\r" },             // <Return>
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "<keypadenter>" },
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "\n" },             // <Enter>
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "\r" },             // <Return>
   { OP_ATT_EDIT_ATTACHMENT_NAME,           "\017" },           // <Ctrl-O>
   { OP_ATT_EDIT_CONTENT_DESCRIPTION,       "d" },
   { OP_ATT_EDIT_CONTENT_ID,                "\033i" },          // <Alt-i>
   { OP_ATT_EDIT_CONTENT_LANGUAGE,          "\014" },           // <Ctrl-L>
   { OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, "\005" },           // <Ctrl-E>
-  { OP_ATTACH_EDIT_TYPE,              "\024" },           // <Ctrl-T>
+  { OP_ATT_EDIT_CONTENT_TYPE,              "\024" },           // <Ctrl-T>
   { OP_ATT_EDIT_MIME,                      "m" },
   { OP_ATT_FILTER_ATTACHMENT,              "F" },
   { OP_ATT_GROUP_ALTERNATIVES,             "&" },
@@ -201,7 +201,7 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_ATT_GROUP_RELATED,                  "%" },
   { OP_ATT_MOVE_ATTACHMENT_DOWN,           "+" },
   { OP_ATT_MOVE_ATTACHMENT_UP,             "-" },
-  { OP_ATTACH_SAVE,                "C" },
+  { OP_ATT_SAVE_ATTACHMENT,                "C" },
   { OP_ATT_TOGGLE_DISPOSITION,             "\004" },           // <Ctrl-D>
   { OP_ATT_TOGGLE_UNLINK,                  "u" },
   { OP_ATT_UNGROUP_ATTACHMENTS,            "#" },
@@ -2682,10 +2682,10 @@ static int op_save_message_copy(struct ComposeFunctionData *fdata, const struct 
  * op_display_attachment - Display message and toggle header weeding - Implements ::compose_function_t - @ingroup compose_function_api
  *
  * This function handles:
- * - OP_ATTACH_VIEW
- * - OP_ATTACH_VIEW_MAILCAP
- * - OP_ATTACH_VIEW_PAGER
- * - OP_ATTACH_VIEW_TEXT
+ * - OP_ATT_DISPLAY_ATTACHMENT_DEFAULT
+ * - OP_ATT_DISPLAY_ATTACHMENT_MAILCAP
+ * - OP_ATT_DISPLAY_ATTACHMENT_PAGER
+ * - OP_ATT_DISPLAY_ATTACHMENT_TEXT
  * - OP_IND_DISPLAY_MESSAGE_HEADERS
  */
 static int op_display_attachment(struct ComposeFunctionData *fdata, const struct KeyEvent *event)
@@ -2699,19 +2699,19 @@ static int op_display_attachment(struct ComposeFunctionData *fdata, const struct
   const int op = event->op;
   switch (op)
   {
-    case OP_ATTACH_VIEW:
+    case OP_ATT_DISPLAY_ATTACHMENT_DEFAULT:
     case OP_IND_DISPLAY_MESSAGE_HEADERS:
       break;
 
-    case OP_ATTACH_VIEW_MAILCAP:
+    case OP_ATT_DISPLAY_ATTACHMENT_MAILCAP:
       mode = MUTT_VA_MAILCAP;
       break;
 
-    case OP_ATTACH_VIEW_PAGER:
+    case OP_ATT_DISPLAY_ATTACHMENT_PAGER:
       mode = MUTT_VA_PAGER;
       break;
 
-    case OP_ATTACH_VIEW_TEXT:
+    case OP_ATT_DISPLAY_ATTACHMENT_TEXT:
       mode = MUTT_VA_AS_TEXT;
       break;
 
@@ -2788,19 +2788,19 @@ static const struct ComposeFunction ComposeFunctions[] = {
   { OP_ATT_ATTACH_MESSAGE,                 op_attach_message },
   { OP_ATT_ATTACH_NEWS_MESSAGE,            op_attach_message },
   { OP_ATT_ATTACH_NEW_MIME,                op_attach_new_mime },
-  { OP_ATTACH_ATTACH_KEY,                  op_attach_pgp_key },
+  { OP_ATT_ATTACH_PGP_KEY,                 op_attach_pgp_key },
   { OP_ATT_COPY_ATTACHMENT,                op_copy_attachment },
   { OP_ATT_DETACH_FILE,                    op_detach_file },
-  { OP_ATTACH_VIEW,                        op_display_attachment },
-  { OP_ATTACH_VIEW_MAILCAP,                op_display_attachment },
-  { OP_ATTACH_VIEW_PAGER,                  op_display_attachment },
-  { OP_ATTACH_VIEW_TEXT,                   op_display_attachment },
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     op_display_attachment },
+  { OP_ATT_DISPLAY_ATTACHMENT_MAILCAP,     op_display_attachment },
+  { OP_ATT_DISPLAY_ATTACHMENT_PAGER,       op_display_attachment },
+  { OP_ATT_DISPLAY_ATTACHMENT_TEXT,        op_display_attachment },
   { OP_ATT_EDIT_ATTACHMENT_NAME,           op_edit_attachment_name },
   { OP_ATT_EDIT_CONTENT_DESCRIPTION,       op_edit_content_description },
   { OP_ATT_EDIT_CONTENT_ID,                op_edit_content_id },
   { OP_ATT_EDIT_CONTENT_LANGUAGE,          op_edit_content_language },
   { OP_ATT_EDIT_CONTENT_TRANSFER_ENCODING, op_edit_content_transfer_encoding },
-  { OP_ATTACH_EDIT_TYPE,                   op_edit_content_type },
+  { OP_ATT_EDIT_CONTENT_TYPE,              op_edit_content_type },
   { OP_ATT_EDIT_MIME,                      op_edit_mime },
   { OP_ATT_FILTER_ATTACHMENT,              op_filter_attachment },
   { OP_ATT_GROUP_ALTERNATIVES,             op_group_alternatives },
@@ -2808,7 +2808,7 @@ static const struct ComposeFunction ComposeFunctions[] = {
   { OP_ATT_GROUP_RELATED,                  op_group_related },
   { OP_ATT_MOVE_ATTACHMENT_DOWN,           op_move_attachment_down },
   { OP_ATT_MOVE_ATTACHMENT_UP,             op_move_attachment_up },
-  { OP_ATTACH_SAVE,                        op_save_attachment },
+  { OP_ATT_SAVE_ATTACHMENT,                op_save_attachment },
   { OP_ATT_TOGGLE_DISPOSITION,             op_toggle_disposition },
   { OP_ATT_TOGGLE_RECODE,                  op_toggle_recode },
   { OP_ATT_TOGGLE_UNLINK,                  op_toggle_unlink },

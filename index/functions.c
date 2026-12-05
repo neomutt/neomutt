@@ -190,7 +190,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
 #endif
 
   // Misc
-  { "edit-content-type",                   OP_ATTACH_EDIT_TYPE },
+  { "edit-content-type",                   OP_ATT_EDIT_CONTENT_TYPE },
   { "list-subscribe",                      OP_LIS_LIST_SUBSCRIBE },
   { "list-unsubscribe",                    OP_LIS_LIST_UNSUBSCRIBE },
   { "nntp-mark-newsgroup-read",            OP_BRO_NNTP_MARK_NEWSGROUP_READ },
@@ -214,7 +214,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
   { "edit",                                OP_IND_EDIT_RAW_MESSAGE,                    MFF_DEPRECATED },
   { "edit-label",                          OP_IND_EDIT_X_LABEL,                        MFF_DEPRECATED },
   { "edit-or-view-raw-message",            OP_IND_EDIT_RAW_MESSAGE,                    MFF_DEPRECATED },
-  { "edit-type",                           OP_ATTACH_EDIT_TYPE,                        MFF_DEPRECATED },
+  { "edit-type",                           OP_ATT_EDIT_CONTENT_TYPE,                   MFF_DEPRECATED },
   { "fetch-mail",                          OP_IND_POP_FETCH_MAIL,                      MFF_DEPRECATED },
   { "flag-message",                        OP_IND_TOGGLE_IMPORTANT_FLAG,               MFF_DEPRECATED },
   { "followup-message",                    OP_INM_NNTP_FOLLOWUP_MESSAGE,               MFF_DEPRECATED },
@@ -292,7 +292,7 @@ static const struct MenuFuncOp OpIndex[] = { /* map: index */
  * IndexDefaultBindings - Key bindings for the Index Menu
  */
 static const struct MenuOpSeq IndexDefaultBindings[] = { /* map: index */
-  { OP_ATTACH_EDIT_TYPE,                        "\005" },      // <Ctrl-E>
+  { OP_ATT_EDIT_CONTENT_TYPE,                   "\005" },      // <Ctrl-E>
   { OP_GDL_EXIT,                                "x" },
   { OP_GDL_QUIT,                                "q" },
   { OP_GEN_PIPE_ENTRY,                          "|" },
@@ -3983,7 +3983,7 @@ static bool prereq(struct IndexSharedData *shared, struct Menu *menu, CheckFlags
  */
 static const struct IndexFunction IndexFunctions[] = {
   // clang-format off
-  { OP_ATTACH_EDIT_TYPE,                        op_edit_content_type,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
+  { OP_ATT_EDIT_CONTENT_TYPE,                   op_edit_content_type,              CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_VISIBLE },
   { OP_BRO_NNTP_MARK_NEWSGROUP_READ,            op_nntp_mark_newsgroup_read,       CHECK_ATTACH | CHECK_IN_MAILBOX | CHECK_MSGCOUNT | CHECK_READONLY },
   { OP_GDL_EXIT,                                op_exit,                           CHECK_NONE },
   { OP_GDL_QUIT,                                op_quit,                           CHECK_NONE },

@@ -92,9 +92,9 @@
 static const struct Mapping AttachmentHelp[] = {
   // clang-format off
   { N_("Exit"),  OP_GDL_EXIT },
-  { N_("Save"),  OP_ATTACH_SAVE },
+  { N_("Save"),  OP_ATT_SAVE_ATTACHMENT },
   { N_("Pipe"),  OP_GEN_PIPE_ENTRY },
-  { N_("Print"), OP_ATTACH_PRINT },
+  { N_("Print"), OP_GEN_PRINT_ENTRY },
   { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on

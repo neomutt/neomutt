@@ -57,33 +57,50 @@ static const char *Function_not_permitted_in_attach_message_mode = N_(
  * OpAttach - Functions for the Attach Menu
  */
 static const struct MenuFuncOp OpAttach[] = { /* map: attach */
+  { "delete-attachment",             OP_ATT_DELETE_ATTACHMENT },
+  { "display-attachment-default",    OP_ATT_DISPLAY_ATTACHMENT_DEFAULT },
+  { "display-attachment-mailcap",    OP_ATT_DISPLAY_ATTACHMENT_MAILCAP },
+  { "display-attachment-pager",      OP_ATT_DISPLAY_ATTACHMENT_PAGER },
+  { "display-attachment-text",       OP_ATT_DISPLAY_ATTACHMENT_TEXT },
+  { "edit-content-type",             OP_ATT_EDIT_CONTENT_TYPE },
+  { "save-attachment",               OP_ATT_SAVE_ATTACHMENT },
+  { "undelete-attachment",           OP_ATT_UNDELETE_ATTACHMENT },
+
+  { "display-message-headers",       OP_IND_DISPLAY_MESSAGE_HEADERS },
+
   { "bounce-message",                OP_INM_BOUNCE_MESSAGE },
   { "check-traditional-pgp",         OP_INM_TEST_FOR_INLINE_PGP },
-  { "collapse-parts",                OP_GTR_TOGGLE_TREE },
   { "compose-to-sender",             OP_INM_COMPOSE_TO_SENDER },
-  { "delete-entry",                  OP_ATT_DELETE_ATTACHMENT },
-  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS },
-  { "edit-type",                     OP_ATTACH_EDIT_TYPE },
   { "extract-keys",                  OP_INM_EXTRACT_KEYS },
-  { "followup-message",              OP_INM_NNTP_FOLLOWUP_MESSAGE },
   { "forward-message",               OP_INM_FORWARD_MESSAGE },
-  { "forward-to-group",              OP_INM_NNTP_FORWARD_TO_GROUP },
-  { "group-chat-reply",              OP_INM_REPLY_TO_GROUP_CHAT },
-  { "group-reply",                   OP_INM_REPLY_TO_ALL },
   { "list-reply",                    OP_INM_REPLY_TO_LIST },
+  { "nntp-followup-message",         OP_INM_NNTP_FOLLOWUP_MESSAGE },
+  { "nntp-forward-to-group",         OP_INM_NNTP_FORWARD_TO_GROUP },
+  { "reply-to-all",                  OP_INM_REPLY_TO_ALL },
+  { "reply-to-group-chat",           OP_INM_REPLY_TO_GROUP_CHAT },
+  { "reply-to-sender",               OP_INM_REPLY_TO_SENDER },
+  { "resend-message",                OP_INM_RESEND_MESSAGE },
+
   { "list-subscribe",                OP_LIS_LIST_SUBSCRIBE },
   { "list-unsubscribe",              OP_LIS_LIST_UNSUBSCRIBE },
-  { "pipe-entry",                    OP_GEN_PIPE_ENTRY },
-  { "pipe-message",                  OP_GEN_PIPE_ENTRY },
-  { "print-entry",                   OP_ATTACH_PRINT },
-  { "reply",                         OP_INM_REPLY_TO_SENDER },
-  { "resend-message",                OP_INM_RESEND_MESSAGE },
-  { "save-entry",                    OP_ATTACH_SAVE },
-  { "undelete-entry",                OP_ATT_UNDELETE_ATTACHMENT },
-  { "view-attach",                   OP_ATTACH_VIEW },
-  { "view-mailcap",                  OP_ATTACH_VIEW_MAILCAP },
-  { "view-pager",                    OP_ATTACH_VIEW_PAGER },
-  { "view-text",                     OP_ATTACH_VIEW_TEXT },
+
+  // Deprecated
+  { "collapse-parts",                OP_GTR_TOGGLE_TREE,                MFF_DEPRECATED },
+  { "delete-entry",                  OP_ATT_DELETE_ATTACHMENT,          MFF_DEPRECATED },
+  { "display-toggle-weed",           OP_IND_DISPLAY_MESSAGE_HEADERS,    MFF_DEPRECATED },
+  { "edit-type",                     OP_ATT_EDIT_CONTENT_TYPE,          MFF_DEPRECATED },
+  { "followup-message",              OP_INM_NNTP_FOLLOWUP_MESSAGE,      MFF_DEPRECATED },
+  { "forward-to-group",              OP_INM_NNTP_FORWARD_TO_GROUP,      MFF_DEPRECATED },
+  { "group-chat-reply",              OP_INM_REPLY_TO_GROUP_CHAT,        MFF_DEPRECATED },
+  { "group-reply",                   OP_INM_REPLY_TO_ALL,               MFF_DEPRECATED },
+  { "pipe-message",                  OP_GEN_PIPE_ENTRY,                 MFF_DEPRECATED },
+  { "reply",                         OP_INM_REPLY_TO_SENDER,            MFF_DEPRECATED },
+  { "save-entry",                    OP_ATT_SAVE_ATTACHMENT,            MFF_DEPRECATED },
+  { "undelete-entry",                OP_ATT_UNDELETE_ATTACHMENT,        MFF_DEPRECATED },
+  { "view-attach",                   OP_ATT_DISPLAY_ATTACHMENT_DEFAULT, MFF_DEPRECATED },
+  { "view-mailcap",                  OP_ATT_DISPLAY_ATTACHMENT_MAILCAP, MFF_DEPRECATED },
+  { "view-pager",                    OP_ATT_DISPLAY_ATTACHMENT_PAGER,   MFF_DEPRECATED },
+  { "view-text",                     OP_ATT_DISPLAY_ATTACHMENT_TEXT,    MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -91,28 +108,28 @@ static const struct MenuFuncOp OpAttach[] = { /* map: attach */
  * AttachDefaultBindings - Key bindings for the Attachment Menu
  */
 static const struct MenuOpSeq AttachDefaultBindings[] = { /* map: attach */
+  { OP_ATT_DELETE_ATTACHMENT,              "d" },
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "<keypadenter>" },
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "\n" },             // <Enter>
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,     "\r" },             // <Return>
+  { OP_ATT_DISPLAY_ATTACHMENT_MAILCAP,     "m" },
+  { OP_ATT_DISPLAY_ATTACHMENT_TEXT,        "T" },
+  { OP_ATT_EDIT_CONTENT_TYPE,              "\005" },           // <Ctrl-E>
+  { OP_ATT_SAVE_ATTACHMENT,                "s" },
+  { OP_ATT_UNDELETE_ATTACHMENT,            "u" },
+  { OP_GEN_PIPE_ENTRY,                     "|" },
+  { OP_GEN_PRINT_ENTRY,                    "p" },
+  { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
   { OP_GTR_TOGGLE_TREE,                    "v" },
-  { OP_ATT_DELETE_ATTACHMENT,                      "d" },
-  { OP_ATTACH_EDIT_TYPE,                   "\005" },           // <Ctrl-E>
-  { OP_ATTACH_PRINT,                       "p" },
-  { OP_ATTACH_SAVE,                        "s" },
-  { OP_ATT_UNDELETE_ATTACHMENT,                    "u" },
-  { OP_ATTACH_VIEW,                        "<keypadenter>" },
-  { OP_ATTACH_VIEW,                        "\n" },             // <Enter>
-  { OP_ATTACH_VIEW,                        "\r" },             // <Return>
-  { OP_ATTACH_VIEW_MAILCAP,                "m" },
-  { OP_ATTACH_VIEW_TEXT,                   "T" },
-  { OP_INM_BOUNCE_MESSAGE,                 "b" },
-  { OP_INM_TEST_FOR_INLINE_PGP,            "\033P" },          // <Alt-P>
   { OP_IND_DISPLAY_MESSAGE_HEADERS,        "h" },
+  { OP_INM_BOUNCE_MESSAGE,                 "b" },
   { OP_INM_EXTRACT_KEYS,                   "\013" },           // <Ctrl-K>
   { OP_INM_FORWARD_MESSAGE,                "f" },
-  { OP_GEN_PIPE_ENTRY,                     "|" },
-  { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>
   { OP_INM_REPLY_TO_ALL,                   "g" },
   { OP_INM_REPLY_TO_LIST,                  "L" },
   { OP_INM_REPLY_TO_SENDER,                "r" },
   { OP_INM_RESEND_MESSAGE,                 "\033e" },          // <Alt-e>
+  { OP_INM_TEST_FOR_INLINE_PGP,            "\033P" },          // <Alt-P>
   { 0, NULL },
 };
 // clang-format on
@@ -242,9 +259,10 @@ static int recvattach_pgp_check_traditional(struct AttachPtrArray *aa)
 // -----------------------------------------------------------------------------
 
 /**
- * op_attach_collapse - toggle display of subparts - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_toggle_attachment_tree - toggle display of subparts - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_collapse(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_toggle_attachment_tree(struct AttachFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtr *cur_att = current_attachment(priv->actx, priv->menu);
@@ -301,14 +319,14 @@ static void attach_apply_set_deleted(struct AttachPtrArray *apa, bool deleted,
 }
 
 /**
- * op_attach_delete - delete the current entry - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_delete_attachment - delete the current entry - Implements ::attach_function_t - @ingroup attach_function_api
  *
  * Supports repeat-count: `5<delete-entry>` deletes the current entry and the
  * next 4 (only multipart attachments can be deleted; non-multipart entries in
  * the working set are silently skipped). Overruns are silently capped at the
  * end of the list.
  */
-static int op_attach_delete(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_delete_attachment(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_readonly(priv->mailbox))
@@ -386,9 +404,9 @@ static int op_attach_delete(struct AttachFunctionData *fdata, const struct KeyEv
 }
 
 /**
- * op_attach_edit_type - edit attachment content type - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_edit_content_type - edit attachment content type - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_edit_type(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_edit_content_type(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   recvattach_edit_content_type(priv->actx, priv->menu, priv->actx->email);
@@ -397,9 +415,9 @@ static int op_attach_edit_type(struct AttachFunctionData *fdata, const struct Ke
 }
 
 /**
- * op_attach_pipe - pipe message/attachment to a shell command - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_pipe_attachment - pipe message/attachment to a shell command - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_pipe(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_pipe_attachment(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
@@ -410,9 +428,9 @@ static int op_attach_pipe(struct AttachFunctionData *fdata, const struct KeyEven
 }
 
 /**
- * op_attach_print - print the current entry - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_print_attachment - print the current entry - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_print(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_print_attachment(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
@@ -423,9 +441,9 @@ static int op_attach_print(struct AttachFunctionData *fdata, const struct KeyEve
 }
 
 /**
- * op_attach_save - save message/attachment to a mailbox/file - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_save_attachment - save message/attachment to a mailbox/file - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_save(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_save_attachment(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
@@ -441,12 +459,12 @@ static int op_attach_save(struct AttachFunctionData *fdata, const struct KeyEven
 }
 
 /**
- * op_attach_undelete - undelete the current entry - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_undelete_attachment - undelete the current entry - Implements ::attach_function_t - @ingroup attach_function_api
  *
  * Supports repeat-count: `5<undelete-entry>` undeletes the current entry and
  * the next 4. Overruns are silently capped at the end of the list.
  */
-static int op_attach_undelete(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_undelete_attachment(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_readonly(priv->mailbox))
@@ -492,13 +510,14 @@ static int op_attach_undelete(struct AttachFunctionData *fdata, const struct Key
 }
 
 /**
- * op_attach_view - view attachment using mailcap entry if necessary - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_display_attachment_default - view attachment using mailcap entry if necessary - Implements ::attach_function_t - @ingroup attach_function_api
  *
  * This function handles:
- * - OP_ATTACH_VIEW
+ * - OP_ATT_DISPLAY_ATTACHMENT_DEFAULT
  * - OP_IND_DISPLAY_MESSAGE_HEADERS
  */
-static int op_attach_view(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_attachment_default(struct AttachFunctionData *fdata,
+                                         const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   priv->op = mutt_attach_display_loop(priv->sub, priv->menu, event->op,
@@ -509,9 +528,10 @@ static int op_attach_view(struct AttachFunctionData *fdata, const struct KeyEven
 }
 
 /**
- * op_attach_view_mailcap - force viewing of attachment using mailcap - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_display_attachment_mailcap - force viewing of attachment using mailcap - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_view_mailcap(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_attachment_mailcap(struct AttachFunctionData *fdata,
+                                         const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtr *cur_att = current_attachment(priv->actx, priv->menu);
@@ -522,9 +542,10 @@ static int op_attach_view_mailcap(struct AttachFunctionData *fdata, const struct
 }
 
 /**
- * op_attach_view_pager - view attachment in pager using copiousoutput mailcap - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_display_attachment_pager - view attachment in pager using copiousoutput mailcap - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_view_pager(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_attachment_pager(struct AttachFunctionData *fdata,
+                                       const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtr *cur_att = current_attachment(priv->actx, priv->menu);
@@ -535,9 +556,10 @@ static int op_attach_view_pager(struct AttachFunctionData *fdata, const struct K
 }
 
 /**
- * op_attach_view_text - view attachment as text - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_display_attachment_text - view attachment as text - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_attach_view_text(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_attachment_text(struct AttachFunctionData *fdata,
+                                      const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtr *cur_att = current_attachment(priv->actx, priv->menu);
@@ -564,9 +586,9 @@ static int op_bounce_message(struct AttachFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_check_traditional - check for classic PGP - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_test_for_inline_pgp - check for classic PGP - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_check_traditional(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_test_for_inline_pgp(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   struct AttachPtrArray aa = ARRAY_HEAD_INITIALIZER;
@@ -598,6 +620,10 @@ static int op_compose_to_sender(struct AttachFunctionData *fdata, const struct K
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::attach_function_t - @ingroup attach_function_api
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -677,7 +703,7 @@ static int op_list_unsubscribe(struct AttachFunctionData *fdata, const struct Ke
 }
 
 /**
- * op_reply - reply to a message - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_reply_to - reply to a message - Implements ::attach_function_t - @ingroup attach_function_api
  *
  * This function handles:
  * - OP_INM_REPLY_TO_GROUP_CHAT
@@ -685,7 +711,7 @@ static int op_list_unsubscribe(struct AttachFunctionData *fdata, const struct Ke
  * - OP_INM_REPLY_TO_LIST
  * - OP_INM_REPLY_TO_SENDER
  */
-static int op_reply(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_reply_to(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_attach(priv))
@@ -709,9 +735,9 @@ static int op_reply(struct AttachFunctionData *fdata, const struct KeyEvent *eve
 }
 
 /**
- * op_resend - use the current message as a template for a new one - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_resend_message - use the current message as a template for a new one - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_resend(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_resend_message(struct AttachFunctionData *fdata, const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_attach(priv))
@@ -727,9 +753,10 @@ static int op_resend(struct AttachFunctionData *fdata, const struct KeyEvent *ev
 // -----------------------------------------------------------------------------
 
 /**
- * op_followup - followup to newsgroup - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_nntp_followup_message - followup to newsgroup - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_followup(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_nntp_followup_message(struct AttachFunctionData *fdata,
+                                    const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_attach(priv))
@@ -754,13 +781,14 @@ static int op_followup(struct AttachFunctionData *fdata, const struct KeyEvent *
     return FR_SUCCESS;
   }
 
-  return op_reply(fdata, event);
+  return op_reply_to(fdata, event);
 }
 
 /**
- * op_forward_to_group - forward to newsgroup - Implements ::attach_function_t - @ingroup attach_function_api
+ * op_nntp_forward_to_group - forward to newsgroup - Implements ::attach_function_t - @ingroup attach_function_api
  */
-static int op_forward_to_group(struct AttachFunctionData *fdata, const struct KeyEvent *event)
+static int op_nntp_forward_to_group(struct AttachFunctionData *fdata,
+                                    const struct KeyEvent *event)
 {
   struct AttachPrivateData *priv = fdata->priv;
   if (check_attach(priv))
@@ -780,34 +808,34 @@ static int op_forward_to_group(struct AttachFunctionData *fdata, const struct Ke
  */
 static const struct AttachFunction AttachFunctions[] = {
   // clang-format off
-  { OP_GTR_TOGGLE_TREE,             op_attach_collapse     },
-  { OP_ATT_DELETE_ATTACHMENT,               op_attach_delete       },
-  { OP_ATTACH_EDIT_TYPE,            op_attach_edit_type    },
-  { OP_ATTACH_PRINT,                op_attach_print        },
-  { OP_ATTACH_SAVE,                 op_attach_save         },
-  { OP_ATT_UNDELETE_ATTACHMENT,             op_attach_undelete     },
-  { OP_ATTACH_VIEW,                 op_attach_view         },
-  { OP_ATTACH_VIEW_MAILCAP,         op_attach_view_mailcap },
-  { OP_ATTACH_VIEW_PAGER,           op_attach_view_pager   },
-  { OP_ATTACH_VIEW_TEXT,            op_attach_view_text    },
-  { OP_GDL_EXIT,                    op_quit                },
-  { OP_GDL_QUIT,                    op_quit                },
-  { OP_GEN_PIPE_ENTRY,              op_attach_pipe         },
-  { OP_IND_DISPLAY_MESSAGE_HEADERS, op_attach_view         },
-  { OP_INM_BOUNCE_MESSAGE,          op_bounce_message      },
-  { OP_INM_COMPOSE_TO_SENDER,       op_compose_to_sender   },
-  { OP_INM_EXTRACT_KEYS,            op_extract_keys        },
-  { OP_INM_FORWARD_MESSAGE,         op_forward_message     },
-  { OP_INM_NNTP_FOLLOWUP_MESSAGE,   op_followup            },
-  { OP_INM_NNTP_FORWARD_TO_GROUP,   op_forward_to_group    },
-  { OP_INM_REPLY_TO_ALL,            op_reply               },
-  { OP_INM_REPLY_TO_GROUP_CHAT,     op_reply               },
-  { OP_INM_REPLY_TO_LIST,           op_reply               },
-  { OP_INM_REPLY_TO_SENDER,         op_reply               },
-  { OP_INM_RESEND_MESSAGE,          op_resend              },
-  { OP_INM_TEST_FOR_INLINE_PGP,     op_check_traditional   },
-  { OP_LIS_LIST_SUBSCRIBE,          op_list_subscribe      },
-  { OP_LIS_LIST_UNSUBSCRIBE,        op_list_unsubscribe    },
+  { OP_ATT_DELETE_ATTACHMENT,          op_delete_attachment },
+  { OP_ATT_DISPLAY_ATTACHMENT_DEFAULT, op_display_attachment_default },
+  { OP_ATT_DISPLAY_ATTACHMENT_MAILCAP, op_display_attachment_mailcap },
+  { OP_ATT_DISPLAY_ATTACHMENT_PAGER,   op_display_attachment_pager },
+  { OP_ATT_DISPLAY_ATTACHMENT_TEXT,    op_display_attachment_text },
+  { OP_ATT_EDIT_CONTENT_TYPE,          op_edit_content_type },
+  { OP_ATT_SAVE_ATTACHMENT,            op_save_attachment },
+  { OP_ATT_UNDELETE_ATTACHMENT,        op_undelete_attachment },
+  { OP_GDL_EXIT,                       op_quit },
+  { OP_GDL_QUIT,                       op_quit },
+  { OP_GEN_PIPE_ENTRY,                 op_pipe_attachment },
+  { OP_GEN_PRINT_ENTRY,                op_print_attachment },
+  { OP_GTR_TOGGLE_TREE,                op_toggle_attachment_tree },
+  { OP_IND_DISPLAY_MESSAGE_HEADERS,    op_display_attachment_default },
+  { OP_INM_BOUNCE_MESSAGE,             op_bounce_message },
+  { OP_INM_COMPOSE_TO_SENDER,          op_compose_to_sender },
+  { OP_INM_EXTRACT_KEYS,               op_extract_keys },
+  { OP_INM_FORWARD_MESSAGE,            op_forward_message },
+  { OP_INM_NNTP_FOLLOWUP_MESSAGE,      op_nntp_followup_message },
+  { OP_INM_NNTP_FORWARD_TO_GROUP,      op_nntp_forward_to_group },
+  { OP_INM_REPLY_TO_ALL,               op_reply_to },
+  { OP_INM_REPLY_TO_GROUP_CHAT,        op_reply_to },
+  { OP_INM_REPLY_TO_LIST,              op_reply_to },
+  { OP_INM_REPLY_TO_SENDER,            op_reply_to },
+  { OP_INM_RESEND_MESSAGE,             op_resend_message },
+  { OP_INM_TEST_FOR_INLINE_PGP,        op_test_for_inline_pgp },
+  { OP_LIS_LIST_SUBSCRIBE,             op_list_subscribe },
+  { OP_LIS_LIST_UNSUBSCRIBE,           op_list_unsubscribe },
   { 0, NULL },
   // clang-format on
 };

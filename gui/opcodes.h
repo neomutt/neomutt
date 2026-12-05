@@ -83,7 +83,7 @@ const char *opcodes_get_name       (int op);
   /* L10N: Help for Attach Function: <move-attachment-down> */ \
   _fmt(OP_ATT_MOVE_ATTACHMENT_DOWN,               N_("Move the current attachment down in the attachment list")) \
   /* L10N: Help for Attach Function: <move-attachment-up> */ \
-  _fmt(OP_ATT_MOVE_ATTACHMENT_UP,                 N_("Move the current attachment up in the attachment listi")) \
+  _fmt(OP_ATT_MOVE_ATTACHMENT_UP,                 N_("Move the current attachment up in the attachment list")) \
   /* L10N: Help for Attach Function: <toggle-disposition> */ \
   _fmt(OP_ATT_TOGGLE_DISPOSITION,                 N_("Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'")) \
   /* L10N: Help for Attach Function: <toggle-recode> */ \
@@ -99,20 +99,18 @@ const char *opcodes_get_name       (int op);
 
 // Attach Shared Functions - Handled by attach_function_dispatcher()
 #define OPS_ATTACH_SHARED(_fmt) \
-  /* L10N: Help for Attach, Compose, Index Function: <edit-type> */ \
-  _fmt(OP_ATTACH_EDIT_TYPE,                       N_("Edit attachment content type")) \
-  /* L10N: Help for Attach, Compose Function: <print-entry> */ \
-  _fmt(OP_ATTACH_PRINT,                           N_("Print the current entry")) \
-  /* L10N: Help for Compose, Attach Function: <copy-file> */ \
-  _fmt(OP_ATTACH_SAVE,                            N_("Save message/attachment to a mailbox/file")) \
-  /* L10N: Help for Attach, Compose Function: <view-attach> */ \
-  _fmt(OP_ATTACH_VIEW,                            N_("View attachment using mailcap entry if necessary")) \
-  /* L10N: Help for Attach, Compose Function: <view-mailcap> */ \
-  _fmt(OP_ATTACH_VIEW_MAILCAP,                    N_("Force viewing of attachment using mailcap")) \
-  /* L10N: Help for Attach, Compose Function: <view-pager> */ \
-  _fmt(OP_ATTACH_VIEW_PAGER,                      N_("View attachment in pager using copiousoutput mailcap")) \
-  /* L10N: Help for Attach, Compose Function: <view-text> */ \
-  _fmt(OP_ATTACH_VIEW_TEXT,                       N_("View attachment as text")) \
+  /* L10N: Help for Attach Function: <display-attachment-default> */ \
+  _fmt(OP_ATT_DISPLAY_ATTACHMENT_DEFAULT,         N_("Display the attachment using built-in MIME handling or mailcap")) \
+  /* L10N: Help for Attach Function: <display-attachment-mailcap> */ \
+  _fmt(OP_ATT_DISPLAY_ATTACHMENT_MAILCAP,         N_("Display the attachment using a mailcap entry")) \
+  /* L10N: Help for Attach Function: <display-attachment-pager> */ \
+  _fmt(OP_ATT_DISPLAY_ATTACHMENT_PAGER,           N_("Display the attachment in the pager using a 'copiousoutput' mailcap entry")) \
+  /* L10N: Help for Attach Function: <display-attachment-text> */ \
+  _fmt(OP_ATT_DISPLAY_ATTACHMENT_TEXT,            N_("Display the attachment as raw text in the pager")) \
+  /* L10N: Help for Attach Function: <edit-content-type> */ \
+  _fmt(OP_ATT_EDIT_CONTENT_TYPE,                  N_("Edit the 'Content-Type:' of the current attachment")) \
+  /* L10N: Help for Attach Function: <save-attachment> */ \
+  _fmt(OP_ATT_SAVE_ATTACHMENT,                    N_("Save message/attachment to a mailbox/file")) \
 
 // Autocrypt Functions - Handled by autocrypt_function_dispatcher()
 #ifdef USE_AUTOCRYPT
@@ -680,8 +678,8 @@ const char *opcodes_get_name       (int op);
 
 // Pgp Functions - Handled by pgp_function_dispatcher()
 #define OPS_PGP(_fmt) \
-  /* L10N: Help for Compose Function: <attach-key> */ \
-  _fmt(OP_ATTACH_ATTACH_KEY,                      N_("Attach a PGP public key")) \
+  /* L10N: Help for Attach Function: <attach-pgp-key> */ \
+  _fmt(OP_ATT_ATTACH_PGP_KEY,                     N_("Attach a PGP public key")) \
   /* L10N: Help for Compose Function: <view-pgp-options> */ \
   _fmt(OP_COM_VIEW_PGP_OPTIONS,                   N_("Show PGP options")) \
 
