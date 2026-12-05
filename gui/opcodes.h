@@ -115,15 +115,19 @@ const char *opcodes_get_name       (int op);
   _fmt(OP_ATTACH_VIEW_TEXT,                       N_("View attachment as text")) \
 
 // Autocrypt Functions - Handled by autocrypt_function_dispatcher()
+#ifdef USE_AUTOCRYPT
 #define OPS_AUTOCRYPT(_fmt) \
   /* L10N: Help for Autocrypt Function: <create-account> */ \
-  _fmt(OP_AUTOCRYPT_CREATE_ACCT,                  N_("Create a new autocrypt account")) \
+  _fmt(OP_AUT_CREATE_ACCOUNT,                     N_("Create a new Autocrypt account")) \
   /* L10N: Help for Autocrypt Function: <delete-account> */ \
-  _fmt(OP_AUTOCRYPT_DELETE_ACCT,                  N_("Delete the current account")) \
+  _fmt(OP_AUT_DELETE_ACCOUNT,                     N_("Delete the current account")) \
   /* L10N: Help for Autocrypt Function: <toggle-enabled> */ \
-  _fmt(OP_AUTOCRYPT_TOGGLE_ENABLED,               N_("Toggle the current account enabled/disabled")) \
+  _fmt(OP_AUT_TOGGLE_ENABLED,                     N_("Enable/disable the selected account")) \
   /* L10N: Help for Autocrypt Function: <toggle-prefer-encrypt> */ \
-  _fmt(OP_AUTOCRYPT_TOGGLE_PREFER,                N_("Toggle the current account prefer-encrypt flag")) \
+  _fmt(OP_AUT_TOGGLE_PREFER_ENCRYPT,              N_("Toggle the prefer-encrypt attribute of the selected account"))
+#else
+#define OPS_AUTOCRYPT(_)
+#endif
 
 // Browser Functions - Handled by browser_function_dispatcher()
 #define OPS_BROWSER(_fmt) \
