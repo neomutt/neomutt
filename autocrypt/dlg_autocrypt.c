@@ -91,22 +91,22 @@ static const struct Mapping AutocryptHelp[] = {
   { N_("Exit"),       OP_GDL_EXIT },
   /* L10N: Autocrypt Account Menu Help line:
      create new account */
-  { N_("Create"),     OP_AUTOCRYPT_CREATE_ACCT },
+  { N_("Create"),     OP_AUT_CREATE_ACCOUNT },
   /* L10N: Autocrypt Account Menu Help line:
      delete account */
-  { N_("Delete"),     OP_AUTOCRYPT_DELETE_ACCT },
+  { N_("Delete"),     OP_AUT_DELETE_ACCOUNT },
   /* L10N: Autocrypt Account Menu Help line:
      toggle an account enabled/disabled
      The words here are abbreviated to keep the help line compact.
      It currently has the content:
      q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help */
-  { N_("Tgl Enabled"), OP_AUTOCRYPT_TOGGLE_ENABLED },
+  { N_("Tgl Enabled"), OP_AUT_TOGGLE_ENABLED },
   /* L10N: Autocrypt Account Menu Help line:
      toggle "prefer-encrypt" on an account
      The words here are abbreviated to keep the help line compact.
      It currently has the content:
      q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help */
-  { N_("Prf Encr"),   OP_AUTOCRYPT_TOGGLE_PREFER },
+  { N_("Prf Encr"),   OP_AUT_TOGGLE_PREFER_ENCRYPT },
   { N_("Help"),       OP_GGL_DISPLAY_HELP },
   { NULL, 0 }
   // clang-format on
