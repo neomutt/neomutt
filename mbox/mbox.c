@@ -1722,8 +1722,28 @@ static enum MxStatus mbox_mbox_check_stats(struct Mailbox *m, uint8_t flags)
                                                  &adata->stats_last_checked) > 0)
     {
       bool old_peek = m->peekonly;
-      mx_mbox_open(m, MUTT_QUIET | MUTT_NOSORT | MUTT_PEEK);
-      mx_mbox_close(m);
+      if (mx_mbox_open(m, MUTT_QUIET | MUTT_NOSORT | MUTT_PEEK))
+      {
+        // Nothing else counts the flags of a mailbox that isn't in a view
+        m->msg_unread = 0;
+        m->msg_new = 0;
+        m->msg_flagged = 0;
+        for (int i = 0; i < m->msg_count; i++)
+        {
+          struct Email *e = m->emails[i];
+          if (!e)
+            break;
+          if (e->flagged)
+            m->msg_flagged++;
+          if (!e->read)
+          {
+            m->msg_unread++;
+            if (!e->old)
+              m->msg_new++;
+          }
+        }
+        mx_mbox_close(m);
+      }
       m->peekonly = old_peek;
       mutt_time_now(&adata->stats_last_checked);
     }
