@@ -40,6 +40,7 @@ LIBBINFILES+=	$(PGPEWRAP)
 # paths
 bindir=		@BINDIR@
 datadir=	@PKGDATADIR@
+metainfodir=	@METAINFODIR@
 docdir=		@PKGDOCDIR@
 mandir=		@mandir@
 libexecdir=	@libexecdir@
