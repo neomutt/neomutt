@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>org.neomutt.neomutt</id>
+  <name>NeoMutt</name>
+  <summary>A command-line email client for managing email</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <developer id="org.neomutt">
+    <name>The NeoMutt Project</name>
+  </developer>
+  <description>
+    <p>
+      NeoMutt is a text-based email client for reading, composing, and
+      organizing email in a terminal. It builds on Mutt and brings together
+      patches and features developed by the NeoMutt community.
+    </p>
+    <p>Features include:</p>
+    <ul>
+      <li>Local mailbox support for Maildir, mbox, MMDF, and MH</li>
+      <li>Remote mail access using IMAP and POP3, and Usenet access using NNTP</li>
+      <li>Message threading, search, tagging, and customizable mail views</li>
+      <li>MIME message and attachment handling</li>
+      <li>Message sending through SMTP or a sendmail-compatible program</li>
+      <li>Extensive configuration, keyboard shortcuts, hooks, and color themes</li>
+      <li>Optional OpenPGP and S/MIME message security support</li>
+    </ul>
+    <p>
+      Available features depend on the options enabled when NeoMutt is built.
+    </p>
+  </description>
+  <url type="homepage">https://neomutt.org</url>
+  <url type="help">https://neomutt.org/guide/</url>
+  <url type="bugtracker">https://github.com/neomutt/neomutt/issues</url>
+  <url type="vcs-browser">https://github.com/neomutt/neomutt</url>
+  <keywords>
+    <keyword>email</keyword>
+    <keyword>mail</keyword>
+    <keyword>terminal</keyword>
+    <keyword>MUA</keyword>
+    <keyword>IMAP</keyword>
+    <keyword>POP3</keyword>
+    <keyword>NNTP</keyword>
+  </keywords>
+  <provides>
+    <binary>neomutt</binary>
+  </provides>
+</component>

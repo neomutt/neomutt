@@ -197,6 +197,7 @@ if {1} {
 ###############################################################################
 # Paths
 define BINDIR           [get-define bindir]
+define METAINFODIR      [get-define datadir]/metainfo
 define MUTTLOCALEDIR    [get-define datadir]/locale
 define PKGDATADIR       [get-define datadir]/neomutt
 define PKGDOCDIR        [opt-val docdir [get-define datadir]/doc/neomutt]
@@ -1106,6 +1107,7 @@ set auto_rep {
   HOMESPOOL
   LOCALES_HACK
   MAILPATH
+  METAINFODIR
   MUTTLOCALEDIR
   NOTMUCH_API_3
   PACKAGE
