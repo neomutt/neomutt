@@ -7,7 +7,10 @@ clean-data:
 $(DESTDIR)$(datadir):
 	$(INSTALL_DIR) $(DESTDIR)$(datadir)
 
-install-data: $(DESTDIR)$(datadir)
+$(DESTDIR)$(metainfodir):
+	$(INSTALL_DIR) $(DESTDIR)$(metainfodir)
+
+install-data: $(DESTDIR)$(datadir) $(DESTDIR)$(metainfodir)
 	for d in $(DATA_DIRS); do \
 		echo "Creating directory $(DESTDIR)$(datadir)/$$d"; \
 		$(INSTALL_DIR) $(DESTDIR)$(datadir)/$$d || exit 1; \
@@ -18,9 +21,13 @@ install-data: $(DESTDIR)$(datadir)
 	done
 	# Install mime.types
 	$(INSTALL_DATA) $(SRCDIR)/data/mime.types $(DESTDIR)$(datadir)/mime.types
+	# Install AppStream metadata
+	$(INSTALL_DATA) $(SRCDIR)/data/org.neomutt.neomutt.metainfo.xml \
+		$(DESTDIR)$(metainfodir)/org.neomutt.neomutt.metainfo.xml
 	find $(DESTDIR)$(datadir) \( -name "*.sh" -o -name "*.py" \) -exec chmod a+x {} \;
 
 uninstall-data:
 	$(RM) $(DESTDIR)$(datadir)
+	$(RM) $(DESTDIR)$(metainfodir)/org.neomutt.neomutt.metainfo.xml
 
 # vim: set ts=8 noexpandtab:
