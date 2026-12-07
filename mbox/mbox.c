@@ -1724,7 +1724,7 @@ static enum MxStatus mbox_mbox_check_stats(struct Mailbox *m, uint8_t flags)
       bool old_peek = m->peekonly;
       if (mx_mbox_open(m, MUTT_QUIET | MUTT_NOSORT | MUTT_PEEK))
       {
-        // Nothing else counts the flags of a mailbox that isn't in a view
+        /* nothing else counts the flags of a mailbox not in a view */
         m->msg_unread = 0;
         m->msg_new = 0;
         m->msg_flagged = 0;
