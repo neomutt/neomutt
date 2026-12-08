@@ -40,7 +40,7 @@
  */
 enum FunctionRetval complete_alias_complete(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || (op != OP_EDITOR_COMPLETE))
+  if (!wdata || (op != OP_EDI_COMPLETE))
     return FR_NO_ACTION;
 
   /* invoke the alias-menu to get more addresses */
@@ -69,7 +69,7 @@ enum FunctionRetval complete_alias_complete(struct EnterWindowData *wdata, int o
  */
 enum FunctionRetval complete_alias_query(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || (op != OP_EDITOR_COMPLETE_QUERY))
+  if (!wdata || (op != OP_EDI_COMPLETE_QUERY))
     return FR_NO_ACTION;
 
   size_t i = wdata->state->curpos;
@@ -94,9 +94,9 @@ enum FunctionRetval complete_alias_query(struct EnterWindowData *wdata, int op)
  */
 enum FunctionRetval complete_alias(struct EnterWindowData *wdata, int op)
 {
-  if (op == OP_EDITOR_COMPLETE)
+  if (op == OP_EDI_COMPLETE)
     return complete_alias_complete(wdata, op);
-  if (op == OP_EDITOR_COMPLETE_QUERY)
+  if (op == OP_EDI_COMPLETE_QUERY)
     return complete_alias_query(wdata, op);
 
   return FR_NO_ACTION;

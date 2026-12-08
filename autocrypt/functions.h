@@ -47,7 +47,7 @@ typedef int (*autocrypt_function_t)(struct AutocryptData *pd, const struct KeyEv
  */
 struct AutocryptFunction
 {
-  int op;                        ///< Op code, e.g. OP_AUTOCRYPT_CREATE_ACCT
+  int op;                        ///< Op code, e.g. OP_AUT_CREATE_ACCOUNT
   autocrypt_function_t function; ///< Function to call
 };
 

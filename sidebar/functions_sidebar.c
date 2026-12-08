@@ -50,29 +50,45 @@
  * OpSidebar - Functions for the Sidebar Window
  */
 static const struct MenuFuncOp OpSidebar[] = { /* map: sidebar */
-  { "sidebar-first",                       OP_SIDEBAR_FIRST },
-  { "sidebar-last",                        OP_SIDEBAR_LAST },
-  { "sidebar-next",                        OP_SIDEBAR_NEXT },
-  { "sidebar-next-new",                    OP_SIDEBAR_NEXT_NEW },
-  { "sidebar-open",                        OP_SIDEBAR_OPEN },
-  { "sidebar-page-down",                   OP_SIDEBAR_PAGE_DOWN },
-  { "sidebar-page-up",                     OP_SIDEBAR_PAGE_UP },
-  { "sidebar-prev",                        OP_SIDEBAR_PREV },
-  { "sidebar-prev-new",                    OP_SIDEBAR_PREV_NEW },
-  { "sidebar-scroll-half-down",            OP_SIDEBAR_SCROLL_HALF_DOWN },
-  { "sidebar-scroll-half-up",              OP_SIDEBAR_SCROLL_HALF_UP },
-  { "sidebar-scroll-line-down",            OP_SIDEBAR_SCROLL_LINE_DOWN },
-  { "sidebar-scroll-line-up",              OP_SIDEBAR_SCROLL_LINE_UP },
-  { "sidebar-scroll-selection-to-bottom",  OP_SIDEBAR_SCROLL_SELECTION_TO_BOTTOM },
-  { "sidebar-scroll-selection-to-middle",  OP_SIDEBAR_SCROLL_SELECTION_TO_MIDDLE },
-  { "sidebar-scroll-selection-to-top",     OP_SIDEBAR_SCROLL_SELECTION_TO_TOP },
-  { "sidebar-select-entry-by-number",      OP_SIDEBAR_SELECT_ENTRY_BY_NUMBER },
-  { "sidebar-select-page-bottom",          OP_SIDEBAR_SELECT_PAGE_BOTTOM },
-  { "sidebar-select-page-middle",          OP_SIDEBAR_SELECT_PAGE_MIDDLE },
-  { "sidebar-select-page-top",             OP_SIDEBAR_SELECT_PAGE_TOP },
-  { "sidebar-start-search",                OP_SIDEBAR_START_SEARCH },
-  { "sidebar-toggle-virtual",              OP_SIDEBAR_TOGGLE_VIRTUAL },
-  { "sidebar-toggle-visible",              OP_SIDEBAR_TOGGLE_VISIBLE },
+  { "sidebar-activate-entry",              OP_SID_ACTIVATE_ENTRY },
+  { "sidebar-scroll-half-down",            OP_SID_SCROLL_HALF_DOWN },
+  { "sidebar-scroll-half-up",              OP_SID_SCROLL_HALF_UP },
+  { "sidebar-scroll-line-down",            OP_SID_SCROLL_LINE_DOWN },
+  { "sidebar-scroll-line-up",              OP_SID_SCROLL_LINE_UP },
+  { "sidebar-scroll-page-down",            OP_SID_SCROLL_PAGE_DOWN },
+  { "sidebar-scroll-page-up",              OP_SID_SCROLL_PAGE_UP },
+  { "sidebar-scroll-selection-to-bottom",  OP_SID_SCROLL_SELECTION_TO_BOTTOM },
+  { "sidebar-scroll-selection-to-middle",  OP_SID_SCROLL_SELECTION_TO_MIDDLE },
+  { "sidebar-scroll-selection-to-top",     OP_SID_SCROLL_SELECTION_TO_TOP },
+  { "sidebar-search",                      OP_SID_SEARCH },
+  { "sidebar-select-entry-by-number",      OP_SID_SELECT_ENTRY_BY_NUMBER },
+  { "sidebar-select-first-entry",          OP_SID_SELECT_FIRST_ENTRY },
+  { "sidebar-select-last-entry",           OP_SID_SELECT_LAST_ENTRY },
+  { "sidebar-select-next-entry",           OP_SID_SELECT_NEXT_ENTRY },
+  { "sidebar-select-next-new-entry",       OP_SID_SELECT_NEXT_NEW_ENTRY },
+  { "sidebar-select-page-bottom",          OP_SID_SELECT_PAGE_BOTTOM },
+  { "sidebar-select-page-middle",          OP_SID_SELECT_PAGE_MIDDLE },
+  { "sidebar-select-page-top",             OP_SID_SELECT_PAGE_TOP },
+  { "sidebar-select-previous-entry",       OP_SID_SELECT_PREVIOUS_ENTRY },
+  { "sidebar-select-previous-new-entry",   OP_SID_SELECT_PREVIOUS_NEW_ENTRY },
+  { "sidebar-toggle-visible",              OP_SID_TOGGLE_VISIBLE },
+
+  // Synonyms
+  { "sidebar-scroll-end",                  OP_SID_SELECT_LAST_ENTRY },
+  { "sidebar-scroll-home",                 OP_SID_SELECT_FIRST_ENTRY },
+
+  // Deprecated
+  { "sidebar-first",          OP_SID_SELECT_FIRST_ENTRY,              MFF_DEPRECATED },
+  { "sidebar-last",           OP_SID_SELECT_LAST_ENTRY,               MFF_DEPRECATED },
+  { "sidebar-next",           OP_SID_SELECT_NEXT_ENTRY,               MFF_DEPRECATED },
+  { "sidebar-next-new",       OP_SID_SELECT_NEXT_NEW_ENTRY,           MFF_DEPRECATED },
+  { "sidebar-open",           OP_SID_ACTIVATE_ENTRY,                  MFF_DEPRECATED },
+  { "sidebar-page-down",      OP_SID_SCROLL_PAGE_DOWN,                MFF_DEPRECATED },
+  { "sidebar-page-up",        OP_SID_SCROLL_PAGE_UP,                  MFF_DEPRECATED },
+  { "sidebar-prev",           OP_SID_SELECT_PREVIOUS_ENTRY,           MFF_DEPRECATED },
+  { "sidebar-prev-new",       OP_SID_SELECT_PREVIOUS_NEW_ENTRY,       MFF_DEPRECATED },
+  { "sidebar-start-search",   OP_SID_SEARCH,                          MFF_DEPRECATED },
+  { "sidebar-toggle-virtual", OP_SID_TOGGLE_VIRTUAL,                  MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -407,9 +423,10 @@ static int sb_scroll_view(struct SidebarFunctionData *fdata, int delta)
 // -----------------------------------------------------------------------------
 
 /**
- * op_sidebar_first - Selects the first unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_select_first_entry - Selects the first unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  */
-int op_sidebar_first(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+int op_sidebar_select_first_entry(struct SidebarFunctionData *fdata,
+                                  const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -491,9 +508,9 @@ done:
 }
 
 /**
- * op_sidebar_last - Selects the last unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_select_last_entry - Selects the last unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  */
-int op_sidebar_last(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+int op_sidebar_select_last_entry(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -516,9 +533,9 @@ int op_sidebar_last(struct SidebarFunctionData *fdata, const struct KeyEvent *ev
 }
 
 /**
- * op_sidebar_next - Selects the next unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_select_next_entry - Selects the next unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  */
-int op_sidebar_next(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+int op_sidebar_select_next_entry(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -547,11 +564,12 @@ int op_sidebar_next(struct SidebarFunctionData *fdata, const struct KeyEvent *ev
 }
 
 /**
- * op_sidebar_next_new - Selects the next new mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_next_new_entry - Selects the next new mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  *
  * Search down the list of mail folders for one containing new mail.
  */
-static int op_sidebar_next_new(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+static int op_sidebar_next_new_entry(struct SidebarFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -602,9 +620,10 @@ int op_sidebar_open(struct SidebarFunctionData *fdata, const struct KeyEvent *ev
 }
 
 /**
- * op_sidebar_prev - Selects the previous unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_select_previous_entry - Selects the previous unhidden mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  */
-int op_sidebar_prev(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+int op_sidebar_select_previous_entry(struct SidebarFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -633,11 +652,12 @@ int op_sidebar_prev(struct SidebarFunctionData *fdata, const struct KeyEvent *ev
 }
 
 /**
- * op_sidebar_prev_new - Selects the previous new mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
+ * op_sidebar_select_previous_new_entry - Selects the previous new mailbox - Implements ::sidebar_function_t - @ingroup sidebar_function_api
  *
  * Search up the list of mail folders for one containing new mail.
  */
-static int op_sidebar_prev_new(struct SidebarFunctionData *fdata, const struct KeyEvent *event)
+static int op_sidebar_select_previous_new_entry(struct SidebarFunctionData *fdata,
+                                                const struct KeyEvent *event)
 {
   struct SidebarWindowData *wdata = fdata->wdata;
   if (!mutt_window_is_visible(wdata->win))
@@ -859,15 +879,6 @@ static int op_sidebar_toggle_visible(struct SidebarFunctionData *fdata,
   return FR_SUCCESS;
 }
 
-/**
- * op_sidebar_toggle_virtual - Deprecated - Implements ::sidebar_function_t - @ingroup sidebar_function_api
- */
-static int op_sidebar_toggle_virtual(struct SidebarFunctionData *fdata,
-                                     const struct KeyEvent *event)
-{
-  return FR_SUCCESS;
-}
-
 // -----------------------------------------------------------------------------
 
 /**
@@ -875,29 +886,28 @@ static int op_sidebar_toggle_virtual(struct SidebarFunctionData *fdata,
  */
 static const struct SidebarFunction SidebarFunctions[] = {
   // clang-format off
-  { OP_SIDEBAR_FIRST,                        op_sidebar_first },
-  { OP_SIDEBAR_LAST,                         op_sidebar_last },
-  { OP_SIDEBAR_NEXT,                         op_sidebar_next },
-  { OP_SIDEBAR_NEXT_NEW,                     op_sidebar_next_new },
-  { OP_SIDEBAR_OPEN,                         op_sidebar_open },
-  { OP_SIDEBAR_PAGE_DOWN,                    op_sidebar_scroll_page_down },
-  { OP_SIDEBAR_PAGE_UP,                      op_sidebar_scroll_page_up },
-  { OP_SIDEBAR_PREV,                         op_sidebar_prev },
-  { OP_SIDEBAR_PREV_NEW,                     op_sidebar_prev_new },
-  { OP_SIDEBAR_SCROLL_HALF_DOWN,             op_sidebar_scroll_half_down },
-  { OP_SIDEBAR_SCROLL_HALF_UP,               op_sidebar_scroll_half_up },
-  { OP_SIDEBAR_SCROLL_LINE_DOWN,             op_sidebar_scroll_line_down },
-  { OP_SIDEBAR_SCROLL_LINE_UP,               op_sidebar_scroll_line_up },
-  { OP_SIDEBAR_SCROLL_SELECTION_TO_BOTTOM,   op_sidebar_scroll_selection_to_bottom },
-  { OP_SIDEBAR_SCROLL_SELECTION_TO_MIDDLE,   op_sidebar_scroll_selection_to_middle },
-  { OP_SIDEBAR_SCROLL_SELECTION_TO_TOP,      op_sidebar_scroll_selection_to_top },
-  { OP_SIDEBAR_SELECT_ENTRY_BY_NUMBER,       op_sidebar_select_entry_by_number },
-  { OP_SIDEBAR_SELECT_PAGE_BOTTOM,           op_sidebar_select_page_bottom },
-  { OP_SIDEBAR_SELECT_PAGE_MIDDLE,           op_sidebar_select_page_middle },
-  { OP_SIDEBAR_SELECT_PAGE_TOP,              op_sidebar_select_page_top },
-  { OP_SIDEBAR_START_SEARCH,                 op_sidebar_start_search },
-  { OP_SIDEBAR_TOGGLE_VIRTUAL,               op_sidebar_toggle_virtual },
-  { OP_SIDEBAR_TOGGLE_VISIBLE,               op_sidebar_toggle_visible },
+  { OP_SID_ACTIVATE_ENTRY,               op_sidebar_open },
+  { OP_SID_SCROLL_HALF_DOWN,             op_sidebar_scroll_half_down },
+  { OP_SID_SCROLL_HALF_UP,               op_sidebar_scroll_half_up },
+  { OP_SID_SCROLL_LINE_DOWN,             op_sidebar_scroll_line_down },
+  { OP_SID_SCROLL_LINE_UP,               op_sidebar_scroll_line_up },
+  { OP_SID_SCROLL_PAGE_DOWN,             op_sidebar_scroll_page_down },
+  { OP_SID_SCROLL_PAGE_UP,               op_sidebar_scroll_page_up },
+  { OP_SID_SCROLL_SELECTION_TO_BOTTOM,   op_sidebar_scroll_selection_to_bottom },
+  { OP_SID_SCROLL_SELECTION_TO_MIDDLE,   op_sidebar_scroll_selection_to_middle },
+  { OP_SID_SCROLL_SELECTION_TO_TOP,      op_sidebar_scroll_selection_to_top },
+  { OP_SID_SEARCH,                       op_sidebar_start_search },
+  { OP_SID_SELECT_ENTRY_BY_NUMBER,       op_sidebar_select_entry_by_number },
+  { OP_SID_SELECT_FIRST_ENTRY,           op_sidebar_select_first_entry },
+  { OP_SID_SELECT_LAST_ENTRY,            op_sidebar_select_last_entry },
+  { OP_SID_SELECT_NEXT_ENTRY,            op_sidebar_select_next_entry },
+  { OP_SID_SELECT_NEXT_NEW_ENTRY,        op_sidebar_next_new_entry },
+  { OP_SID_SELECT_PAGE_BOTTOM,           op_sidebar_select_page_bottom },
+  { OP_SID_SELECT_PAGE_MIDDLE,           op_sidebar_select_page_middle },
+  { OP_SID_SELECT_PAGE_TOP,              op_sidebar_select_page_top },
+  { OP_SID_SELECT_PREVIOUS_ENTRY,        op_sidebar_select_previous_entry },
+  { OP_SID_SELECT_PREVIOUS_NEW_ENTRY,    op_sidebar_select_previous_new_entry },
+  { OP_SID_TOGGLE_VISIBLE,               op_sidebar_toggle_visible },
   { 0, NULL },
   // clang-format on
 };

@@ -67,36 +67,43 @@ static int op_subscribe_pattern(struct BrowserPrivateData *priv, const struct Ke
  * OpBrowser - Functions for the file Browser Menu
  */
 static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
-  { "catchup",                       OP_CATCHUP },
-  { "change-dir",                    OP_CHANGE_DIRECTORY },
-  { "check-new",                     OP_CHECK_NEW },
-  { "create-mailbox",                OP_CREATE_MAILBOX },
-  { "delete-mailbox",                OP_DELETE_MAILBOX },
-  { "descend-directory",             OP_DESCEND_DIRECTORY },
-  { "display-filename",              OP_BROWSER_TELL },
-  { "goto-folder",                   OP_BROWSER_GOTO_FOLDER },
-  { "goto-home",                     OP_GOTO_HOME },
-  { "goto-parent",                   OP_GOTO_PARENT },
-  { "goto-root",                     OP_GOTO_ROOT },
-  { "limit",                         OP_BROWSER_LIMIT },
-  { "mailbox-list",                  OP_MAILBOX_LIST },
-  { "reload-active",                 OP_LOAD_ACTIVE },
-  { "rename-mailbox",                OP_RENAME_MAILBOX },
-  { "select-new",                    OP_BROWSER_NEW_FILE },
-  { "sort",                          OP_SORT },
-  { "sort-reverse",                  OP_SORT_REVERSE },
-  { "subscribe",                     OP_BROWSER_SUBSCRIBE },
-  { "subscribe-pattern",             OP_SUBSCRIBE_PATTERN },
-  { "toggle-mailboxes",              OP_TOGGLE_MAILBOXES },
-  { "toggle-subscribed",             OP_BROWSER_TOGGLE_LSUB },
-  { "uncatchup",                     OP_UNCATCHUP },
-  { "unsubscribe",                   OP_BROWSER_UNSUBSCRIBE },
-  { "unsubscribe-pattern",           OP_UNSUBSCRIBE_PATTERN },
-  { "view-file",                     OP_BROWSER_VIEW_FILE },
+  { "choose-entry",                  OP_BRO_CHOOSE_ENTRY },
+  { "create-mailbox",                OP_BRO_CREATE_MAILBOX },
+  { "delete-mailbox",                OP_BRO_DELETE_MAILBOX },
+  { "display-file",                  OP_BRO_DISPLAY_FILE },
+  { "enter-new-filename",            OP_BRO_ENTER_NEW_FILENAME },
+  { "goto-directory",                OP_BRO_GOTO_DIRECTORY },
+  { "goto-folder",                   OP_BRO_GOTO_FOLDER },
+  { "goto-home",                     OP_BRO_GOTO_HOME },
+  { "goto-parent",                   OP_BRO_GOTO_PARENT },
+  { "goto-root",                     OP_BRO_GOTO_ROOT },
+  { "goto-selected-directory",       OP_BRO_GOTO_SELECTED_DIRECTORY },
+  { "nntp-mark-newsgroup-read",      OP_BRO_NNTP_MARK_NEWSGROUP_READ },
+  { "nntp-mark-newsgroup-unread",    OP_BRO_NNTP_MARK_NEWSGROUP_UNREAD },
+  { "reload-active",                 OP_BRO_RELOAD_ACTIVE },
+  { "rename-mailbox",                OP_BRO_RENAME_MAILBOX },
+  { "show-full-path",                OP_BRO_SHOW_FULL_PATH },
+  { "subscribe",                     OP_BRO_SUBSCRIBE },
+  { "subscribe-pattern",             OP_BRO_SUBSCRIBE_PATTERN },
+  { "toggle-mailboxes",              OP_BRO_TOGGLE_MAILBOXES },
+  { "toggle-subscribed",             OP_BRO_TOGGLE_SUBSCRIBED },
+  { "unsubscribe",                   OP_BRO_UNSUBSCRIBE },
+  { "unsubscribe-pattern",           OP_BRO_UNSUBSCRIBE_PATTERN },
 
   // Deprecated
-  { "enter-mask",                    OP_BROWSER_LIMIT, MFF_DEPRECATED },
-  { "buffy-list",                    OP_MAILBOX_LIST,  MFF_DEPRECATED },
+  { "buffy-list",                    OP_IND_SHOW_MAILBOXES,             MFF_DEPRECATED },
+  { "catchup",                       OP_BRO_NNTP_MARK_NEWSGROUP_READ,   MFF_DEPRECATED },
+  { "change-dir",                    OP_BRO_GOTO_DIRECTORY,             MFF_DEPRECATED },
+  { "check-new",                     OP_GGL_CHECK_STATS,                MFF_DEPRECATED },
+  { "descend-directory",             OP_BRO_GOTO_SELECTED_DIRECTORY,    MFF_DEPRECATED },
+  { "display-filename",              OP_BRO_SHOW_FULL_PATH,             MFF_DEPRECATED },
+  { "enter-mask",                    OP_GVW_LIMIT_ENTRIES,              MFF_DEPRECATED },
+  { "mailbox-list",                  OP_IND_SHOW_MAILBOXES,             MFF_DEPRECATED },
+  { "select-new",                    OP_BRO_ENTER_NEW_FILENAME,         MFF_DEPRECATED },
+  { "sort",                          OP_GVW_SORT_ENTRIES,               MFF_DEPRECATED },
+  { "sort-reverse",                  OP_GVW_SORT_ENTRIES_REVERSE,       MFF_DEPRECATED },
+  { "uncatchup",                     OP_BRO_NNTP_MARK_NEWSGROUP_UNREAD, MFF_DEPRECATED },
+  { "view-file",                     OP_BRO_DISPLAY_FILE,               MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -104,23 +111,23 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
  * BrowserDefaultBindings - Key bindings for the file Browser Menu
  */
 static const struct MenuOpSeq BrowserDefaultBindings[] = { /* map: browser */
-  { OP_BROWSER_GOTO_FOLDER,                "=" },
-  { OP_BROWSER_NEW_FILE,                   "N" },
-  { OP_BROWSER_SUBSCRIBE,                  "s" },
-  { OP_BROWSER_TELL,                       "@" },
-  { OP_BROWSER_TOGGLE_LSUB,                "T" },
-  { OP_BROWSER_UNSUBSCRIBE,                "u" },
-  { OP_BROWSER_VIEW_FILE,                  " " },              // <Space>
-  { OP_CHANGE_DIRECTORY,                   "c" },
-  { OP_CREATE_MAILBOX,                     "C" },
-  { OP_DELETE_MAILBOX,                     "d" },
-  { OP_BROWSER_LIMIT,                      "m" },
-  { OP_GOTO_PARENT,                        "p" },
-  { OP_MAILBOX_LIST,                       "." },
-  { OP_RENAME_MAILBOX,                     "r" },
-  { OP_SORT,                               "o" },
-  { OP_SORT_REVERSE,                       "O" },
-  { OP_TOGGLE_MAILBOXES,                   "\t" },             // <Tab>
+  { OP_BRO_CREATE_MAILBOX,                 "C" },
+  { OP_BRO_DELETE_MAILBOX,                 "d" },
+  { OP_BRO_DISPLAY_FILE,                   " " },              // <Space>
+  { OP_BRO_ENTER_NEW_FILENAME,             "N" },
+  { OP_BRO_GOTO_DIRECTORY,                 "c" },
+  { OP_BRO_GOTO_FOLDER,                    "=" },
+  { OP_BRO_GOTO_PARENT,                    "p" },
+  { OP_BRO_RENAME_MAILBOX,                 "r" },
+  { OP_BRO_SHOW_FULL_PATH,                 "@" },
+  { OP_BRO_SUBSCRIBE,                      "s" },
+  { OP_BRO_TOGGLE_MAILBOXES,               "\t" },             // <Tab>
+  { OP_BRO_TOGGLE_SUBSCRIBED,              "T" },
+  { OP_BRO_UNSUBSCRIBE,                    "u" },
+  { OP_GVW_LIMIT_ENTRIES,                  "m" },
+  { OP_GVW_SORT_ENTRIES,                   "o" },
+  { OP_GVW_SORT_ENTRIES_REVERSE,           "O" },
+  { OP_IND_SHOW_MAILBOXES,                 "." },
   { 0, NULL },
 };
 // clang-format on
@@ -219,9 +226,9 @@ static int browser_add_selection(struct FolderFilePtrArray *ffpa, struct Browser
 }
 
 /**
- * op_browser_new_file - Select a new file in this directory - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_enter_new_filename - Select a new file in this directory - Implements ::browser_function_t - @ingroup browser_function_api
  */
-static int op_browser_new_file(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_enter_new_filename(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   struct BrowserModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_BROWSER);
   struct Buffer *buf = buf_pool_get();
@@ -295,8 +302,8 @@ static void browser_apply_subscribe_imap(struct FolderFilePtrArray *ffpa, bool s
  * op_browser_subscribe - Subscribe to current mbox (IMAP/NNTP only) - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_BROWSER_SUBSCRIBE
- * - OP_BROWSER_UNSUBSCRIBE
+ * - OP_BRO_SUBSCRIBE
+ * - OP_BRO_UNSUBSCRIBE
  *
  * Supports repeat-count: `5<subscribe>` operates on the current entry and the
  * next 4. Overruns are silently capped at the end of the list.
@@ -304,7 +311,7 @@ static void browser_apply_subscribe_imap(struct FolderFilePtrArray *ffpa, bool s
 static int op_browser_subscribe(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   struct NntpModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_NNTP);
-  const bool subscribe = (event->op == OP_BROWSER_SUBSCRIBE);
+  const bool subscribe = (event->op == OP_BRO_SUBSCRIBE);
   const bool tagged = priv->menu->tag_prefix && (priv->menu->num_tagged > 0);
 
   if (ARRAY_EMPTY(&priv->state.entry))
@@ -358,9 +365,9 @@ static int op_browser_subscribe(struct BrowserPrivateData *priv, const struct Ke
 }
 
 /**
- * op_browser_tell - Display the currently selected file's name - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_show_full_path - Display the currently selected file's name - Implements ::browser_function_t - @ingroup browser_function_api
  */
-static int op_browser_tell(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_show_full_path(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   int index = menu_get_index(priv->menu);
   if (ARRAY_EMPTY(&priv->state.entry))
@@ -409,14 +416,14 @@ static int op_browser_toggle_lsub(struct BrowserPrivateData *priv, const struct 
   const bool c_imap_list_subscribed = cs_subset_bool(NeoMutt->sub, "imap_list_subscribed");
   mutt_message("set imap_list_subscribed = %s", c_imap_list_subscribed ? "yes" : "no");
 
-  mutt_unget_op(OP_CHECK_NEW);
+  mutt_unget_op(OP_GGL_CHECK_STATS);
   return FR_SUCCESS;
 }
 
 /**
- * op_browser_view_file - View file - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_display_file - View file - Implements ::browser_function_t - @ingroup browser_function_api
  */
-static int op_browser_view_file(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_display_file(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   struct BrowserModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_BROWSER);
   if (ARRAY_EMPTY(&priv->state.entry))
@@ -490,16 +497,17 @@ static struct NntpMboxData *browser_apply_catchup(struct FolderFilePtrArray *ffp
 }
 
 /**
- * op_catchup - Mark all articles in newsgroup as read - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_nntp_mark_newsgroup_read - Mark all articles in newsgroup as read - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_CATCHUP
- * - OP_UNCATCHUP
+ * - OP_BRO_NNTP_MARK_NEWSGROUP_READ
+ * - OP_BRO_NNTP_MARK_NEWSGROUP_UNREAD
  *
  * Supports repeat-count: `5<catchup>` operates on the current entry and the
  * next 4. Overruns are silently capped at the end of the list.
  */
-static int op_catchup(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_nntp_mark_newsgroup_read(struct BrowserPrivateData *priv,
+                                       const struct KeyEvent *event)
 {
   struct NntpModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_NNTP);
   if (!OptNews)
@@ -525,7 +533,7 @@ static int op_catchup(struct BrowserPrivateData *priv, const struct KeyEvent *ev
 
   struct NntpMboxData *mdata = browser_apply_catchup(&ffpa, priv->mailbox,
                                                      mod_data->current_news_srv,
-                                                     (event->op == OP_CATCHUP));
+                                                     (event->op == OP_BRO_NNTP_MARK_NEWSGROUP_READ));
   ARRAY_FREE(&ffpa);
 
   if (mdata)
@@ -549,10 +557,10 @@ static int op_catchup(struct BrowserPrivateData *priv, const struct KeyEvent *ev
  * op_change_directory - Change directories - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_CHANGE_DIRECTORY
- * - OP_GOTO_HOME
- * - OP_GOTO_PARENT
- * - OP_GOTO_ROOT
+ * - OP_BRO_GOTO_DIRECTORY
+ * - OP_BRO_GOTO_HOME
+ * - OP_BRO_GOTO_PARENT
+ * - OP_BRO_GOTO_ROOT
  */
 static int op_change_directory(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
@@ -571,7 +579,7 @@ static int op_change_directory(struct BrowserPrivateData *priv, const struct Key
   }
 
   const int op = event->op;
-  if (op == OP_CHANGE_DIRECTORY)
+  if (op == OP_BRO_GOTO_DIRECTORY)
   {
     struct FileCompletionData cdata = { false, priv->mailbox, NULL, NULL, NULL };
     int rc = mw_get_field(_("Chdir to: "), buf, MUTT_COMP_NONE, HC_FILE,
@@ -582,7 +590,7 @@ static int op_change_directory(struct BrowserPrivateData *priv, const struct Key
       return FR_NO_ACTION;
     }
   }
-  else if (op == OP_GOTO_PARENT)
+  else if (op == OP_BRO_GOTO_PARENT)
   {
     const int count = MAX(event->count, 1);
     for (int i = 0; i < count; i++)
@@ -594,11 +602,11 @@ static int op_change_directory(struct BrowserPrivateData *priv, const struct Key
         break;
     }
   }
-  else if (op == OP_GOTO_HOME)
+  else if (op == OP_BRO_GOTO_HOME)
   {
     buf_strcpy(buf, NeoMutt->home_dir);
   }
-  else if (op == OP_GOTO_ROOT)
+  else if (op == OP_BRO_GOTO_ROOT)
   {
     buf_strcpy(buf, "/");
   }
@@ -961,8 +969,8 @@ static int op_jump(struct BrowserPrivateData *priv, const struct KeyEvent *event
  * op_generic_select_entry - Select the current entry - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_DESCEND_DIRECTORY
- * - OP_GENERIC_SELECT_ENTRY
+ * - OP_BRO_GOTO_SELECTED_DIRECTORY
+ * - OP_GSL_ACTIVATE_ENTRY
  */
 static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
@@ -979,7 +987,7 @@ static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct
   const int op = event->op;
   int index = menu_get_index(priv->menu);
   struct FolderFile *ff = ARRAY_GET(&priv->state.entry, index);
-  if ((priv->menu->tag_prefix) && (op == OP_GENERIC_SELECT_ENTRY))
+  if ((priv->menu->tag_prefix) && (op == OP_GSL_ACTIVATE_ENTRY))
   {
     // Do nothing
   }
@@ -1006,8 +1014,8 @@ static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct
     enum MailboxType type = mx_path_probe(buf_string(buf));
     buf_pool_release(&buf);
 
-    if ((op == OP_DESCEND_DIRECTORY) || (type == MUTT_MAILBOX_ERROR) ||
-        (type == MUTT_UNKNOWN) || ff->inferiors)
+    if ((op == OP_BRO_GOTO_SELECTED_DIRECTORY) ||
+        (type == MUTT_MAILBOX_ERROR) || (type == MUTT_UNKNOWN) || ff->inferiors)
     {
       /* save the old directory */
       buf_copy(priv->old_last_dir, &mod_data->last_dir);
@@ -1108,7 +1116,7 @@ static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct
       return FR_SUCCESS;
     }
   }
-  else if (op == OP_DESCEND_DIRECTORY)
+  else if (op == OP_BRO_GOTO_SELECTED_DIRECTORY)
   {
     mutt_error(_("%s is not a directory"), ARRAY_GET(&priv->state.entry, index)->name);
     return FR_ERROR;
@@ -1132,9 +1140,9 @@ static int op_generic_select_entry(struct BrowserPrivateData *priv, const struct
 }
 
 /**
- * op_load_active - Load list of all newsgroups from NNTP server - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_reload_active - Load list of all newsgroups from NNTP server - Implements ::browser_function_t - @ingroup browser_function_api
  */
-static int op_load_active(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_reload_active(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   struct NntpModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_NNTP);
   if (!OptNews)
@@ -1170,9 +1178,9 @@ static int op_load_active(struct BrowserPrivateData *priv, const struct KeyEvent
 }
 
 /**
- * op_mailbox_list - List mailboxes with new mail - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_show_mailboxes - List mailboxes with new mail - Implements ::browser_function_t - @ingroup browser_function_api
  */
-static int op_mailbox_list(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_show_mailboxes(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   mutt_mailbox_list();
   return FR_SUCCESS;
@@ -1210,18 +1218,18 @@ static int op_rename_mailbox(struct BrowserPrivateData *priv, const struct KeyEv
 }
 
 /**
- * op_sort - Sort messages - Implements ::browser_function_t - @ingroup browser_function_api
+ * op_sort_entries - Sort messages - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_SORT
- * - OP_SORT_REVERSE
+ * - OP_GVW_SORT_ENTRIES
+ * - OP_GVW_SORT_ENTRIES_REVERSE
  */
-static int op_sort(struct BrowserPrivateData *priv, const struct KeyEvent *event)
+static int op_sort_entries(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
   bool resort = true;
   int sort = -1;
   const int op = event->op;
-  int reverse = (op == OP_SORT_REVERSE);
+  int reverse = (op == OP_GVW_SORT_ENTRIES_REVERSE);
 
   switch (mw_multi_choice((reverse) ?
                               /* L10N: The highlighted letters must match the "Sort" options */
@@ -1283,8 +1291,8 @@ static int op_sort(struct BrowserPrivateData *priv, const struct KeyEvent *event
  * op_subscribe_pattern - Subscribe to newsgroups matching a pattern - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_SUBSCRIBE_PATTERN
- * - OP_UNSUBSCRIBE_PATTERN
+ * - OP_BRO_SUBSCRIBE_PATTERN
+ * - OP_BRO_UNSUBSCRIBE_PATTERN
  */
 static int op_subscribe_pattern(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
@@ -1300,7 +1308,7 @@ static int op_subscribe_pattern(struct BrowserPrivateData *priv, const struct Ke
 
   const int op = event->op;
   struct Buffer *buf = buf_pool_get();
-  if (op == OP_SUBSCRIBE_PATTERN)
+  if (op == OP_BRO_SUBSCRIBE_PATTERN)
     snprintf(tmp2, sizeof(tmp2), _("Subscribe pattern: "));
   else
     snprintf(tmp2, sizeof(tmp2), _("Unsubscribe pattern: "));
@@ -1334,14 +1342,14 @@ static int op_subscribe_pattern(struct BrowserPrivateData *priv, const struct Ke
   {
     if (regexec(&rx, ff->name, 0, NULL, 0) == 0)
     {
-      if (op == OP_SUBSCRIBE_PATTERN)
+      if (op == OP_BRO_SUBSCRIBE_PATTERN)
         mutt_newsgroup_subscribe(adata, ff->name);
       else
         mutt_newsgroup_unsubscribe(adata, ff->name);
     }
   }
 
-  if (op == OP_SUBSCRIBE_PATTERN)
+  if (op == OP_BRO_SUBSCRIBE_PATTERN)
   {
     for (size_t j = 0; j < adata->groups_num; j++)
     {
@@ -1370,9 +1378,9 @@ static int op_subscribe_pattern(struct BrowserPrivateData *priv, const struct Ke
  * op_toggle_mailboxes - Toggle whether to browse mailboxes or all files - Implements ::browser_function_t - @ingroup browser_function_api
  *
  * This function handles:
- * - OP_BROWSER_GOTO_FOLDER
- * - OP_CHECK_NEW
- * - OP_TOGGLE_MAILBOXES
+ * - OP_BRO_GOTO_FOLDER
+ * - OP_BRO_TOGGLE_MAILBOXES
+ * - OP_GGL_CHECK_STATS
  */
 static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct KeyEvent *event)
 {
@@ -1383,12 +1391,12 @@ static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct Key
   }
 
   const int op = event->op;
-  if (op == OP_TOGGLE_MAILBOXES)
+  if (op == OP_BRO_TOGGLE_MAILBOXES)
   {
     priv->state.is_mailbox_list = !priv->state.is_mailbox_list;
   }
 
-  if (op == OP_BROWSER_GOTO_FOLDER)
+  if (op == OP_BRO_GOTO_FOLDER)
   {
     /* When in mailboxes mode, disables this feature */
     const char *const c_folder = cs_subset_string(NeoMutt->sub, "folder");
@@ -1450,44 +1458,41 @@ static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct Key
  */
 static const struct BrowserFunction BrowserFunctions[] = {
   // clang-format off
-  { OP_BROWSER_GOTO_FOLDER,  op_toggle_mailboxes },
-  { OP_BROWSER_LIMIT,        op_browser_limit },
-  { OP_BROWSER_NEW_FILE,     op_browser_new_file },
-  { OP_BROWSER_SUBSCRIBE,    op_browser_subscribe },
-  { OP_BROWSER_TELL,         op_browser_tell },
-  { OP_BROWSER_TOGGLE_LSUB,  op_browser_toggle_lsub },
-  { OP_BROWSER_UNSUBSCRIBE,  op_browser_subscribe },
-  { OP_BROWSER_VIEW_FILE,    op_browser_view_file },
-  { OP_CATCHUP,              op_catchup },
-  { OP_CHANGE_DIRECTORY,     op_change_directory },
-  { OP_CHECK_NEW,            op_toggle_mailboxes },
-  { OP_CREATE_MAILBOX,       op_create_mailbox },
-  { OP_DELETE_MAILBOX,       op_delete_mailbox },
-  { OP_DESCEND_DIRECTORY,    op_generic_select_entry },
-  { OP_EXIT,                 op_quit },
-  { OP_GENERIC_SELECT_ENTRY, op_generic_select_entry },
-  { OP_GOTO_HOME,            op_change_directory },
-  { OP_GOTO_PARENT,          op_change_directory },
-  { OP_GOTO_ROOT,            op_change_directory },
-  { OP_LOAD_ACTIVE,          op_load_active },
-  { OP_MAILBOX_LIST,         op_mailbox_list },
-  { OP_QUIT,                 op_quit },
-  { OP_RENAME_MAILBOX,       op_rename_mailbox },
-  { OP_SORT,                 op_sort },
-  { OP_SORT_REVERSE,         op_sort },
-  { OP_SUBSCRIBE_PATTERN,    op_subscribe_pattern },
-  { OP_TOGGLE_MAILBOXES,     op_toggle_mailboxes },
-  { OP_UNCATCHUP,            op_catchup },
-  { OP_UNSUBSCRIBE_PATTERN,  op_subscribe_pattern },
+  { OP_BRO_CREATE_MAILBOX,             op_create_mailbox },
+  { OP_BRO_DELETE_MAILBOX,             op_delete_mailbox },
+  { OP_BRO_DISPLAY_FILE,               op_display_file },
+  { OP_BRO_ENTER_NEW_FILENAME,         op_enter_new_filename },
+  { OP_BRO_GOTO_DIRECTORY,             op_change_directory },
+  { OP_BRO_GOTO_FOLDER,                op_toggle_mailboxes },
+  { OP_BRO_GOTO_HOME,                  op_change_directory },
+  { OP_BRO_GOTO_PARENT,                op_change_directory },
+  { OP_BRO_GOTO_ROOT,                  op_change_directory },
+  { OP_BRO_GOTO_SELECTED_DIRECTORY,    op_generic_select_entry },
+  { OP_BRO_NNTP_MARK_NEWSGROUP_READ,   op_nntp_mark_newsgroup_read },
+  { OP_BRO_NNTP_MARK_NEWSGROUP_UNREAD, op_nntp_mark_newsgroup_read },
+  { OP_BRO_RELOAD_ACTIVE,              op_reload_active },
+  { OP_BRO_RENAME_MAILBOX,             op_rename_mailbox },
+  { OP_BRO_SHOW_FULL_PATH,             op_show_full_path },
+  { OP_BRO_SUBSCRIBE,                  op_browser_subscribe },
+  { OP_BRO_SUBSCRIBE_PATTERN,          op_subscribe_pattern },
+  { OP_BRO_TOGGLE_MAILBOXES,           op_toggle_mailboxes },
+  { OP_BRO_TOGGLE_SUBSCRIBED,          op_browser_toggle_lsub },
+  { OP_BRO_UNSUBSCRIBE,                op_browser_subscribe },
+  { OP_BRO_UNSUBSCRIBE_PATTERN,        op_subscribe_pattern },
+  { OP_GDL_EXIT,                       op_quit },
+  { OP_GDL_QUIT,                       op_quit },
+  { OP_GGL_CHECK_STATS,                op_toggle_mailboxes },
+  { OP_GSL_ACTIVATE_ENTRY,             op_generic_select_entry },
+  { OP_GVW_LIMIT_ENTRIES,              op_browser_limit },
+  { OP_GVW_SORT_ENTRIES,               op_sort_entries },
+  { OP_GVW_SORT_ENTRIES_REVERSE,       op_sort_entries },
+  { OP_IND_SHOW_MAILBOXES,             op_show_mailboxes },
   { 0, NULL },
   // clang-format on
 };
 
 /**
- * browser_function_dispatcher - Perform a Browser function
- * @param win   Window for the Browser
- * @param event Event to process
- * @retval num #FunctionRetval, e.g. #FR_SUCCESS
+ * browser_function_dispatcher - Perform a Browser function - Implements ::function_dispatcher_t - @ingroup dispatcher_api
  */
 int browser_function_dispatcher(struct MuttWindow *win, const struct KeyEvent *event)
 {

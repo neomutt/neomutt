@@ -48,13 +48,17 @@
  * OpAutocrypt - Functions for the Autocrypt Account
  */
 static const struct MenuFuncOp OpAutocrypt[] = { /* map: autocrypt account */
-  { "create-account",                OP_AUTOCRYPT_CREATE_ACCT },
-  { "delete-account",                OP_AUTOCRYPT_DELETE_ACCT },
-  { "toggle-enabled",                OP_AUTOCRYPT_TOGGLE_ENABLED },
-  { "toggle-prefer-encrypt",         OP_AUTOCRYPT_TOGGLE_PREFER },
+  { "create-account",                OP_AUT_CREATE_ACCOUNT },
+  { "delete-account",                OP_AUT_DELETE_ACCOUNT },
+  { "toggle-enabled",                OP_AUT_TOGGLE_ENABLED },
+  { "toggle-prefer-encrypt",         OP_AUT_TOGGLE_PREFER_ENCRYPT },
 
   // Deprecated
-  { "toggle-active",                 OP_AUTOCRYPT_TOGGLE_ENABLED, MFF_DEPRECATED },
+  { "create-autocrypt-account",        OP_AUT_CREATE_ACCOUNT,        MFF_DEPRECATED },
+  { "delete-autocrypt-account",        OP_AUT_DELETE_ACCOUNT,        MFF_DEPRECATED },
+  { "toggle-active",                   OP_AUT_TOGGLE_ENABLED,        MFF_DEPRECATED },
+  { "toggle-autocrypt-enabled",        OP_AUT_TOGGLE_ENABLED,        MFF_DEPRECATED },
+  { "toggle-autocrypt-prefer-encrypt", OP_AUT_TOGGLE_PREFER_ENCRYPT, MFF_DEPRECATED },
   { NULL, 0 }
 };
 
@@ -62,10 +66,10 @@ static const struct MenuFuncOp OpAutocrypt[] = { /* map: autocrypt account */
  * AutocryptDefaultBindings - Key bindings for the Autocrypt Account
  */
 static const struct MenuOpSeq AutocryptDefaultBindings[] = { /* map: autocrypt account */
-  { OP_AUTOCRYPT_CREATE_ACCT,              "c" },
-  { OP_AUTOCRYPT_DELETE_ACCT,              "D" },
-  { OP_AUTOCRYPT_TOGGLE_ENABLED,           "a" },
-  { OP_AUTOCRYPT_TOGGLE_PREFER,            "p" },
+  { OP_AUT_CREATE_ACCOUNT,           "c" },
+  { OP_AUT_DELETE_ACCOUNT,           "D" },
+  { OP_AUT_TOGGLE_ENABLED,           "a" },
+  { OP_AUT_TOGGLE_PREFER_ENCRYPT,    "p" },
   { 0, NULL }
 };
 // clang-format on
@@ -133,9 +137,9 @@ static bool toggle_prefer_encrypt(struct AccountEntry *entry)
 // -----------------------------------------------------------------------------
 
 /**
- * op_autocrypt_create_acct - Create a new autocrypt account - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
+ * op_create_account - Create a new autocrypt account - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
  */
-static int op_autocrypt_create_acct(struct AutocryptData *ad, const struct KeyEvent *event)
+static int op_create_account(struct AutocryptData *ad, const struct KeyEvent *event)
 {
   if (mutt_autocrypt_account_init(false) == 0)
     populate_menu(ad->menu);
@@ -144,9 +148,9 @@ static int op_autocrypt_create_acct(struct AutocryptData *ad, const struct KeyEv
 }
 
 /**
- * op_autocrypt_delete_acct - Delete the current account - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
+ * op_delete_account - Delete the current account - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
  */
-static int op_autocrypt_delete_acct(struct AutocryptData *ad, const struct KeyEvent *event)
+static int op_delete_account(struct AutocryptData *ad, const struct KeyEvent *event)
 {
   if (!ad->menu->mdata)
     return FR_ERROR;
@@ -170,9 +174,9 @@ static int op_autocrypt_delete_acct(struct AutocryptData *ad, const struct KeyEv
 }
 
 /**
- * op_autocrypt_toggle_enabled - Toggle the current account enabled/disabled - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
+ * op_toggle_enabled - Toggle the current account enabled/disabled - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
  */
-static int op_autocrypt_toggle_enabled(struct AutocryptData *ad, const struct KeyEvent *event)
+static int op_toggle_enabled(struct AutocryptData *ad, const struct KeyEvent *event)
 {
   if (!ad->menu->mdata)
     return FR_ERROR;
@@ -190,9 +194,9 @@ static int op_autocrypt_toggle_enabled(struct AutocryptData *ad, const struct Ke
 }
 
 /**
- * op_autocrypt_toggle_prefer - Toggle the current account prefer-encrypt flag - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
+ * op_toggle_prefer_encrypt - Toggle the current account prefer-encrypt flag - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
  */
-static int op_autocrypt_toggle_prefer(struct AutocryptData *ad, const struct KeyEvent *event)
+static int op_toggle_prefer_encrypt(struct AutocryptData *ad, const struct KeyEvent *event)
 {
   if (!ad->menu->mdata)
     return FR_ERROR;
@@ -211,6 +215,10 @@ static int op_autocrypt_toggle_prefer(struct AutocryptData *ad, const struct Key
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::autocrypt_function_t - @ingroup autocrypt_function_api
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct AutocryptData *ad, const struct KeyEvent *event)
 {
@@ -225,12 +233,12 @@ static int op_quit(struct AutocryptData *ad, const struct KeyEvent *event)
  */
 static const struct AutocryptFunction AutocryptFunctions[] = {
   // clang-format off
-  { OP_AUTOCRYPT_CREATE_ACCT,    op_autocrypt_create_acct },
-  { OP_AUTOCRYPT_DELETE_ACCT,    op_autocrypt_delete_acct },
-  { OP_AUTOCRYPT_TOGGLE_ENABLED, op_autocrypt_toggle_enabled },
-  { OP_AUTOCRYPT_TOGGLE_PREFER,  op_autocrypt_toggle_prefer },
-  { OP_EXIT,                     op_quit },
-  { OP_QUIT,                     op_quit },
+  { OP_AUT_CREATE_ACCOUNT,        op_create_account },
+  { OP_AUT_DELETE_ACCOUNT,        op_delete_account },
+  { OP_AUT_TOGGLE_ENABLED,        op_toggle_enabled },
+  { OP_AUT_TOGGLE_PREFER_ENCRYPT, op_toggle_prefer_encrypt },
+  { OP_GDL_EXIT,                  op_quit },
+  { OP_GDL_QUIT,                  op_quit },
   { 0, NULL },
   // clang-format on
 };

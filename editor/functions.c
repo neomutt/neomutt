@@ -49,34 +49,64 @@
  * OpEditor - Functions for the Editor Menu
  */
 static const struct MenuFuncOp OpEditor[] = { /* map: editor */
-  { "backspace",                     OP_EDITOR_BACKSPACE },
-  { "backward-char",                 OP_EDITOR_BACKWARD_CHAR },
-  { "backward-word",                 OP_EDITOR_BACKWARD_WORD },
-  { "bol",                           OP_EDITOR_BOL },
-  { "capitalize-word",               OP_EDITOR_CAPITALIZE_WORD },
-  { "complete",                      OP_EDITOR_COMPLETE },
-  { "complete-query",                OP_EDITOR_COMPLETE_QUERY },
-  { "delete-char",                   OP_EDITOR_DELETE_CHAR },
-  { "downcase-word",                 OP_EDITOR_DOWNCASE_WORD },
-  { "eol",                           OP_EDITOR_EOL },
-  { "forward-char",                  OP_EDITOR_FORWARD_CHAR },
-  { "forward-word",                  OP_EDITOR_FORWARD_WORD },
-  { "help",                          OP_HELP },
-  { "history-down",                  OP_EDITOR_HISTORY_DOWN },
-  { "history-search",                OP_EDITOR_HISTORY_SEARCH },
-  { "history-up",                    OP_EDITOR_HISTORY_UP },
-  { "kill-eol",                      OP_EDITOR_KILL_EOL },
-  { "kill-eow",                      OP_EDITOR_KILL_EOW },
-  { "kill-line",                     OP_EDITOR_KILL_LINE },
-  { "kill-whole-line",               OP_EDITOR_KILL_WHOLE_LINE },
-  { "kill-word",                     OP_EDITOR_KILL_WORD },
-  { "mailbox-cycle",                 OP_EDITOR_MAILBOX_CYCLE },
-  { "quote-char",                    OP_EDITOR_QUOTE_CHAR },
-  { "redraw-screen",                 OP_REDRAW },
-  { "transpose-chars",               OP_EDITOR_TRANSPOSE_CHARS },
-  { "upcase-word",                   OP_EDITOR_UPCASE_WORD },
+  // Editor NeoMutt
+  { "capitalize-word",               OP_EDI_CAPITALIZE_WORD },
+  { "delete-line",                   OP_EDI_DELETE_LINE },
+  { "delete-next-char",              OP_EDI_DELETE_NEXT_CHAR },
+  { "delete-prev-char",              OP_EDI_DELETE_PREV_CHAR },
+  { "delete-prev-word",              OP_EDI_DELETE_PREV_WORD },
+  { "delete-to-line-end",            OP_EDI_DELETE_TO_LINE_END },
+  { "delete-to-line-start",          OP_EDI_DELETE_TO_LINE_START },
+  { "delete-to-word-end",            OP_EDI_DELETE_TO_WORD_END },
+  { "lowercase-word",                OP_EDI_LOWERCASE_WORD },
+  { "move-char-left",                OP_EDI_MOVE_CHAR_LEFT },
+  { "move-char-right",               OP_EDI_MOVE_CHAR_RIGHT },
+  { "move-line-end",                 OP_EDI_MOVE_LINE_END },
+  { "move-line-start",               OP_EDI_MOVE_LINE_START },
+  { "move-word-left",                OP_EDI_MOVE_WORD_LEFT },
+  { "move-word-right",               OP_EDI_MOVE_WORD_RIGHT },
+  { "quote-next-char",               OP_EDI_QUOTE_NEXT_CHAR },
+  { "transpose-chars",               OP_EDI_TRANSPOSE_CHARS },
+  { "uppercase-word",                OP_EDI_UPPERCASE_WORD },
+
+  // Editor Readline Compatibility
+  { "backspace",                     OP_EDI_DELETE_PREV_CHAR },
+  { "backward-char",                 OP_EDI_MOVE_CHAR_LEFT },
+  { "backward-word",                 OP_EDI_MOVE_WORD_LEFT },
+  { "bol",                           OP_EDI_MOVE_LINE_START },
+  { "capitalize-word",               OP_EDI_CAPITALIZE_WORD },
+  { "delete-char",                   OP_EDI_DELETE_NEXT_CHAR },
+  { "downcase-word",                 OP_EDI_LOWERCASE_WORD },
+  { "eol",                           OP_EDI_MOVE_LINE_END },
+  { "forward-char",                  OP_EDI_MOVE_CHAR_RIGHT },
+  { "forward-word",                  OP_EDI_MOVE_WORD_RIGHT },
+  { "kill-eol",                      OP_EDI_DELETE_TO_LINE_END },
+  { "kill-eow",                      OP_EDI_DELETE_TO_WORD_END },
+  { "kill-line",                     OP_EDI_DELETE_TO_LINE_START },
+  { "kill-whole-line",               OP_EDI_DELETE_LINE },
+  { "kill-word",                     OP_EDI_DELETE_PREV_WORD },
+  { "quote-char",                    OP_EDI_QUOTE_NEXT_CHAR },
+  { "transpose-chars",               OP_EDI_TRANSPOSE_CHARS },
+  { "upcase-word",                   OP_EDI_UPPERCASE_WORD },
+
+  // Editor Misc
+  { "complete",                      OP_EDI_COMPLETE },
+  { "complete-mailbox",              OP_EDI_COMPLETE_MAILBOX },
+  { "complete-query",                OP_EDI_COMPLETE_QUERY },
+  { "history-search",                OP_EDI_HISTORY_SEARCH },
+  { "history-select-next-entry",     OP_EDI_HISTORY_SELECT_NEXT_ENTRY },
+  { "history-select-previous-entry", OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY },
+
+  // Generic Global
+  { "display-help",                  OP_GGL_DISPLAY_HELP },
+  { "redraw-screen",                 OP_GGL_REDRAW_SCREEN },
+
   // Deprecated
-  { "buffy-cycle",                   OP_EDITOR_MAILBOX_CYCLE, MFF_DEPRECATED },
+  { "buffy-cycle",                   OP_EDI_COMPLETE_MAILBOX,              MFF_DEPRECATED },
+  { "help",                          OP_GGL_DISPLAY_HELP,                  MFF_DEPRECATED },
+  { "history-down",                  OP_EDI_HISTORY_SELECT_NEXT_ENTRY,     MFF_DEPRECATED },
+  { "history-up",                    OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY, MFF_DEPRECATED },
+  { "mailbox-cycle",                 OP_EDI_COMPLETE_MAILBOX,              MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -84,39 +114,44 @@ static const struct MenuFuncOp OpEditor[] = { /* map: editor */
  * EditorDefaultBindings - Key bindings for the Editor Menu
  */
 static const struct MenuOpSeq EditorDefaultBindings[] = { /* map: editor */
-  { OP_EDITOR_BACKSPACE,                   "<backspace>" },
-  { OP_EDITOR_BACKSPACE,                   "\010" },           // <Ctrl-H>
-  { OP_EDITOR_BACKSPACE,                   "\177" },           // <Backspace>
-  { OP_EDITOR_BACKWARD_CHAR,               "<left>" },
-  { OP_EDITOR_BACKWARD_CHAR,               "\002" },           // <Ctrl-B>
-  { OP_EDITOR_BACKWARD_WORD,               "\033b" },          // <Alt-b>
-  { OP_EDITOR_BOL,                         "<home>" },
-  { OP_EDITOR_BOL,                         "\001" },           // <Ctrl-A>
-  { OP_EDITOR_CAPITALIZE_WORD,             "\033c" },          // <Alt-c>
-  { OP_EDITOR_COMPLETE,                    "\t" },             // <Tab>
-  { OP_EDITOR_COMPLETE_QUERY,              "\024" },           // <Ctrl-T>
-  { OP_EDITOR_DELETE_CHAR,                 "<delete>" },
-  { OP_EDITOR_DELETE_CHAR,                 "\004" },           // <Ctrl-D>
-  { OP_EDITOR_DOWNCASE_WORD,               "\033l" },          // <Alt-l>
-  { OP_EDITOR_EOL,                         "<end>" },
-  { OP_EDITOR_EOL,                         "\005" },           // <Ctrl-E>
-  { OP_EDITOR_FORWARD_CHAR,                "<right>" },
-  { OP_EDITOR_FORWARD_CHAR,                "\006" },           // <Ctrl-F>
-  { OP_EDITOR_FORWARD_WORD,                "\033f" },          // <Alt-f>
-  { OP_EDITOR_HISTORY_DOWN,                "<down>" },
-  { OP_EDITOR_HISTORY_DOWN,                "\016" },           // <Ctrl-N>
-  { OP_EDITOR_HISTORY_SEARCH,              "\022" },           // <Ctrl-R>
-  { OP_EDITOR_HISTORY_UP,                  "<up>" },
-  { OP_EDITOR_HISTORY_UP,                  "\020" },           // <Ctrl-P>
-  { OP_EDITOR_KILL_EOL,                    "\013" },           // <Ctrl-K>
-  { OP_EDITOR_KILL_EOW,                    "\033d" },          // <Alt-d>
-  { OP_EDITOR_KILL_LINE,                   "\025" },           // <Ctrl-U>
-  { OP_EDITOR_KILL_WORD,                   "\027" },           // <Ctrl-W>
-  { OP_EDITOR_MAILBOX_CYCLE,               " " },              // <Space>
-  { OP_EDITOR_QUOTE_CHAR,                  "\026" },           // <Ctrl-V>
-  { OP_EDITOR_UPCASE_WORD,                 "\033u" },          // <Alt-u>
-  { OP_HELP,                               "\033?" },          // <Alt-?>
-  { OP_REDRAW,                             "\014" },           // <Ctrl-L>
+  // Editor Readline
+  { OP_EDI_CAPITALIZE_WORD,                "\033c" },         // <Alt-c>
+  { OP_EDI_DELETE_NEXT_CHAR,               "<delete>" },
+  { OP_EDI_DELETE_NEXT_CHAR,               "\004" },          // <Ctrl-D>
+  { OP_EDI_DELETE_PREV_CHAR,               "<backspace>" },
+  { OP_EDI_DELETE_PREV_CHAR,               "\010" },          // <Ctrl-H>
+  { OP_EDI_DELETE_PREV_CHAR,               "\177" },          // <Backspace>
+  { OP_EDI_DELETE_PREV_WORD,               "\027" },          // <Ctrl-W>
+  { OP_EDI_DELETE_TO_LINE_END,             "\013" },          // <Ctrl-K>
+  { OP_EDI_DELETE_TO_LINE_START,           "\025" },          // <Ctrl-U>
+  { OP_EDI_DELETE_TO_WORD_END,             "\033d" },         // <Alt-d>
+  { OP_EDI_LOWERCASE_WORD,                 "\033l" },         // <Alt-l>
+  { OP_EDI_MOVE_CHAR_LEFT,                 "<left>" },
+  { OP_EDI_MOVE_CHAR_LEFT,                 "\002" },          // <Ctrl-B>
+  { OP_EDI_MOVE_CHAR_RIGHT,                "<right>" },
+  { OP_EDI_MOVE_CHAR_RIGHT,                "\006" },          // <Ctrl-F>
+  { OP_EDI_MOVE_LINE_END,                  "<end>" },
+  { OP_EDI_MOVE_LINE_END,                  "\005" },          // <Ctrl-E>
+  { OP_EDI_MOVE_LINE_START,                "<home>" },
+  { OP_EDI_MOVE_LINE_START,                "\001" },          // <Ctrl-A>
+  { OP_EDI_MOVE_WORD_LEFT,                 "\033b" },         // <Alt-b>
+  { OP_EDI_MOVE_WORD_RIGHT,                "\033f" },         // <Alt-f>
+  { OP_EDI_QUOTE_NEXT_CHAR,                "\026" },          // <Ctrl-V>
+  { OP_EDI_UPPERCASE_WORD,                 "\033u" },         // <Alt-u>
+
+  // Editor Misc
+  { OP_EDI_COMPLETE,                       "\t" },            // <Tab>
+  { OP_EDI_COMPLETE_MAILBOX,               " " },             // <Space>
+  { OP_EDI_COMPLETE_QUERY,                 "\024" },          // <Ctrl-T>
+  { OP_EDI_HISTORY_SEARCH,                 "\022" },          // <Ctrl-R>
+  { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,      "<down>" },
+  { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,      "\016" },          // <Ctrl-N>
+  { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,  "<up>" },
+  { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,  "\020" },          // <Ctrl-P>
+
+  // Generic Global
+  { OP_GGL_DISPLAY_HELP,                   "\033?" },         // <Alt-?>
+  { OP_GGL_REDRAW_SCREEN,                  "\014" },          // <Ctrl-L>
   { 0, NULL },
 };
 // clang-format on
@@ -185,9 +220,9 @@ void replace_part(struct EnterState *es, size_t from, const char *buf)
  * op_editor_complete - Complete filename or alias - Implements ::enter_function_t - @ingroup enter_function_api
  *
  * This function handles:
- * - OP_EDITOR_COMPLETE
- * - OP_EDITOR_COMPLETE_QUERY
- * - OP_EDITOR_MAILBOX_CYCLE
+ * - OP_EDI_COMPLETE
+ * - OP_EDI_COMPLETE_MAILBOX
+ * - OP_EDI_COMPLETE_QUERY
  */
 static int op_editor_complete(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -212,9 +247,10 @@ static int op_editor_complete(struct EnterFunctionData *fdata, const struct KeyE
 // -----------------------------------------------------------------------------
 
 /**
- * op_editor_history_down - Scroll down through the history list - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_history_select_next_entry - Scroll down through the history list - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_history_down(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_history_select_next_entry(struct EnterFunctionData *fdata,
+                                        const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   if (wdata->hclass == HC_NONE)
@@ -232,10 +268,9 @@ static int op_editor_history_down(struct EnterFunctionData *fdata, const struct 
 }
 
 /**
- * op_editor_history_search - Search through the history list - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_history_search - Search through the history list - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_history_search(struct EnterFunctionData *fdata,
-                                    const struct KeyEvent *event)
+static int op_history_search(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   if (wdata->hclass == HC_NONE)
@@ -249,9 +284,10 @@ static int op_editor_history_search(struct EnterFunctionData *fdata,
 }
 
 /**
- * op_editor_history_up - Scroll up through the history list - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_history_select_previous_entry - Scroll up through the history list - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_history_up(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_history_select_previous_entry(struct EnterFunctionData *fdata,
+                                            const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   if (wdata->hclass == HC_NONE)
@@ -271,9 +307,10 @@ static int op_editor_history_up(struct EnterFunctionData *fdata, const struct Ke
 // -----------------------------------------------------------------------------
 
 /**
- * op_editor_backspace - Delete the char in front of the cursor - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_prev_char - Delete the char in front of the cursor - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_backspace(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_prev_char(struct EnterFunctionData *fdata,
+                                      const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   int rc = editor_backspace(wdata->state);
@@ -293,27 +330,30 @@ static int op_editor_backspace(struct EnterFunctionData *fdata, const struct Key
 }
 
 /**
- * op_editor_backward_char - Move the cursor one character to the left - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_char_left - Move the cursor one character to the left - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_backward_char(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_char_left(struct EnterFunctionData *fdata,
+                                    const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_backward_char(wdata->state);
 }
 
 /**
- * op_editor_backward_word - Move the cursor to the beginning of the word - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_word_left - Move the cursor to the beginning of the word - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_backward_word(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_word_left(struct EnterFunctionData *fdata,
+                                    const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_backward_word(wdata->state);
 }
 
 /**
- * op_editor_bol - Jump to the beginning of the line - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_line_start - Jump to the beginning of the line - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_bol(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_line_start(struct EnterFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_bol(wdata->state);
@@ -322,9 +362,9 @@ static int op_editor_bol(struct EnterFunctionData *fdata, const struct KeyEvent 
 /**
  * op_editor_capitalize_word - Capitalize the word - Implements ::enter_function_t - @ingroup enter_function_api
  * This function handles:
- * - OP_EDITOR_CAPITALIZE_WORD
- * - OP_EDITOR_DOWNCASE_WORD
- * - OP_EDITOR_UPCASE_WORD
+ * - OP_EDI_CAPITALIZE_WORD
+ * - OP_EDI_LOWERCASE_WORD
+ * - OP_EDI_UPPERCASE_WORD
  */
 static int op_editor_capitalize_word(struct EnterFunctionData *fdata,
                                      const struct KeyEvent *event)
@@ -333,13 +373,13 @@ static int op_editor_capitalize_word(struct EnterFunctionData *fdata,
   enum EnterCase ec;
   switch (event->op)
   {
-    case OP_EDITOR_CAPITALIZE_WORD:
+    case OP_EDI_CAPITALIZE_WORD:
       ec = EC_CAPITALIZE;
       break;
-    case OP_EDITOR_DOWNCASE_WORD:
+    case OP_EDI_LOWERCASE_WORD:
       ec = EC_DOWNCASE;
       break;
-    case OP_EDITOR_UPCASE_WORD:
+    case OP_EDI_UPPERCASE_WORD:
       ec = EC_UPCASE;
       break;
     default:
@@ -349,18 +389,19 @@ static int op_editor_capitalize_word(struct EnterFunctionData *fdata,
 }
 
 /**
- * op_editor_delete_char - Delete the char under the cursor - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_next_char - Delete the char under the cursor - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_delete_char(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_next_char(struct EnterFunctionData *fdata,
+                                      const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_delete_char(wdata->state);
 }
 
 /**
- * op_editor_eol - Jump to the end of the line - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_line_end - Jump to the end of the line - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_eol(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_line_end(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   int rc = editor_eol(wdata->state);
@@ -369,77 +410,83 @@ static int op_editor_eol(struct EnterFunctionData *fdata, const struct KeyEvent 
 }
 
 /**
- * op_editor_forward_char - Move the cursor one character to the right - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_char_right - Move the cursor one character to the right - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_forward_char(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_char_right(struct EnterFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_forward_char(wdata->state);
 }
 
 /**
- * op_editor_forward_word - Move the cursor to the end of the word - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_move_word_right - Move the cursor to the end of the word - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_forward_word(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_move_word_right(struct EnterFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_forward_word(wdata->state);
 }
 
 /**
- * op_editor_kill_eol - Delete chars from cursor to end of line - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_to_line_end - Delete chars from cursor to end of line - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_kill_eol(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_to_line_end(struct EnterFunctionData *fdata,
+                                        const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_kill_eol(wdata->state);
 }
 
 /**
- * op_editor_kill_eow - Delete chars from the cursor to the end of the word - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_to_word_end - Delete chars from the cursor to the end of the word - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_kill_eow(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_to_word_end(struct EnterFunctionData *fdata,
+                                        const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_kill_eow(wdata->state);
 }
 
 /**
- * op_editor_kill_line - Delete all chars on the line - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_to_line_start - Delete all chars on the line - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_kill_line(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_to_line_start(struct EnterFunctionData *fdata,
+                                          const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_kill_line(wdata->state);
 }
 
 /**
- * op_editor_kill_whole_line - Delete all chars on the line - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_line - Delete all chars on the line - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_kill_whole_line(struct EnterFunctionData *fdata,
-                                     const struct KeyEvent *event)
+static int op_editor_delete_line(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_kill_whole_line(wdata->state);
 }
 
 /**
- * op_editor_kill_word - Delete the word in front of the cursor - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_delete_prev_word - Delete the word in front of the cursor - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_editor_kill_word(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_delete_prev_word(struct EnterFunctionData *fdata,
+                                      const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   return editor_kill_word(wdata->state);
 }
 
 /**
- * op_editor_quote_char - Quote the next typed key - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_editor_quote_next_char - Quote the next typed key - Implements ::enter_function_t - @ingroup enter_function_api
  *
  * As part of the line-editor, this function uses the message window.
  *
  * @sa #gui_mw
  */
-static int op_editor_quote_char(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_editor_quote_next_char(struct EnterFunctionData *fdata,
+                                     const struct KeyEvent *event)
 {
   struct EnterWindowData *wdata = fdata->wdata;
   struct KeyEvent event_q = { 0, OP_NULL };
@@ -471,18 +518,18 @@ static int op_editor_transpose_chars(struct EnterFunctionData *fdata,
 }
 
 /**
- * op_help - Display Help - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_display_help - Display Help - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_help(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_help(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
   mutt_help(fdata->mod_data->md_editor);
   return FR_SUCCESS;
 }
 
 /**
- * op_redraw - Redraw the screen - Implements ::enter_function_t - @ingroup enter_function_api
+ * op_redraw_screen - Redraw the screen - Implements ::enter_function_t - @ingroup enter_function_api
  */
-static int op_redraw(struct EnterFunctionData *fdata, const struct KeyEvent *event)
+static int op_redraw_screen(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
   mutt_clear_error();
   clearok(stdscr, true);
@@ -499,32 +546,32 @@ static int op_redraw(struct EnterFunctionData *fdata, const struct KeyEvent *eve
  */
 static const struct EnterFunction EnterFunctions[] = {
   // clang-format off
-  { OP_EDITOR_BACKSPACE,          op_editor_backspace },
-  { OP_EDITOR_BACKWARD_CHAR,      op_editor_backward_char },
-  { OP_EDITOR_BACKWARD_WORD,      op_editor_backward_word },
-  { OP_EDITOR_BOL,                op_editor_bol },
-  { OP_EDITOR_CAPITALIZE_WORD,    op_editor_capitalize_word },
-  { OP_EDITOR_COMPLETE,           op_editor_complete },
-  { OP_EDITOR_COMPLETE_QUERY,     op_editor_complete },
-  { OP_EDITOR_DELETE_CHAR,        op_editor_delete_char },
-  { OP_EDITOR_DOWNCASE_WORD,      op_editor_capitalize_word },
-  { OP_EDITOR_EOL,                op_editor_eol },
-  { OP_EDITOR_FORWARD_CHAR,       op_editor_forward_char },
-  { OP_EDITOR_FORWARD_WORD,       op_editor_forward_word },
-  { OP_EDITOR_HISTORY_DOWN,       op_editor_history_down },
-  { OP_EDITOR_HISTORY_SEARCH,     op_editor_history_search },
-  { OP_EDITOR_HISTORY_UP,         op_editor_history_up },
-  { OP_EDITOR_KILL_EOL,           op_editor_kill_eol },
-  { OP_EDITOR_KILL_EOW,           op_editor_kill_eow },
-  { OP_EDITOR_KILL_LINE,          op_editor_kill_line },
-  { OP_EDITOR_KILL_WHOLE_LINE,    op_editor_kill_whole_line },
-  { OP_EDITOR_KILL_WORD,          op_editor_kill_word },
-  { OP_EDITOR_MAILBOX_CYCLE,      op_editor_complete },
-  { OP_EDITOR_QUOTE_CHAR,         op_editor_quote_char },
-  { OP_EDITOR_TRANSPOSE_CHARS,    op_editor_transpose_chars },
-  { OP_EDITOR_UPCASE_WORD,        op_editor_capitalize_word },
-  { OP_HELP,                      op_help },
-  { OP_REDRAW,                    op_redraw },
+  { OP_EDI_CAPITALIZE_WORD,               op_editor_capitalize_word },
+  { OP_EDI_COMPLETE,                      op_editor_complete },
+  { OP_EDI_COMPLETE_MAILBOX,              op_editor_complete },
+  { OP_EDI_COMPLETE_QUERY,                op_editor_complete },
+  { OP_EDI_DELETE_LINE,                   op_editor_delete_line },
+  { OP_EDI_DELETE_NEXT_CHAR,              op_editor_delete_next_char },
+  { OP_EDI_DELETE_PREV_CHAR,              op_editor_delete_prev_char },
+  { OP_EDI_DELETE_PREV_WORD,              op_editor_delete_prev_word },
+  { OP_EDI_DELETE_TO_LINE_END,            op_editor_delete_to_line_end },
+  { OP_EDI_DELETE_TO_LINE_START,          op_editor_delete_to_line_start },
+  { OP_EDI_DELETE_TO_WORD_END,            op_editor_delete_to_word_end },
+  { OP_EDI_HISTORY_SEARCH,                op_history_search },
+  { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,     op_history_select_next_entry },
+  { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY, op_history_select_previous_entry },
+  { OP_EDI_LOWERCASE_WORD,                op_editor_capitalize_word },
+  { OP_EDI_MOVE_CHAR_LEFT,                op_editor_move_char_left },
+  { OP_EDI_MOVE_CHAR_RIGHT,               op_editor_move_char_right },
+  { OP_EDI_MOVE_LINE_END,                 op_editor_move_line_end },
+  { OP_EDI_MOVE_LINE_START,               op_editor_move_line_start },
+  { OP_EDI_MOVE_WORD_LEFT,                op_editor_move_word_left },
+  { OP_EDI_MOVE_WORD_RIGHT,               op_editor_move_word_right },
+  { OP_EDI_QUOTE_NEXT_CHAR,               op_editor_quote_next_char },
+  { OP_EDI_TRANSPOSE_CHARS,               op_editor_transpose_chars },
+  { OP_EDI_UPPERCASE_WORD,                op_editor_capitalize_word },
+  { OP_GGL_DISPLAY_HELP,                  op_display_help },
+  { OP_GGL_REDRAW_SCREEN,                 op_redraw_screen },
   { 0, NULL },
   // clang-format on
 };

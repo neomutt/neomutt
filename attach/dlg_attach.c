@@ -91,11 +91,11 @@
 /// Help Bar for the Attachment selection dialog
 static const struct Mapping AttachmentHelp[] = {
   // clang-format off
-  { N_("Exit"),  OP_EXIT },
-  { N_("Save"),  OP_ATTACH_SAVE },
-  { N_("Pipe"),  OP_PIPE },
-  { N_("Print"), OP_ATTACH_PRINT },
-  { N_("Help"),  OP_HELP },
+  { N_("Exit"),  OP_GDL_EXIT },
+  { N_("Save"),  OP_ATT_SAVE_ATTACHMENT },
+  { N_("Pipe"),  OP_GEN_PIPE_ENTRY },
+  { N_("Print"), OP_GEN_PRINT_ENTRY },
+  { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

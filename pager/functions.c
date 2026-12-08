@@ -64,18 +64,21 @@ static int op_pager_search_next(struct PagerFunctionData *fdata, const struct Ke
  * OpPager - Functions for the Pager Menu
  */
 static const struct MenuFuncOp OpPager[] = { /* map: pager */
-  { "search-toggle",                 OP_SEARCH_TOGGLE },
-  { "skip-headers",                  OP_PAGER_SKIP_HEADERS },
-  { "skip-quoted",                   OP_PAGER_SKIP_QUOTED },
-  { "toggle-quoted",                 OP_PAGER_HIDE_QUOTED },
+  { "skip-headers",                  OP_PAG_SKIP_HEADERS },
+  { "skip-quoted-text",              OP_PAG_SKIP_QUOTED_TEXT },
+  { "toggle-quoted-text",            OP_PAG_TOGGLE_QUOTED_TEXT },
+  { "toggle-search-highlighting",    OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING },
 
   // Deprecated
-  { "bottom",                        OP_LAST_ENTRY,        MFF_DEPRECATED },
-  { "buffy-list",                    OP_MAILBOX_LIST,      MFF_DEPRECATED },
-  { "error-history",                 OP_SHOW_LOG_MESSAGES, MFF_DEPRECATED },
-  { "mark-as-new",                   OP_TOGGLE_NEW,        MFF_DEPRECATED },
-  { "tag-message",                   OP_TAG,               MFF_DEPRECATED },
-  { "top",                           OP_FIRST_ENTRY,       MFF_DEPRECATED },
+  { "bottom",                        OP_GSL_SELECT_LAST_ENTRY,          MFF_DEPRECATED },
+  { "buffy-list",                    OP_IND_SHOW_MAILBOXES,             MFF_DEPRECATED },
+  { "error-history",                 OP_GGL_DISPLAY_LOG,                MFF_DEPRECATED },
+  { "mark-as-new",                   OP_IND_TOGGLE_NEW_FLAG,            MFF_DEPRECATED },
+  { "search-toggle",                 OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING, MFF_DEPRECATED },
+  { "skip-quoted",                   OP_PAG_SKIP_QUOTED_TEXT,           MFF_DEPRECATED },
+  { "tag-message",                   OP_GTG_TOGGLE_TAG,                 MFF_DEPRECATED },
+  { "toggle-quoted",                 OP_PAG_TOGGLE_QUOTED_TEXT,         MFF_DEPRECATED },
+  { "top",                           OP_GSL_SELECT_FIRST_ENTRY,         MFF_DEPRECATED },
   { NULL, 0 },
 };
 
@@ -83,21 +86,21 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
  * PagerDefaultBindings - Key bindings for the Pager Menu
  */
 static const struct MenuOpSeq PagerDefaultBindings[] = { /* map: pager */
-  { OP_EXIT,                               "q" },
-  { OP_MAIN_NEXT_UNDELETED,                "<right>" },
-  { OP_MAIN_PREV_UNDELETED,                "<left>" },
-  { OP_NEXT_LINE,                          "<keypadenter>" },
-  { OP_NEXT_LINE,                          "\n" },             // <Enter>
-  { OP_NEXT_LINE,                          "\r" },             // <Return>
-  { OP_NEXT_PAGE,                          " " },              // <Space>
-  { OP_PAGER_HIDE_QUOTED,                  "T" },
-  { OP_PAGER_SKIP_HEADERS,                 "H" },
-  { OP_PAGER_SKIP_QUOTED,                  "S" },
-  { OP_FIRST_ENTRY,                        "^" },
-  { OP_PREV_LINE,                          "<backspace>" },
-  { OP_PREV_PAGE,                          "-" },
-  { OP_QUIT,                               "Q" },
-  { OP_SEARCH_TOGGLE,                      "\\" },             // <Backslash>
+  { OP_GDL_EXIT,                            "q" },
+  { OP_GDL_QUIT,                            "Q" },
+  { OP_GSC_SCROLL_LINE_DOWN,                "<keypadenter>" },
+  { OP_GSC_SCROLL_LINE_DOWN,                "\n" },            // <Enter>
+  { OP_GSC_SCROLL_LINE_DOWN,                "\r" },            // <Return>
+  { OP_GSC_SCROLL_LINE_UP,                  "<backspace>" },
+  { OP_GSC_SCROLL_PAGE_DOWN,                " " },             // <Space>
+  { OP_GSC_SCROLL_PAGE_UP,                  "-" },
+  { OP_GSL_SELECT_FIRST_ENTRY,              "^" },
+  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,     "<right>" },
+  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY, "<left>" },
+  { OP_PAG_SKIP_HEADERS,                    "H" },
+  { OP_PAG_SKIP_QUOTED_TEXT,                "S" },
+  { OP_PAG_TOGGLE_QUOTED_TEXT,              "T" },
+  { OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING,      "\\" },            // <Backslash>
   { 0, NULL },
 };
 // clang-format on
@@ -220,9 +223,9 @@ bool jump_to_bottom(struct PagerPrivateData *priv, struct PagerView *pview)
 // -----------------------------------------------------------------------------
 
 /**
- * op_first_entry - Move to the first entry - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_select_first_entry - Move to the first entry - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_first_entry(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_select_first_entry(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->top_line == 0)
@@ -240,9 +243,9 @@ static int op_first_entry(struct PagerFunctionData *fdata, const struct KeyEvent
 }
 
 /**
- * op_last_entry - Move to the last entry - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_select_last_entry - Move to the last entry - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_last_entry(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_select_last_entry(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (!jump_to_bottom(priv, priv->pview))
@@ -255,9 +258,9 @@ static int op_last_entry(struct PagerFunctionData *fdata, const struct KeyEvent 
 }
 
 /**
- * op_pager_half_down - Scroll down 1/2 page - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_half_down - Scroll down 1/2 page - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_half_down(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_half_down(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   const bool c_pager_stop = cs_subset_bool(fdata->n->sub, "pager_stop");
@@ -294,9 +297,9 @@ static int op_pager_half_down(struct PagerFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_pager_half_up - Scroll up 1/2 page - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_half_up - Scroll up 1/2 page - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_half_up(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_half_up(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   const int old_top_line = priv->top_line;
@@ -315,9 +318,9 @@ static int op_pager_half_up(struct PagerFunctionData *fdata, const struct KeyEve
 }
 
 /**
- * op_pager_hide_quoted - Toggle display of quoted text - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_toggle_quoted_text - Toggle display of quoted text - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_hide_quoted(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_toggle_quoted_text(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (!priv->has_types)
@@ -337,9 +340,9 @@ static int op_pager_hide_quoted(struct PagerFunctionData *fdata, const struct Ke
 }
 
 /**
- * op_pager_next_line - Scroll down one line - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_line_down - Scroll down one line - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_next_line(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_line_down(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->lines[priv->cur_line].offset < (priv->st.st_size - 1))
@@ -358,9 +361,9 @@ static int op_pager_next_line(struct PagerFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_pager_next_page - Move to the next page - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_page_down - Move to the next page - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_next_page(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_page_down(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   const bool c_pager_stop = cs_subset_bool(fdata->n->sub, "pager_stop");
@@ -398,9 +401,9 @@ static int op_pager_next_page(struct PagerFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_pager_prev_line - Scroll up one line - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_line_up - Scroll up one line - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_prev_line(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_line_up(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->top_line)
@@ -418,9 +421,9 @@ static int op_pager_prev_line(struct PagerFunctionData *fdata, const struct KeyE
 }
 
 /**
- * op_pager_prev_page - Move to the previous page - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_scroll_page_up - Move to the previous page - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_prev_page(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_scroll_page_up(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->top_line == 0)
@@ -445,8 +448,8 @@ static int op_pager_prev_page(struct PagerFunctionData *fdata, const struct KeyE
  * op_pager_search - Search for a regular expression - Implements ::pager_function_t - @ingroup pager_function_api
  *
  * This function handles:
- * - OP_SEARCH
- * - OP_SEARCH_REVERSE
+ * - OP_GSR_SEARCH_BACKWARD
+ * - OP_GSR_SEARCH_FORWARD
  */
 static int op_pager_search(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -458,7 +461,9 @@ static int op_pager_search(struct PagerFunctionData *fdata, const struct KeyEven
 
   buf_strcpy(buf, priv->search_str);
   const int op = event->op;
-  if (mw_get_field(((op == OP_SEARCH) || (op == OP_SEARCH_NEXT)) ? _("Search for: ") : _("Reverse search for: "),
+  if (mw_get_field(((op == OP_GSR_SEARCH_FORWARD) || (op == OP_GSR_SEARCH_NEXT)) ?
+                       _("Search for: ") :
+                       _("Reverse search for: "),
                    buf, MUTT_COMP_CLEAR, HC_PATTERN, &CompletePatternOps, NULL) != 0)
   {
     goto done;
@@ -471,10 +476,10 @@ static int op_pager_search(struct PagerFunctionData *fdata, const struct KeyEven
       struct KeyEvent event_s = { 0, OP_NULL };
 
       /* do an implicit search-next */
-      if (op == OP_SEARCH)
-        event_s.op = OP_SEARCH_NEXT;
+      if (op == OP_GSR_SEARCH_FORWARD)
+        event_s.op = OP_GSR_SEARCH_NEXT;
       else
-        event_s.op = OP_SEARCH_OPPOSITE;
+        event_s.op = OP_GSR_SEARCH_PREVIOUS;
 
       priv->wrapped = false;
       op_pager_search_next(fdata, &event_s);
@@ -486,10 +491,10 @@ static int op_pager_search(struct PagerFunctionData *fdata, const struct KeyEven
 
   mutt_str_copy(priv->search_str, buf_string(buf), sizeof(priv->search_str));
 
-  /* leave search_back alone if op == OP_SEARCH_NEXT */
-  if (op == OP_SEARCH)
+  /* leave search_back alone if op == OP_GSR_SEARCH_NEXT */
+  if (op == OP_GSR_SEARCH_FORWARD)
     priv->search_back = false;
-  else if (op == OP_SEARCH_REVERSE)
+  else if (op == OP_GSR_SEARCH_BACKWARD)
     priv->search_back = true;
 
   if (priv->search_compiled)
@@ -597,8 +602,8 @@ done:
  * op_pager_search_next - Search for next match - Implements ::pager_function_t - @ingroup pager_function_api
  *
  * This function handles:
- * - OP_SEARCH_NEXT
- * - OP_SEARCH_OPPOSITE
+ * - OP_GSR_SEARCH_NEXT
+ * - OP_GSR_SEARCH_PREVIOUS
  */
 static int op_pager_search_next(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
@@ -617,8 +622,8 @@ static int op_pager_search_next(struct PagerFunctionData *fdata, const struct Ke
     const int op = event->op;
 
   search_next:
-    if ((!priv->search_back && (op == OP_SEARCH_NEXT)) ||
-        (priv->search_back && (op == OP_SEARCH_OPPOSITE)))
+    if ((!priv->search_back && (op == OP_GSR_SEARCH_NEXT)) ||
+        (priv->search_back && (op == OP_GSR_SEARCH_PREVIOUS)))
     {
       /* searching forward */
       int i;
@@ -702,9 +707,9 @@ static int op_pager_search_next(struct PagerFunctionData *fdata, const struct Ke
 }
 
 /**
- * op_pager_skip_headers - Jump to first line after headers - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_skip_headers - Jump to first line after headers - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_pager_skip_headers(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_skip_headers(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   struct PagerView *pview = priv->pview;
@@ -831,11 +836,11 @@ static int pager_skip_quoted_once(struct PagerPrivateData *priv, struct PagerFun
 }
 
 /**
- * op_pager_skip_quoted - Skip beyond quoted text - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_skip_quoted_text - Skip beyond quoted text - Implements ::pager_function_t - @ingroup pager_function_api
  *
  * With a count prefix, skip N quoted blocks instead of 1.
  */
-static int op_pager_skip_quoted(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_skip_quoted_text(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
 
@@ -882,15 +887,15 @@ static int op_quit(struct PagerFunctionData *fdata, const struct KeyEvent *event
   priv->loop = PAGER_LOOP_QUIT;
 
   // Close the Pager, then let the Index handle the quit
-  mutt_push_macro_event(0, OP_QUIT);
+  mutt_push_macro_event(0, OP_GDL_QUIT);
 
   return FR_DONE;
 }
 
 /**
- * op_help - Help screen - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_display_help - Help screen - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_help(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_display_help(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->pview->mode == PAGER_MODE_HELP)
@@ -905,9 +910,9 @@ static int op_help(struct PagerFunctionData *fdata, const struct KeyEvent *event
 }
 
 /**
- * op_save - Save the Pager text - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_move_message - Save the Pager text - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_save(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_move_message(struct PagerFunctionData *fdata, const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   struct PagerView *pview = priv->pview;
@@ -965,9 +970,10 @@ done:
 }
 
 /**
- * op_search_toggle - Toggle search pattern coloring - Implements ::pager_function_t - @ingroup pager_function_api
+ * op_toggle_search_highlighting - Toggle search pattern coloring - Implements ::pager_function_t - @ingroup pager_function_api
  */
-static int op_search_toggle(struct PagerFunctionData *fdata, const struct KeyEvent *event)
+static int op_toggle_search_highlighting(struct PagerFunctionData *fdata,
+                                         const struct KeyEvent *event)
 {
   struct PagerPrivateData *priv = fdata->priv;
   if (priv->search_compiled)
@@ -1016,36 +1022,49 @@ static int op_ignore(struct PagerFunctionData *fdata, const struct KeyEvent *eve
  */
 static const struct PagerFunction PagerFunctions[] = {
   // clang-format off
-  { OP_EXIT,                   op_exit },
-  { OP_FIRST_ENTRY,            op_first_entry },
-  { OP_HALF_DOWN,              op_pager_half_down },
-  { OP_HALF_UP,                op_pager_half_up },
-  { OP_HELP,                   op_help },
-  { OP_LAST_ENTRY,             op_last_entry },
-  { OP_NEXT_LINE,              op_pager_next_line },
-  { OP_NEXT_PAGE,              op_pager_next_page },
-  { OP_PAGER_HIDE_QUOTED,      op_pager_hide_quoted },
-  { OP_PAGER_SKIP_HEADERS,     op_pager_skip_headers },
-  { OP_PAGER_SKIP_QUOTED,      op_pager_skip_quoted },
-  { OP_PREV_LINE,              op_pager_prev_line },
-  { OP_PREV_PAGE,              op_pager_prev_page },
-  { OP_QUIT,                   op_quit },
-  { OP_SAVE,                   op_save },
-  { OP_SEARCH,                 op_pager_search },
-  { OP_SEARCH_NEXT,            op_pager_search_next },
-  { OP_SEARCH_OPPOSITE,        op_pager_search_next },
-  { OP_SEARCH_REVERSE,         op_pager_search },
-  { OP_SEARCH_TOGGLE,          op_search_toggle },
-  { OP_VIEW_ATTACHMENTS,       op_view_attachments },
+  // Pager
+  { OP_PAG_SKIP_HEADERS,               op_skip_headers },
+  { OP_PAG_SKIP_QUOTED_TEXT,           op_skip_quoted_text },
+  { OP_PAG_TOGGLE_QUOTED_TEXT,         op_toggle_quoted_text },
+  { OP_PAG_TOGGLE_SEARCH_HIGHLIGHTING, op_toggle_search_highlighting },
+
+  // Generic Dialog
+  { OP_GDL_EXIT,                       op_exit },
+  { OP_GDL_QUIT,                       op_quit },
+
+  // Generic Global
+  { OP_GGL_DISPLAY_HELP,               op_display_help },
+
+  // Generic Scrolling
+  { OP_GSC_SCROLL_HALF_DOWN,           op_scroll_half_down },
+  { OP_GSC_SCROLL_HALF_UP,             op_scroll_half_up },
+  { OP_GSC_SCROLL_LINE_DOWN,           op_scroll_line_down },
+  { OP_GSC_SCROLL_LINE_UP,             op_scroll_line_up },
+  { OP_GSC_SCROLL_PAGE_DOWN,           op_scroll_page_down },
+  { OP_GSC_SCROLL_PAGE_UP,             op_scroll_page_up },
+
+  // Generic Selection
+  { OP_GSL_SELECT_FIRST_ENTRY,         op_select_first_entry },
+  { OP_GSL_SELECT_LAST_ENTRY,          op_select_last_entry },
+
+  // Generic Search
+  { OP_GSR_SEARCH_BACKWARD,            op_pager_search },
+  { OP_GSR_SEARCH_FORWARD,             op_pager_search },
+  { OP_GSR_SEARCH_NEXT,                op_pager_search_next },
+  { OP_GSR_SEARCH_PREVIOUS,            op_pager_search_next },
+
+  // Index
+  { OP_IND_MOVE_MESSAGE,               op_move_message },
+  { OP_IND_VIEW_ATTACHMENTS,           op_view_attachments },
 
   // OpGeneric - Ignore
-  { OP_CURRENT_MIDDLE,         op_ignore },
-  { OP_CURRENT_TOP,            op_ignore },
-  { OP_CURRENT_BOTTOM,         op_ignore },
-  { OP_BOTTOM_PAGE,            op_ignore },
-  { OP_MIDDLE_PAGE,            op_ignore },
-  { OP_GENERIC_SELECT_ENTRY,   op_ignore },
-  { OP_TOP_PAGE,               op_ignore },
+  { OP_GSC_SCROLL_SELECTION_TO_BOTTOM,  op_ignore },
+  { OP_GSC_SCROLL_SELECTION_TO_MIDDLE,  op_ignore },
+  { OP_GSC_SCROLL_SELECTION_TO_TOP,     op_ignore },
+  { OP_GSL_ACTIVATE_ENTRY,              op_ignore },
+  { OP_GSL_SELECT_PAGE_BOTTOM,          op_ignore },
+  { OP_GSL_SELECT_PAGE_MIDDLE,          op_ignore },
+  { OP_GSL_SELECT_PAGE_TOP,             op_ignore },
   { 0, NULL },
   // clang-format on
 };

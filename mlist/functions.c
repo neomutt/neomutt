@@ -44,12 +44,12 @@
 /// Mailing-list actions shown in the dialog
 const struct ListAction ListActions[] = {
   // clang-format off
-  { N_("Help"),        OP_LIST_HELP,        offsetof(struct Rfc2369ListHeaders, help)        },
-  { N_("Post"),        OP_LIST_POST,        offsetof(struct Rfc2369ListHeaders, post)        },
-  { N_("Subscribe"),   OP_LIST_SUBSCRIBE,   offsetof(struct Rfc2369ListHeaders, subscribe)   },
-  { N_("Unsubscribe"), OP_LIST_UNSUBSCRIBE, offsetof(struct Rfc2369ListHeaders, unsubscribe) },
-  { N_("Archives"),    OP_LIST_ARCHIVE,     offsetof(struct Rfc2369ListHeaders, archive)     },
-  { N_("Owner"),       OP_LIST_OWNER,       offsetof(struct Rfc2369ListHeaders, owner)       },
+  { N_("Help"),        OP_LIS_LIST_HELP,        offsetof(struct Rfc2369ListHeaders, help)        },
+  { N_("Post"),        OP_LIS_LIST_POST,        offsetof(struct Rfc2369ListHeaders, post)        },
+  { N_("Subscribe"),   OP_LIS_LIST_SUBSCRIBE,   offsetof(struct Rfc2369ListHeaders, subscribe)   },
+  { N_("Unsubscribe"), OP_LIS_LIST_UNSUBSCRIBE, offsetof(struct Rfc2369ListHeaders, unsubscribe) },
+  { N_("Archives"),    OP_LIS_LIST_ARCHIVE,     offsetof(struct Rfc2369ListHeaders, archive)     },
+  { N_("Owner"),       OP_LIS_LIST_OWNER,       offsetof(struct Rfc2369ListHeaders, owner)       },
   // clang-format on
 };
 
@@ -61,12 +61,12 @@ const int ListActionsCount = countof(ListActions);
  * OpList - Functions for the List Dialog
  */
 static const struct MenuFuncOp OpList[] = { /* map: list */
-  { "list-archive",                  OP_LIST_ARCHIVE },
-  { "list-help",                     OP_LIST_HELP },
-  { "list-owner",                    OP_LIST_OWNER },
-  { "list-post",                     OP_LIST_POST },
-  { "list-subscribe",                OP_LIST_SUBSCRIBE },
-  { "list-unsubscribe",              OP_LIST_UNSUBSCRIBE },
+  { "list-archive",                  OP_LIS_LIST_ARCHIVE },
+  { "list-help",                     OP_LIS_LIST_HELP },
+  { "list-owner",                    OP_LIS_LIST_OWNER },
+  { "list-post",                     OP_LIS_LIST_POST },
+  { "list-subscribe",                OP_LIS_LIST_SUBSCRIBE },
+  { "list-unsubscribe",              OP_LIS_LIST_UNSUBSCRIBE },
   { NULL, 0 },
 };
 
@@ -74,12 +74,12 @@ static const struct MenuFuncOp OpList[] = { /* map: list */
  * ListDefaultBindings - Key bindings for the List Dialog
  */
 static const struct MenuOpSeq ListDefaultBindings[] = { /* map: list */
-  { OP_LIST_ARCHIVE,                       "a" },
-  { OP_LIST_HELP,                          "h" },
-  { OP_LIST_OWNER,                         "o" },
-  { OP_LIST_POST,                          "p" },
-  { OP_LIST_SUBSCRIBE,                     "s" },
-  { OP_LIST_UNSUBSCRIBE,                   "u" },
+  { OP_LIS_LIST_ARCHIVE,                   "a" },
+  { OP_LIS_LIST_HELP,                      "h" },
+  { OP_LIS_LIST_OWNER,                     "o" },
+  { OP_LIS_LIST_POST,                      "p" },
+  { OP_LIS_LIST_SUBSCRIBE,                 "s" },
+  { OP_LIS_LIST_UNSUBSCRIBE,               "u" },
   { 0, NULL },
 };
 // clang-format on
@@ -180,9 +180,10 @@ static bool compose_list_action(struct ListData *ld, const struct ListEntry *ent
 
 /**
  * op_quit - Save changes and exit this dialog - Implements ::mlist_function_t - @ingroup mlist_function_api
- * @param ld    Dialog state
- * @param event Event being handled
- * @retval enum #FunctionRetval
+ *
+ * This function handles:
+ * - OP_GDL_EXIT
+ * - OP_GDL_QUIT
  */
 static int op_quit(struct ListData *ld, const struct KeyEvent *event)
 {
@@ -192,11 +193,17 @@ static int op_quit(struct ListData *ld, const struct KeyEvent *event)
 
 /**
  * op_select_action - Execute the selected mailing-list action - Implements ::mlist_function_t - @ingroup mlist_function_api
- * @param ld    Dialog state
- * @param event Event being handled
- * @retval enum #FunctionRetval
  *
- * For a specific list opcode (e.g. OP_LIST_UNSUBSCRIBE) the matching action is used.
+ * This function handles:
+ * - OP_GSL_ACTIVATE_ENTRY
+ * - OP_LIS_LIST_ARCHIVE
+ * - OP_LIS_LIST_HELP
+ * - OP_LIS_LIST_OWNER
+ * - OP_LIS_LIST_POST
+ * - OP_LIS_LIST_SUBSCRIBE
+ * - OP_LIS_LIST_UNSUBSCRIBE
+ *
+ * For a specific list opcode (e.g. OP_LIS_LIST_UNSUBSCRIBE) the matching action is used.
  * If there are several matches (e.g. mailto: and https: links), the first match
  * is selected, but the action is not performed.
  * For a generic selection the currently highlighted action is used.
@@ -205,7 +212,7 @@ static int op_select_action(struct ListData *ld, const struct KeyEvent *event)
 {
   const struct ListEntry *entry = NULL;
 
-  if (event && (event->op != OP_GENERIC_SELECT_ENTRY))
+  if (event && (event->op != OP_GSL_ACTIVATE_ENTRY))
   {
     int first_match = -1;
     int num_matches = 0;
@@ -250,15 +257,15 @@ static int op_select_action(struct ListData *ld, const struct KeyEvent *event)
  */
 static const struct MlistFunction MlistFunctions[] = {
   // clang-format off
-  { OP_EXIT,                 op_quit          },
-  { OP_GENERIC_SELECT_ENTRY, op_select_action },
-  { OP_LIST_ARCHIVE,         op_select_action },
-  { OP_LIST_HELP,            op_select_action },
-  { OP_LIST_OWNER,           op_select_action },
-  { OP_LIST_POST,            op_select_action },
-  { OP_LIST_SUBSCRIBE,       op_select_action },
-  { OP_LIST_UNSUBSCRIBE,     op_select_action },
-  { OP_QUIT,                 op_quit          },
+  { OP_GDL_EXIT,             op_quit },
+  { OP_GDL_QUIT,             op_quit },
+  { OP_GSL_ACTIVATE_ENTRY,   op_select_action },
+  { OP_LIS_LIST_ARCHIVE,     op_select_action },
+  { OP_LIS_LIST_HELP,        op_select_action },
+  { OP_LIS_LIST_OWNER,       op_select_action },
+  { OP_LIS_LIST_POST,        op_select_action },
+  { OP_LIS_LIST_SUBSCRIBE,   op_select_action },
+  { OP_LIS_LIST_UNSUBSCRIBE, op_select_action },
   { 0, NULL },
   // clang-format on
 };
