@@ -142,6 +142,8 @@ void mview_update(struct MailboxView *mv)
 
   mutt_hash_free(&m->subj_hash);
   mutt_hash_free(&m->id_hash);
+  mutt_hash_free(&m->label_hash);
+  mutt_make_label_hash(m);
 
   /* reset counters */
   m->msg_unread = 0;
