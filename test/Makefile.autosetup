@@ -477,6 +477,7 @@ IDNA_OBJS	= test/idna/mutt_idna_intl_to_local.o \
 		  test/idna/mutt_idna_to_ascii_lz.o
 
 IMAP_OBJS	= test/imap/expunge.o \
+		  test/imap/imap_fast_trash.o \
 		  test/imap/msg_set.o
 
 KEY_OBJS	= test/key/mutt_push_macro_repeated.o
