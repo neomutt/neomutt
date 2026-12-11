@@ -1744,7 +1744,8 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   }
 
   /* Pre-scan before doing any network I/O: if any active message has
-   * attachments to delete, fall back to FETCH and APPEND. */
+   * attachments to delete or has already been checkpoint-deleted server-side,
+   * fall back to FETCH and APPEND. */
   struct Email **ep = NULL;
   ARRAY_FOREACH(ep, ea)
   {
@@ -1755,6 +1756,13 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     if (e->attach_del)
     {
       mutt_debug(LL_DEBUG3, "Message contains attachments to be deleted\n");
+      return 1;
+    }
+
+    struct ImapEmailData *edata = imap_edata_get(e);
+    if (edata->deleted)
+    {
+      mutt_debug(LL_DEBUG1, "imap_copy_messages: server-side delete flag set, falling back\n");
       return 1;
     }
   }
