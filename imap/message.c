@@ -1733,6 +1733,7 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   if (imap_parse_path(dest, &cac, buf, sizeof(buf)) != 0)
   {
     mutt_debug(LL_DEBUG1, "bad destination %s\n", dest);
+    mutt_error(_("%s is an invalid IMAP path"), dest);
     return -1;
   }
 
@@ -1767,6 +1768,14 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     }
   }
 
+  if ((adata->mailbox != m) || (adata->state < IMAP_SELECTED))
+  {
+    mutt_debug(LL_DEBUG1, "imap_copy_messages: mailbox %s is not selected\n",
+               mailbox_path(m));
+    mutt_error(_("Unable to copy messages"));
+    return -1;
+  }
+
   imap_fix_path_with_delim(adata->delim, buf, mbox, sizeof(mbox));
   if (*mbox == '\0')
     mutt_str_copy(mbox, "INBOX", sizeof(mbox));
@@ -1789,8 +1798,13 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
 
   /* loop in case of TRYCREATE */
   int exec_rc = IMAP_EXEC_ERROR;
+  bool was_recovering = false;
+  bool was_selected = false;
   do
   {
+    was_recovering = adata->recovering;
+    was_selected = (adata->state >= IMAP_SELECTED);
+
     struct UidArray uida = ARRAY_HEAD_INITIALIZER;
     emails_to_uid_array(ea, &uida);
     const int count = imap_exec_msg_set(adata, "UID COPY", mmbox, &uida);
@@ -1818,6 +1832,11 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     exec_rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
     if (exec_rc == IMAP_EXEC_ERROR)
     {
+      /* cmd_handle_fatal() clears adata->status via imap_close_connection(),
+       * so read failures and BYE surface as IMAP_EXEC_ERROR with state
+       * disconnected or with a stale OK response after reconnect. */
+      if ((adata->state < IMAP_SELECTED) || imap_code(adata->buf))
+        break;
       if (triedcreate)
       {
         mutt_debug(LL_DEBUG1, "Already tried to create mailbox %s\n", mbox);
@@ -1841,7 +1860,15 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     }
   } while (exec_rc == IMAP_EXEC_ERROR);
 
-  if (exec_rc != IMAP_EXEC_SUCCESS)
+  if ((exec_rc == IMAP_EXEC_FATAL) ||
+      ((exec_rc != IMAP_EXEC_SUCCESS) &&
+       ((adata->state < IMAP_SELECTED) || imap_code(adata->buf))))
+  {
+    if (was_recovering || !was_selected || (adata->state >= IMAP_SELECTED))
+      mutt_error(_("Unable to copy messages"));
+    goto out;
+  }
+  else if (exec_rc != IMAP_EXEC_SUCCESS)
   {
     imap_error("imap_copy_messages", adata->buf);
     goto out;
