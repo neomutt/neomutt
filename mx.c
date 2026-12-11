@@ -35,6 +35,7 @@
 
 #include "config.h"
 #include <errno.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -504,7 +505,7 @@ static int trash_append(struct Mailbox *m)
     if (!e)
       break;
 
-    if (e->deleted && !e->purge)
+    if (e->deleted && !e->purge && (e->index != INT_MAX))
     {
       if (first_del < 0)
         first_del = i;
@@ -556,7 +557,7 @@ static int trash_append(struct Mailbox *m)
     if (!e)
       break;
 
-    if (e->deleted && !e->purge)
+    if (e->deleted && !e->purge && (e->index != INT_MAX))
     {
       if (mutt_append_message(m_trash, m, e, NULL, MUTT_CM_NONE, CH_NONE) == -1)
       {
