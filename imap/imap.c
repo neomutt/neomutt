@@ -1556,7 +1556,7 @@ int imap_fast_trash(struct Mailbox *m, const char *dest)
     if (!e)
       break;
 
-    if (!e->active || !e->deleted || e->purge)
+    if (!e->active || !e->deleted || e->purge || (e->index == INT_MAX))
       continue;
 
     ARRAY_ADD(&ea, e);
