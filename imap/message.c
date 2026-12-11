@@ -1780,8 +1780,7 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     if (!e->active || !e->changed || (e->index == INT_MAX))
       continue;
 
-    rc = imap_sync_message_for_copy(m, e, sync_cmd, &err_continue);
-    if (rc < 0)
+    if (imap_sync_message_for_copy(m, e, sync_cmd, &err_continue) < 0)
     {
       mutt_debug(LL_DEBUG1, "could not sync\n");
       goto out;
@@ -1789,33 +1788,35 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   }
 
   /* loop in case of TRYCREATE */
+  int exec_rc = IMAP_EXEC_ERROR;
   do
   {
     struct UidArray uida = ARRAY_HEAD_INITIALIZER;
     emails_to_uid_array(ea, &uida);
-    rc = imap_exec_msg_set(adata, "UID COPY", mmbox, &uida);
+    const int count = imap_exec_msg_set(adata, "UID COPY", mmbox, &uida);
     ARRAY_FREE(&uida);
 
-    if (rc == 0)
+    if (count == 0)
     {
-      mutt_debug(LL_DEBUG1, "No messages tagged\n");
-      rc = -1;
+      mutt_debug(LL_DEBUG1, "No messages to copy\n");
+      rc = 0;
       goto out;
     }
-    else if (rc < 0)
+    else if (count < 0)
     {
       mutt_debug(LL_DEBUG1, "could not queue copy\n");
-      goto out;
+      exec_rc = IMAP_EXEC_FATAL;
+      break;
     }
     else if (m->verbose)
     {
-      mutt_message(ngettext("Copying %d message to %s...", "Copying %d messages to %s...", rc),
-                   rc, mbox);
+      mutt_message(ngettext("Copying %d message to %s...", "Copying %d messages to %s...", count),
+                   count, mbox);
     }
 
     /* let's get it on */
-    rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
-    if (rc == IMAP_EXEC_ERROR)
+    exec_rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
+    if (exec_rc == IMAP_EXEC_ERROR)
     {
       if (triedcreate)
       {
@@ -1835,12 +1836,12 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
         goto out;
       }
       if (imap_create_mailbox(adata, mbox) < 0)
-        break;
+        goto out;
       triedcreate = 1;
     }
-  } while (rc == IMAP_EXEC_ERROR);
+  } while (exec_rc == IMAP_EXEC_ERROR);
 
-  if (rc != 0)
+  if (exec_rc != IMAP_EXEC_SUCCESS)
   {
     imap_error("imap_copy_messages", adata->buf);
     goto out;
@@ -1863,8 +1864,7 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
 
 out:
   buf_pool_release(&sync_cmd);
-
-  return (rc < 0) ? -1 : rc;
+  return rc;
 }
 
 /**
