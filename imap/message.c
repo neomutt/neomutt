@@ -1688,8 +1688,10 @@ static int emails_to_uid_array(struct EmailArray *ea, struct UidArray *uida)
   ARRAY_FOREACH(ep, ea)
   {
     struct Email *e = *ep;
-    struct ImapEmailData *edata = imap_edata_get(e);
+    if (!e->active || (e->index == INT_MAX))
+      continue;
 
+    struct ImapEmailData *edata = imap_edata_get(e);
     ARRAY_ADD(uida, edata->uid);
   }
   ARRAY_SORT(uida, imap_sort_uid, NULL);
@@ -1739,12 +1741,15 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     return 1;
   }
 
-  /* Pre-scan before doing any network I/O: if any message has attachments to
-   * delete, fall back to FETCH and APPEND. */
+  /* Pre-scan before doing any network I/O: if any active message has
+   * attachments to delete, fall back to FETCH and APPEND. */
   struct Email **ep = NULL;
   ARRAY_FOREACH(ep, ea)
   {
     struct Email *e = *ep;
+    if (!e->active || (e->index == INT_MAX))
+      continue;
+
     if (e->attach_del)
     {
       mutt_debug(LL_DEBUG3, "Message contains attachments to be deleted\n");
@@ -1762,7 +1767,7 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   ARRAY_FOREACH(ep, ea)
   {
     struct Email *e = *ep;
-    if (!e->active || !e->changed)
+    if (!e->active || !e->changed || (e->index == INT_MAX))
       continue;
 
     rc = imap_sync_message_for_copy(m, e, sync_cmd, &err_continue);
@@ -1837,6 +1842,8 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     ARRAY_FOREACH(ep, ea)
     {
       struct Email *e = *ep;
+      if (!e->active || (e->index == INT_MAX))
+        continue;
       mutt_set_flag(m, e, MUTT_DELETE, true, true);
       mutt_set_flag(m, e, MUTT_PURGE, true, true);
     }
