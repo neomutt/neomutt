@@ -535,8 +535,9 @@ static int trash_append(struct Mailbox *m)
 
   if ((m->type == MUTT_IMAP) && (imap_path_probe(c_trash, NULL) == MUTT_IMAP))
   {
-    if (imap_fast_trash(m, c_trash) == 0)
-      return 0;
+    rc = imap_fast_trash(m, c_trash);
+    if (rc <= 0)
+      return rc;
   }
 
   struct Mailbox *m_trash = mx_path_resolve(c_trash);
