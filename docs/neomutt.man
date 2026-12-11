@@ -32,7 +32,6 @@ The NeoMutt Mail User Agent (MUA)
 .SY neomutt
 .RB [ \-E | \-\-edit\-message ]
 .RB [ \-n | \-\-no\-system\-config ]
-.RB [ \-x ]
 .RB [ \-e | \-\-command \~\c
 .IR command ]
 .RB [ \-F | \-\-config \~\c
@@ -55,7 +54,6 @@ The NeoMutt Mail User Agent (MUA)
 .
 .SY neomutt
 .RB [ \-n | \-\-no\-system\-config ]
-.RB [ \-x ]
 .RB [ \-e | \-\-command \~\c
 .IR command ]
 .RB [ \-F | \-\-config \~\c
@@ -95,15 +93,6 @@ The NeoMutt Mail User Agent (MUA)
 .IR config ]
 .BR \-A | \-\-alias \~\c
 .IR alias
-.YS
-.
-.SY neomutt
-.RB [ \-n | \-\-no\-system\-config ]
-.RB [ \-e | \-\-command \~\c
-.IR command ]
-.RB [ \-F | \-\-config \~\c
-.IR config ]
-.B \-B
 .YS
 .
 .SY neomutt
