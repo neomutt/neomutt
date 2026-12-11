@@ -375,10 +375,6 @@ static int select_email_uids(struct Email **emails, int num_emails, enum Message
         if (e->replied != edata->replied)
           match = invert ^ e->replied;
         break;
-      case MUTT_TRASH:
-        if (e->deleted && !e->purge)
-          match = true;
-        break;
       default:
         break;
     }
@@ -1550,121 +1546,28 @@ int imap_complete(struct Buffer *buf, const char *path)
  */
 int imap_fast_trash(struct Mailbox *m, const char *dest)
 {
-  char prompt[1024] = { 0 };
-  int rc = -1;
-  bool triedcreate = false;
-  enum QuadOption err_continue = MUTT_NO;
-
-  struct ImapAccountData *adata = imap_adata_get(m);
-  if (!adata)
+  if (!imap_adata_get(m))
     return -1;
 
-  struct ImapAccountData *dest_adata = NULL;
-  struct ImapMboxData *dest_mdata = NULL;
-
-  if (imap_adata_find(dest, &dest_adata, &dest_mdata) < 0)
-    return -1;
-
-  struct Buffer *sync_cmd = buf_pool_get();
-
-  /* check that the save-to folder is in the same account */
-  if (!imap_account_match(&(adata->conn->account), &(dest_adata->conn->account)))
-  {
-    mutt_debug(LL_DEBUG3, "%s not same server as %s\n", dest, mailbox_path(m));
-    goto out;
-  }
-
+  struct EmailArray ea = ARRAY_HEAD_INITIALIZER;
   for (int i = 0; i < m->msg_count; i++)
   {
     struct Email *e = m->emails[i];
     if (!e)
       break;
 
-    /* If message has already been checkpoint-deleted server-side, don't use
-     * UID COPY because that can propagate the deleted flag to trash too. */
-    struct ImapEmailData *edata = imap_edata_get(e);
-    if (e->active && e->deleted && !e->purge && edata && edata->deleted)
-    {
-      mutt_debug(LL_DEBUG1, "imap_fast_trash: server-side delete flag set. aborting.\n");
-      goto out;
-    }
+    if (!e->active || !e->deleted || e->purge)
+      continue;
 
-    if (e->active && e->changed && e->deleted && !e->purge)
-    {
-      rc = imap_sync_message_for_copy(m, e, sync_cmd, &err_continue);
-      if (rc < 0)
-      {
-        mutt_debug(LL_DEBUG1, "could not sync\n");
-        goto out;
-      }
-    }
+    ARRAY_ADD(&ea, e);
   }
 
-  /* loop in case of TRYCREATE */
-  do
-  {
-    struct UidArray uida = ARRAY_HEAD_INITIALIZER;
-    select_email_uids(m->emails, m->msg_count, MUTT_TRASH, false, false, &uida);
-    ARRAY_SORT(&uida, imap_sort_uid, NULL);
-    rc = imap_exec_msg_set(adata, "UID COPY", dest_mdata->munge_name, &uida);
-    if (rc == 0)
-    {
-      mutt_debug(LL_DEBUG1, "No messages to trash\n");
-      rc = -1;
-      goto out;
-    }
-    else if (rc < 0)
-    {
-      mutt_debug(LL_DEBUG1, "could not queue copy\n");
-      goto out;
-    }
-    else if (m->verbose)
-    {
-      mutt_message(ngettext("Copying %d message to %s...", "Copying %d messages to %s...", rc),
-                   rc, dest_mdata->name);
-    }
-    ARRAY_FREE(&uida);
+  if (ARRAY_EMPTY(&ea))
+    return 0;
 
-    /* let's get it on */
-    rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
-    if (rc == IMAP_EXEC_ERROR)
-    {
-      if (triedcreate)
-      {
-        mutt_debug(LL_DEBUG1, "Already tried to create mailbox %s\n", dest_mdata->name);
-        break;
-      }
-      /* bail out if command failed for reasons other than nonexistent target */
-      if (!mutt_istr_startswith(imap_get_qualifier(adata->buf), "[TRYCREATE]"))
-        break;
-      mutt_debug(LL_DEBUG3, "server suggests TRYCREATE\n");
-      snprintf(prompt, sizeof(prompt), _("Create %s?"), dest_mdata->name);
-      const bool c_confirm_create = cs_subset_bool(NeoMutt->sub, "confirm_create");
-      if (c_confirm_create &&
-          (query_yesorno_help(prompt, MUTT_YES, NeoMutt->sub, "confirm_create") != MUTT_YES))
-      {
-        mutt_clear_error();
-        goto out;
-      }
-      if (imap_create_mailbox(adata, dest_mdata->name) < 0)
-        break;
-      triedcreate = true;
-    }
-  } while (rc == IMAP_EXEC_ERROR);
-
-  if (rc != IMAP_EXEC_SUCCESS)
-  {
-    imap_error("imap_fast_trash", adata->buf);
-    goto out;
-  }
-
-  rc = IMAP_EXEC_SUCCESS;
-
-out:
-  buf_pool_release(&sync_cmd);
-  imap_mdata_free((void *) &dest_mdata);
-
-  return ((rc == IMAP_EXEC_SUCCESS) ? 0 : -1);
+  const int rc = imap_copy_messages(m, &ea, dest, SAVE_COPY);
+  ARRAY_FREE(&ea);
+  return rc;
 }
 
 /**

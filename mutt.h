@@ -101,7 +101,6 @@ enum MessageType
   MUTT_LIMIT,      ///< Messages in limited view
   MUTT_EXPIRED,    ///< Expired messages
   MUTT_SUPERSEDED, ///< Superseded messages
-  MUTT_TRASH,      ///< Trashed messages
 
   MUTT_MT_MAX,
 };
