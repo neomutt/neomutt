@@ -1381,6 +1381,8 @@ int imap_read_headers(struct Mailbox *m, unsigned int msn_begin,
   if (!adata || (adata->mailbox != m) || !mdata)
     return -1;
 
+  const bool allow_reopen = mdata->reopen & IMAP_REOPEN_ALLOW;
+
 #ifdef USE_HCACHE
 retry:
 #endif /* USE_HCACHE */
@@ -1526,11 +1528,11 @@ retry:
   /* TODO: it's not clear to me why we are calling mx_alloc_memory yet again. */
   mx_alloc_memory(m, m->msg_count);
 
-  mdata->reopen |= IMAP_REOPEN_ALLOW;
-
   rc = msn_end;
 
 bail:
+  if (allow_reopen)
+    mdata->reopen |= IMAP_REOPEN_ALLOW;
 #ifdef USE_HCACHE
   imap_hcache_close(mdata);
   FREE(&uid_seqset);
