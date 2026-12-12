@@ -32,6 +32,7 @@
 #include "email/lib.h"
 #include "core/lib.h"
 #include "gui/lib.h"
+#include "mutt.h"
 #include "key/lib.h"
 #include "menu/lib.h"
 
@@ -111,7 +112,8 @@ int mutt_copy_header(FILE *in, struct Email *e, FILE *out,
   return -1;
 }
 
-void mutt_set_flag(struct Mailbox *m, struct Email *e, int flag, bool bf, bool upd_mbox)
+__attribute__((weak)) void mutt_set_flag(struct Mailbox *m, struct Email *e,
+                                         enum MessageType flag, bool bf, bool upd_mbox)
 {
 }
 
@@ -201,7 +203,7 @@ int mutt_complete(char *buf, size_t buflen)
   return 0;
 }
 
-void mutt_help(enum MenuType menu)
+void mutt_help(const struct MenuDefinition *md)
 {
 }
 

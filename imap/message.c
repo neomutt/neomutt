@@ -1690,8 +1690,10 @@ static int emails_to_uid_array(struct EmailArray *ea, struct UidArray *uida)
   ARRAY_FOREACH(ep, ea)
   {
     struct Email *e = *ep;
-    struct ImapEmailData *edata = imap_edata_get(e);
+    if (!e->active || (e->index == INT_MAX))
+      continue;
 
+    struct ImapEmailData *edata = imap_edata_get(e);
     ARRAY_ADD(uida, edata->uid);
   }
   ARRAY_SORT(uida, imap_sort_uid, NULL);
@@ -1723,22 +1725,15 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   char mbox[PATH_MAX] = { 0 };
   char mmbox[PATH_MAX] = { 0 };
   char prompt[PATH_MAX + 64] = { 0 };
-  int rc;
+  int rc = -1;
   struct ConnAccount cac = { { 0 } };
   enum QuadOption err_continue = MUTT_NO;
   int triedcreate = 0;
-  struct Email *e_cur = *ARRAY_GET(ea, 0);
-  bool single = (ARRAY_SIZE(ea) == 1);
-
-  if (single && e_cur->attach_del)
-  {
-    mutt_debug(LL_DEBUG3, "#1 Message contains attachments to be deleted\n");
-    return 1;
-  }
 
   if (imap_parse_path(dest, &cac, buf, sizeof(buf)) != 0)
   {
     mutt_debug(LL_DEBUG1, "bad destination %s\n", dest);
+    mutt_error(_("%s is an invalid IMAP path"), dest);
     return -1;
   }
 
@@ -1749,94 +1744,99 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
     return 1;
   }
 
+  /* Pre-scan before doing any network I/O: if any active message has
+   * attachments to delete or has already been checkpoint-deleted server-side,
+   * fall back to FETCH and APPEND. */
+  struct Email **ep = NULL;
+  ARRAY_FOREACH(ep, ea)
+  {
+    struct Email *e = *ep;
+    if (!e->active || (e->index == INT_MAX))
+      continue;
+
+    if (e->attach_del)
+    {
+      mutt_debug(LL_DEBUG3, "Message contains attachments to be deleted\n");
+      return 1;
+    }
+
+    struct ImapEmailData *edata = imap_edata_get(e);
+    if (edata->deleted)
+    {
+      mutt_debug(LL_DEBUG1, "imap_copy_messages: server-side delete flag set, falling back\n");
+      return 1;
+    }
+  }
+
+  if ((adata->mailbox != m) || (adata->state < IMAP_SELECTED))
+  {
+    mutt_debug(LL_DEBUG1, "imap_copy_messages: mailbox %s is not selected\n",
+               mailbox_path(m));
+    mutt_error(_("Unable to copy messages"));
+    return -1;
+  }
+
   imap_fix_path_with_delim(adata->delim, buf, mbox, sizeof(mbox));
   if (*mbox == '\0')
     mutt_str_copy(mbox, "INBOX", sizeof(mbox));
   imap_munge_mbox_name(adata->unicode, mmbox, sizeof(mmbox), mbox);
 
-  /* loop in case of TRYCREATE */
-  struct Buffer *cmd = buf_pool_get();
   struct Buffer *sync_cmd = buf_pool_get();
+
+  ARRAY_FOREACH(ep, ea)
+  {
+    struct Email *e = *ep;
+    if (!e->active || !e->changed || (e->index == INT_MAX))
+      continue;
+
+    if (imap_sync_message_for_copy(m, e, sync_cmd, &err_continue) < 0)
+    {
+      mutt_debug(LL_DEBUG1, "could not sync\n");
+      goto out;
+    }
+  }
+
+  /* loop in case of TRYCREATE */
+  int exec_rc = IMAP_EXEC_ERROR;
+  bool was_recovering = false;
+  bool was_selected = false;
   do
   {
-    buf_reset(sync_cmd);
-    buf_reset(cmd);
+    was_recovering = adata->recovering;
+    was_selected = (adata->state >= IMAP_SELECTED);
 
-    if (single)
+    struct UidArray uida = ARRAY_HEAD_INITIALIZER;
+    emails_to_uid_array(ea, &uida);
+    const int count = imap_exec_msg_set(adata, "UID COPY", mmbox, &uida);
+    ARRAY_FREE(&uida);
+
+    if (count == 0)
     {
-      mutt_message(_("Copying message %d to %s..."), e_cur->index + 1, mbox);
-      buf_add_printf(cmd, "UID COPY %u %s", imap_edata_get(e_cur)->uid, mmbox);
-
-      if (e_cur->active && e_cur->changed)
-      {
-        rc = imap_sync_message_for_copy(m, e_cur, sync_cmd, &err_continue);
-        if (rc < 0)
-        {
-          mutt_debug(LL_DEBUG1, "#2 could not sync\n");
-          goto out;
-        }
-      }
-      rc = imap_exec(adata, buf_string(cmd), IMAP_CMD_QUEUE);
-      if (rc != IMAP_EXEC_SUCCESS)
-      {
-        mutt_debug(LL_DEBUG1, "#2 could not queue copy\n");
-        goto out;
-      }
+      mutt_debug(LL_DEBUG1, "No messages to copy\n");
+      rc = 0;
+      goto out;
     }
-    else /* copy tagged messages */
+    else if (count < 0)
     {
-      /* if any messages have attachments to delete, fall through to FETCH
-       * and APPEND. TODO: Copy what we can with COPY, fall through for the
-       * remainder. */
-      struct Email **ep = NULL;
-      ARRAY_FOREACH(ep, ea)
-      {
-        struct Email *e = *ep;
-        if (e->attach_del)
-        {
-          mutt_debug(LL_DEBUG3, "#2 Message contains attachments to be deleted\n");
-          rc = 1;
-          goto out;
-        }
-
-        if (e->active && e->changed)
-        {
-          rc = imap_sync_message_for_copy(m, e, sync_cmd, &err_continue);
-          if (rc < 0)
-          {
-            mutt_debug(LL_DEBUG1, "#1 could not sync\n");
-            goto out;
-          }
-        }
-      }
-
-      struct UidArray uida = ARRAY_HEAD_INITIALIZER;
-      emails_to_uid_array(ea, &uida);
-      rc = imap_exec_msg_set(adata, "UID COPY", mmbox, &uida);
-      ARRAY_FREE(&uida);
-
-      if (rc == 0)
-      {
-        mutt_debug(LL_DEBUG1, "No messages tagged\n");
-        rc = -1;
-        goto out;
-      }
-      else if (rc < 0)
-      {
-        mutt_debug(LL_DEBUG1, "#1 could not queue copy\n");
-        goto out;
-      }
-      else
-      {
-        mutt_message(ngettext("Copying %d message to %s...", "Copying %d messages to %s...", rc),
-                     rc, mbox);
-      }
+      mutt_debug(LL_DEBUG1, "could not queue copy\n");
+      exec_rc = IMAP_EXEC_FATAL;
+      break;
+    }
+    else if (m->verbose)
+    {
+      mutt_message(ngettext("Copying %d message to %s...", "Copying %d messages to %s...", count),
+                   count, mbox);
     }
 
     /* let's get it on */
-    rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
-    if (rc == IMAP_EXEC_ERROR)
+    exec_rc = imap_exec(adata, NULL, IMAP_CMD_NONE);
+    if (exec_rc == IMAP_EXEC_ERROR)
     {
+      /* cmd_handle_fatal() clears adata->status via imap_close_connection(),
+       * so read failures and BYE surface as IMAP_EXEC_ERROR with state
+       * disconnected or with a stale OK response after reconnect. */
+      if ((adata->state < IMAP_SELECTED) || imap_code(adata->buf))
+        break;
       if (triedcreate)
       {
         mutt_debug(LL_DEBUG1, "Already tried to create mailbox %s\n", mbox);
@@ -1855,12 +1855,20 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
         goto out;
       }
       if (imap_create_mailbox(adata, mbox) < 0)
-        break;
+        goto out;
       triedcreate = 1;
     }
-  } while (rc == IMAP_EXEC_ERROR);
+  } while (exec_rc == IMAP_EXEC_ERROR);
 
-  if (rc != 0)
+  if ((exec_rc == IMAP_EXEC_FATAL) ||
+      ((exec_rc != IMAP_EXEC_SUCCESS) &&
+       ((adata->state < IMAP_SELECTED) || imap_code(adata->buf))))
+  {
+    if (was_recovering || !was_selected || (adata->state >= IMAP_SELECTED))
+      mutt_error(_("Unable to copy messages"));
+    goto out;
+  }
+  else if (exec_rc != IMAP_EXEC_SUCCESS)
   {
     imap_error("imap_copy_messages", adata->buf);
     goto out;
@@ -1869,10 +1877,11 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   /* cleanup */
   if (save_opt == SAVE_MOVE)
   {
-    struct Email **ep = NULL;
     ARRAY_FOREACH(ep, ea)
     {
       struct Email *e = *ep;
+      if (!e->active || (e->index == INT_MAX))
+        continue;
       mutt_set_flag(m, e, MUTT_DELETE, true, true);
       mutt_set_flag(m, e, MUTT_PURGE, true, true);
     }
@@ -1881,10 +1890,8 @@ int imap_copy_messages(struct Mailbox *m, struct EmailArray *ea,
   rc = 0;
 
 out:
-  buf_pool_release(&cmd);
   buf_pool_release(&sync_cmd);
-
-  return (rc < 0) ? -1 : rc;
+  return rc;
 }
 
 /**
