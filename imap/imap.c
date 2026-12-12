@@ -1865,25 +1865,24 @@ enum MxStatus imap_sync_mailbox(struct Mailbox *m, bool expunge, bool close)
   }
   m->changed = false;
 
-  /* Now that sync is done, allow reopen for the EXPUNGE phase. */
   mdata->reopen &= ~IMAP_SYNC_IN_PROGRESS;
-  imap_allow_reopen(m);
 
   /* We must send an EXPUNGE command if we're not closing. */
   if (expunge && !close && (m->rights & MUTT_ACL_DELETE))
   {
     if (m->verbose)
       mutt_message(_("Expunging messages from server..."));
-    /* Set expunge bit so we don't get spurious reopened messages */
+    /* Allow expunge processing without reporting a spurious reopen */
     mdata->reopen |= IMAP_EXPUNGE_EXPECTED;
-    if (imap_exec(adata, "EXPUNGE", IMAP_CMD_NONE) != IMAP_EXEC_SUCCESS)
+    imap_allow_reopen(m);
+    const int exec_rc = imap_exec(adata, "EXPUNGE", IMAP_CMD_NONE);
+    imap_disallow_reopen(m);
+    mdata->reopen &= ~IMAP_EXPUNGE_EXPECTED;
+    if (exec_rc != IMAP_EXEC_SUCCESS)
     {
-      mdata->reopen &= ~IMAP_EXPUNGE_EXPECTED;
       imap_error(_("imap_sync_mailbox: EXPUNGE failed"), adata->buf);
-      mdata->reopen &= ~IMAP_SYNC_IN_PROGRESS;
       return -1;
     }
-    mdata->reopen &= ~IMAP_EXPUNGE_EXPECTED;
   }
 
   if (expunge && close)
