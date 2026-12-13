@@ -439,7 +439,7 @@ int mutt_monitor_poll(void)
 
             while (true)
             {
-              int len = read(INotifyFd, buf, sizeof(buf));
+              ssize_t len = MUTT_RETRY_EINTR(read(INotifyFd, buf, sizeof(buf)));
               if (len == -1)
               {
                 if (errno != EAGAIN)
