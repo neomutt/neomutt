@@ -747,9 +747,7 @@ void mutt_pipe_attachment_list(struct AttachPtrArray *aa, bool filter)
                               NeoMutt->env);
     pipe_attachment_list(buf_string(buf), aa, filter, &state);
     mutt_file_fclose(&state.fp_out);
-    const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-    if ((filter_wait(pid) != 0) || c_wait_key)
-      mutt_any_key_to_continue(NULL);
+    mutt_wait_for_key(filter_wait(pid) != 0);
   }
   else
   {
@@ -890,9 +888,7 @@ void mutt_print_attachment_list(struct AttachPtrArray *aa)
                               NULL, NeoMutt->env);
     print_attachment_list(aa, &state);
     mutt_file_fclose(&state.fp_out);
-    const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-    if ((filter_wait(pid) != 0) || c_wait_key)
-      mutt_any_key_to_continue(NULL);
+    mutt_wait_for_key(filter_wait(pid) != 0);
   }
 }
 

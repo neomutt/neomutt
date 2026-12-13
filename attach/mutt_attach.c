@@ -875,9 +875,7 @@ bail:
   if ((pid > 0) && (filter_wait(pid) != 0))
     rc = 0;
 
-  const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-  if ((rc == 0) || c_wait_key)
-    mutt_any_key_to_continue(NULL);
+  mutt_wait_for_key(rc == 0);
   return rc;
 }
 
@@ -1196,7 +1194,6 @@ int mutt_print_attachment(FILE *fp, struct Body *b)
 
     mutt_endwin();
 
-    const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
     /* interactive program */
     if (piped)
     {
@@ -1219,8 +1216,7 @@ int mutt_print_attachment(FILE *fp, struct Body *b)
       mutt_file_copy_stream(fp_in, fp_out);
       mutt_file_fclose(&fp_out);
       mutt_file_fclose(&fp_in);
-      if (filter_wait(pid) || c_wait_key)
-        mutt_any_key_to_continue(NULL);
+      mutt_wait_for_key(filter_wait(pid) != 0);
     }
     else
     {
@@ -1228,8 +1224,7 @@ int mutt_print_attachment(FILE *fp, struct Body *b)
       if (rc2 == -1)
         mutt_debug(LL_DEBUG1, "Error running \"%s\"\n", cmd->data);
 
-      if ((rc2 != 0) || c_wait_key)
-        mutt_any_key_to_continue(NULL);
+      mutt_wait_for_key(rc2 != 0);
     }
 
     rc = 1;
@@ -1287,9 +1282,7 @@ int mutt_print_attachment(FILE *fp, struct Body *b)
       mutt_file_fclose(&fp_out);
       mutt_file_fclose(&fp_in);
 
-      const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-      if ((filter_wait(pid) != 0) || c_wait_key)
-        mutt_any_key_to_continue(NULL);
+      mutt_wait_for_key(filter_wait(pid) != 0);
       rc = 1;
     }
   decode_cleanup:

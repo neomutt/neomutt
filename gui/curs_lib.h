@@ -46,6 +46,7 @@ struct FileCompletionData
 
 int          mutt_addwch(struct MuttWindow *win, wchar_t wc);
 int          mutt_any_key_to_continue(const char *s);
+void         mutt_wait_for_key(bool force);
 void         mutt_beep(bool force);
 int          mw_enter_fname(const char *prompt, struct Buffer *fname, bool mailbox, struct Mailbox *m, bool multiple, char ***files, int *numfiles, SelectFileFlags flags);
 void         mutt_edit_file(const char *editor, const char *file);

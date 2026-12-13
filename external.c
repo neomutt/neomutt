@@ -390,9 +390,7 @@ static int pipe_message(struct Mailbox *m, struct EmailArray *ea, const char *cm
     }
   }
 
-  const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-  if ((rc != 0) || c_wait_key)
-    mutt_any_key_to_continue(NULL);
+  mutt_wait_for_key(rc != 0);
   return rc;
 }
 
@@ -607,9 +605,7 @@ bool mutt_shell_escape(void)
   if (rc2 == -1)
     mutt_debug(LL_DEBUG1, "Error running \"%s\"\n", buf_string(buf));
 
-  const bool c_wait_key = cs_subset_bool(NeoMutt->sub, "wait_key");
-  if ((rc2 != 0) || c_wait_key)
-    mutt_any_key_to_continue(NULL);
+  mutt_wait_for_key(rc2 != 0);
 
   rc = true;
 done:

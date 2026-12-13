@@ -217,6 +217,16 @@ int mutt_any_key_to_continue(const char *s)
 }
 
 /**
+ * mutt_wait_for_key - Wait for a key press if "$wait_key" is set or forced
+ * @param force True to force a wait even if "$wait_key" is unset
+ */
+void mutt_wait_for_key(bool force)
+{
+  if (force || cs_subset_bool(NeoMutt->sub, "wait_key"))
+    mutt_any_key_to_continue(NULL);
+}
+
+/**
  * mw_enter_fname - Ask the user to select a file - @ingroup gui_mw
  * @param[in]  prompt   Prompt
  * @param[in]  fname    Buffer for the result
