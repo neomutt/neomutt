@@ -230,11 +230,16 @@ pid_t filter_create(const char *cmd, FILE **fp_in, FILE **fp_out, FILE **fp_err,
  */
 int filter_wait(pid_t pid)
 {
-  int rc = 0;
+  if (pid <= 0)
+    return -1;
 
-  waitpid(pid, &rc, 0);
+  int status = 0;
+  const pid_t wait_ret = MUTT_RETRY_EINTR(waitpid(pid, &status, 0));
+
   mutt_sig_unblock_system(true);
-  rc = WIFEXITED(rc) ? WEXITSTATUS(rc) : -1;
 
-  return rc;
+  if (wait_ret == -1)
+    return -1;
+
+  return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
