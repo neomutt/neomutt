@@ -412,14 +412,10 @@ static int maildir_commit_message(struct Mailbox *m, struct Message *msg, struct
       if (msg->received != 0)
       {
         struct utimbuf ut = { 0 };
-        int rc_utime;
-
         ut.actime = msg->received;
         ut.modtime = msg->received;
-        do
-        {
-          rc_utime = utime(buf_string(full), &ut);
-        } while ((rc_utime == -1) && (errno == EINTR));
+
+        int rc_utime = MUTT_RETRY_EINTR(utime(buf_string(full), &ut));
         if (rc_utime == -1)
         {
           mutt_perror(_("maildir_commit_message(): unable to set time on file"));

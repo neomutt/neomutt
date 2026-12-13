@@ -23,6 +23,7 @@
 #ifndef MUTT_MUTT_SIGNAL2_H
 #define MUTT_MUTT_SIGNAL2_H
 
+#include <errno.h> // IWYU pragma: keep
 #include <signal.h>
 #include <stdbool.h>
 
@@ -74,6 +75,21 @@ void assertion_dump(const char *file, int line, const char *func, const char *co
     }                                                                          \
   } while (false);
 #endif
+
+/**
+ * MUTT_RETRY_EINTR - Retry a system call if it is interrupted by a signal
+ * @param expr System call to execute
+ * @retval num Result of the system call
+ */
+#define MUTT_RETRY_EINTR(expr)                                                 \
+  ({                                                                           \
+    __typeof__(expr) rc_eintr;                                                 \
+    do                                                                         \
+    {                                                                          \
+      rc_eintr = (expr);                                                       \
+    } while ((rc_eintr == -1) && (errno == EINTR));                            \
+    rc_eintr;                                                                  \
+  })
 
 void mutt_sig_allow_interrupt(bool allow);
 void mutt_sig_block(void);
