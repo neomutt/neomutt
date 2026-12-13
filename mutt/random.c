@@ -38,6 +38,9 @@
 #include "file.h"
 #include "logging2.h"
 #include "message.h"
+#ifdef HAVE_GETRANDOM
+#include "signal2.h"
+#endif
 #ifdef HAVE_SYS_RANDOM_H
 #include <sys/random.h>
 #endif
@@ -70,10 +73,10 @@ int mutt_randbuf(void *buf, size_t buflen)
   {
     // getrandom() can return less than requested if there's insufficient
     // entropy or it's interrupted by a signal.
-    rc = getrandom((char *) buf + count, buflen - count, 0);
+    rc = MUTT_RETRY_EINTR(getrandom((char *) buf + count, buflen - count, 0));
     if (rc > 0)
       count += rc;
-  } while (((rc >= 0) && (count < buflen)) || ((rc == -1) && (errno == EINTR)));
+  } while ((rc >= 0) && (count < buflen));
   if (count == buflen)
     return 0;
 #endif

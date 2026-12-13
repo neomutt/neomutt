@@ -59,6 +59,7 @@
 #include "message.h"
 #include "path.h"
 #include "pool.h"
+#include "signal2.h"
 #include "string2.h"
 #ifdef USE_FLOCK
 #include <sys/file.h>
@@ -917,11 +918,8 @@ time_t mutt_file_decrease_mtime(const char *fp, struct stat *st)
     mtime -= 1;
     utim.actime = mtime;
     utim.modtime = mtime;
-    int rc;
-    do
-    {
-      rc = utime(fp, &utim);
-    } while ((rc == -1) && (errno == EINTR));
+
+    int rc = MUTT_RETRY_EINTR(utime(fp, &utim));
 
     if (rc == -1)
       return -1;
