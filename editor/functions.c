@@ -46,6 +46,7 @@
 
 // clang-format off
 /**
+ * @anchor op_editor
  * OpEditor - Functions for the Editor Menu
  */
 static const struct MenuFuncOp OpEditor[] = { /* map: editor */

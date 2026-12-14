@@ -28,7 +28,8 @@
  *
  * Each type lists the associated Event object
  *
- * @note If you alter this, update #NotifyTypeNames to match
+ * @note If you alter this, update
+ *       @ref notify_type_names "NotifyTypeNames" to match
  */
 enum NotifyType
 {

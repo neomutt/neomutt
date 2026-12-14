@@ -28,7 +28,8 @@
  *
  * Windows can declare what should be displayed, when they have focus, by setting:
  * - MuttWindow::help_md, Menu Definition
- * - MuttWindow::help_data, a Mapping of names to opcodes, e.g. #PagerNormalHelp
+ * - MuttWindow::help_data, a Mapping of names to opcodes,
+ *   e.g. @ref pager_normal_help "PagerNormalHelp"
  *
  * The Help Bar looks up which bindings correspond to the function names.
  *

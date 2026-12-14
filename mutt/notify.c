@@ -36,6 +36,7 @@
 #include "observer.h"
 #include "queue.h"
 
+/// @anchor notify_type_names
 /// Lookup table for NotifyType
 /// Must be the same size and order as #NotifyType
 static const char *NotifyTypeNames[] = {

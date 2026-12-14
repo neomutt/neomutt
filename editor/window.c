@@ -497,7 +497,7 @@ int mw_get_field_notify(const char *prompt, struct Buffer *buf, CompletionFlags 
  * This function supports auto-completion and saves the result to the history.
  *
  * It also supports readline style text editing.
- * See #OpEditor for a list of functions.
+ * See @ref op_editor "OpEditor" for a list of functions.
  */
 int mw_get_field(const char *prompt, struct Buffer *buf, CompletionFlags complete,
                  enum HistoryClass hclass, const struct CompleteOps *comp_api, void *cdata)

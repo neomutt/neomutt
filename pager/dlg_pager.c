@@ -83,6 +83,7 @@ static const struct Mapping PagerHelpHelp[] = {
   // clang-format on
 };
 
+/// @anchor pager_normal_help
 /// Help Bar for the Pager of a normal Mailbox
 static const struct Mapping PagerNormalHelp[] = {
   // clang-format off
