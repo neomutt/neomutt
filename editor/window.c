@@ -47,15 +47,15 @@
 /// Help Bar for the Command Line Editor
 static const struct Mapping EditorHelp[] = {
   // clang-format off
-  { N_("Help"),        OP_HELP },
-  { N_("Complete"),    OP_EDITOR_COMPLETE },
-  { N_("Hist Up"),     OP_EDITOR_HISTORY_UP },
-  { N_("Hist Down"),   OP_EDITOR_HISTORY_DOWN },
-  { N_("Hist Search"), OP_EDITOR_HISTORY_SEARCH },
-  { N_("Begin Line"),  OP_EDITOR_BOL },
-  { N_("End Line"),    OP_EDITOR_EOL },
-  { N_("Kill Line"),   OP_EDITOR_KILL_LINE },
-  { N_("Kill Word"),   OP_EDITOR_KILL_WORD },
+  { N_("Help"),        OP_GGL_DISPLAY_HELP },
+  { N_("Complete"),    OP_EDI_COMPLETE },
+  { N_("Hist Up"),     OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY },
+  { N_("Hist Down"),   OP_EDI_HISTORY_SELECT_NEXT_ENTRY },
+  { N_("Hist Search"), OP_EDI_HISTORY_SEARCH },
+  { N_("Begin Line"),  OP_EDI_MOVE_LINE_START },
+  { N_("End Line"),    OP_EDI_MOVE_LINE_END },
+  { N_("Kill Line"),   OP_EDI_DELETE_TO_LINE_START },
+  { N_("Kill Word"),   OP_EDI_DELETE_PREV_WORD },
   { NULL, 0 },
   // clang-format on
 };
@@ -403,7 +403,7 @@ int mw_get_field_notify(const char *prompt, struct Buffer *buf, CompletionFlags 
       }
 
       wdata.first = false;
-      if ((event.op != OP_EDITOR_COMPLETE) && (event.op != OP_EDITOR_COMPLETE_QUERY))
+      if ((event.op != OP_EDI_COMPLETE) && (event.op != OP_EDI_COMPLETE_QUERY))
         wdata.tabs = 0;
 
       wdata.redraw = ENTER_REDRAW_LINE;

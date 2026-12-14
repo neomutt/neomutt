@@ -57,7 +57,7 @@ typedef int (*compose_function_t)(struct ComposeFunctionData *fdata,
  */
 struct ComposeFunction
 {
-  int op;                      ///< Op code, e.g. OP_COMPOSE_WRITE_MESSAGE
+  int op;                      ///< Op code, e.g. OP_COM_SAVE_MESSAGE_COPY
   compose_function_t function; ///< Function to call
 };
 

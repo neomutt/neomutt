@@ -109,11 +109,11 @@
 /// Help Bar for the File/Dir/Mailbox browser dialog
 static const struct Mapping FolderHelp[] = {
   // clang-format off
-  { N_("Exit"),  OP_EXIT },
-  { N_("Chdir"), OP_CHANGE_DIRECTORY },
-  { N_("Goto"),  OP_BROWSER_GOTO_FOLDER },
-  { N_("Limit"), OP_BROWSER_LIMIT },
-  { N_("Help"),  OP_HELP },
+  { N_("Exit"),  OP_GDL_EXIT },
+  { N_("Chdir"), OP_BRO_GOTO_DIRECTORY },
+  { N_("Goto"),  OP_BRO_GOTO_FOLDER },
+  { N_("Limit"), OP_GVW_LIMIT_ENTRIES },
+  { N_("Help"),  OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };
@@ -121,13 +121,13 @@ static const struct Mapping FolderHelp[] = {
 /// Help Bar for the NNTP Mailbox browser dialog
 static const struct Mapping FolderNewsHelp[] = {
   // clang-format off
-  { N_("Exit"),        OP_EXIT },
-  { N_("List"),        OP_TOGGLE_MAILBOXES },
-  { N_("Subscribe"),   OP_BROWSER_SUBSCRIBE },
-  { N_("Unsubscribe"), OP_BROWSER_UNSUBSCRIBE },
-  { N_("Catchup"),     OP_CATCHUP },
-  { N_("Limit"),       OP_BROWSER_LIMIT },
-  { N_("Help"),        OP_HELP },
+  { N_("Exit"),        OP_GDL_EXIT },
+  { N_("List"),        OP_BRO_TOGGLE_MAILBOXES },
+  { N_("Subscribe"),   OP_BRO_SUBSCRIBE },
+  { N_("Unsubscribe"), OP_BRO_UNSUBSCRIBE },
+  { N_("Catchup"),     OP_BRO_NNTP_MARK_NEWSGROUP_READ },
+  { N_("Limit"),       OP_GVW_LIMIT_ENTRIES },
+  { N_("Help"),        OP_GGL_DISPLAY_HELP },
   { NULL, 0 },
   // clang-format on
 };

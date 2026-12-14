@@ -40,7 +40,7 @@
  * km_bind - Set up a key binding
  * @param md      Menu Definition
  * @param key_str Key string
- * @param op      Operation, e.g. OP_DELETE
+ * @param op      Operation, e.g. OP_IND_DELETE_MESSAGE
  * @param macro   Macro string
  * @param desc    Description of macro (OPTIONAL)
  * @param err     Buffer for error message
@@ -135,7 +135,7 @@ enum CommandResult km_bind(const struct MenuDefinition *md, const char *key_str,
 /**
  * km_find_func - Find a function's mapping in a Menu
  * @param md    Menu Definition
- * @param func  Function, e.g. OP_DELETE
+ * @param func  Function, e.g. OP_IND_DELETE_MESSAGE
  * @retval ptr Keymap for the function
  */
 struct Keymap *km_find_func(const struct MenuDefinition *md, int func)
@@ -163,7 +163,7 @@ struct Keymap *km_find_func(const struct MenuDefinition *md, int func)
 /**
  * km_get_op - Get the OpCode for a Function
  * @param func Function name, e.g. "exit"
- * @retval num OpCode, e.g. OP_EXIT
+ * @retval num OpCode, e.g. OP_GDL_EXIT
  */
 int km_get_op(const char *func)
 {
@@ -193,7 +193,7 @@ int km_get_op(const char *func)
  * km_get_op_menu - Get the OpCode for a Function from a Menu
  * @param mtype Menu Type, e.g. #MENU_INDEX
  * @param func  Function name, e.g. "exit"
- * @retval num OpCode, e.g. OP_EXIT
+ * @retval num OpCode, e.g. OP_GDL_EXIT
  */
 int km_get_op_menu(int mtype, const char *func)
 {
@@ -269,7 +269,7 @@ struct MenuDefinition *menu_find_by_name(const char *name)
 /**
  * is_bound - Does a function have a keybinding?
  * @param md Menu Definition
- * @param op Operation, e.g. OP_DELETE
+ * @param op Operation, e.g. OP_IND_DELETE_MESSAGE
  * @retval true A key is bound to that operation
  */
 bool is_bound(const struct MenuDefinition *md, int op)

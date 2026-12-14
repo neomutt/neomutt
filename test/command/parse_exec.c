@@ -47,8 +47,8 @@ static const struct CommandTest Tests[] = {
 
 static const struct MenuFuncOp OpIndex[] = {
   // clang-format off
-  { "next-new",        OP_MAIN_NEXT_NEW },
-  { "previous-unread", OP_MAIN_PREV_UNREAD },
+  { "next-new",        OP_IND_SELECT_NEXT_NEW_ENTRY },
+  { "previous-unread", OP_IND_SELECT_PREVIOUS_UNREAD_ENTRY },
   { NULL, 0 },
   // clang-format on
 };

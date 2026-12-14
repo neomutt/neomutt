@@ -482,7 +482,7 @@ int mutt_var_value_complete(struct CompletionData *cd, struct Buffer *buf, int p
  */
 enum FunctionRetval complete_command(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   int rc = FR_SUCCESS;
@@ -507,7 +507,7 @@ enum FunctionRetval complete_command(struct EnterWindowData *wdata, int op)
  */
 enum FunctionRetval complete_label(struct EnterWindowData *wdata, int op)
 {
-  if (!wdata || ((op != OP_EDITOR_COMPLETE) && (op != OP_EDITOR_COMPLETE_QUERY)))
+  if (!wdata || ((op != OP_EDI_COMPLETE) && (op != OP_EDI_COMPLETE_QUERY)))
     return FR_NO_ACTION;
 
   size_t i;

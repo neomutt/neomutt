@@ -365,37 +365,37 @@ void set_default_bindings(const struct MenuDefinition *md)
   const struct MenuDefinition *md_generic = generic_get_menu_definition();
   if (!md || (md == md_generic))
   {
-    km_bind(md_generic, "<enter>", OP_GENERIC_SELECT_ENTRY, NULL, NULL, NULL);
-    km_bind(md_generic, "<return>", OP_GENERIC_SELECT_ENTRY, NULL, NULL, NULL);
-    km_bind(md_generic, ":", OP_ENTER_COMMAND, NULL, NULL, NULL);
-    km_bind(md_generic, "?", OP_HELP, NULL, NULL, NULL);
-    km_bind(md_generic, "q", OP_EXIT, NULL, NULL, NULL);
+    km_bind(md_generic, "<enter>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
+    km_bind(md_generic, "<return>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
+    km_bind(md_generic, ":", OP_GGL_RUN_COMMAND, NULL, NULL, NULL);
+    km_bind(md_generic, "?", OP_GGL_DISPLAY_HELP, NULL, NULL, NULL);
+    km_bind(md_generic, "q", OP_GDL_EXIT, NULL, NULL, NULL);
     success = true;
   }
 
   const struct MenuDefinition *md_index = index_get_menu_definition();
   if (!md || (md == md_index))
   {
-    km_bind(md_index, "<enter>", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
-    km_bind(md_index, "<return>", OP_DISPLAY_MESSAGE, NULL, NULL, NULL);
-    km_bind(md_index, "q", OP_EXIT, NULL, NULL, NULL);
+    km_bind(md_index, "<enter>", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
+    km_bind(md_index, "<return>", OP_IND_DISPLAY_MESSAGE, NULL, NULL, NULL);
+    km_bind(md_index, "q", OP_GDL_EXIT, NULL, NULL, NULL);
     success = true;
   }
 
   const struct MenuDefinition *md_editor = editor_get_menu_definition();
   if (!md || (md == md_editor))
   {
-    km_bind(md_editor, "<backspace>", OP_EDITOR_BACKSPACE, NULL, NULL, NULL);
-    km_bind(md_editor, "\177", OP_EDITOR_BACKSPACE, NULL, NULL, NULL);
+    km_bind(md_editor, "<backspace>", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
+    km_bind(md_editor, "\177", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
     success = true;
   }
 
   const struct MenuDefinition *md_pager = pager_get_menu_definition();
   if (!md || (md == md_pager))
   {
-    km_bind(md_pager, ":", OP_ENTER_COMMAND, NULL, NULL, NULL);
-    km_bind(md_pager, "?", OP_HELP, NULL, NULL, NULL);
-    km_bind(md_pager, "q", OP_EXIT, NULL, NULL, NULL);
+    km_bind(md_pager, ":", OP_GGL_RUN_COMMAND, NULL, NULL, NULL);
+    km_bind(md_pager, "?", OP_GGL_DISPLAY_HELP, NULL, NULL, NULL);
+    km_bind(md_pager, "q", OP_GDL_EXIT, NULL, NULL, NULL);
     success = true;
   }
 
