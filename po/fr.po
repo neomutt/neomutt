@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-12 15:47+0000\n"
+"POT-Creation-Date: 2026-12-14 15:10+0000\n"
 "PO-Revision-Date: 2023-05-08 12:38+0000\n"
 "Last-Translator: Ryan d'Huart <homoelectromagneticus@protonmail.com>\n"
 "Language-Team: Vincent Lefevre <vincent@vinc17.net>\n"
@@ -235,13 +235,13 @@ msgstr "unsubscribe { * | <regex> ... }"
 #: browser/dlg_browser.c:124 conn/dlg_verifycert.c:67 history/dlg_history.c:82
 #: mlist/dlg_mlist.c:45 ncrypt/dlg_gpgme.c:94 ncrypt/dlg_pgp.c:93
 #: ncrypt/dlg_smime.c:75 pager/dlg_pager.c:68 pager/dlg_pager.c:79
-#: pager/dlg_pager.c:89 pager/dlg_pager.c:104 pattern/dlg_pattern.c:90
+#: pager/dlg_pager.c:90 pager/dlg_pager.c:105 pattern/dlg_pattern.c:90
 #: postpone/dlg_postpone.c:90
 msgid "Exit"
 msgstr "Quitter"
 
 #: alias/dlg_alias.c:103 index/dlg_index.c:104 index/dlg_index.c:119
-#: pager/dlg_pager.c:93 pager/dlg_pager.c:109 postpone/dlg_postpone.c:91
+#: pager/dlg_pager.c:94 pager/dlg_pager.c:110 postpone/dlg_postpone.c:91
 msgid "Del"
 msgstr "Supprimer"
 
@@ -270,7 +270,7 @@ msgstr "Sélectionner"
 #: history/dlg_history.c:85 index/dlg_index.c:110 index/dlg_index.c:125
 #: mlist/dlg_mlist.c:47 mlist/functions.c:47 ncrypt/dlg_gpgme.c:97
 #: ncrypt/dlg_pgp.c:96 ncrypt/dlg_smime.c:77 pager/dlg_pager.c:71
-#: pager/dlg_pager.c:96 pager/dlg_pager.c:111 pattern/dlg_pattern.c:92
+#: pager/dlg_pager.c:97 pager/dlg_pager.c:112 pattern/dlg_pattern.c:92
 #: postpone/dlg_postpone.c:94
 msgid "Help"
 msgstr "Aide"
@@ -494,7 +494,7 @@ msgstr "L'entrée compose du fichier mailcap nécessite %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
 #: compose/functions.c:2539 gui/curs_lib.c:125 index/dlg_index.c:1240
-#: index/dlg_index.c:1285 pager/dlg_pager.c:459 pager/do_pager.c:166
+#: index/dlg_index.c:1285 pager/dlg_pager.c:460 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
 msgid "Error running \"%s\""
@@ -6013,7 +6013,7 @@ msgstr "NeoMutt avec %<m?%m messages&pas de message>%<n? [%n NOUVEAU(X)]>"
 msgid "Quit"
 msgstr "Quitter"
 
-#: index/dlg_index.c:108 pager/dlg_pager.c:94
+#: index/dlg_index.c:108 pager/dlg_pager.c:95
 msgid "Reply"
 msgstr "Répondre"
 
@@ -6022,12 +6022,12 @@ msgid "Group"
 msgstr "Groupe"
 
 #: index/dlg_index.c:122 mlist/dlg_mlist.c:49 mlist/functions.c:48
-#: pager/dlg_pager.c:107
+#: pager/dlg_pager.c:108
 msgid "Post"
 msgstr "Poster"
 
 # , c-format
-#: index/dlg_index.c:123 pager/dlg_pager.c:108
+#: index/dlg_index.c:123 pager/dlg_pager.c:109
 #, fuzzy
 msgid "Followup"
 msgstr "Suivi de la discussion à %s%s ?"
@@ -6052,7 +6052,7 @@ msgstr "%s n'est pas une boîte aux lettres"
 msgid "Mailbox was externally modified.  Flags may be wrong."
 msgstr "Boîte aux lettres modifiée extérieurement. Les drapeaux peuvent être faux."
 
-#: index/dlg_index.c:1229 pager/dlg_pager.c:434
+#: index/dlg_index.c:1229 pager/dlg_pager.c:435
 msgid "New mail in this mailbox"
 msgstr "Nouveau(x) message(s) dans cette boîte aux lettres"
 
@@ -8362,21 +8362,21 @@ msgstr "Impossible d'écrire dans un répertoire virtuel"
 msgid "failed to parse notmuch query type: %s"
 msgstr "échec de l'analyse de la requête notmuch de type : %s"
 
-#: pager/dlg_pager.c:69 pager/dlg_pager.c:80 pager/dlg_pager.c:90
-#: pager/dlg_pager.c:105
+#: pager/dlg_pager.c:69 pager/dlg_pager.c:80 pager/dlg_pager.c:91
+#: pager/dlg_pager.c:106
 msgid "PrevPg"
 msgstr "PgPréc"
 
-#: pager/dlg_pager.c:70 pager/dlg_pager.c:81 pager/dlg_pager.c:91
-#: pager/dlg_pager.c:106
+#: pager/dlg_pager.c:70 pager/dlg_pager.c:81 pager/dlg_pager.c:92
+#: pager/dlg_pager.c:107
 msgid "NextPg"
 msgstr "PgSuiv"
 
-#: pager/dlg_pager.c:92
+#: pager/dlg_pager.c:93
 msgid "View Attachm."
 msgstr "Voir pièce j."
 
-#: pager/dlg_pager.c:95 pager/dlg_pager.c:110
+#: pager/dlg_pager.c:96 pager/dlg_pager.c:111
 msgid "Next"
 msgstr "Suivant"
 
