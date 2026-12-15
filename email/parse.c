@@ -1677,6 +1677,13 @@ static void parse_part(FILE *fp, struct Body *b, int *counter)
   if (recurse_level >= MUTT_MIME_MAX_DEPTH)
   {
     mutt_debug(LL_DEBUG1, "recurse level too deep. giving up\n");
+    /* Callers expect a message part to have an Email and a multipart to have
+     * parts.  Neither has been parsed, so treat the part as text instead. */
+    if ((b->type == TYPE_MULTIPART) || (b->type == TYPE_MESSAGE))
+    {
+      b->type = TYPE_TEXT;
+      mutt_str_replace(&b->subtype, "plain");
+    }
     return;
   }
   recurse_level++;
