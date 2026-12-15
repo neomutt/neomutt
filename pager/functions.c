@@ -86,6 +86,7 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
  * PagerDefaultBindings - Key bindings for the Pager Menu
  */
 static const struct MenuOpSeq PagerDefaultBindings[] = { /* map: pager */
+  { OP_GDL_EXIT,                            "i" },
   { OP_GDL_EXIT,                            "q" },
   { OP_GDL_QUIT,                            "Q" },
   { OP_GSC_SCROLL_LINE_DOWN,                "<keypadenter>" },
