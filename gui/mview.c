@@ -227,9 +227,11 @@ void mview_update(struct MailboxView *mv)
 
 /**
  * update_tables - Update a MailboxView's internal tables
- * @param mv Mailbox
+ * @param mv         Mailbox
+ * @param committing True when committing a mailbox sync (evict deleted emails
+ *                   and clear dirty flags), false for non-committing updates
  */
-static void update_tables(struct MailboxView *mv)
+static void update_tables(struct MailboxView *mv, bool committing)
 {
   if (!mv || !mv->mailbox)
     return;
@@ -255,8 +257,13 @@ static void update_tables(struct MailboxView *mv)
   {
     if (!m->emails[i])
       break;
-    if (!m->emails[i]->quasi_deleted &&
-        (!m->emails[i]->deleted || ((m->type == MUTT_MAILDIR) && c_maildir_trash)))
+    bool keep = !m->emails[i]->quasi_deleted;
+    if (committing)
+      keep = keep && (!m->emails[i]->deleted || ((m->type == MUTT_MAILDIR) && c_maildir_trash));
+    else
+      keep = keep && m->emails[i]->active;
+
+    if (keep)
     {
       if (i != j)
       {
@@ -272,10 +279,17 @@ static void update_tables(struct MailboxView *mv)
         mv->vsize += b->length + b->offset - b->hdr_offset + padding;
       }
 
-      m->emails[j]->changed = false;
-      m->emails[j]->env->changed = false;
+      if (committing)
+      {
+        m->emails[j]->changed = false;
+        m->emails[j]->env->changed = false;
+      }
+      else if (m->emails[j]->changed)
+      {
+        m->changed = true;
+      }
 
-      if ((m->type == MUTT_MAILDIR) && c_maildir_trash)
+      if (!committing || ((m->type == MUTT_MAILDIR) && c_maildir_trash))
       {
         if (m->emails[j]->deleted)
           m->msg_deleted++;
@@ -340,7 +354,10 @@ int mview_mailbox_observer(struct NotifyCallback *nc)
       mview_update(mv);
       break;
     case NT_MAILBOX_UPDATE:
-      update_tables(mv);
+      update_tables(mv, false);
+      break;
+    case NT_MAILBOX_COMMIT:
+      update_tables(mv, true);
       break;
     case NT_MAILBOX_RESORT:
       mutt_sort_headers(mv, true);
