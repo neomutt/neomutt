@@ -832,8 +832,15 @@ void imap_notify_delete_email(struct Mailbox *m, struct Email *e)
   if (!mdata || !edata)
     return;
 
-  imap_msn_remove(&mdata->msn, edata->msn - 1);
-  edata->msn = 0;
+  if (mdata->uid_hash)
+    mutt_hash_int_delete(mdata->uid_hash, edata->uid, e);
+
+  if (edata->msn > 0)
+  {
+    if (imap_msn_get(&mdata->msn, edata->msn - 1) == e)
+      imap_msn_remove(&mdata->msn, edata->msn - 1);
+    edata->msn = 0;
+  }
 }
 
 /**
