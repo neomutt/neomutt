@@ -1323,6 +1323,7 @@ int mutt_signed_handler(struct Body *b_email, struct State *state)
       tempfile = buf_pool_get();
       buf_mktemp(tempfile);
       bool goodsig = true;
+      bool have_any_sigs = false;
       if (crypt_write_signed(b_email, state, buf_string(tempfile)) == 0)
       {
         for (int i = 0; i < sigcnt; i++)
@@ -1331,6 +1332,7 @@ int mutt_signed_handler(struct Body *b_email, struct State *state)
               (signatures[i]->type == TYPE_APPLICATION) &&
               mutt_istr_equal(signatures[i]->subtype, "pgp-signature"))
           {
+            have_any_sigs = true;
             if (crypt_pgp_verify_one(signatures[i], state, buf_string(tempfile)) != 0)
               goodsig = false;
 
@@ -1342,6 +1344,7 @@ int mutt_signed_handler(struct Body *b_email, struct State *state)
               (mutt_istr_equal(signatures[i]->subtype, "x-pkcs7-signature") ||
                mutt_istr_equal(signatures[i]->subtype, "pkcs7-signature")))
           {
+            have_any_sigs = true;
             if (crypt_smime_verify_one(signatures[i], state, buf_string(tempfile)) != 0)
               goodsig = false;
 
@@ -1356,8 +1359,8 @@ int mutt_signed_handler(struct Body *b_email, struct State *state)
       mutt_file_unlink(buf_string(tempfile));
       buf_pool_release(&tempfile);
 
-      top->goodsig = goodsig;
-      top->badsig = !goodsig;
+      top->goodsig = have_any_sigs && goodsig;
+      top->badsig = have_any_sigs && !goodsig;
 
       /* Now display the signed body */
       state_attach_puts(state, _("[-- The following data is signed --]\n"));
