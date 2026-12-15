@@ -80,6 +80,7 @@ struct Email *email_new(void)
 
   struct Email *e = MUTT_MEM_CALLOC(1, struct Email);
   STAILQ_INIT(&e->tags);
+  e->active = true;
   e->visible = true;
   e->sequence = sequence++;
   e->notify = notify_new();
