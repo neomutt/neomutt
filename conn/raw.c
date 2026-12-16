@@ -290,33 +290,46 @@ int raw_socket_open(struct Connection *conn)
 }
 
 /**
+ * raw_socket_error - Report a socket I/O error and restore errno
+ * @param conn       Connection to report the error for
+ * @param save_errno Saved errno value from the failed or aborted I/O call
+ * @retval -1 Always
+ */
+static int raw_socket_error(struct Connection *conn, int save_errno)
+{
+  if (SigInt && (save_errno == EINTR))
+    mutt_error(_("Connection to %s has been aborted"), conn->account.host);
+  else
+    mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(save_errno));
+  errno = save_errno;
+  return -1;
+}
+
+/**
  * raw_socket_read - Read data from a socket - Implements Connection::read() - @ingroup connection_read
  */
 int raw_socket_read(struct Connection *conn, char *buf, size_t count)
 {
-  int rc;
+  ssize_t rc;
 
   mutt_sig_allow_interrupt(true);
   do
   {
     rc = read(conn->fd, buf, count);
-  } while (rc < 0 && (errno == EINTR));
-
-  if (rc < 0)
-  {
-    mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(errno));
-    SigInt = false;
-  }
+  } while ((rc < 0) && (errno == EINTR) && !SigInt);
+  const int save_errno = errno;
   mutt_sig_allow_interrupt(false);
 
-  if (SigInt)
-  {
-    mutt_error(_("Connection to %s has been aborted"), conn->account.host);
-    SigInt = false;
-    rc = -1;
-  }
+  if (rc > 0)
+    return (int) rc;
 
-  return rc;
+  if (rc < 0)
+    return raw_socket_error(conn, save_errno);
+
+  if (SigInt)
+    return raw_socket_error(conn, EINTR);
+
+  return 0;
 }
 
 /**
@@ -333,19 +346,23 @@ int raw_socket_write(struct Connection *conn, const char *buf, size_t count)
     do
     {
       rc = write(conn->fd, buf + sent, count - sent);
-    } while (rc < 0 && (errno == EINTR));
+    } while ((rc < 0) && (errno == EINTR) && !SigInt);
 
     if (rc < 0)
     {
-      mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(errno));
+      const int save_errno = errno;
       mutt_sig_allow_interrupt(false);
-      return -1;
+      return raw_socket_error(conn, save_errno);
     }
 
     sent += rc;
   } while ((sent < count) && !SigInt);
 
   mutt_sig_allow_interrupt(false);
+
+  if ((sent < count) && SigInt)
+    return raw_socket_error(conn, EINTR);
+
   return sent;
 }
 
