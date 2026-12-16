@@ -1552,7 +1552,7 @@ static int op_break_thread(struct IndexFunctionData *fdata, const struct KeyEven
  * - OP_IND_BROWSE_MAILBOXES_READONLY
  * - OP_IND_CHANGE_MAILBOX
  * - OP_IND_CHANGE_MAILBOX_READONLY
- * - OP_MAIN_CHANGE_VFOLDER
+ * - OP_IND_COMPOSE_MESSAGE
  */
 static int op_change_folder(struct IndexFunctionData *fdata, const struct KeyEvent *event)
 {
