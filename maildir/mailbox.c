@@ -830,6 +830,8 @@ enum MxStatus maildir_mbox_check_stats(struct Mailbox *m, uint8_t flags)
     m->msg_flagged = 0;
   }
 
+  m->has_new = false;
+
   maildir_check_dir(m, "new", check_new, check_stats);
 
   const bool c_maildir_check_cur = cs_subset_bool(NeoMutt->sub, "maildir_check_cur");
