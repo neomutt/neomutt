@@ -833,8 +833,15 @@ void imap_notify_delete_email(struct Mailbox *m, struct Email *e)
   if (!mdata || !edata)
     return;
 
-  imap_msn_remove(&mdata->msn, edata->msn - 1);
-  edata->msn = 0;
+  if (mdata->uid_hash)
+    mutt_hash_int_delete(mdata->uid_hash, edata->uid, e);
+
+  if (edata->msn > 0)
+  {
+    if (imap_msn_get(&mdata->msn, edata->msn - 1) == e)
+      imap_msn_remove(&mdata->msn, edata->msn - 1);
+    edata->msn = 0;
+  }
 }
 
 /**
@@ -867,18 +874,21 @@ void imap_expunge_mailbox(struct Mailbox *m, bool resort)
 
     if (e->index == INT_MAX)
     {
-      mutt_debug(LL_DEBUG2, "Expunging message UID %u\n", imap_edata_get(e)->uid);
+      struct ImapEmailData *edata = imap_edata_get(e);
+      if (edata)
+        mutt_debug(LL_DEBUG2, "Expunging message UID %u\n", edata->uid);
 
-      e->deleted = true;
+      e->active = false;
 
-      imap_cache_del(m, e);
+      if (edata)
+      {
+        imap_cache_del(m, e);
 #ifdef USE_HCACHE
-      imap_hcache_del(mdata, imap_edata_get(e)->uid);
+        imap_hcache_del(mdata, edata->uid);
 #endif
-
-      mutt_hash_int_delete(mdata->uid_hash, imap_edata_get(e)->uid, e);
-
-      imap_edata_free((void **) &e->edata);
+        mutt_hash_int_delete(mdata->uid_hash, edata->uid, e);
+        imap_edata_free((void **) &e->edata);
+      }
     }
     else
     {
@@ -890,7 +900,7 @@ void imap_expunge_mailbox(struct Mailbox *m, bool resort)
        * flag becomes set (e.g. a flag update to a modified header),
        * this function will be called by imap_cmd_finish().
        *
-       * The ctx_update_tables() will free and remove these "inactive" headers,
+       * update_tables() will free and remove these "inactive" headers,
        * despite that an EXPUNGE was not received for them.
        * This would result in memory leaks and segfaults due to dangling
        * pointers in the msn_index and uid_hash.

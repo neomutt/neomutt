@@ -37,6 +37,7 @@ static struct ConfigDef TestVars[] = {
   { "folder",                  DT_STRING|D_STRING_MAILBOX,                     IP "/home/mutt/Mail",      0, NULL },
   { "macro_repeat_max",        DT_NUMBER|D_INTEGER_NOT_NEGATIVE,               1000,                      0, NULL },
   { "mbox",                    DT_STRING|D_STRING_MAILBOX,                     IP "/home/mutt/mbox",      0, NULL },
+  { "message_cache_dir",       DT_PATH|D_PATH_DIR,                             0,                         0, NULL },
   { "postponed",               DT_STRING|D_STRING_MAILBOX,                     IP "/home/mutt/postponed", 0, NULL },
   { "record",                  DT_STRING|D_STRING_MAILBOX,                     IP "/home/mutt/sent",      0, NULL },
   { "sleep_time",              DT_NUMBER|D_INTEGER_NOT_NEGATIVE,               0,                         0, NULL },

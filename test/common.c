@@ -397,11 +397,6 @@ int mutt_label_message(struct MailboxView *mv, struct EmailArray *ea)
   return 0;
 }
 
-bool mutt_limit_current_thread(struct MailboxView *mv, struct Email *e)
-{
-  return true;
-}
-
 bool mutt_link_threads(struct Email *parent, struct EmailArray *children, struct Mailbox *m)
 {
   return true;
@@ -484,24 +479,19 @@ void mutt_thread_collapse_collapsed(struct ThreadsContext *tctx)
 {
 }
 
+void mutt_thread_ctx_free(struct ThreadsContext **ptr)
+{
+}
+
+struct ThreadsContext *mutt_thread_ctx_init(struct MailboxView *mv)
+{
+  return NULL;
+}
+
 int mutt_thread_set_flag(struct Mailbox *m, struct Email *e,
                          enum MessageType flag, bool bf, bool subthread)
 {
   return 0;
-}
-
-void mview_free(struct MailboxView **ptr)
-{
-}
-
-bool mview_has_limit(const struct MailboxView *mv)
-{
-  return true;
-}
-
-struct MailboxView *mview_new(struct Mailbox *m, struct Notify *parent)
-{
-  return NULL;
 }
 
 int mw_change_flag(struct Mailbox *m, struct EmailArray *ea, bool bf)

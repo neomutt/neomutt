@@ -95,11 +95,6 @@ bool mailcap_lookup(struct Body *b, char *type, size_t typelen,
   return false;
 }
 
-bool message_is_tagged(struct Email *e)
-{
-  return false;
-}
-
 int mutt_body_copy(FILE *fp, struct Body **b_dst, struct Body *b_src)
 {
   return 0;
