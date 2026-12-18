@@ -542,6 +542,7 @@ void test_fini(void);
   NEOMUTT_TEST_ITEM(test_mutt_idna_to_ascii_lz)                                \
                                                                                \
   /* imap */                                                                   \
+  NEOMUTT_TEST_ITEM(test_imap_fast_trash)                                      \
   NEOMUTT_TEST_ITEM(test_imap_msg_set)                                         \
                                                                                \
   /* key */                                                                    \
