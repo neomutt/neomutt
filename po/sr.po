@@ -3239,1825 +3239,1825 @@ msgstr "Знак = %s, октално = %o, децимално = %d\n"
 #: gui/opcodes.h:41
 #, fuzzy
 msgid "Compose a new mail message to the selected alias"
-msgstr "Састављање нове мејл поруке"
+msgstr "Саставите нову е-поруку за изабрани псеудоним"
 
 #. L10N: Help for Alias Function: <delete-alias>
 #: gui/opcodes.h:43
 #, fuzzy
 msgid "Mark the selected alias for deletion (executed on exit)"
-msgstr "Брисање свих порука у нити"
+msgstr "Означите изабрани псеудоним за брисање (извршава се на излазу)"
 
 #. L10N: Help for Alias Function: <undelete-alias>
 #: gui/opcodes.h:45
 #, fuzzy
 msgid "Unmark the selected alias for deletion"
-msgstr "Од-брисање текуће ставке"
+msgstr "Уклоните ознаку изабраног алијаса за брисање"
 
 #. L10N: Help for Attach Function: <attach-file>
 #: gui/opcodes.h:50
 #, fuzzy
 msgid "Attach files to this message"
-msgstr "Додавање датотека овој поруци"
+msgstr "Приложите датотеке овој поруци"
 
 #. L10N: Help for Attach Function: <attach-message>
 #: gui/opcodes.h:52
 #, fuzzy
 msgid "Attach messages to this message"
-msgstr "Додавање порука овој поруци"
+msgstr "Приложите поруке овој поруци"
 
 #. L10N: Help for Attach Function: <attach-new-mime>
 #: gui/opcodes.h:54
 #, fuzzy
 msgid "Compose new attachment using mailcap entry"
-msgstr "Састављање новог прилога користећи mailcap унос"
+msgstr "Саставите нови прилог користећи унос mailcap"
 
 #. L10N: Help for Attach Function: <attach-news-message>
 #: gui/opcodes.h:56
 #, fuzzy
 msgid "Attach news articles to this message"
-msgstr "Додавање њуз чланака овој поруци"
+msgstr "Приложите новинске чланке овој поруци"
 
 #. L10N: Help for Attach Function: <copy-attachment>
 #: gui/opcodes.h:58
 #, fuzzy
 msgid "Make a temporary copy of an attachment"
-msgstr "Добављање привремене копије прилога"
+msgstr "Направите привремену копију прилога"
 
 #. L10N: Help for Attach Function: <delete-attachment>
 #: gui/opcodes.h:60
 #, fuzzy
 msgid "Mark the current attachment for deletion (executed on mailbox exit or sync)"
-msgstr "Брисање из NeoMutt-а без измена на диску"
+msgstr "Означите тренутни прилог за брисање (извршава се при излазу из поштанског сандучета или при синхронизацији)"
 
 #. L10N: Help for Attach Function: <detach-file>
 #: gui/opcodes.h:62
 #, fuzzy
 msgid "Delete the current entry"
-msgstr "Брисање текуће ставке"
+msgstr "Избришите тренутни унос"
 
 #. L10N: Help for Attach Function: <edit-attachment-name>
 #: gui/opcodes.h:64
 #, fuzzy
 msgid "Rename the current attachment; does not rename the file on disk"
-msgstr "Слање прилога под другим називом"
+msgstr "Преименујте тренутни прилог; не преименује датотеку на диску"
 
 #. L10N: Help for Attach Function: <edit-content-description>
 #: gui/opcodes.h:66
 #, fuzzy
 msgid "Edit the 'Content-Description:' of the current attachment"
-msgstr "Уређивање описа прилога"
+msgstr "Уредите 'Content-Description:' тренутног прилога"
 
 #. L10N: Help for Attach Function: <edit-content-id>
 #: gui/opcodes.h:68
 #, fuzzy
 msgid "Edit the 'Content-ID:' of the current attachment"
-msgstr "Уређивање „Content-ID“-ја прилога"
+msgstr "Уредите 'Content-ID:' тренутног прилога"
 
 #. L10N: Help for Attach Function: <edit-content-language>
 #: gui/opcodes.h:70
 #, fuzzy
 msgid "Edit the 'Content-Language:' of the current attachment"
-msgstr "Уређивање „Content-Language“-а прилога"
+msgstr "Уредите 'Content-Language:' тренутног прилога"
 
 #. L10N: Help for Attach Function: <edit-content-transfer-encoding>
 #: gui/opcodes.h:72
 #, fuzzy
 msgid "Edit the 'Content-Transfer-Encoding:' of the current attachment"
-msgstr "Уређивање transfer-encoding-а прилога"
+msgstr "Уредите 'Content-Transfer-Encoding:' тренутног прилога"
 
 #. L10N: Help for Attach Function: <edit-mime>
 #: gui/opcodes.h:74
 #, fuzzy
 msgid "Edit attachment using mailcap entry"
-msgstr "Уређивање прилога користећи mailcap унос"
+msgstr "Уредите прилог користећи унос mailcap"
 
 #. L10N: Help for Attach Function: <filter-attachment>
 #: gui/opcodes.h:76
 #, fuzzy
 msgid "Filter attachment through a shell command"
-msgstr "Филтрирање прилога кроз наредбу љуске"
+msgstr "Филтрирајте прилог преко команде љуске"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr "Груписање означених прилога као „multipart/alternative“"
+msgstr "Групишите означене прилоге у нови 'multipart/alternative'"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr "Груписање означених прилога као „multipart/multilingual“"
+msgstr "Групишите означене прилоге у нови 'multipart/multilingual'"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/related'"
-msgstr "Груписање означених прилога као „multipart/related“"
+msgstr "Групишите означене прилоге у нови 'multipart/related'"
 
 #. L10N: Help for Attach Function: <move-attachment-down>
 #: gui/opcodes.h:84
 #, fuzzy
 msgid "Move the current attachment down in the attachment list"
-msgstr "Померање прилога надоле у листи прилога"
+msgstr "Померите тренутни прилог надоле на листи прилога"
 
 #. L10N: Help for Attach Function: <move-attachment-up>
 #: gui/opcodes.h:86
 #, fuzzy
 msgid "Move the current attachment up in the attachment list"
-msgstr "Померање прилога нагоре у листи прилога"
+msgstr "Померите тренутни прилог нагоре на листи прилога"
 
 #. L10N: Help for Attach Function: <toggle-disposition>
 #: gui/opcodes.h:88
 #, fuzzy
 msgid "Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'"
-msgstr "Смена disposition-а између убаченог/прилога"
+msgstr "Пребаците 'Content-Disposition:' тренутног прилога између 'inline' и 'attachment'"
 
 #. L10N: Help for Attach Function: <toggle-recode>
 #: gui/opcodes.h:90
 #, fuzzy
 msgid "Toggle recoding of this attachment"
-msgstr "Смена поновног кодирања овог прилога"
+msgstr "Укључите/искључите прекодирање овог прилога"
 
 #. L10N: Help for Attach Function: <toggle-unlink>
 #: gui/opcodes.h:92
 #, fuzzy
 msgid "Toggle whether to delete file after sending it"
-msgstr "Смена тога да ли да се обрише датотека после слања"
+msgstr "Укључите да ли да обришете датотеку након што је пошаљете"
 
 #. L10N: Help for Attach Function: <undelete-attachment>
 #: gui/opcodes.h:94
 #, fuzzy
 msgid "Unmark the current attachment for deletion"
-msgstr "Од-брисање текуће ставке"
+msgstr "Уклоните ознаку тренутног прилога за брисање"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
 #, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr "Разгруписавање „multipart“ прилога"
+msgstr "Разгрупишите децу тренутног прилога 'multipart'"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
 #, fuzzy
 msgid "Update an attachment's encoding info"
-msgstr "Ажурирање података о кодирању прилога"
+msgstr "Ажурирајте информације о кодирању прилога"
 
 #. L10N: Help for Attach Function: <display-attachment-default>
 #: gui/opcodes.h:103
 #, fuzzy
 msgid "Display the attachment using built-in MIME handling or mailcap"
-msgstr "Преглед прилога користећи mailcap унос по потреби"
+msgstr "Прикажите прилог користећи уграђено MIME руковање или mailcap"
 
 #. L10N: Help for Attach Function: <display-attachment-mailcap>
 #: gui/opcodes.h:105
 #, fuzzy
 msgid "Display the attachment using a mailcap entry"
-msgstr "Приморавање прегледа додатака преко mailcap-а"
+msgstr "Прикажите прилог користећи унос mailcap"
 
 #. L10N: Help for Attach Function: <display-attachment-pager>
 #: gui/opcodes.h:107
 #, fuzzy
 msgid "Display the attachment in the pager using a 'copiousoutput' mailcap entry"
-msgstr "Преглед прилога у програму за страничење уз copiousoutput mailcap"
+msgstr "Прикажите прилог у пејџеру користећи унос 'copiousoutput' mailcap"
 
 #. L10N: Help for Attach Function: <display-attachment-text>
 #: gui/opcodes.h:109
 #, fuzzy
 msgid "Display the attachment as raw text in the pager"
-msgstr "Преглед прилога као текст"
+msgstr "Прикажите прилог као необрађени текст на пејџеру"
 
 #. L10N: Help for Attach Function: <edit-content-type>
 #: gui/opcodes.h:111
 #, fuzzy
 msgid "Edit the 'Content-Type:' of the current attachment"
-msgstr "Уређивање врсте садржаја прилога"
+msgstr "Уредите 'Content-Type:' тренутног прилога"
 
 #. L10N: Help for Attach Function: <save-attachment>
 #: gui/opcodes.h:113
 #, fuzzy
 msgid "Save message/attachment to a mailbox/file"
-msgstr "Сачувати поруку/прилог у сандуче/датотеку"
+msgstr "Сачувајте поруку/прилог у поштанском сандучету/датотеци"
 
 #. L10N: Help for Autocrypt Function: <create-account>
 #: gui/opcodes.h:119
 #, fuzzy
 msgid "Create a new Autocrypt account"
-msgstr "Креирање новог налога за аутошифровање"
+msgstr "Направите нови налог Autocrypt"
 
 #. L10N: Help for Autocrypt Function: <delete-account>
 #: gui/opcodes.h:121
 #, fuzzy
 msgid "Delete the current account"
-msgstr "Брисање текућег налога"
+msgstr "Избришите текући налог"
 
 #. L10N: Help for Autocrypt Function: <toggle-enabled>
 #: gui/opcodes.h:123
 #, fuzzy
 msgid "Enable/disable the selected account"
-msgstr "Активирање/деактивирање текућег налога"
+msgstr "Омогућите/онемогућите изабрани налог"
 
 #. L10N: Help for Autocrypt Function: <toggle-prefer-encrypt>
 #: gui/opcodes.h:125
 #, fuzzy
 msgid "Toggle the prefer-encrypt attribute of the selected account"
-msgstr "Смењивање заставице prefer-encrypt текућег налога"
+msgstr "Укључите атрибут преференција-шифровање изабраног налога"
 
 #. L10N: Help for Browser Function: <choose-entry>
 #: gui/opcodes.h:133
 #, fuzzy
 msgid "Choose the currently selected entry"
-msgstr "Сажимање текуће нити"
+msgstr "Изаберите тренутно изабрани унос"
 
 #. L10N: Help for Browser Function: <create-mailbox>
 #: gui/opcodes.h:135
 #, fuzzy
 msgid "Create a new mailbox (IMAP only)"
-msgstr "Креирање новог сандучета (само IMAP)"
+msgstr "Направите ново поштанско сандуче (само @IMAP)"
 
 #. L10N: Help for Browser Function: <delete-mailbox>
 #: gui/opcodes.h:137
 #, fuzzy
 msgid "Delete the current mailbox (IMAP only)"
-msgstr "Брисање текућег сандучета (само IMAP)"
+msgstr "Избришите тренутно поштанско сандуче (само IMAP)"
 
 #. L10N: Help for Browser Function: <display-file>
 #: gui/opcodes.h:139
 #, fuzzy
 msgid "Display the current file"
-msgstr "Преглед датотеке"
+msgstr "Прикажите тренутну датотеку"
 
 #. L10N: Help for Browser Function: <enter-new-filename>
 #: gui/opcodes.h:141
 #, fuzzy
 msgid "Enter a new filename to use"
-msgstr "Избор нове датотеке у овом директоријуму"
+msgstr "Унесите ново име датотеке за употребу"
 
 #. L10N: Help for Browser Function: <goto-directory>
 #: gui/opcodes.h:143
 #, fuzzy
 msgid "Change the directory to a different one"
-msgstr "Промена директоријума"
+msgstr "Промените директоријум у други"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
 #, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr "Замена тренутне позиције у фолдеру са $folder ако постоји"
+msgstr "Промените директоријум у '$folder'"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Прелазак на кориснички директоријум"
+msgstr "Промените директоријум у почетни директоријум"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
 #, fuzzy
 msgid "Change the directory to the parent directory"
-msgstr "Прелазак на надређени директоријум"
+msgstr "Промените директоријум у надређени директоријум"
 
 #. L10N: Help for Browser Function: <goto-root>
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Прелазак на корени директоријум"
+msgstr "Промените директоријум у основни директоријум"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
 #, fuzzy
 msgid "Change the directory to the selected one"
-msgstr "Заронити у директоријум"
+msgstr "Промените именик у изабрани"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
 #, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr "Означавање свих чланака у њузгрупи прочитаним"
+msgstr "Означите све чланке у дискусионој групи као прочитане"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
 #, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr "Означавање свих чланака у њузгрупи прочитаним"
+msgstr "Означите све чланке у дискусионој групи као непрочитане"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
 #, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr "Учитавање листе свих њузгрупа са NNTP сервера"
+msgstr "Учитај листу свих дискусионих група са сервера NNTP"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
 #, fuzzy
 msgid "Rename the current mailbox (IMAP only)"
-msgstr "Преименовање текућег сандучета (само IMAP)"
+msgstr "Преименујте тренутно поштанско сандуче (само @IMAP)"
 
 #. L10N: Help for Browser Function: <show-full-path>
 #: gui/opcodes.h:163
 #, fuzzy
 msgid "Show the absolute path of the current entry"
-msgstr "Приказ назива тренутно изабране датотеке"
+msgstr "Прикажи апсолутну путању тренутног уноса"
 
 #. L10N: Help for Browser Function: <subscribe-pattern>
 #: gui/opcodes.h:165
 #, fuzzy
 msgid "Subscribe to newsgroups matching a pattern"
-msgstr "Претплата на њузгрупе које одговарају шеми"
+msgstr "Претплатите се на групе вести које одговарају шаблону"
 
 #. L10N: Help for Browser Function: <subscribe>
 #: gui/opcodes.h:167
 #, fuzzy
 msgid "Subscribe to current mbox (IMAP/NNTP only)"
-msgstr "Претплата на текући mbox (само IMAP/NNTP)"
+msgstr "Претплатите се на тренутни мбок (само IMAP/NNTP)"
 
 #. L10N: Help for Browser Function: <toggle-mailboxes>
 #: gui/opcodes.h:169
 #, fuzzy
 msgid "Toggle whether to browse mailboxes or all files"
-msgstr "Смена прегледања сандучића или свих датотека"
+msgstr "Укључите да ли да прегледате поштанске сандучиће или све датотеке"
 
 #. L10N: Help for Browser Function: <toggle-subscribed>
 #: gui/opcodes.h:171
 #, fuzzy
 msgid "Toggle view all/subscribed mailboxes (IMAP only)"
-msgstr "Смена приказа свих/сандучића на које сте претплаћени (само IMAP)"
+msgstr "Пребаци приказ свих/пријављених поштанских сандучића (само IMAP)"
 
 #. L10N: Help for Browser Function: <unsubscribe-pattern>
 #: gui/opcodes.h:173
 #, fuzzy
 msgid "Unsubscribe from newsgroups matching a pattern"
-msgstr "Отпретплата од њузгрупа које одговарају шеми"
+msgstr "Откажите претплату на дискусионе групе које одговарају шаблону"
 
 #. L10N: Help for Browser Function: <unsubscribe>
 #: gui/opcodes.h:175
 #, fuzzy
 msgid "Unsubscribe from current mbox (IMAP/NNTP only)"
-msgstr "Отпретплата на текући mbox (само IMAP/NNTP)"
+msgstr "Откажите претплату на тренутни мбок (само IMAP/NNTP)"
 
 #. L10N: Help for Compose Function: <check-spelling>
 #: gui/opcodes.h:180
 #, fuzzy
 msgid "Check the spelling of the message"
-msgstr "Провера правописа у поруци"
+msgstr "Проверите правопис поруке"
 
 #. L10N: Help for Compose Function: <edit-file>
 #: gui/opcodes.h:182
 #, fuzzy
 msgid "Edit the file to be attached"
-msgstr "Уређивање датотеке која ће бити додата"
+msgstr "Уредите датотеку која ће бити приложена"
 
 #. L10N: Help for Compose Function: <edit-headers>
 #: gui/opcodes.h:184
 #, fuzzy
 msgid "Edit this message with headers"
-msgstr "Уређивање поруке са заглављима"
+msgstr "Уредите ову поруку са заглављима"
 
 #. L10N: Help for Compose Function: <edit-message>
 #: gui/opcodes.h:186
 #, fuzzy
 msgid "Edit this message"
-msgstr "Уређивање поруке"
+msgstr "Уредите ову поруку"
 
 #. L10N: Help for Compose Function: <postpone-message>
 #: gui/opcodes.h:188
 #, fuzzy
 msgid "Save this message as draft and leave the Compose Dialog"
-msgstr "Чување ове поруке за касније слање"
+msgstr "Сачувајте ову поруку као нацрт и оставите дијалог за писање"
 
 #. L10N: Help for Compose Function: <rename-file-on-disk>
 #: gui/opcodes.h:190
 #, fuzzy
 msgid "Rename/move an attached file"
-msgstr "Преименовање/премештање приложене датотеке"
+msgstr "Преименујте/преместите приложену датотеку"
 
 #. L10N: Help for Compose Function: <save-message-copy>
 #: gui/opcodes.h:192
 #, fuzzy
 msgid "Save a copy of this message to a mailbox"
-msgstr "Уписивање поруке у фолдер"
+msgstr "Сачувајте копију ове поруке у поштанском сандучету"
 
 #. L10N: Help for Compose Function: <send-message>
 #: gui/opcodes.h:194
 #, fuzzy
 msgid "Send this message"
-msgstr "Слање ове поруке"
+msgstr "Пошаљите ову поруку"
 
 #. L10N: Help for Compose Function: <view-autocrypt-options>
 #: gui/opcodes.h:196
 #, fuzzy
 msgid "Show Autocrypt options"
-msgstr "Приказивање опција менија састављања аутошифровања"
+msgstr "Прикажи опције Autocrypt"
 
 #. L10N: Help for Compose Envelope Function: <edit-bcc>
 #: gui/opcodes.h:201
 #, fuzzy
 msgid "Edit the 'Bcc:' address list"
-msgstr "Уређивање BCC листе"
+msgstr "Уредите листу адреса 'Bcc:'"
 
 #. L10N: Help for Compose Envelope Function: <edit-cc>
 #: gui/opcodes.h:203
 #, fuzzy
 msgid "Edit the 'Cc:' address list"
-msgstr "Уређивање CC листе"
+msgstr "Уредите листу адреса 'Cc:'"
 
 #. L10N: Help for Compose Envelope Function: <edit-followup-to>
 #: gui/opcodes.h:205
 #, fuzzy
 msgid "Edit the 'Followup-To:' newsgroups list (NNTP only)"
-msgstr "Уређивање поља „Followup-To“"
+msgstr "Уредите листу новинских група 'Followup-To:' (само NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-from>
 #: gui/opcodes.h:207
 #, fuzzy
 msgid "Edit the 'From:' address"
-msgstr "Уређивање поља од"
+msgstr "Уредите адресу 'From:'"
 
 #. L10N: Help for Compose Envelope Function: <edit-newsgroups>
 #: gui/opcodes.h:209
 #, fuzzy
 msgid "Edit the newsgroups list (NNTP only)"
-msgstr "Уређивање листе њузгрупа"
+msgstr "Уредите листу дискусионих група (само NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-reply-to>
 #: gui/opcodes.h:211
 #, fuzzy
 msgid "Edit the 'Reply-to:' address"
-msgstr "Уређивање поља Reply-To"
+msgstr "Уредите адресу 'Reply-to:'"
 
 #. L10N: Help for Compose Envelope Function: <edit-sent-mailbox>
 #: gui/opcodes.h:213
 #, fuzzy
 msgid "Choose the mailbox where the sent message will be saved"
-msgstr "Унос датотеке за чување копије ове поруке"
+msgstr "Изаберите поштанско сандуче где ће послата порука бити сачувана"
 
 #. L10N: Help for Compose Envelope Function: <edit-subject>
 #: gui/opcodes.h:215
 #, fuzzy
 msgid "Edit the 'Subject:' of this message"
-msgstr "Уређивање теме ове поруке"
+msgstr "Уредите 'Subject:' ове поруке"
 
 #. L10N: Help for Compose Envelope Function: <edit-to>
 #: gui/opcodes.h:217
 #, fuzzy
 msgid "Edit the 'To:' address list"
-msgstr "Уређивање листе КОМЕ"
+msgstr "Уредите листу адреса 'To:'"
 
 #. L10N: Help for Compose Envelope Function: <edit-x-comment-to>
 #: gui/opcodes.h:219
 #, fuzzy
 msgid "Edit the 'X-Comment-To:' field (NNTP only)"
-msgstr "Уређивање поља X-Comment-To"
+msgstr "Уредите поље 'X-Comment-To:' (само NNTP)"
 
 #. L10N: Help for Compose Function: <preview-scroll-end>
 #: gui/opcodes.h:224
 #, fuzzy
 msgid "Scroll to the bottom in the preview"
-msgstr "Приказ следеће странице поруке"
+msgstr "Померите се до дна у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-down>
 #: gui/opcodes.h:226
 #, fuzzy
 msgid "Scroll down half a page in the preview"
-msgstr "Приказ следеће странице поруке"
+msgstr "Померите се до пола странице у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-up>
 #: gui/opcodes.h:228
 #, fuzzy
 msgid "Scroll up half a page in the preview"
-msgstr "Приказ претходне странице поруке"
+msgstr "Померите се до пола странице у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-home>
 #: gui/opcodes.h:230
 #, fuzzy
 msgid "Scroll to the top in the preview"
-msgstr "Приказ следеће странице поруке"
+msgstr "Померите се до врха у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-down>
 #: gui/opcodes.h:232
 #, fuzzy
 msgid "Scroll down one line in the preview"
-msgstr "Скроловање за један ред надоле"
+msgstr "Померите се за један ред надоле у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-up>
 #: gui/opcodes.h:234
 #, fuzzy
 msgid "Scroll up one line in the preview"
-msgstr "Скроловање за један ред нагоре"
+msgstr "Померите један ред нагоре у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-down>
 #: gui/opcodes.h:236
 #, fuzzy
 msgid "Scroll down one page in the preview"
-msgstr "Приказ следеће странице поруке"
+msgstr "Померите се за једну страницу надоле у прегледу"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-up>
 #: gui/opcodes.h:238
 #, fuzzy
 msgid "Scroll up one page in the preview"
-msgstr "Приказ претходне странице поруке"
+msgstr "Померите једну страницу нагоре у прегледу"
 
 #. L10N: Help for Editor Function: <complete>
 #: gui/opcodes.h:243
 #, fuzzy
 msgid "Auto-complete (general): aliases, mailboxes, files/dir"
-msgstr "Допуна имена датотеке или алијаса"
+msgstr "Аутоматско довршавање (опште): алиаси, поштански сандучићи, фајлови/директор"
 
 #. L10N: Help for Editor Function: <complete-mailbox>
 #: gui/opcodes.h:245
 #, fuzzy
 msgid "Auto-complete from mailboxes with new mail"
-msgstr "Кружење између долазећих сандучића"
+msgstr "Аутоматско довршавање из поштанских сандучића новом поштом"
 
 #. L10N: Help for Editor Function: <complete-query>
 #: gui/opcodes.h:247
 #, fuzzy
 msgid "Auto-complete from alias query (external command)"
-msgstr "Допуна адресе упитом"
+msgstr "Аутоматско довршавање из упита за псеудоним (спољна команда)"
 
 #. L10N: Help for Editor Function: <history-search>
 #: gui/opcodes.h:249
 #, fuzzy
 msgid "View the history list"
-msgstr "Претрага кроз листу историје"
+msgstr "Погледајте листу историје"
 
 #. L10N: Help for Editor Function: <history-select-next-entry>
 #: gui/opcodes.h:251
 #, fuzzy
 msgid "Select next newer entry in history list"
-msgstr "Скроловање надоле кроз листу историје"
+msgstr "Изаберите следећи новији унос на листи историје"
 
 #. L10N: Help for Editor Function: <history-select-previous-entry>
 #: gui/opcodes.h:253
 #, fuzzy
 msgid "Select next older entry in history list"
-msgstr "Скроловање нагоре кроз листу историје"
+msgstr "Изаберите следећи старији унос на листи историје"
 
 #. L10N: Help for Editor Readline Function: <capitalize-word>
 #: gui/opcodes.h:258
 #, fuzzy
 msgid "Capitalize the word in front of the cursor"
-msgstr "Промена речи на велико почетно слово"
+msgstr "Напишите велико слово испред курсора"
 
 #. L10N: Help for Editor Readline Function: <delete-line>
 #: gui/opcodes.h:260
 #, fuzzy
 msgid "Delete all chars on the line"
-msgstr "Брисање свих знакова у реду"
+msgstr "Избришите све знакове на линији"
 
 #. L10N: Help for Editor Readline Function: <delete-next-char>
 #: gui/opcodes.h:262
 #, fuzzy
 msgid "Delete the char under the cursor"
-msgstr "Брисање знака под курсором"
+msgstr "Избришите знак испод курсора"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-char>
 #: gui/opcodes.h:264
 #, fuzzy
 msgid "Delete the char in front of the cursor"
-msgstr "Брисање знака испред курсора"
+msgstr "Избришите знак испред курсора"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-word>
 #: gui/opcodes.h:266
 #, fuzzy
 msgid "Delete the word in front of the cursor"
-msgstr "Брисање речи испред курсора"
+msgstr "Избришите реч испред курсора"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-end>
 #: gui/opcodes.h:268
 #, fuzzy
 msgid "Delete chars from the cursor to end of line"
-msgstr "Брисање знакова од курсора до краја реда"
+msgstr "Избришите знакове од курсора до краја реда"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-start>
 #: gui/opcodes.h:270
 #, fuzzy
 msgid "Delete chars from the cursor to beginning the line"
-msgstr "Брисање знакова од курсора до почетка реда"
+msgstr "Избришите знакове од курсора до почетка реда"
 
 #. L10N: Help for Editor Readline Function: <delete-to-word-end>
 #: gui/opcodes.h:272
 #, fuzzy
 msgid "Delete chars from the cursor to the end of the word"
-msgstr "Брисање знакова од курсора до краја речи"
+msgstr "Избришите знакове од курсора до краја речи"
 
 #. L10N: Help for Editor Readline Function: <lowercase-word>
 #: gui/opcodes.h:274
 #, fuzzy
 msgid "Convert the word in front of the cursor to lower case"
-msgstr "Пребацивање речи на мала слова"
+msgstr "Претворите реч испред курсора у мала слова"
 
 #. L10N: Help for Editor Readline Function: <move-char-left>
 #: gui/opcodes.h:276
 #, fuzzy
 msgid "Move the cursor one character to the left"
-msgstr "Померање курсора за један знак улево"
+msgstr "Померите курсор за један знак улево"
 
 #. L10N: Help for Editor Readline Function: <move-char-right>
 #: gui/opcodes.h:278
 #, fuzzy
 msgid "Move the cursor one character to the right"
-msgstr "Пребацивање курсора за један знак удесно"
+msgstr "Померите курсор за један знак удесно"
 
 #. L10N: Help for Editor Readline Function: <move-line-end>
 #: gui/opcodes.h:280
 #, fuzzy
 msgid "Move the cursor to the end of the line"
-msgstr "Скок на крај реда"
+msgstr "Померите курсор на крај линије"
 
 #. L10N: Help for Editor Readline Function: <move-line-start>
 #: gui/opcodes.h:282
 #, fuzzy
 msgid "Move the cursor to the beginning of the line"
-msgstr "Скок на почетак реда"
+msgstr "Померите курсор на почетак реда"
 
 #. L10N: Help for Editor Readline Function: <move-word-left>
 #: gui/opcodes.h:284
 #, fuzzy
 msgid "Move the cursor to the beginning of the word"
-msgstr "Померање курсора на почетак речи"
+msgstr "Померите курсор на почетак речи"
 
 #. L10N: Help for Editor Readline Function: <move-word-right>
 #: gui/opcodes.h:286
 #, fuzzy
 msgid "Move the cursor to the end of the word"
-msgstr "Померање курсора на крај речи"
+msgstr "Померите курсор на крај речи"
 
 #. L10N: Help for Editor Readline Function: <quote-next-char>
 #: gui/opcodes.h:288
 #, fuzzy
 msgid "Quote the next typed key"
-msgstr "Навођење наредног откуцаног тастера"
+msgstr "Наведите следећи откуцани кључ"
 
 #. L10N: Help for Editor Readline Function: <transpose-chars>
 #: gui/opcodes.h:290
 #, fuzzy
 msgid "Transpose character under cursor with the previous one"
-msgstr "Замена места знака под курсором са претходним"
+msgstr "Транспонујте знак испод курсора са претходним"
 
 #. L10N: Help for Editor Readline Function: <uppercase-word>
 #: gui/opcodes.h:292
 #, fuzzy
 msgid "Convert the word in front of the cursor to upper case"
-msgstr "Пребацивање речи на сва велика слова"
+msgstr "Претворите реч испред курсора у велика слова"
 
 #. L10N: Help for Generic Dialog Function: <exit>
 #: gui/opcodes.h:298
 #, fuzzy
 msgid "Exit a menu"
-msgstr "Излаз из овог менија"
+msgstr "Изађите из менија"
 
 #. L10N: Help for Generic Dialog Function: <quit>
 #: gui/opcodes.h:300
 #, fuzzy
 msgid "Save changes and quit"
-msgstr "Чување измена у сандуче и излаз"
+msgstr "Сачувајте промене и затворите"
 
 #. L10N: Help for Generic Entry Function: <pipe-entry>
 #: gui/opcodes.h:305
 #, fuzzy
 msgid "Pipe the selected entry to a shell command"
-msgstr "Прослеђивање поруке/прилога наредби љуске"
+msgstr "Проследите изабрани унос команди љуске"
 
 #. L10N: Help for Generic Entry Function: <print-entry>
 #: gui/opcodes.h:307
 #, fuzzy
 msgid "Print the selected entry"
-msgstr "Штампање текуће ставке"
+msgstr "Одштампајте изабрани унос"
 
 #. L10N: Help for Generic Global Function: <check-stats>
 #: gui/opcodes.h:312
 #, fuzzy
 msgid "Calculate message statistics for all mailboxes"
-msgstr "Рачунање статистике порука за све сандучиће"
+msgstr "Израчунајте статистику порука за све поштанске сандучиће"
 
 #. L10N: Help for Generic Global Function: <display-help>
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Страница помоћи"
+msgstr "Прикажите екран помоћи"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
 #, fuzzy
 msgid "Display log and debug messages"
-msgstr "Приказивање порука дневника (и порука за дебаговање)"
+msgstr "Прикажи дневник и поруке за отклањање грешака"
 
 #. L10N: Help for Generic Global Function: <forget-passphrase>
 #: gui/opcodes.h:318
 #, fuzzy
 msgid "Wipe passphrases from memory"
-msgstr "Брисање приступних фраза из меморије"
+msgstr "Обришите приступне фразе из меморије"
 
 #. L10N: Help for Generic Global Function: <redraw-screen>
 #: gui/opcodes.h:320
 #, fuzzy
 msgid "Clear and redraw the screen"
-msgstr "Чишћење и поновно исцртавање екрана"
+msgstr "Очистите и поново нацртајте екран"
 
 #. L10N: Help for Generic Global Function: <run-command>
 #: gui/opcodes.h:322
 #, fuzzy
 msgid "Execute a NeoMutt command"
-msgstr "Унос наредбе neomuttrc-а"
+msgstr "Извршите команду NeoMutt"
 
 #. L10N: Help for Generic Global Function: <run-shell-command>
 #: gui/opcodes.h:324
 #, fuzzy
 msgid "Execute an external command in a subshell"
-msgstr "Покретање наредбе у подљусци"
+msgstr "Извршите спољну команду у подљусци"
 
 #. L10N: Help for Generic Global Function: <show-version>
 #: gui/opcodes.h:326
 #, fuzzy
 msgid "Show the NeoMutt version number and date"
-msgstr "Приказ броја верзије и датума NeoMutt-а"
+msgstr "Прикажите број и датум NeoMutt верзије"
 
 #. L10N: Help for Generic Global Function: <view-keycodes>
 #: gui/opcodes.h:328
 #, fuzzy
 msgid "Show the keycodes for key presses"
-msgstr "Приказивање тастерског кода за притиснут тастер"
+msgstr "Прикажите шифре тастера за притискање тастера"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-end>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-end>
 #: gui/opcodes.h:333 gui/opcodes.h:699
 #, fuzzy
 msgid "Scroll to the bottom"
-msgstr "Скок на дно поруке"
+msgstr "Померите се до дна"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-down>
 #: gui/opcodes.h:335 gui/opcodes.h:701
 #, fuzzy
 msgid "Scroll down half a page"
-msgstr "Скроловање надоле за пола стране"
+msgstr "Померите се доле пола странице"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-up>
 #: gui/opcodes.h:337 gui/opcodes.h:703
 #, fuzzy
 msgid "Scroll up half a page"
-msgstr "Скроловање нагоре за пола стране"
+msgstr "Померите нагоре пола странице"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-home>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-home>
 #: gui/opcodes.h:339 gui/opcodes.h:705
 #, fuzzy
 msgid "Scroll to the top"
-msgstr "Скок на врх поруке"
+msgstr "Померите се до врха"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-down>
 #: gui/opcodes.h:341 gui/opcodes.h:707
 #, fuzzy
 msgid "Scroll down one line"
-msgstr "Скроловање за један ред надоле"
+msgstr "Померите надоле један ред"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-up>
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Скроловање за један ред нагоре"
+msgstr "Померите један ред нагоре"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
 #: gui/opcodes.h:345 gui/opcodes.h:711
 #, fuzzy
 msgid "Scroll down one page"
-msgstr "Прелазак на претходну страну"
+msgstr "Померите једну страницу надоле"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-up>
 #: gui/opcodes.h:347 gui/opcodes.h:713
 #, fuzzy
 msgid "Scroll up one page"
-msgstr "Прелазак на претходну страну"
+msgstr "Померите једну страницу нагоре"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom>
 #: gui/opcodes.h:349
 #, fuzzy
 msgid "Scroll the selection to the bottom of the page"
-msgstr "Померање ставке на дно екрана"
+msgstr "Померите избор до дна странице"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle>
 #: gui/opcodes.h:351
 #, fuzzy
 msgid "Scroll the selection to the middle of the page"
-msgstr "Понерање ставке на средину екрана"
+msgstr "Померите избор до средине странице"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-top>
 #: gui/opcodes.h:353
 #, fuzzy
 msgid "Scroll the selection to the top of the page"
-msgstr "Померање ставке на врх екрана"
+msgstr "Померите избор до врха странице"
 
 #. L10N: Help for Generic Searching Function: <search-backward>
 #: gui/opcodes.h:358
 #, fuzzy
 msgid "Search backward for a regular expression"
-msgstr "Потрага уназад за регуларним изразом"
+msgstr "Претражите уназад помоћу регуларног израза"
 
 #. L10N: Help for Generic Searching Function: <search-forward>
 #: gui/opcodes.h:360
 #, fuzzy
 msgid "Search forward for a regular expression"
-msgstr "Потрага за регуларним изразом"
+msgstr "Претражите унапред помоћу регуларног израза"
 
 #. L10N: Help for Generic Searching Function: <search-next>
 #: gui/opcodes.h:362
 #, fuzzy
 msgid "Search for next match"
-msgstr "Потрага за следећим подударањем"
+msgstr "Потражите следеће подударање"
 
 #. L10N: Help for Generic Searching Function: <search-previous>
 #: gui/opcodes.h:364
 #, fuzzy
 msgid "Search for next match in opposite direction"
-msgstr "Потрага за следећим подударањем у супротном смеру"
+msgstr "Потражите следеће подударање у супротном смеру"
 
 #. L10N: Help for Generic Selection Function: <activate-entry>
 #: gui/opcodes.h:369
 #, fuzzy
 msgid "Activate the selected entry"
-msgstr "Бирање текуће ставке"
+msgstr "Активирајте изабрани унос"
 
 #. L10N: Help for Generic Selection Function: <select-entry-by-number>
 #: gui/opcodes.h:371
 #, fuzzy
 msgid "Select an entry by its index number"
-msgstr "Скок на број индекса"
+msgstr "Изаберите унос према његовом индексном броју"
 
 #. L10N: Help for Generic Selection Function: <select-first-entry>
 #: gui/opcodes.h:373
 #, fuzzy
 msgid "Select the first entry"
-msgstr "Прелазак на прву ставку"
+msgstr "Изаберите први унос"
 
 #. L10N: Help for Generic Selection Function: <select-last-entry>
 #: gui/opcodes.h:375
 #, fuzzy
 msgid "Select the last entry"
-msgstr "Прелазак на последњу ставку"
+msgstr "Изаберите последњи унос"
 
 #. L10N: Help for Generic Selection Function: <select-next-entry>
 #: gui/opcodes.h:377
 #, fuzzy
 msgid "Select the next entry"
-msgstr "Прелазак на следећу ставку"
+msgstr "Изаберите следећи унос"
 
 #. L10N: Help for Generic Selection Function: <select-page-bottom>
 #: gui/opcodes.h:379
 #, fuzzy
 msgid "Select the entry at the bottom of the page"
-msgstr "Прелазак на дно стране"
+msgstr "Изаберите унос на дну странице"
 
 #. L10N: Help for Generic Selection Function: <select-page-middle>
 #: gui/opcodes.h:381
 #, fuzzy
 msgid "Select the entry in the middle of the page"
-msgstr "Прелазак на средину стране"
+msgstr "Изаберите унос на средини странице"
 
 #. L10N: Help for Generic Selection Function: <select-page-top>
 #: gui/opcodes.h:383
 #, fuzzy
 msgid "Select the entry at the top of the page"
-msgstr "Прелазак на врх стране"
+msgstr "Изаберите унос на врху странице"
 
 #. L10N: Help for Generic Selection Function: <select-previous-entry>
 #: gui/opcodes.h:385
 #, fuzzy
 msgid "Select the previous entry"
-msgstr "Прелазак на претходну ставку"
+msgstr "Изаберите претходни унос"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged>
 #: gui/opcodes.h:390
 #, fuzzy
 msgid "Apply the next function to the tagged entries"
-msgstr "Примена наредне функције на означене поруке"
+msgstr "Примените следећу функцију на означене уносе"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-begin>
 #: gui/opcodes.h:392
 #, fuzzy
 msgid "Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged"
-msgstr "Примена наредне функције САМО на означене поруке"
+msgstr "Примените следећу функцију на означене уносе или прескочите на <apply-to-tagged-end> ако ништа није означено"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-end>
 #: gui/opcodes.h:394
 #, fuzzy
 msgid "End marker for <apply-to-tagged-begin>"
-msgstr "Крај условног извршавања (празна операција)"
+msgstr "Крајњи маркер за <apply-to-tagged-begin>"
 
 #. L10N: Help for Generic Tagging Function: <tag-pattern>
 #: gui/opcodes.h:396
 #, fuzzy
 msgid "Tag entries matching a pattern"
-msgstr "Означавање нескривених порука које одговарају шеми"
+msgstr "Означите уносе који одговарају шаблону"
 
 #. L10N: Help for Generic Tagging Function: <toggle-tag>
 #: gui/opcodes.h:398
 #, fuzzy
 msgid "Tag/untag the selected entry"
-msgstr "Означавање текуће ставке"
+msgstr "Означите/уклоните ознаку са изабраног уноса"
 
 #. L10N: Help for Generic Tagging Function: <untag-pattern>
 #: gui/opcodes.h:400
 #, fuzzy
 msgid "Untag entries matching a pattern"
-msgstr "Одозначавање нескривених порука које одговарају шеми"
+msgstr "Уклоните ознаке са уноса који се подударају са шаблоном"
 
 #. L10N: Help for Generic Tree Function: <fold-all-trees>
 #: gui/opcodes.h:405
 #, fuzzy
 msgid "Collapse all trees"
-msgstr "Сажимање свих нити"
+msgstr "Скупи сва стабла"
 
 #. L10N: Help for Generic Tree Function: <fold-tree>
 #: gui/opcodes.h:407
 #, fuzzy
 msgid "Collapse the current tree"
-msgstr "Сажимање текуће нити"
+msgstr "Скупи тренутно стабло"
 
 #. L10N: Help for Generic Tree Function: <select-next-subtree>
 #: gui/opcodes.h:409
 #, fuzzy
 msgid "Select the next subtree"
-msgstr "Скок на следећу поднит"
+msgstr "Изаберите следеће подстабло"
 
 #. L10N: Help for Generic Tree Function: <select-next-tree>
 #: gui/opcodes.h:411
 #, fuzzy
 msgid "Select the next tree"
-msgstr "Скок на следећу нит"
+msgstr "Изаберите следеће стабло"
 
 #. L10N: Help for Generic Tree Function: <select-previous-subtree>
 #: gui/opcodes.h:413
 #, fuzzy
 msgid "Select the previous subtree"
-msgstr "Скок на претходну поднит"
+msgstr "Изаберите претходно подстабло"
 
 #. L10N: Help for Generic Tree Function: <select-previous-tree>
 #: gui/opcodes.h:415
 #, fuzzy
 msgid "Select the previous tree"
-msgstr "Скок на претходну нит"
+msgstr "Изаберите претходно стабло"
 
 #. L10N: Help for Generic Tree Function: <select-tree-parent-entry>
 #: gui/opcodes.h:417
 #, fuzzy
 msgid "Select the parent entry in the tree"
-msgstr "Скок на надређену поруку у нити"
+msgstr "Изаберите родитељски унос у стаблу"
 
 #. L10N: Help for Generic Tree Function: <select-tree-root-entry>
 #: gui/opcodes.h:419
 #, fuzzy
 msgid "Select the root entry of the tree"
-msgstr "Скок на корену поруку у нити"
+msgstr "Изаберите основни унос стабла"
 
 #. L10N: Help for Generic Tree Function: <toggle-all-trees>
 #: gui/opcodes.h:421
 #, fuzzy
 msgid "Collapse/expand all trees"
-msgstr "Сажимање/ширење свих нити"
+msgstr "Скупи/прошири сва стабла"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-subtree>
 #: gui/opcodes.h:423
 #, fuzzy
 msgid "Tag/untag the current subtree"
-msgstr "Означавање текуће поднити"
+msgstr "Означите/уклоните ознаку тренутног подстабла"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-tree>
 #: gui/opcodes.h:425
 #, fuzzy
 msgid "Tag/untag the current tree"
-msgstr "Означавање текуће нити"
+msgstr "Означите/уклоните ознаку са тренутног стабла"
 
 #. L10N: Help for Generic Tree Function: <toggle-tree>
 #: gui/opcodes.h:427
 #, fuzzy
 msgid "Collapse/expand the current tree"
-msgstr "Сажимање/ширење текуће нити"
+msgstr "Скупи/прошири тренутно стабло"
 
 #. L10N: Help for Generic Tree Function: <unfold-all-trees>
 #: gui/opcodes.h:429
 #, fuzzy
 msgid "Expand all trees"
-msgstr "Ширење свих нити"
+msgstr "Проширите сва стабла"
 
 #. L10N: Help for Generic Tree Function: <unfold-tree>
 #: gui/opcodes.h:431
 #, fuzzy
 msgid "Expand the current tree"
-msgstr "Ширење текуће нити"
+msgstr "Проширите тренутно стабло"
 
 #. L10N: Help for Generic View Function: <limit-entries>
 #: gui/opcodes.h:436
 #, fuzzy
 msgid "Show only entries matching a pattern"
-msgstr "Приказ само порука које одговарају шеми"
+msgstr "Прикажи само уносе који одговарају шаблону"
 
 #. L10N: Help for Generic View Function: <show-limit>
 #: gui/opcodes.h:438
 #, fuzzy
 msgid "Show the currently active limit pattern"
-msgstr "Приказ тренутно активне шеме за ограничавање"
+msgstr "Прикажите тренутно активни образац ограничења"
 
 #. L10N: Help for Generic View Function: <sort-entries>
 #: gui/opcodes.h:440
 #, fuzzy
 msgid "Sort entries"
-msgstr "Сортирање порука"
+msgstr "Сортирај уносе"
 
 #. L10N: Help for Generic View Function: <sort-entries-reverse>
 #: gui/opcodes.h:442
 #, fuzzy
 msgid "Sort entries in reverse order"
-msgstr "Сортирање порука у обрнутом редоследу"
+msgstr "Сортирај уносе обрнутим редоследом"
 
 #. L10N: Help for Index Function: <break-thread>
 #: gui/opcodes.h:447
 #, fuzzy
 msgid "Break the thread in two, at the current message"
-msgstr "Прелом нити на два дела"
+msgstr "Прекините нит на два дела, на тренутној поруци"
 
 #. L10N: Help for Index Function: <browse-mailboxes-readonly>
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Прегледање сандучића у режиму само за читање"
+msgstr "Претражујте поштанске сандучиће у режиму само за читање"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
 #, fuzzy
 msgid "Browse mailboxes"
-msgstr "Прегледање сандучића"
+msgstr "Прегледајте поштанске сандучиће"
 
 #. L10N: Help for Index Function: <change-mailbox-readonly>
 #: gui/opcodes.h:453
 #, fuzzy
 msgid "Open a different mailbox in read only mode"
-msgstr "Отварање другог фолдера у режиму само за читање"
+msgstr "Отворите друго поштанско сандуче у режиму само за читање"
 
 #. L10N: Help for Index Function: <change-mailbox>
 #: gui/opcodes.h:455
 #, fuzzy
 msgid "Open a different mailbox"
-msgstr "Отварање у другом фолдеру"
+msgstr "Отворите друго поштанско сандуче"
 
 #. L10N: Help for Index Function: <change-newsgroup-readonly>
 #: gui/opcodes.h:457
 #, fuzzy
 msgid "Open a different newsgroup in read only mode"
-msgstr "Отварање друге њузгрупе у режиму само за читање"
+msgstr "Отворите другу дискусију у режиму само за читање"
 
 #. L10N: Help for Index Function: <change-newsgroup>
 #: gui/opcodes.h:459
 #, fuzzy
 msgid "Open a different newsgroup"
-msgstr "Отварање друге њузгрупе"
+msgstr "Отворите другу дискусиону групу"
 
 #. L10N: Help for Index Function: <compose-message>
 #: gui/opcodes.h:461
 #, fuzzy
 msgid "Compose a new mail message"
-msgstr "Састављање нове мејл поруке"
+msgstr "Саставите нову поруку поште"
 
 #. L10N: Help for Index Function: <copy-message-decoded>
 #: gui/opcodes.h:463
 #, fuzzy
 msgid "Copy the decoded (text/plain) message to a mailbox/file"
-msgstr "Прављење дешифроване (text/plain) копије"
+msgstr "Копирајте декодирану (текстуалну/обичну) поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <copy-message-decrypted>
 #: gui/opcodes.h:465
 #, fuzzy
 msgid "Copy the decrypted message to a mailbox/file"
-msgstr "Прављење дешифроване копије"
+msgstr "Копирајте дешифровану поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <copy-message>
 #: gui/opcodes.h:467
 #, fuzzy
 msgid "Copy the message to a mailbox/file"
-msgstr "Копирање поруке у датотеку/сандуче"
+msgstr "Копирајте поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <create-alias>
 #: gui/opcodes.h:469
 #, fuzzy
 msgid "Create an alias from the message sender"
-msgstr "Креирање алијаса од пошиљаоца поруке"
+msgstr "Направите псеудоним од пошиљаоца поруке"
 
 #. L10N: Help for Index Function: <create-message-hotkey>
 #: gui/opcodes.h:471
 #, fuzzy
 msgid "Create a hotkey macro for the current message"
-msgstr "Креирање тастерског макроа за текућу поруку"
+msgstr "Креирајте макро пречице за тренутну поруку"
 
 #. L10N: Help for Index Function: <delete-message>
 #: gui/opcodes.h:473
 #, fuzzy
 msgid "Mark the current message for deletion (executed on exit or sync)"
-msgstr "Брисање из NeoMutt-а без измена на диску"
+msgstr "Означите тренутну поруку за брисање (извршава се при изласку или синхронизацији)"
 
 #. L10N: Help for Index Function: <delete-pattern>
 #: gui/opcodes.h:475
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)"
-msgstr "Брисање нескривених порука које одговарају шеми"
+msgstr "Означите нескривене поруке које одговарају шаблону за брисање (извршава се при изласку или синхронизацији)"
 
 #. L10N: Help for Index Function: <delete-subthread>
 #: gui/opcodes.h:477
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion (executed on exit or sync"
-msgstr "Брисање свих порука у поднити"
+msgstr "Означите све поруке у тренутној поднити за брисање (извршава се при изласку или синхронизацији"
 
 #. L10N: Help for Index Function: <delete-thread>
 #: gui/opcodes.h:479
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion (executed on exit or sync)"
-msgstr "Брисање свих порука у нити"
+msgstr "Означите све поруке у тренутној нити за брисање (извршава се при изласку или синхронизацији)"
 
 #. L10N: Help for Index Function: <display-message-headers>
 #: gui/opcodes.h:481
 #, fuzzy
 msgid "Display the current message and toggle ignored headers"
-msgstr "Приказ поруке и смена филтрирања заглавља"
+msgstr "Прикажите тренутну поруку и укључите занемарена заглавља"
 
 #. L10N: Help for Index Function: <display-message>
 #: gui/opcodes.h:483
 #, fuzzy
 msgid "Display the current message"
-msgstr "Приказ поруке"
+msgstr "Прикажите тренутну поруку"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
 #, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr "Уређивање сирове поруке (edit и edit-raw-message су синоними)"
+msgstr "Отворите сирову поруку само за читање у уређивачу"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
 #, fuzzy
 msgid "Edit the raw message"
-msgstr "Уређивање сирове поруке ако сандуче није само за читање, иначе преглед"
+msgstr "Уредите сирову поруку"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
 #, fuzzy
 msgid "Edit tags and then hide the message (IMAP and Notmuch only)"
-msgstr "Измена (notmuch/imap) ознака па сакривање поруке"
+msgstr "Уредите ознаке, а затим сакријте поруку (IMAP и само Notmuch)"
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
 #, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr "Измена (notmuch/imap) ознака"
+msgstr "Измените ознаке (IMAP и само Notmuch)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
 #, fuzzy
 msgid "Edit labels (the 'X-Label:' header)"
-msgstr "Додавање, измена или брисање ознаке поруке"
+msgstr "Измените ознаке (заглавље 'X-Label:')"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
 #, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr "Брисање из NeoMutt-а без измена на диску"
+msgstr "Означите тренутну поруку за скривање (извршава се при синхронизацији поштанског сандучета)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
 #, fuzzy
 msgid "Force retrieval of mail from IMAP server"
-msgstr "Захтевање преузимања поште са IMAP сервера"
+msgstr "Принудно преузимање поште са сервера IMAP"
 
 #. L10N: Help for Index Function: <imap-logout-all>
 #: gui/opcodes.h:499
 #, fuzzy
 msgid "Logout from all IMAP servers"
-msgstr "Одјава са свих IMAP сервера"
+msgstr "Одјавите се са свих IMAP сервера"
 
 #. L10N: Help for Index Function: <limit-thread>
 #: gui/opcodes.h:501
 #, fuzzy
 msgid "Show only messages belonging to the current thread"
-msgstr "Ограничавање погледа на текућу нит"
+msgstr "Прикажи само поруке које припадају тренутној нити"
 
 #. L10N: Help for Index Function: <link-threads>
 #: gui/opcodes.h:503
 #, fuzzy
 msgid "Make the tagged messages children of the current message"
-msgstr "Повезивање означених порука са текућом"
+msgstr "Означене поруке учините потомцима тренутне поруке"
 
 #. L10N: Help for Index Function: <mark-subthread-read>
 #: gui/opcodes.h:505
 #, fuzzy
 msgid "Mark the current subthread as read"
-msgstr "Означавање текуће поднити прочитаном"
+msgstr "Означите тренутну поднит као прочитану"
 
 #. L10N: Help for Index Function: <mark-thread-read>
 #: gui/opcodes.h:507
 #, fuzzy
 msgid "Mark the current thread as read"
-msgstr "Означавање текуће нити прочитаном"
+msgstr "Означите тренутну нит као прочитану"
 
 #. L10N: Help for Index Function: <move-message-decoded>
 #: gui/opcodes.h:509
 #, fuzzy
 msgid "Move the decoded (text/plain) message to a mailbox/file"
-msgstr "Прављење дешифроване копије (text/plain) и брисање"
+msgstr "Преместите декодирану (текстуалну/обичну) поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <move-message-decrypted>
 #: gui/opcodes.h:511
 #, fuzzy
 msgid "Move the decrypted message to a mailbox/file"
-msgstr "Прављење дешифроване копије и брисање"
+msgstr "Преместите дешифровану поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <move-message>
 #: gui/opcodes.h:513
 #, fuzzy
 msgid "Move the message to a mailbox/file"
-msgstr "Сачувати поруку/прилог у сандуче/датотеку"
+msgstr "Преместите поруку у поштанско сандуче/датотеку"
 
 #. L10N: Help for Index Function: <nntp-get-children>
 #: gui/opcodes.h:515
 #, fuzzy
 msgid "Get all children of the current message"
-msgstr "Добављање свих подређених порука текуће поруке"
+msgstr "Добијте сву децу тренутне поруке"
 
 #. L10N: Help for Index Function: <nntp-get-message>
 #: gui/opcodes.h:517
 #, fuzzy
 msgid "Get message with 'Message-ID:'"
-msgstr "Добављање поруке са Message-ID-јем"
+msgstr "Добијте поруку са 'Message-ID:'"
 
 #. L10N: Help for Index Function: <nntp-get-parent>
 #: gui/opcodes.h:519
 #, fuzzy
 msgid "Get parent of the current message"
-msgstr "Добављање надређене поруке текуће поруке"
+msgstr "Преузми родитеље тренутне поруке"
 
 #. L10N: Help for Index Function: <nntp-post-message>
 #: gui/opcodes.h:521
 #, fuzzy
 msgid "Post message to newsgroup"
-msgstr "Слање поруке у њузгрупу"
+msgstr "Објавите поруку у дискусијској групи"
 
 #. L10N: Help for Index Function: <nntp-reconstruct-thread>
 #: gui/opcodes.h:523
 #, fuzzy
 msgid "Reconstruct thread containing current message"
-msgstr "Реконструисање нити која садржи текућу поруку"
+msgstr "Реконструишите нит која садржи тренутну поруку"
 
 #. L10N: Help for Index Function: <pop-fetch-mail>
 #: gui/opcodes.h:525
 #, fuzzy
 msgid "Retrieve mail from POP server"
-msgstr "Преузимање поште са POP сервера"
+msgstr "Преузми пошту са POP сервера"
 
 #. L10N: Help for Index Function: <purge-message>
 #: gui/opcodes.h:527
 #, fuzzy
 msgid "Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Брисање текуће ставке не користећи фолдер за смеће"
+msgstr "Означите тренутну поруку за брисање заобилазећи поштанско сандуче за смеће (извршава се при излазу или синхронизацији)"
 
 #. L10N: Help for Index Function: <purge-pattern>
 #: gui/opcodes.h:529
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Брисање нескривених порука које одговарају шеми"
+msgstr "Означите нескривене поруке које одговарају шаблону за брисање заобилазећи поштанско сандуче за смеће (извршава се при изласку или синхронизацији)"
 
 #. L10N: Help for Index Function: <purge-subthread>
 #: gui/opcodes.h:531
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Брисање текуће нити не користећи фолдер за смеће"
+msgstr "Означите све поруке у тренутној поднити за брисање заобилазећи поштанско сандуче за смеће (извршава се при излазу или синхронизацији)"
 
 #. L10N: Help for Index Function: <purge-thread>
 #: gui/opcodes.h:533
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Брисање текуће нити не користећи фолдер за смеће"
+msgstr "Означите све поруке у тренутној нити за брисање заобилазећи поштанско сандуче за смеће (извршава се при излазу или синхронизацији)"
 
 #. L10N: Help for Index Function: <recall-draft-message>
 #: gui/opcodes.h:535
 #, fuzzy
 msgid "Recall a postponed message"
-msgstr "Враћање одложене поруке"
+msgstr "Позовите одложену поруку"
 
 #. L10N: Help for Index Function: <select-next-new-entry>
 #: gui/opcodes.h:537
 #, fuzzy
 msgid "Select the next new message"
-msgstr "Скок на следећу нову поруку"
+msgstr "Изаберите следећу нову поруку"
 
 #. L10N: Help for Index Function: <select-next-new-or-unread-entry>
 #: gui/opcodes.h:539
 #, fuzzy
 msgid "Select the next new or unread message"
-msgstr "Скок на следећу нову или непрочитану поруку"
+msgstr "Изаберите следећу нову или непрочитану поруку"
 
 #. L10N: Help for Index Function: <select-next-undeleted-entry>
 #: gui/opcodes.h:541
 #, fuzzy
 msgid "Select the next undeleted message"
-msgstr "Прелазак на следећу од-обрисану поруку"
+msgstr "Изаберите следећу необрисану поруку"
 
 #. L10N: Help for Index Function: <select-next-unread-entry>
 #: gui/opcodes.h:543
 #, fuzzy
 msgid "Select the next unread message"
-msgstr "Скок на следећу непрочитану поруку"
+msgstr "Изаберите следећу непрочитану поруку"
 
 #. L10N: Help for Index Function: <select-next-unread-mailbox>
 #: gui/opcodes.h:545
 #, fuzzy
 msgid "Open next mailbox with new mail"
-msgstr "Отварање следећег сандучета са новом поштом"
+msgstr "Отворите следеће поштанско сандуче са новом поштом"
 
 #. L10N: Help for Index Function: <select-previous-new-entry>
 #: gui/opcodes.h:547
 #, fuzzy
 msgid "Select the previous new message"
-msgstr "Скок на претходну нову поруку"
+msgstr "Изаберите претходну нову поруку"
 
 #. L10N: Help for Index Function: <select-previous-new-or-unread-entry>
 #: gui/opcodes.h:549
 #, fuzzy
 msgid "Select the previous new or unread message"
-msgstr "Скок на претходну нову или непрочитану поруку"
+msgstr "Изаберите претходну нову или непрочитану поруку"
 
 #. L10N: Help for Index Function: <select-previous-undeleted-entry>
 #: gui/opcodes.h:551
 #, fuzzy
 msgid "Select the previous undeleted message"
-msgstr "Прелазак на претходну од-обрисану поруку"
+msgstr "Изаберите претходну необрисану поруку"
 
 #. L10N: Help for Index Function: <select-previous-unread-entry>
 #: gui/opcodes.h:553
 #, fuzzy
 msgid "Select the previous unread message"
-msgstr "Прелазак на претходну непрочитану поруку"
+msgstr "Изаберите претходну непрочитану поруку"
 
 #. L10N: Help for Index Function: <select-previous-unread-mailbox>
 #: gui/opcodes.h:555
 #, fuzzy
 msgid "Open previous mailbox with new mail"
-msgstr "Отварање претходног сандучета са новом поштом"
+msgstr "Отворите претходно поштанско сандуче са новом поштом"
 
 #. L10N: Help for Index Function: <send-pgp-key>
 #: gui/opcodes.h:557
 #, fuzzy
 msgid "Mail a PGP public key"
-msgstr "Слање јавног PGP кључа мејлом"
+msgstr "Пошаљите јавни кључ PGP"
 
 #. L10N: Help for Index Function: <set-flag>
 #: gui/opcodes.h:559
 #, fuzzy
 msgid "Set a message flag, e.g. important, new, replied"
-msgstr "Постављање статусне заставице на поруци"
+msgstr "Подесите ознаку поруке, нпр. важно, ново, одговорено"
 
 #. L10N: Help for Index Function: <show-mailboxes>
 #: gui/opcodes.h:561
 #, fuzzy
 msgid "Show list of mailboxes with new mail"
-msgstr "Листање сандучића са новом поштом"
+msgstr "Прикажи листу поштанских сандучића са новом поштом"
 
 #. L10N: Help for Index Function: <show-sender-address>
 #: gui/opcodes.h:563
 #, fuzzy
 msgid "Show the address of the sender"
-msgstr "Приказ пуне адресе пошиљаоца"
+msgstr "Покажите адресу пошиљаоца"
 
 #. L10N: Help for Index Function: <sync-mailbox>
 #: gui/opcodes.h:565
 #, fuzzy
 msgid "Commit pending changes to the mailbox, e.g. perform deletions"
-msgstr "Чување измена у сандуче"
+msgstr "Урезивање промена на чекању у поштанском сандучету, нпр. извршити брисања"
 
 #. L10N: Help for Index Function: <toggle-important-flag>
 #: gui/opcodes.h:567
 #, fuzzy
 msgid "Toggle the 'important' flag of the current message"
-msgstr "Смена заставице „важно“ на поруци"
+msgstr "Укључите ознаку 'important' тренутне поруке"
 
 #. L10N: Help for Index Function: <toggle-mailbox-readonly>
 #: gui/opcodes.h:569
 #, fuzzy
 msgid "Toggle whether the mailbox will be rewritten"
-msgstr "Смена преписивања сандучета"
+msgstr "Укључите да ли ће поштанско сандуче бити преписано"
 
 #. L10N: Help for Index Function: <toggle-new-flag>
 #: gui/opcodes.h:571
 #, fuzzy
 msgid "Toggle the 'new' flag of the current message"
-msgstr "Смена заставице „ново“ на поруци"
+msgstr "Укључите ознаку 'new' тренутне поруке"
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
 #, fuzzy
 msgid "Show/hide read messages (adjusts the limit pattern)"
-msgstr "Смена погледа прочитаних порука"
+msgstr "Прикажи/сакриј прочитане поруке (подешава шаблон ограничења)"
 
 #. L10N: Help for Index Function: <undelete-message>
 #: gui/opcodes.h:575
 #, fuzzy
 msgid "Unmark the current message for deletion"
-msgstr "Од-брисање текуће ставке"
+msgstr "Уклоните ознаку тренутне поруке за брисање"
 
 #. L10N: Help for Index Function: <undelete-pattern>
 #: gui/opcodes.h:577
 #, fuzzy
 msgid "Unmark non-hidden messages matching a pattern for deletion"
-msgstr "Од-брисање нескривених порука које одговарају шеми"
+msgstr "Уклоните ознаку са нескривених порука које одговарају шаблону за брисање"
 
 #. L10N: Help for Index Function: <undelete-subthread>
 #: gui/opcodes.h:579
 #, fuzzy
 msgid "Unmark all messages in the current subthread for deletion"
-msgstr "Од-брисање свих порука у поднити"
+msgstr "Уклоните ознаку са свих порука у тренутној поднити за брисање"
 
 #. L10N: Help for Index Function: <undelete-thread>
 #: gui/opcodes.h:581
 #, fuzzy
 msgid "Unmark all messages in the current thread for deletion"
-msgstr "Од-брисање свих порука у нити"
+msgstr "Поништи ознаку свих порука у тренутној нити за брисање"
 
 #. L10N: Help for Index Function: <unset-flag>
 #: gui/opcodes.h:583
 #, fuzzy
 msgid "Unset a message flag, e.g. important, new, replied"
-msgstr "Чишћење статусне ознаке са поруке"
+msgstr "Поништите ознаку поруке, нпр. важно, ново, одговорено"
 
 #. L10N: Help for Index Function: <view-address-query>
 #: gui/opcodes.h:585
 #, fuzzy
 msgid "Look up contacts in an external address book"
-msgstr "Слање упита о адресама спољашњем програму"
+msgstr "Потражите контакте у спољном адресару"
 
 #. L10N: Help for Index Function: <view-aliases>
 #: gui/opcodes.h:587
 #, fuzzy
 msgid "Look up aliases in the (built-in) address book"
-msgstr "Отварање дијалога за алијасе"
+msgstr "Потражите псеудониме у (уграђеном) адресару"
 
 #. L10N: Help for Index Function: <view-attachments>
 #: gui/opcodes.h:589
 #, fuzzy
 msgid "List the attachments of the current message"
-msgstr "Приказ MIME прилога"
+msgstr "Наведите прилоге тренутне поруке"
 
 #. L10N: Help for Index Function: <view-autocrypt-accounts>
 #: gui/opcodes.h:591
 #, fuzzy
 msgid "Manage Autocrypt accounts"
-msgstr "Управљање налозима за аутошифровање"
+msgstr "Управљајте Autocrypt налозима"
 
 #. L10N: Help for Index Function: <view-list-actions>
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Извршавање акције мејлинг листе"
+msgstr "Извршите радњу на листи е-поште"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
 #, fuzzy
 msgid "Remail a message to another user"
-msgstr "Преусмеравање поруке другом кориснику"
+msgstr "Пошаљи поруку другом кориснику"
 
 #. L10N: Help for Index Mail Function: <compose-to-sender>
 #: gui/opcodes.h:600
 #, fuzzy
 msgid "Compose new message to the current message sender"
-msgstr "Састављање нове поруке тренутном пошиљаоцу поруке"
+msgstr "Саставите нову поруку тренутном пошиљаоцу поруке"
 
 #. L10N: Help for Index Mail Function: <extract-keys>
 #: gui/opcodes.h:602
 #, fuzzy
 msgid "Extract keys/certificates from the message and add them to the store"
-msgstr "Извлачење подржаних јавних кључева"
+msgstr "Извуците кључеве/сертификате из поруке и додајте их у продавницу"
 
 #. L10N: Help for Index Mail Function: <forward-message>
 #: gui/opcodes.h:604
 #, fuzzy
 msgid "Forward a message with comments"
-msgstr "Прослеђивање поруке уз коментаре"
+msgstr "Проследите поруку са коментарима"
 
 #. L10N: Help for Index Mail Function: <nntp-followup-message>
 #: gui/opcodes.h:606
 #, fuzzy
 msgid "Followup to newsgroup"
-msgstr "Наставак на њузгрупи"
+msgstr "Праћење дискусионе групе"
 
 #. L10N: Help for Index Mail Function: <nntp-forward-to-group>
 #: gui/opcodes.h:608
 #, fuzzy
 msgid "Forward to newsgroup"
-msgstr "Прослеђивање њузгрупи"
+msgstr "Проследи у новинску групу"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
 #, fuzzy
 msgid "Reply to all recipients"
-msgstr "Одговор свим примаоцима"
+msgstr "Одговорите свим примаоцима"
 
 #. L10N: Help for Index Mail Function: <reply-to-group-chat>
 #: gui/opcodes.h:612
 #, fuzzy
 msgid "Reply to all recipients preserving 'To:' and 'Cc:'"
-msgstr "Одговор свим примаоцима уз очување Коме/Cc"
+msgstr "Одговорите свим примаоцима чувајући 'To:' и 'Cc:'"
 
 #. L10N: Help for Index Mail Function: <reply-to-list>
 #: gui/opcodes.h:614
 #, fuzzy
 msgid "Reply to the mailing list"
-msgstr "Одговор на задату мејлинг листу"
+msgstr "Одговорите на мејлинг листу"
 
 #. L10N: Help for Index Mail Function: <reply-to-sender>
 #: gui/opcodes.h:616
 #, fuzzy
 msgid "Reply to a message"
-msgstr "Одговор на поруку"
+msgstr "Одговорите на поруку"
 
 #. L10N: Help for Index Mail Function: <resend-message>
 #: gui/opcodes.h:618
 #, fuzzy
 msgid "Use the current message as a template for a new one"
-msgstr "Употреба текуће поруке као шаблона за нову"
+msgstr "Користите тренутну поруку као шаблон за нову"
 
 #. L10N: Help for Index Mail Function: <test-for-inline-pgp>
 #: gui/opcodes.h:620
 #, fuzzy
 msgid "Check whether the email contains an inline PGP signature"
-msgstr "Провера класичног PGP-а"
+msgstr "Проверите да ли имејл садржи потпис PGP"
 
 #. L10N: Help for Index Notmuch Function: <change-vfolder>
 #: gui/opcodes.h:626
 #, fuzzy
 msgid "Open a different virtual folder"
-msgstr "Отварање другог виртуелног фолдера"
+msgstr "Отворите другу виртуелну фасциклу"
 
 #. L10N: Help for Index Notmuch Function: <fetch-entire-thread>
 #: gui/opcodes.h:628
 #, fuzzy
 msgid "Read entire thread of the current message"
-msgstr "Читање целе нити текуће поруке"
+msgstr "Прочитајте целу нит тренутне поруке"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
 #, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr "Генерисање виртуелног фолдера само за читање према упиту"
+msgstr "Генеришите виртуелну фасциклу само за читање из упита"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
 #, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr "Генерисање виртуелног фолдера према упиту"
+msgstr "Генеришите виртуелну фасциклу из упита"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
 #, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr "Пребацивање временског интервала виртуелног фолдера на садашњост"
+msgstr "Вратите временски прозор виртуелне фасцикле на садашњост"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
 #, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr "Пребацивање временског интервала виртуелног фолдера уназад"
+msgstr "Померите временски прозор виртуелне фасцикле уназад"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
 #, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr "Пребацивање временског интервала виртуелног фолдера унапред"
+msgstr "Померите временски прозор виртуелне фасцикле унапред"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
 #, fuzzy
 msgid "Display key/certificate info"
-msgstr "Верификација јавног кључа"
+msgstr "Прикажи информације о кључу/сертификату"
 
 #. L10N: Help for Pgp, Smime Function: <show-identity>
 #: gui/opcodes.h:648
 #, fuzzy
 msgid "Show the identity of the key/certificate"
-msgstr "Преглед корисничког ИБ-а кључа"
+msgstr "Покажите идентитет кључа/сертификата"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "Отворите архиву маилинг листе"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
 #, fuzzy
 msgid "Get mailing list help"
-msgstr "Преузимање помоћи за листу"
+msgstr "Добијте помоћ за маилинг листу"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
 #, fuzzy
 msgid "Contact the mailing list owner"
-msgstr "Контактирање власника листе"
+msgstr "Контактирајте власника маилинг листе"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Слање на мејлинг листу"
+msgstr "Поставите на маилинг листу"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
 #, fuzzy
 msgid "Subscribe to the mailing list"
-msgstr "Претплата на мејлинг листу"
+msgstr "Претплатите се на маилинг листу"
 
 #. L10N: Help for List Function: <list-unsubscribe>
 #: gui/opcodes.h:663
 #, fuzzy
 msgid "Unsubscribe from the mailing list"
-msgstr "Отпретплата са мејлинг листе"
+msgstr "Одјавите се са маилинг листе"
 
 #. L10N: Help for Pager Function: <skip-headers>
 #: gui/opcodes.h:668
 #, fuzzy
 msgid "Scroll to first line after the headers"
-msgstr "Скок на први ред после заглавља"
+msgstr "Померите се до првог реда после заглавља"
 
 #. L10N: Help for Pager Function: <skip-quoted-text>
 #: gui/opcodes.h:670
 #, fuzzy
 msgid "Scroll past the next quoted block"
-msgstr "Прескакање цитираног текста"
+msgstr "Померите се поред следећег цитираног блока"
 
 #. L10N: Help for Pager Function: <toggle-quoted-text>
 #: gui/opcodes.h:672
 #, fuzzy
 msgid "Show/hide quoted text"
-msgstr "Смењивање приказа цитираног текста"
+msgstr "Прикажи/сакриј цитирани текст"
 
 #. L10N: Help for Pager Function: <toggle-search-highlighting>
 #: gui/opcodes.h:674
 #, fuzzy
 msgid "Show/hide highlighting of search matches"
-msgstr "Смена бојења шеме за претрагу"
+msgstr "Прикажи/сакриј истицање подударања претраге"
 
 #. L10N: Help for Attach Function: <attach-pgp-key>
 #: gui/opcodes.h:679
 #, fuzzy
 msgid "Attach a PGP public key"
-msgstr "Додавање јавног PGP кључа"
+msgstr "Приложите јавни кључ PGP"
 
 #. L10N: Help for Compose Function: <view-pgp-options>
 #: gui/opcodes.h:681
 #, fuzzy
 msgid "Show PGP options"
-msgstr "Приказивање опција PGP-а"
+msgstr "Прикажи опције PGP"
 
 #. L10N: Help for Query Function: <append-address-query>
 #: gui/opcodes.h:686
 #, fuzzy
 msgid "Append more contacts from an external address book"
-msgstr "Додавање нових резултата упита текућим"
+msgstr "Додајте још контаката из спољног адресара"
 
 #. L10N: Help for Query Function: <compose-message>
 #: gui/opcodes.h:688
 #, fuzzy
 msgid "Compose a new mail message to the selected contact"
-msgstr "Састављање нове мејл поруке"
+msgstr "Саставите нову е-поруку за изабрани контакт"
 
 #. L10N: Help for Query Function: <create-alias>
 #: gui/opcodes.h:690
 #, fuzzy
 msgid "Create an alias from the selected contact"
-msgstr "Креирање алијаса од пошиљаоца поруке"
+msgstr "Направите псеудоним од изабраног контакта"
 
 #. L10N: Help for Query Function: <view-address-query>
 #: gui/opcodes.h:692
 #, fuzzy
 msgid "Replace the contacts with a new external address book lookup"
-msgstr "Слање упита о адресама спољашњем програму"
+msgstr "Замените контакте новом екстерном потрагом у адресару"
 
 #. L10N: Help for Sidebar Function: <sidebar-activate-entry>
 #: gui/opcodes.h:697
 #, fuzzy
 msgid "Open the highlighted mailbox"
-msgstr "Отварање изабраног сандучета"
+msgstr "Отворите означено поштанско сандуче"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-bottom>
 #: gui/opcodes.h:715
 #, fuzzy
 msgid "Scroll the highlight to the bottom of the page"
-msgstr "Померање ставке на дно екрана"
+msgstr "Померите истицање до дна странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle>
 #: gui/opcodes.h:717
 #, fuzzy
 msgid "Scroll the highlight to the middle of the page"
-msgstr "Понерање ставке на средину екрана"
+msgstr "Померите истицање до средине странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top>
 #: gui/opcodes.h:719
 #, fuzzy
 msgid "Scroll the highlight to the top of the page"
-msgstr "Померање ставке на врх екрана"
+msgstr "Померите истицање до врха странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
 #, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr "Fuzzy претрага панела"
+msgstr "Нејасна претрага бочне траке"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
 #, fuzzy
 msgid "Select a mailbox by its index number"
-msgstr "Скок на број индекса"
+msgstr "Изаберите поштанско сандуче према његовом индексном броју"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-first-entry>
 #: gui/opcodes.h:725
 #, fuzzy
 msgid "Highlight the first mailbox"
-msgstr "Померање избора на прво сандуче"
+msgstr "Означите прво поштанско сандуче"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-last-entry>
 #: gui/opcodes.h:727
 #, fuzzy
 msgid "Highlight the last mailbox"
-msgstr "Померање избора на последње сандуче"
+msgstr "Означите последње поштанско сандуче"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-entry>
 #: gui/opcodes.h:729
 #, fuzzy
 msgid "Highlight the next mailbox"
-msgstr "Померање избора на наредно сандуче"
+msgstr "Означите следеће поштанско сандуче"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-new-entry>
 #: gui/opcodes.h:731
 #, fuzzy
 msgid "Highlight the next mailbox with new mail"
-msgstr "Померање избора на наредно сандуче са новом поштом"
+msgstr "Означите следеће поштанско сандуче новом поштом"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-bottom>
 #: gui/opcodes.h:733
 #, fuzzy
 msgid "Highlight the mailbox at the bottom of the page"
-msgstr "Померање избора на дно стране"
+msgstr "Означите поштанско сандуче на дну странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-middle>
 #: gui/opcodes.h:735
 #, fuzzy
 msgid "Highlight the mailbox in the middle of the page"
-msgstr "Померање избора на средину стране"
+msgstr "Означите поштанско сандуче на средини странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-top>
 #: gui/opcodes.h:737
 #, fuzzy
 msgid "Highlight the mailbox at the top of the page"
-msgstr "Померање избора на врх стране"
+msgstr "Означите поштанско сандуче на врху странице"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-entry>
 #: gui/opcodes.h:739
 #, fuzzy
 msgid "Highlight the previous mailbox"
-msgstr "Померање избора на претходно сандуче"
+msgstr "Означите претходно поштанско сандуче"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-new-entry>
 #: gui/opcodes.h:741
 #, fuzzy
 msgid "Highlight the previous mailbox with new mail"
-msgstr "Померање избора на претходно сандуче са новом поштом"
+msgstr "Означите претходно поштанско сандуче новом поштом"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-virtual>
 #: gui/opcodes.h:743
 #, fuzzy
 msgid "Toggle between mailboxes and virtual mailboxes"
-msgstr "Смена приказа између сандучића и виртуелних сандучића"
+msgstr "Пребацивање између поштанских сандучића и виртуелних сандучића"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-visible>
 #: gui/opcodes.h:745
 #, fuzzy
 msgid "Show/hide the sidebar"
-msgstr "Смена видљивости панела"
+msgstr "Прикажи/сакриј бочну траку"
 
 #. L10N: Help for Compose Function: <view-smime-options>
 #: gui/opcodes.h:750
 #, fuzzy
 msgid "Show S/MIME options"
-msgstr "Приказивање опција S/MIME-а"
+msgstr "Прикажи опције S/MIME"
 
 #: gui/opcodes.h:753
 #, fuzzy
 msgid "Null operation"
-msgstr "Празна операција"
+msgstr "Нулл операција"
 
 #. L10N: Help for executing a macro
 #: gui/opcodes.h:755
 #, fuzzy
 msgid "Execute a macro"
-msgstr "Извршавање макроа"
+msgstr "Извршите макро"
 
 #: gui/thread.c:109
 #, c-format
