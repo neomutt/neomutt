@@ -168,7 +168,11 @@ static int progress_window_repaint(struct MuttWindow *win)
 
   struct ProgressWindowData *wdata = win->wdata;
   if (wdata->msg[0] == '\0')
+  {
+    mutt_curses_set_color_by_id(MT_COLOR_NORMAL);
+    mutt_window_clear(win);
     return 0;
+  }
 
   if (wdata->size == 0)
   {
