@@ -3306,19 +3306,19 @@ msgstr "Simbolis = %s, aštuonetaine sistema = %o, dešimtaine = %d\n"
 #: gui/opcodes.h:41
 #, fuzzy
 msgid "Compose a new mail message to the selected alias"
-msgstr "Sukurti naują laišką"
+msgstr "Sukurti naują laišką pasirinktam pseudonimui"
 
 #. L10N: Help for Alias Function: <delete-alias>
 #: gui/opcodes.h:43
 #, fuzzy
 msgid "Mark the selected alias for deletion (executed on exit)"
-msgstr "Ištrinti visus laiškus gijoje"
+msgstr "Pažymėti pasirinktą pseudonimą ištrinti uždarant"
 
 #. L10N: Help for Alias Function: <undelete-alias>
 #: gui/opcodes.h:45
 #, fuzzy
 msgid "Unmark the selected alias for deletion"
-msgstr "Sugrąžinti esamą įrašą"
+msgstr "Panaikinti pasirinkto pseudonimo trynimo žymą"
 
 #. L10N: Help for Attach Function: <attach-file>
 #: gui/opcodes.h:50
@@ -3354,7 +3354,7 @@ msgstr "Gauti laikiną priedo kopiją"
 #: gui/opcodes.h:60
 #, fuzzy
 msgid "Mark the current attachment for deletion (executed on mailbox exit or sync)"
-msgstr "Išmesti iš NeoMutt, bet neliesti disko"
+msgstr "Pažymėti esamą priedą ištrinti uždarant dėžutę arba sinchronizuojant"
 
 #. L10N: Help for Attach Function: <detach-file>
 #: gui/opcodes.h:62
@@ -3366,31 +3366,31 @@ msgstr "Ištrinti esamą įrašą"
 #: gui/opcodes.h:64
 #, fuzzy
 msgid "Rename the current attachment; does not rename the file on disk"
-msgstr "Siųsti priedą kitu vardu"
+msgstr "Pervadinti esamą priedą; bylos diske vardas nepasikeis"
 
 #. L10N: Help for Attach Function: <edit-content-description>
 #: gui/opcodes.h:66
 #, fuzzy
 msgid "Edit the 'Content-Description:' of the current attachment"
-msgstr "Taisyti priedo aprašymą"
+msgstr "Taisyti esamo priedo 'Content-Description:' antraštę"
 
 #. L10N: Help for Attach Function: <edit-content-id>
 #: gui/opcodes.h:68
 #, fuzzy
 msgid "Edit the 'Content-ID:' of the current attachment"
-msgstr "Taisyti priedo 'Content-ID' antraštę"
+msgstr "Taisyti esamo priedo 'Content-ID:' antraštę"
 
 #. L10N: Help for Attach Function: <edit-content-language>
 #: gui/opcodes.h:70
 #, fuzzy
 msgid "Edit the 'Content-Language:' of the current attachment"
-msgstr "Taisyti priedo 'Content-Language' antraštę"
+msgstr "Taisyti esamo priedo 'Content-Language:' antraštę"
 
 #. L10N: Help for Attach Function: <edit-content-transfer-encoding>
 #: gui/opcodes.h:72
 #, fuzzy
 msgid "Edit the 'Content-Transfer-Encoding:' of the current attachment"
-msgstr "Taisyti priedo Transfer-Encoding"
+msgstr "Taisyti esamo priedo 'Content-Transfer-Encoding:' antraštę"
 
 #. L10N: Help for Attach Function: <edit-mime>
 #: gui/opcodes.h:74
@@ -3402,7 +3402,7 @@ msgstr "Taisyti priedą naudojant mailcap įrašą"
 #: gui/opcodes.h:76
 #, fuzzy
 msgid "Filter attachment through a shell command"
-msgstr "Filtruoti priedą per aplinkos komandą"
+msgstr "Filtruoti priedą vykdant aplinkos apvalkalo komandą"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
@@ -3438,7 +3438,7 @@ msgstr "Perkelti priedą aukščiau sąraše"
 #: gui/opcodes.h:88
 #, fuzzy
 msgid "Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'"
-msgstr "Perjungti, ar siųsti laiške, ar priede"
+msgstr "Perjungti esamo priedo 'Content-Disposition:' reikšmę tarp 'inline' ir 'attachment'"
 
 #. L10N: Help for Attach Function: <toggle-recode>
 #: gui/opcodes.h:90
@@ -3498,7 +3498,7 @@ msgstr "Žiūrėti priedą kaip tekstą"
 #: gui/opcodes.h:111
 #, fuzzy
 msgid "Edit the 'Content-Type:' of the current attachment"
-msgstr "Keisti priedo Content-Type"
+msgstr "Taisyti esamo priedo 'Content-Type:' antraštę"
 
 #. L10N: Help for Attach Function: <save-attachment>
 #: gui/opcodes.h:113
@@ -3510,7 +3510,7 @@ msgstr "Išsaugoti laišką/priedą į dėžutę/bylą"
 #: gui/opcodes.h:119
 #, fuzzy
 msgid "Create a new Autocrypt account"
-msgstr "Sukurti naują autocrypt paskyrą"
+msgstr "Sukurti naują Autocrypt paskyrą"
 
 #. L10N: Help for Autocrypt Function: <delete-account>
 #: gui/opcodes.h:121
@@ -3528,13 +3528,13 @@ msgstr "Aktyvuoti/deaktyvuoti pasirinktą paskyrą"
 #: gui/opcodes.h:125
 #, fuzzy
 msgid "Toggle the prefer-encrypt attribute of the selected account"
-msgstr "Įjungti/išjungti automatinį šifravimą pasirinktai paskyrai"
+msgstr "Perjungti pasirinktos paskyros prefer-encrypt požymį"
 
 #. L10N: Help for Browser Function: <choose-entry>
 #: gui/opcodes.h:133
 #, fuzzy
 msgid "Choose the currently selected entry"
-msgstr "Sutraukti/išskleisti esamą giją"
+msgstr "Pasirinkti esamą pažymėtą įrašą"
 
 #. L10N: Help for Browser Function: <create-mailbox>
 #: gui/opcodes.h:135
@@ -3558,7 +3558,7 @@ msgstr "Žiūrėti bylą"
 #: gui/opcodes.h:141
 #, fuzzy
 msgid "Enter a new filename to use"
-msgstr "Pasirink naują bylą šiame kataloge"
+msgstr "Įvesti naudotiną naują bylos vardą"
 
 #. L10N: Help for Browser Function: <goto-directory>
 #: gui/opcodes.h:143
@@ -3576,7 +3576,7 @@ msgstr "Sukeisti dabartinio aplanko poziciją su $folder jei jis yra"
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Eiti į tėvinį katalogą"
+msgstr "Pereiti į namų katalogą"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
@@ -3588,13 +3588,13 @@ msgstr "Eiti į tėvinį katalogą"
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Eiti į tėvinį katalogą"
+msgstr "Pereiti į šakninį katalogą"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
 #, fuzzy
 msgid "Change the directory to the selected one"
-msgstr "Nusileisti į katalogą"
+msgstr "Pereiti į pasirinktą katalogą"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
@@ -3624,7 +3624,7 @@ msgstr "Pervadinti esamą dėžutę (tik IMAP)"
 #: gui/opcodes.h:163
 #, fuzzy
 msgid "Show the absolute path of the current entry"
-msgstr "Parodyti dabar pažymėtos bylos vardą"
+msgstr "Rodyti esamo įrašo absoliutųjį kelią"
 
 #. L10N: Help for Browser Function: <subscribe-pattern>
 #: gui/opcodes.h:165
@@ -3714,91 +3714,91 @@ msgstr "Siųsti laišką"
 #: gui/opcodes.h:196
 #, fuzzy
 msgid "Show Autocrypt options"
-msgstr "Rodyti automatinio šifravimo meniu parinktis"
+msgstr "Rodyti Autocrypt parinktis"
 
 #. L10N: Help for Compose Envelope Function: <edit-bcc>
 #: gui/opcodes.h:201
 #, fuzzy
 msgid "Edit the 'Bcc:' address list"
-msgstr "Taisyti BCC sąrašą"
+msgstr "Taisyti 'Bcc:' adresų sąrašą"
 
 #. L10N: Help for Compose Envelope Function: <edit-cc>
 #: gui/opcodes.h:203
 #, fuzzy
 msgid "Edit the 'Cc:' address list"
-msgstr "Taisyti CC sąrašą"
+msgstr "Taisyti 'Cc:' adresų sąrašą"
 
 #. L10N: Help for Compose Envelope Function: <edit-followup-to>
 #: gui/opcodes.h:205
 #, fuzzy
 msgid "Edit the 'Followup-To:' newsgroups list (NNTP only)"
-msgstr "Taisyti Followup-To lauką"
+msgstr "Taisyti naujienų grupių 'Followup-To:' sąrašą (tik NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-from>
 #: gui/opcodes.h:207
 #, fuzzy
 msgid "Edit the 'From:' address"
-msgstr "Taisyti From lauką"
+msgstr "Taisyti 'From:' adresą"
 
 #. L10N: Help for Compose Envelope Function: <edit-newsgroups>
 #: gui/opcodes.h:209
 #, fuzzy
 msgid "Edit the newsgroups list (NNTP only)"
-msgstr "Taisyti naujienų grupių sąrašą"
+msgstr "Taisyti naujienų grupių sąrašą (tik NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-reply-to>
 #: gui/opcodes.h:211
 #, fuzzy
 msgid "Edit the 'Reply-to:' address"
-msgstr "Taisyti Reply-To lauką"
+msgstr "Taisyti 'Reply-to:' adresą"
 
 #. L10N: Help for Compose Envelope Function: <edit-sent-mailbox>
 #: gui/opcodes.h:213
 #, fuzzy
 msgid "Choose the mailbox where the sent message will be saved"
-msgstr "Įvesk bylą, į kurią išsaugoti šio laiško kopiją"
+msgstr "Pasirinkti dėžutę, kurioje bus išsaugotas išsiųstas laiškas"
 
 #. L10N: Help for Compose Envelope Function: <edit-subject>
 #: gui/opcodes.h:215
 #, fuzzy
 msgid "Edit the 'Subject:' of this message"
-msgstr "Taisyti šio laiško temą"
+msgstr "Taisyti šio laiško 'Subject:' antraštę"
 
 #. L10N: Help for Compose Envelope Function: <edit-to>
 #: gui/opcodes.h:217
 #, fuzzy
 msgid "Edit the 'To:' address list"
-msgstr "Taisyti To sąrašą"
+msgstr "Taisyti 'To:' adresų sąrašą"
 
 #. L10N: Help for Compose Envelope Function: <edit-x-comment-to>
 #: gui/opcodes.h:219
 #, fuzzy
 msgid "Edit the 'X-Comment-To:' field (NNTP only)"
-msgstr "Taisyti X-Comment-To lauką"
+msgstr "Taisyti 'X-Comment-To:' lauką (tik NNTP)"
 
 #. L10N: Help for Compose Function: <preview-scroll-end>
 #: gui/opcodes.h:224
 #, fuzzy
 msgid "Scroll to the bottom in the preview"
-msgstr "Rodyti kitą laiško puslapį"
+msgstr "Peržiūroje slinkti į apačią"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-down>
 #: gui/opcodes.h:226
 #, fuzzy
 msgid "Scroll down half a page in the preview"
-msgstr "Rodyti kitą laiško puslapį"
+msgstr "Peržiūroje slinkti žemyn per pusę puslapio"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-up>
 #: gui/opcodes.h:228
 #, fuzzy
 msgid "Scroll up half a page in the preview"
-msgstr "Rodyti ankstesnį laiško puslapį"
+msgstr "Peržiūroje slinkti aukštyn per pusę puslapio"
 
 #. L10N: Help for Compose Function: <preview-scroll-home>
 #: gui/opcodes.h:230
 #, fuzzy
 msgid "Scroll to the top in the preview"
-msgstr "Rodyti kitą laiško puslapį"
+msgstr "Peržiūroje slinkti į viršų"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-down>
 #: gui/opcodes.h:232
@@ -3828,13 +3828,13 @@ msgstr "Rodyti ankstesnį laiško puslapį"
 #: gui/opcodes.h:243
 #, fuzzy
 msgid "Auto-complete (general): aliases, mailboxes, files/dir"
-msgstr "Užbaigti bylos vardą ar aliasą"
+msgstr "Automatiškai užbaigti (bendrai): pseudonimus, dėžutes, bylas/katalogus"
 
 #. L10N: Help for Editor Function: <complete-mailbox>
 #: gui/opcodes.h:245
 #, fuzzy
 msgid "Auto-complete from mailboxes with new mail"
-msgstr "Eiti ratu per gaunamo pašto dėžutes"
+msgstr "Automatiškai užbaigti iš dėžučių, kuriose yra naujų laiškų"
 
 #. L10N: Help for Editor Function: <complete-query>
 #: gui/opcodes.h:247
@@ -3846,7 +3846,7 @@ msgstr "Užbaigti adresą su užklausa"
 #: gui/opcodes.h:249
 #, fuzzy
 msgid "View the history list"
-msgstr "Ieškoti istorijos sąraše"
+msgstr "Peržiūrėti istorijos sąrašą"
 
 #. L10N: Help for Editor Function: <history-select-next-entry>
 #: gui/opcodes.h:251
@@ -3978,13 +3978,13 @@ msgstr "Išeiti iš šio meniu"
 #: gui/opcodes.h:300
 #, fuzzy
 msgid "Save changes and quit"
-msgstr "Išsaugoti dėžutės pakeitimus ir išeiti"
+msgstr "Išsaugoti pakeitimus ir išeiti"
 
 #. L10N: Help for Generic Entry Function: <pipe-entry>
 #: gui/opcodes.h:305
 #, fuzzy
 msgid "Pipe the selected entry to a shell command"
-msgstr "Filtruoti laišką/priedą per shell komandą"
+msgstr "Nukreipti pasirinktą įrašą į apvalkalo komandą"
 
 #. L10N: Help for Generic Entry Function: <print-entry>
 #: gui/opcodes.h:307
@@ -4002,7 +4002,7 @@ msgstr "Suskaičiuoti laiškų statistiką visoms dėžutėms"
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Šis ekranas"
+msgstr "Rodyti pagalbos ekraną"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
@@ -4026,7 +4026,7 @@ msgstr "Išvalyti ir perpiešti ekraną"
 #: gui/opcodes.h:322
 #, fuzzy
 msgid "Execute a NeoMutt command"
-msgstr "Įvesti neomuttrc komandą"
+msgstr "Vykdyti NeoMutt komandą"
 
 #. L10N: Help for Generic Global Function: <run-shell-command>
 #: gui/opcodes.h:324
@@ -4051,7 +4051,7 @@ msgstr "Parodyti klavišų kodus"
 #: gui/opcodes.h:333 gui/opcodes.h:699
 #, fuzzy
 msgid "Scroll to the bottom"
-msgstr "Šokti į laiško apačią"
+msgstr "Slinkti į apačią"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-down>
@@ -4072,7 +4072,7 @@ msgstr "Slinktis aukštyn per 1/2 puslapio"
 #: gui/opcodes.h:339 gui/opcodes.h:705
 #, fuzzy
 msgid "Scroll to the top"
-msgstr "Šokti į laiško viršų"
+msgstr "Slinkti į viršų"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-down>
@@ -4086,39 +4086,39 @@ msgstr "Slinktis viena eilute žemyn"
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Eiti į praeitą puslapį"
+msgstr "Slinkti viena eilute aukštyn"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
 #: gui/opcodes.h:345 gui/opcodes.h:711
 #, fuzzy
 msgid "Scroll down one page"
-msgstr "Eiti į praeitą puslapį"
+msgstr "Slinkti vienu puslapiu žemyn"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-up>
 #: gui/opcodes.h:347 gui/opcodes.h:713
 #, fuzzy
 msgid "Scroll up one page"
-msgstr "Eiti į praeitą puslapį"
+msgstr "Slinkti vienu puslapiu aukštyn"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom>
 #: gui/opcodes.h:349
 #, fuzzy
 msgid "Scroll the selection to the bottom of the page"
-msgstr "Rodyti įrašą į ekrano apačioje"
+msgstr "Slinkti pasirinkimą į puslapio apačią"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle>
 #: gui/opcodes.h:351
 #, fuzzy
 msgid "Scroll the selection to the middle of the page"
-msgstr "Rodyti įrašą į ekrano viduryje"
+msgstr "Slinkti pasirinkimą į puslapio vidurį"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-top>
 #: gui/opcodes.h:353
 #, fuzzy
 msgid "Scroll the selection to the top of the page"
-msgstr "Rodyti įrašą į ekrano viršuje"
+msgstr "Slinkti pasirinkimą į puslapio viršų"
 
 #. L10N: Help for Generic Searching Function: <search-backward>
 #: gui/opcodes.h:358
@@ -4148,7 +4148,7 @@ msgstr "Ieškoti kito tinkamo priešinga kryptimi"
 #: gui/opcodes.h:369
 #, fuzzy
 msgid "Activate the selected entry"
-msgstr "Pasirinkti esamą įrašą"
+msgstr "Aktyvinti pasirinktą įrašą"
 
 #. L10N: Help for Generic Selection Function: <select-entry-by-number>
 #: gui/opcodes.h:371
@@ -4178,19 +4178,19 @@ msgstr "Eiti į kitą įrašą"
 #: gui/opcodes.h:379
 #, fuzzy
 msgid "Select the entry at the bottom of the page"
-msgstr "Eiti į puslapio apačią"
+msgstr "Pasirinkti įrašą puslapio apačioje"
 
 #. L10N: Help for Generic Selection Function: <select-page-middle>
 #: gui/opcodes.h:381
 #, fuzzy
 msgid "Select the entry in the middle of the page"
-msgstr "Eiti į puslapio vidurį"
+msgstr "Pasirinkti įrašą puslapio viduryje"
 
 #. L10N: Help for Generic Selection Function: <select-page-top>
 #: gui/opcodes.h:383
 #, fuzzy
 msgid "Select the entry at the top of the page"
-msgstr "Eiti į puslapio viršų"
+msgstr "Pasirinkti įrašą puslapio viršuje"
 
 #. L10N: Help for Generic Selection Function: <select-previous-entry>
 #: gui/opcodes.h:385
@@ -4202,127 +4202,127 @@ msgstr "Eiti į praeitą įrašą"
 #: gui/opcodes.h:390
 #, fuzzy
 msgid "Apply the next function to the tagged entries"
-msgstr "Pritaikyti kitą funkciją pažymėtiems laiškams"
+msgstr "Taikyti kitą funkciją pažymėtiems įrašams"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-begin>
 #: gui/opcodes.h:392
 #, fuzzy
 msgid "Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged"
-msgstr "Pritaikyti kitą funkciją TIK pažymėtiems laiškams"
+msgstr "Taikyti kitą funkciją pažymėtiems įrašams arba, jei niekas nepažymėta, pereiti prie <apply-to-tagged-end>"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-end>
 #: gui/opcodes.h:394
 #, fuzzy
 msgid "End marker for <apply-to-tagged-begin>"
-msgstr "Baigti sąlyginį vykdymą (nieko nedaryti)"
+msgstr "<apply-to-tagged-begin> pabaigos žymeklis"
 
 #. L10N: Help for Generic Tagging Function: <tag-pattern>
 #: gui/opcodes.h:396
 #, fuzzy
 msgid "Tag entries matching a pattern"
-msgstr "Pažymėti nepaslėptus laiškus, tenkinančius šabloną"
+msgstr "Pažymėti šabloną atitinkančius įrašus"
 
 #. L10N: Help for Generic Tagging Function: <toggle-tag>
 #: gui/opcodes.h:398
 #, fuzzy
 msgid "Tag/untag the selected entry"
-msgstr "Pažymėti esamą įrašą"
+msgstr "Pažymėti esamą įrašą arba panaikinti jo žymą"
 
 #. L10N: Help for Generic Tagging Function: <untag-pattern>
 #: gui/opcodes.h:400
 #, fuzzy
 msgid "Untag entries matching a pattern"
-msgstr "Atžymėti nepaslėptus laiškus, tenkinančius šabloną"
+msgstr "Panaikinti šabloną atitinkančių įrašų žymas"
 
 #. L10N: Help for Generic Tree Function: <fold-all-trees>
 #: gui/opcodes.h:405
 #, fuzzy
 msgid "Collapse all trees"
-msgstr "Sutraukti/išskleisti visas gijas"
+msgstr "Sutraukti visus medžius"
 
 #. L10N: Help for Generic Tree Function: <fold-tree>
 #: gui/opcodes.h:407
 #, fuzzy
 msgid "Collapse the current tree"
-msgstr "Sutraukti/išskleisti esamą giją"
+msgstr "Sutraukti esamą medį"
 
 #. L10N: Help for Generic Tree Function: <select-next-subtree>
 #: gui/opcodes.h:409
 #, fuzzy
 msgid "Select the next subtree"
-msgstr "Šokti į kitą subgiją"
+msgstr "Pereiti prie kito pomedžio"
 
 #. L10N: Help for Generic Tree Function: <select-next-tree>
 #: gui/opcodes.h:411
 #, fuzzy
 msgid "Select the next tree"
-msgstr "Šokti į kitą giją"
+msgstr "Pereiti prie kito medžio"
 
 #. L10N: Help for Generic Tree Function: <select-previous-subtree>
 #: gui/opcodes.h:413
 #, fuzzy
 msgid "Select the previous subtree"
-msgstr "Šokti į praeitą subgiją"
+msgstr "Pereiti prie ankstesnio pomedžio"
 
 #. L10N: Help for Generic Tree Function: <select-previous-tree>
 #: gui/opcodes.h:415
 #, fuzzy
 msgid "Select the previous tree"
-msgstr "Šokti į praeitą giją"
+msgstr "Pereiti prie ankstesnio medžio"
 
 #. L10N: Help for Generic Tree Function: <select-tree-parent-entry>
 #: gui/opcodes.h:417
 #, fuzzy
 msgid "Select the parent entry in the tree"
-msgstr "Šokti į tėvinį laišką gijoje"
+msgstr "Pasirinkti tėvinį įrašą medyje"
 
 #. L10N: Help for Generic Tree Function: <select-tree-root-entry>
 #: gui/opcodes.h:419
 #, fuzzy
 msgid "Select the root entry of the tree"
-msgstr "Šokti į pradinį laišką gijoje"
+msgstr "Pasirinkti šakninį įrašą medyje"
 
 #. L10N: Help for Generic Tree Function: <toggle-all-trees>
 #: gui/opcodes.h:421
 #, fuzzy
 msgid "Collapse/expand all trees"
-msgstr "Sutraukti/išskleisti visas gijas"
+msgstr "Sutraukti/išskleisti visus medžius"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-subtree>
 #: gui/opcodes.h:423
 #, fuzzy
 msgid "Tag/untag the current subtree"
-msgstr "Pažymėti esamą subgiją"
+msgstr "Pažymėti esamą pomedį arba panaikinti jo žymą"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-tree>
 #: gui/opcodes.h:425
 #, fuzzy
 msgid "Tag/untag the current tree"
-msgstr "Pažymėti esamą giją"
+msgstr "Pažymėti esamą medį arba panaikinti jo žymą"
 
 #. L10N: Help for Generic Tree Function: <toggle-tree>
 #: gui/opcodes.h:427
 #, fuzzy
 msgid "Collapse/expand the current tree"
-msgstr "Sutraukti/išskleisti esamą giją"
+msgstr "Sutraukti/išskleisti esamą medį"
 
 #. L10N: Help for Generic Tree Function: <unfold-all-trees>
 #: gui/opcodes.h:429
 #, fuzzy
 msgid "Expand all trees"
-msgstr "Sutraukti/išskleisti visas gijas"
+msgstr "Išskleisti visus medžius"
 
 #. L10N: Help for Generic Tree Function: <unfold-tree>
 #: gui/opcodes.h:431
 #, fuzzy
 msgid "Expand the current tree"
-msgstr "Sutraukti/išskleisti esamą giją"
+msgstr "Išskleisti esamą medį"
 
 #. L10N: Help for Generic View Function: <limit-entries>
 #: gui/opcodes.h:436
 #, fuzzy
 msgid "Show only entries matching a pattern"
-msgstr "Rodyti tik laiškus, tenkinančius šabloną"
+msgstr "Rodyti tik šabloną atitinkančius įrašus"
 
 #. L10N: Help for Generic View Function: <show-limit>
 #: gui/opcodes.h:438
@@ -4334,13 +4334,13 @@ msgstr "Parodyti dabar aktyvų ribojimo šabloną"
 #: gui/opcodes.h:440
 #, fuzzy
 msgid "Sort entries"
-msgstr "Rikiuoti laiškus"
+msgstr "Rikiuoti įrašus"
 
 #. L10N: Help for Generic View Function: <sort-entries-reverse>
 #: gui/opcodes.h:442
 #, fuzzy
 msgid "Sort entries in reverse order"
-msgstr "Rikiuoti laiškus atvirkščia tvarka"
+msgstr "Rikiuoti įrašus atvirkštine tvarka"
 
 #. L10N: Help for Index Function: <break-thread>
 #: gui/opcodes.h:447
@@ -4352,25 +4352,25 @@ msgstr "Perskelti giją į dvi"
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Atidaryti dėžutę tik skaitymo režimu"
+msgstr "Naršyti pašto dėžutes tik skaitymo režimu"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
 #, fuzzy
 msgid "Browse mailboxes"
-msgstr "(nėra dėžutės)"
+msgstr "Naršyti pašto dėžutes"
 
 #. L10N: Help for Index Function: <change-mailbox-readonly>
 #: gui/opcodes.h:453
 #, fuzzy
 msgid "Open a different mailbox in read only mode"
-msgstr "Atidaryti kitą aplanką tik skaitymo režimu"
+msgstr "Atidaryti kitą pašto dėžutę tik skaitymo režimu"
 
 #. L10N: Help for Index Function: <change-mailbox>
 #: gui/opcodes.h:455
 #, fuzzy
 msgid "Open a different mailbox"
-msgstr "Atidaryti kitą aplanką"
+msgstr "Atidaryti kitą pašto dėžutę"
 
 #. L10N: Help for Index Function: <change-newsgroup-readonly>
 #: gui/opcodes.h:457
@@ -4394,13 +4394,13 @@ msgstr "Sukurti naują laišką"
 #: gui/opcodes.h:463
 #, fuzzy
 msgid "Copy the decoded (text/plain) message to a mailbox/file"
-msgstr "Padaryti iškoduotą (text/plain) kopiją"
+msgstr "Nukopijuoti iškoduotą (text/plain) laišką į dėžutę/bylą"
 
 #. L10N: Help for Index Function: <copy-message-decrypted>
 #: gui/opcodes.h:465
 #, fuzzy
 msgid "Copy the decrypted message to a mailbox/file"
-msgstr "Padaryti iššifruotą kopiją"
+msgstr "Nukopijuoti iššifruotą laišką į dėžutę/bylą"
 
 #. L10N: Help for Index Function: <copy-message>
 #: gui/opcodes.h:467
@@ -4418,31 +4418,31 @@ msgstr "Sukurti aliasą laiško siuntėjui"
 #: gui/opcodes.h:471
 #, fuzzy
 msgid "Create a hotkey macro for the current message"
-msgstr "Sukurti makrokomandą grįžimui prie dabartinio laiško"
+msgstr "Sukurti sparčiojo klavišo makrokomandą esamam laiškui"
 
 #. L10N: Help for Index Function: <delete-message>
 #: gui/opcodes.h:473
 #, fuzzy
 msgid "Mark the current message for deletion (executed on exit or sync)"
-msgstr "Išmesti iš NeoMutt, bet neliesti disko"
+msgstr "Pažymėti esamą laišką ištrinti uždarant arba sinchronizuojant"
 
 #. L10N: Help for Index Function: <delete-pattern>
 #: gui/opcodes.h:475
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)"
-msgstr "Ištrinti nepaslėptus laiškus, tenkinančius šabloną"
+msgstr "Pažymėti šabloną atitinkančius nepaslėptus laiškus ištrinti uždarant arba sinchronizuojant"
 
 #. L10N: Help for Index Function: <delete-subthread>
 #: gui/opcodes.h:477
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion (executed on exit or sync"
-msgstr "Ištrinti visus laiškus subgijoje"
+msgstr "Pažymėti visus esamos pogijos laiškus ištrinti uždarant arba sinchronizuojant"
 
 #. L10N: Help for Index Function: <delete-thread>
 #: gui/opcodes.h:479
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion (executed on exit or sync)"
-msgstr "Ištrinti visus laiškus gijoje"
+msgstr "Pažymėti visus esamos gijos laiškus ištrinti uždarant arba sinchronizuojant"
 
 #. L10N: Help for Index Function: <display-message-headers>
 #: gui/opcodes.h:481
@@ -4460,13 +4460,13 @@ msgstr "Rodyti laišką"
 #: gui/opcodes.h:485
 #, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr "Redaguoti gryną laišką (edit ir edit-raw-message yra sinonimai)"
+msgstr "Atverti neapdorotą laišką redaktoriuje tik skaitymui"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
 #, fuzzy
 msgid "Edit the raw message"
-msgstr "Keisti gryną laišką jei pašto dėžutė nėra tik skaitoma, kitaip rodyti jį"
+msgstr "Taisyti neapdorotą laišką"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
@@ -4484,13 +4484,13 @@ msgstr "Keisti (notmuch/imap) etiketes"
 #: gui/opcodes.h:493
 #, fuzzy
 msgid "Edit labels (the 'X-Label:' header)"
-msgstr "Pridėti, pakeisti ar išmesti laiško etiketę"
+msgstr "Taisyti žymas ('X-Label:' antraštė)"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
 #, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr "Išmesti iš NeoMutt, bet neliesti disko"
+msgstr "Pažymėti esamą laišką paslėpti sinchronizuojant dėžutę"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
@@ -4514,7 +4514,7 @@ msgstr "Apriboti vaizdą esama gija"
 #: gui/opcodes.h:503
 #, fuzzy
 msgid "Make the tagged messages children of the current message"
-msgstr "Prijungti pažymėtą laišką po dabartiniu"
+msgstr "Padaryti pažymėtus laiškus esamo laiško vaikais"
 
 #. L10N: Help for Index Function: <mark-subthread-read>
 #: gui/opcodes.h:505
@@ -4532,19 +4532,19 @@ msgstr "Pažymėti esamą giją skaityta"
 #: gui/opcodes.h:509
 #, fuzzy
 msgid "Move the decoded (text/plain) message to a mailbox/file"
-msgstr "Padaryti iškoduotą (text/plain) kopiją ir ištrinti"
+msgstr "Perkelti iškoduotą (text/plain) laišką į dėžutę/bylą"
 
 #. L10N: Help for Index Function: <move-message-decrypted>
 #: gui/opcodes.h:511
 #, fuzzy
 msgid "Move the decrypted message to a mailbox/file"
-msgstr "Padaryti iššifruotą kopiją ir ištrinti"
+msgstr "Perkelti iššifruotą laišką į dėžutę/bylą"
 
 #. L10N: Help for Index Function: <move-message>
 #: gui/opcodes.h:513
 #, fuzzy
 msgid "Move the message to a mailbox/file"
-msgstr "Išsaugoti laišką/priedą į dėžutę/bylą"
+msgstr "Perkelti laišką į dėžutę/bylą"
 
 #. L10N: Help for Index Function: <nntp-get-children>
 #: gui/opcodes.h:515
@@ -4556,7 +4556,7 @@ msgstr "Gauti visus atsakymus į dabartinį laišką"
 #: gui/opcodes.h:517
 #, fuzzy
 msgid "Get message with 'Message-ID:'"
-msgstr "Gauti laišką pagal ID"
+msgstr "Gauti laišką pagal 'Message-ID:'"
 
 #. L10N: Help for Index Function: <nntp-get-parent>
 #: gui/opcodes.h:519
@@ -4586,25 +4586,25 @@ msgstr "Parsiųsti paštą iš POP serverio"
 #: gui/opcodes.h:527
 #, fuzzy
 msgid "Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Išmesti esamą įrašą, neperkeliant į šiukšlių aplanką"
+msgstr "Pažymėti esamą laišką ištrinti apeinant šiukšliadėžę uždarant arba sinchronizuojant"
 
 #. L10N: Help for Index Function: <purge-pattern>
 #: gui/opcodes.h:529
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Ištrinti nepaslėptus laiškus, tenkinančius šabloną"
+msgstr "Pažymėti šabloną atitinkančius nepaslėptus laiškus ištrinti apeinant šiukšliadėžę"
 
 #. L10N: Help for Index Function: <purge-subthread>
 #: gui/opcodes.h:531
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Išmesti esamą giją, neperkeliant į šiukšlių aplanką"
+msgstr "Pažymėti visus esamos pogijos laiškus ištrinti apeinant šiukšliadėžę"
 
 #. L10N: Help for Index Function: <purge-thread>
 #: gui/opcodes.h:533
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Išmesti esamą giją, neperkeliant į šiukšlių aplanką"
+msgstr "Pažymėti visus esamos gijos laiškus ištrinti apeinant šiukšliadėžę"
 
 #. L10N: Help for Index Function: <recall-draft-message>
 #: gui/opcodes.h:535
@@ -4670,7 +4670,7 @@ msgstr "Šokti į praeitą neskaitytą laišką"
 #: gui/opcodes.h:555
 #, fuzzy
 msgid "Open previous mailbox with new mail"
-msgstr "Atidaryti kitą dėžutę su nauju paštu"
+msgstr "Atidaryti ankstesnę dėžutę su naujais laiškais"
 
 #. L10N: Help for Index Function: <send-pgp-key>
 #: gui/opcodes.h:557
@@ -4682,13 +4682,13 @@ msgstr "Siųsti PGP viešą raktą"
 #: gui/opcodes.h:559
 #, fuzzy
 msgid "Set a message flag, e.g. important, new, replied"
-msgstr "Uždėti būsenos vėliavėlę laiškui"
+msgstr "Nustatyti laiško vėliavėlę (pvz., 'important', 'new', 'replied')"
 
 #. L10N: Help for Index Function: <show-mailboxes>
 #: gui/opcodes.h:561
 #, fuzzy
 msgid "Show list of mailboxes with new mail"
-msgstr "Rodyti dėžutės su nauju paštu"
+msgstr "Rodyti dėžučių, kuriose yra naujų laiškų, sąrašą"
 
 #. L10N: Help for Index Function: <show-sender-address>
 #: gui/opcodes.h:563
@@ -4706,7 +4706,7 @@ msgstr "Išsaugoti dėžutės pakeitimus"
 #: gui/opcodes.h:567
 #, fuzzy
 msgid "Toggle the 'important' flag of the current message"
-msgstr "Perjungti laiško 'svarbumo' vėliavėlę"
+msgstr "Perjungti esamo laiško 'important' vėliavėlę"
 
 #. L10N: Help for Index Function: <toggle-mailbox-readonly>
 #: gui/opcodes.h:569
@@ -4718,7 +4718,7 @@ msgstr "Perjungti, ar dėžutė bus perrašoma"
 #: gui/opcodes.h:571
 #, fuzzy
 msgid "Toggle the 'new' flag of the current message"
-msgstr "Perjungti laiško 'naujumo' vėliavėlę"
+msgstr "Perjungti esamo laiško 'new' vėliavėlę"
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
@@ -4730,31 +4730,31 @@ msgstr "Rodyti arba slėpti skaitytus laiškus"
 #: gui/opcodes.h:575
 #, fuzzy
 msgid "Unmark the current message for deletion"
-msgstr "Sugrąžinti esamą įrašą"
+msgstr "Panaikinti esamo laiško trynimo žymą"
 
 #. L10N: Help for Index Function: <undelete-pattern>
 #: gui/opcodes.h:577
 #, fuzzy
 msgid "Unmark non-hidden messages matching a pattern for deletion"
-msgstr "Sugrąžinti nepaslėptus laiškus, tenkinančius šabloną"
+msgstr "Panaikinti šabloną atitinkančių nepaslėptų laiškų trynimo žymas"
 
 #. L10N: Help for Index Function: <undelete-subthread>
 #: gui/opcodes.h:579
 #, fuzzy
 msgid "Unmark all messages in the current subthread for deletion"
-msgstr "Sugrąžinti visus laiškus subgijoje"
+msgstr "Panaikinti visų esamos pogijos laiškų trynimo žymas"
 
 #. L10N: Help for Index Function: <undelete-thread>
 #: gui/opcodes.h:581
 #, fuzzy
 msgid "Unmark all messages in the current thread for deletion"
-msgstr "Sugrąžinti visus laiškus gijoje"
+msgstr "Panaikinti visų esamos gijos laiškų trynimo žymas"
 
 #. L10N: Help for Index Function: <unset-flag>
 #: gui/opcodes.h:583
 #, fuzzy
 msgid "Unset a message flag, e.g. important, new, replied"
-msgstr "Išvalyti laiško būsenos vėliavėlę"
+msgstr "Pašalinti laiško vėliavėlę (pvz., 'important', 'new', 'replied')"
 
 #. L10N: Help for Index Function: <view-address-query>
 #: gui/opcodes.h:585
@@ -4766,7 +4766,7 @@ msgstr "Užklausti išorinę programą adresams rasti"
 #: gui/opcodes.h:587
 #, fuzzy
 msgid "Look up aliases in the (built-in) address book"
-msgstr "Atidaryti aliasų dialogą"
+msgstr "Ieškoti pseudonimų (integruotoje) adresų knygoje"
 
 #. L10N: Help for Index Function: <view-attachments>
 #: gui/opcodes.h:589
@@ -4784,7 +4784,7 @@ msgstr "Tvarkyti autocrypt paskyras"
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Nerasta jokia konferencija"
+msgstr "Atlikti pašto sąrašo veiksmą"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
@@ -4802,7 +4802,7 @@ msgstr "Sukurti naują laišką dabartinio laiško siuntėjui"
 #: gui/opcodes.h:602
 #, fuzzy
 msgid "Extract keys/certificates from the message and add them to the store"
-msgstr "Ištraukti palaikomus viešus raktus"
+msgstr "Ištraukti iš laiško raktus/sertifikatus ir įtraukti į saugyklą"
 
 #. L10N: Help for Index Mail Function: <forward-message>
 #: gui/opcodes.h:604
@@ -4832,7 +4832,7 @@ msgstr "Atsakyti visiems gavėjams"
 #: gui/opcodes.h:612
 #, fuzzy
 msgid "Reply to all recipients preserving 'To:' and 'Cc:'"
-msgstr "Atsakyti visiems gavėjams išsaugant To/Cc"
+msgstr "Atsakyti visiems gavėjams išsaugant 'To:' ir 'Cc:'"
 
 #. L10N: Help for Index Mail Function: <reply-to-list>
 #: gui/opcodes.h:614
@@ -4856,7 +4856,7 @@ msgstr "Naudoti esamą laišką kaip šabloną naujam"
 #: gui/opcodes.h:620
 #, fuzzy
 msgid "Check whether the email contains an inline PGP signature"
-msgstr "Ieškoti klasikinio PGP"
+msgstr "Tikrinti, ar laiške yra įdėtas PGP parašas"
 
 #. L10N: Help for Index Notmuch Function: <change-vfolder>
 #: gui/opcodes.h:626
@@ -4904,7 +4904,7 @@ msgstr "Perkelti virtualaus aplanko laiko langą pirmyn"
 #: gui/opcodes.h:646
 #, fuzzy
 msgid "Display key/certificate info"
-msgstr "Patikrinti viešą raktą"
+msgstr "Rodyti rakto/sertifikato informaciją"
 
 #. L10N: Help for Pgp, Smime Function: <show-identity>
 #: gui/opcodes.h:648
@@ -4915,23 +4915,23 @@ msgstr "Žiūrėti rakto vartotojo id"
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "Atverti pašto sąrašo archyvą"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Gauti pašto sąrašo pagalbą"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Susisiekti su pašto sąrašo savininku"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Prenumeruoti konferenciją"
+msgstr "Siųsti laišką į pašto sąrašą"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
@@ -4991,13 +4991,13 @@ msgstr "Pridurti naujos užklausos rezultatus prie esamų"
 #: gui/opcodes.h:688
 #, fuzzy
 msgid "Compose a new mail message to the selected contact"
-msgstr "Sukurti naują laišką"
+msgstr "Sukurti naują laišką pasirinktam kontaktui"
 
 #. L10N: Help for Query Function: <create-alias>
 #: gui/opcodes.h:690
 #, fuzzy
 msgid "Create an alias from the selected contact"
-msgstr "Sukurti aliasą laiško siuntėjui"
+msgstr "Sukurti pseudonimą iš pasirinkto kontakto"
 
 #. L10N: Help for Query Function: <view-address-query>
 #: gui/opcodes.h:692
@@ -5015,24 +5015,24 @@ msgstr "Atidaryti pasirinktą pašto dėžutę"
 #: gui/opcodes.h:715
 #, fuzzy
 msgid "Scroll the highlight to the bottom of the page"
-msgstr "Rodyti įrašą į ekrano apačioje"
+msgstr "Slinkti paryškinimą į puslapio apačią"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle>
 #: gui/opcodes.h:717
 #, fuzzy
 msgid "Scroll the highlight to the middle of the page"
-msgstr "Rodyti įrašą į ekrano viduryje"
+msgstr "Slinkti paryškinimą į puslapio vidurį"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top>
 #: gui/opcodes.h:719
 #, fuzzy
 msgid "Scroll the highlight to the top of the page"
-msgstr "Rodyti įrašą į ekrano viršuje"
+msgstr "Slinkti paryškinimą į puslapio viršų"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "Apytikslė paieška šoninėje juostoje"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
