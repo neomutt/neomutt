@@ -3290,19 +3290,19 @@ msgstr "Karakter = %s, Oktális = %o, Decimális = %d\n"
 #: gui/opcodes.h:41
 #, fuzzy
 msgid "Compose a new mail message to the selected alias"
-msgstr "Új levél szerkesztése"
+msgstr "Új levél írása a kiválasztott aliasnak"
 
 #. L10N: Help for Alias Function: <delete-alias>
 #: gui/opcodes.h:43
 #, fuzzy
 msgid "Mark the selected alias for deletion (executed on exit)"
-msgstr "Téma összes üzenetének törlése"
+msgstr "A kiválasztott alias megjelölése törlésre (kilépéskor végrehajtva)"
 
 #. L10N: Help for Alias Function: <undelete-alias>
 #: gui/opcodes.h:45
 #, fuzzy
 msgid "Unmark the selected alias for deletion"
-msgstr "Aktuális bejegyzés visszaállítása"
+msgstr "A kiválasztott alias törlésre jelölésének visszavonása"
 
 #. L10N: Help for Attach Function: <attach-file>
 #: gui/opcodes.h:50
@@ -3320,205 +3320,205 @@ msgstr "Üzenetek csatolása ehhez az üzenethez"
 #: gui/opcodes.h:54
 #, fuzzy
 msgid "Compose new attachment using mailcap entry"
-msgstr "Új melléklet összeállítása a mailcap bejegyzéssel segítségével"
+msgstr "Új melléklet létrehozása mailcap-bejegyzés használatával"
 
 #. L10N: Help for Attach Function: <attach-news-message>
 #: gui/opcodes.h:56
 #, fuzzy
 msgid "Attach news articles to this message"
-msgstr "Hírcsoport cikk csatolása ezen üzenethez"
+msgstr "Hírcikkek csatolása ehhez az üzenethez"
 
 #. L10N: Help for Attach Function: <copy-attachment>
 #: gui/opcodes.h:58
 #, fuzzy
 msgid "Make a temporary copy of an attachment"
-msgstr "Ideiglenes másolat készítése a mellékletről"
+msgstr "Melléklet ideiglenes másolatának létrehozása"
 
 #. L10N: Help for Attach Function: <delete-attachment>
 #: gui/opcodes.h:60
 #, fuzzy
 msgid "Mark the current attachment for deletion (executed on mailbox exit or sync)"
-msgstr "Törlés NeoMutt-ról, a lemezől törlés nélkül"
+msgstr "Az aktuális melléklet megjelölése törlésre (a postafiókból való kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Attach Function: <detach-file>
 #: gui/opcodes.h:62
 #, fuzzy
 msgid "Delete the current entry"
-msgstr "Aktuális bejegyzés törlése"
+msgstr "Az aktuális bejegyzés törlése"
 
 #. L10N: Help for Attach Function: <edit-attachment-name>
 #: gui/opcodes.h:64
 #, fuzzy
 msgid "Rename the current attachment; does not rename the file on disk"
-msgstr "Melléklet küldése más néven"
+msgstr "Az aktuális melléklet átnevezése; a lemezen lévő fájl neve nem változik"
 
 #. L10N: Help for Attach Function: <edit-content-description>
 #: gui/opcodes.h:66
 #, fuzzy
 msgid "Edit the 'Content-Description:' of the current attachment"
-msgstr "Melléklet-leírás szerkesztése"
+msgstr "Az aktuális melléklet 'Content-Description:' mezőjének szerkesztése"
 
 #. L10N: Help for Attach Function: <edit-content-id>
 #: gui/opcodes.h:68
 #, fuzzy
 msgid "Edit the 'Content-ID:' of the current attachment"
-msgstr "Melléklet 'Content-ID' szerkesztése"
+msgstr "Az aktuális melléklet 'Content-ID:' mezőjének szerkesztése"
 
 #. L10N: Help for Attach Function: <edit-content-language>
 #: gui/opcodes.h:70
 #, fuzzy
 msgid "Edit the 'Content-Language:' of the current attachment"
-msgstr "Melléklet 'Content-Language' szerkesztése"
+msgstr "Az aktuális melléklet 'Content-Language:' mezőjének szerkesztése"
 
 #. L10N: Help for Attach Function: <edit-content-transfer-encoding>
 #: gui/opcodes.h:72
 #, fuzzy
 msgid "Edit the 'Content-Transfer-Encoding:' of the current attachment"
-msgstr "Melléklet átviteli-kódolás szerkesztése"
+msgstr "Az aktuális melléklet 'Content-Transfer-Encoding:' mezőjének szerkesztése"
 
 #. L10N: Help for Attach Function: <edit-mime>
 #: gui/opcodes.h:74
 #, fuzzy
 msgid "Edit attachment using mailcap entry"
-msgstr "Melléklet szerkesztése a mailcap bejegyzés használatával"
+msgstr "Melléklet szerkesztése mailcap-bejegyzés használatával"
 
 #. L10N: Help for Attach Function: <filter-attachment>
 #: gui/opcodes.h:76
 #, fuzzy
 msgid "Filter attachment through a shell command"
-msgstr "Melléklet szűrése egy shell parancson keresztül"
+msgstr "Melléklet szűrése shell-paranccsal"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr "Mellékletek csoportosan megjelölve 'multipart/alternative'-nak"
+msgstr "A megjelölt mellékletek csoportosítása új 'multipart/alternative' elemmé"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr "Mellékletek csoportosan megjelölve 'multipart/multilingual'-nak"
+msgstr "A megjelölt mellékletek csoportosítása új 'multipart/multilingual' elemmé"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/related'"
-msgstr "Mellékletek csoportosan megjelölve 'multipart/related'-nak"
+msgstr "A megjelölt mellékletek csoportosítása új 'multipart/related' elemmé"
 
 #. L10N: Help for Attach Function: <move-attachment-down>
 #: gui/opcodes.h:84
 #, fuzzy
 msgid "Move the current attachment down in the attachment list"
-msgstr "Melléklet lejjebb mozgatása a mellékletlistában"
+msgstr "Az aktuális melléklet lejjebb mozgatása a mellékletek listájában"
 
 #. L10N: Help for Attach Function: <move-attachment-up>
 #: gui/opcodes.h:86
 #, fuzzy
 msgid "Move the current attachment up in the attachment list"
-msgstr "Melléklet feljebb mozgatása a mellékletlistában"
+msgstr "Az aktuális melléklet feljebb mozgatása a mellékletek listájában"
 
 #. L10N: Help for Attach Function: <toggle-disposition>
 #: gui/opcodes.h:88
 #, fuzzy
 msgid "Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'"
-msgstr "Váltás beágyazás/csatolás között"
+msgstr "Az aktuális melléklet 'Content-Disposition:' értékének átváltása 'inline' és 'attachment' között"
 
 #. L10N: Help for Attach Function: <toggle-recode>
 #: gui/opcodes.h:90
 #, fuzzy
 msgid "Toggle recoding of this attachment"
-msgstr "Ezen melléklet újrakódolása"
+msgstr "A melléklet újrakódolásának be- vagy kikapcsolása"
 
 #. L10N: Help for Attach Function: <toggle-unlink>
 #: gui/opcodes.h:92
 #, fuzzy
 msgid "Toggle whether to delete file after sending it"
-msgstr "Fájl törlése/meghagyása küldés után"
+msgstr "Annak be- vagy kikapcsolása, hogy a fájl törlődjön-e küldés után"
 
 #. L10N: Help for Attach Function: <undelete-attachment>
 #: gui/opcodes.h:94
 #, fuzzy
 msgid "Unmark the current attachment for deletion"
-msgstr "Aktuális bejegyzés visszaállítása"
+msgstr "Az aktuális melléklet törlésre jelölésének visszavonása"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
 #, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr "Csoportosítás feloldása a 'multipart' csatolmánynál"
+msgstr "Az aktuális 'multipart' melléklet gyermekelemeinek szétbontása"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
 #, fuzzy
 msgid "Update an attachment's encoding info"
-msgstr "Melléklet kódolási információinak frissítése"
+msgstr "A melléklet kódolási adatainak frissítése"
 
 #. L10N: Help for Attach Function: <display-attachment-default>
 #: gui/opcodes.h:103
 #, fuzzy
 msgid "Display the attachment using built-in MIME handling or mailcap"
-msgstr "Melléklet mutatása mailcap bejegyzés használatával, ha szükséges"
+msgstr "A melléklet megjelenítése beépített MIME-kezeléssel vagy mailcap használatával"
 
 #. L10N: Help for Attach Function: <display-attachment-mailcap>
 #: gui/opcodes.h:105
 #, fuzzy
 msgid "Display the attachment using a mailcap entry"
-msgstr "Melléklet megtekintése mailcap segítségével"
+msgstr "A melléklet megjelenítése mailcap-bejegyzés használatával"
 
 #. L10N: Help for Attach Function: <display-attachment-pager>
 #: gui/opcodes.h:107
 #, fuzzy
 msgid "Display the attachment in the pager using a 'copiousoutput' mailcap entry"
-msgstr "Melléklet megtekintése copiousoutput mailcap segítségével"
+msgstr "A melléklet megjelenítése a lapozóban 'copiousoutput' mailcap-bejegyzéssel"
 
 #. L10N: Help for Attach Function: <display-attachment-text>
 #: gui/opcodes.h:109
 #, fuzzy
 msgid "Display the attachment as raw text in the pager"
-msgstr "Melléklet megtekintése szövegként"
+msgstr "A melléklet megjelenítése nyers szövegként a lapozóban"
 
 #. L10N: Help for Attach Function: <edit-content-type>
 #: gui/opcodes.h:111
 #, fuzzy
 msgid "Edit the 'Content-Type:' of the current attachment"
-msgstr "Melléklet tartalom-típusának szerkesztése"
+msgstr "Az aktuális melléklet 'Content-Type:' mezőjének szerkesztése"
 
 #. L10N: Help for Attach Function: <save-attachment>
 #: gui/opcodes.h:113
 #, fuzzy
 msgid "Save message/attachment to a mailbox/file"
-msgstr "Üzenet/melléklet mentése postafiókba/fájlba"
+msgstr "Üzenet vagy melléklet mentése postafiókba/fájlba"
 
 #. L10N: Help for Autocrypt Function: <create-account>
 #: gui/opcodes.h:119
 #, fuzzy
 msgid "Create a new Autocrypt account"
-msgstr "Új autocrypt fiók létrehozása"
+msgstr "Új Autocrypt-fiók létrehozása"
 
 #. L10N: Help for Autocrypt Function: <delete-account>
 #: gui/opcodes.h:121
 #, fuzzy
 msgid "Delete the current account"
-msgstr "Aktuális fiók törlése"
+msgstr "Az aktuális fiók törlése"
 
 #. L10N: Help for Autocrypt Function: <toggle-enabled>
 #: gui/opcodes.h:123
 #, fuzzy
 msgid "Enable/disable the selected account"
-msgstr "Jelenlegi fiók váltása aktív/inaktív-ra"
+msgstr "A kiválasztott fiók engedélyezése vagy letiltása"
 
 #. L10N: Help for Autocrypt Function: <toggle-prefer-encrypt>
 #: gui/opcodes.h:125
 #, fuzzy
 msgid "Toggle the prefer-encrypt attribute of the selected account"
-msgstr "Jelenlegi fiók titkosítás-preferálás váltása"
+msgstr "A kiválasztott fiók prefer-encrypt attribútumának átváltása"
 
 #. L10N: Help for Browser Function: <choose-entry>
 #: gui/opcodes.h:133
 #, fuzzy
 msgid "Choose the currently selected entry"
-msgstr "Téma kinyitása/bezárása"
+msgstr "A kijelölt bejegyzés megnyitása"
 
 #. L10N: Help for Browser Function: <create-mailbox>
 #: gui/opcodes.h:135
@@ -3530,337 +3530,337 @@ msgstr "Új postafiók létrehozása (csak IMAP)"
 #: gui/opcodes.h:137
 #, fuzzy
 msgid "Delete the current mailbox (IMAP only)"
-msgstr "Aktuális postafiók törlése (csak IMAP)"
+msgstr "Az aktuális postafiók törlése (csak IMAP)"
 
 #. L10N: Help for Browser Function: <display-file>
 #: gui/opcodes.h:139
 #, fuzzy
 msgid "Display the current file"
-msgstr "Fájl megtekintése"
+msgstr "Az aktuális fájl megjelenítése"
 
 #. L10N: Help for Browser Function: <enter-new-filename>
 #: gui/opcodes.h:141
 #, fuzzy
 msgid "Enter a new filename to use"
-msgstr "Válassz egy új fájlt ebben a könyvtárban"
+msgstr "Új fájlnév megadása"
 
 #. L10N: Help for Browser Function: <goto-directory>
 #: gui/opcodes.h:143
 #, fuzzy
 msgid "Change the directory to a different one"
-msgstr "Könyvtár váltás"
+msgstr "Váltás egy másik könyvtárra"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
 #, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr "A jelenlegi könyvtár pozíció cseréje a $folder -el ha létezik"
+msgstr "Váltás a '$folder' könyvtárra"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Szülő könyvtárhoz ugrás"
+msgstr "Váltás a saját könyvtárra"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
 #, fuzzy
 msgid "Change the directory to the parent directory"
-msgstr "Szülő könyvtárhoz ugrás"
+msgstr "Váltás a szülőkönyvtárra"
 
 #. L10N: Help for Browser Function: <goto-root>
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Szülő könyvtárhoz ugrás"
+msgstr "Váltás a gyökérkönyvtárra"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
 #, fuzzy
 msgid "Change the directory to the selected one"
-msgstr "Könyvtár megnyitása"
+msgstr "Váltás a kiválasztott könyvtárra"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
 #, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr "A hírcsoport minden cikkje megjelölése olvasottként"
+msgstr "A hírcsoport összes cikkének olvasottként jelölése"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
 #, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr "A hírcsoport minden cikkét olvasatlannak jelölése"
+msgstr "A hírcsoport összes cikkének olvasatlanként jelölése"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
 #, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr "Összes hírcsoport letöltése az NNTP szerverről"
+msgstr "Az összes hírcsoport listájának betöltése az NNTP-kiszolgálóról"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
 #, fuzzy
 msgid "Rename the current mailbox (IMAP only)"
-msgstr "Aktuális postafiók átnevezése (csak IMAP esetén)"
+msgstr "Az aktuális postafiók átnevezése (csak IMAP)"
 
 #. L10N: Help for Browser Function: <show-full-path>
 #: gui/opcodes.h:163
 #, fuzzy
 msgid "Show the absolute path of the current entry"
-msgstr "Kijelölt fájl nevének mutatása"
+msgstr "Az aktuális bejegyzés abszolút elérési útjának megjelenítése"
 
 #. L10N: Help for Browser Function: <subscribe-pattern>
 #: gui/opcodes.h:165
 #, fuzzy
 msgid "Subscribe to newsgroups matching a pattern"
-msgstr "Feliratkozni a mintához illeszkedő hírcsoportokra"
+msgstr "Az illeszkedő hírcsoportokra való feliratkozás"
 
 #. L10N: Help for Browser Function: <subscribe>
 #: gui/opcodes.h:167
 #, fuzzy
 msgid "Subscribe to current mbox (IMAP/NNTP only)"
-msgstr "Aktuális postafiók felírása (csak IMAP)"
+msgstr "Feliratkozás az aktuális mboxra (csak IMAP/NNTP)"
 
 #. L10N: Help for Browser Function: <toggle-mailboxes>
 #: gui/opcodes.h:169
 #, fuzzy
 msgid "Toggle whether to browse mailboxes or all files"
-msgstr "Váltás a csak postafiókok/összes fájl böngészése között"
+msgstr "Váltás a postafiók- és fájlböngészés között"
 
 #. L10N: Help for Browser Function: <toggle-subscribed>
 #: gui/opcodes.h:171
 #, fuzzy
 msgid "Toggle view all/subscribed mailboxes (IMAP only)"
-msgstr "Váltás az összes/felírt postafiók nézetek között (csak IMAP)"
+msgstr "Váltás az összes postafiók és a feliratkozott postafiókok nézete között (csak IMAP)"
 
 #. L10N: Help for Browser Function: <unsubscribe-pattern>
 #: gui/opcodes.h:173
 #, fuzzy
 msgid "Unsubscribe from newsgroups matching a pattern"
-msgstr "Leiratkozás a mintára illeszkedő hírcsoportokról"
+msgstr "Leiratkozás az illeszkedő hírcsoportokról"
 
 #. L10N: Help for Browser Function: <unsubscribe>
 #: gui/opcodes.h:175
 #, fuzzy
 msgid "Unsubscribe from current mbox (IMAP/NNTP only)"
-msgstr "Leiratkozás a jelenlegi postafiókról (csak IMAP/NNTP)"
+msgstr "Leiratkozás az aktuális mboxról (csak IMAP/NNTP)"
 
 #. L10N: Help for Compose Function: <check-spelling>
 #: gui/opcodes.h:180
 #, fuzzy
 msgid "Check the spelling of the message"
-msgstr "Levél ellenőrzése ispell-el"
+msgstr "Az üzenet helyesírásának ellenőrzése"
 
 #. L10N: Help for Compose Function: <edit-file>
 #: gui/opcodes.h:182
 #, fuzzy
 msgid "Edit the file to be attached"
-msgstr "Csatolandó fájl szerkesztése"
+msgstr "A csatolandó fájl szerkesztése"
 
 #. L10N: Help for Compose Function: <edit-headers>
 #: gui/opcodes.h:184
 #, fuzzy
 msgid "Edit this message with headers"
-msgstr "Üzenet szerkesztése fejlécekkel együtt"
+msgstr "Az üzenet szerkesztése a fejlécekkel együtt"
 
 #. L10N: Help for Compose Function: <edit-message>
 #: gui/opcodes.h:186
 #, fuzzy
 msgid "Edit this message"
-msgstr "Üzenet szerkesztése"
+msgstr "Az üzenet szerkesztése"
 
 #. L10N: Help for Compose Function: <postpone-message>
 #: gui/opcodes.h:188
 #, fuzzy
 msgid "Save this message as draft and leave the Compose Dialog"
-msgstr "Üzenet elmentése későbbi küldéshez"
+msgstr "Az üzenet piszkozatként mentése és kilépés a Levélírás párbeszédablakból"
 
 #. L10N: Help for Compose Function: <rename-file-on-disk>
 #: gui/opcodes.h:190
 #, fuzzy
 msgid "Rename/move an attached file"
-msgstr "Csatolt fájl átnevezése/mozgatása"
+msgstr "Csatolt fájl átnevezése/áthelyezése"
 
 #. L10N: Help for Compose Function: <save-message-copy>
 #: gui/opcodes.h:192
 #, fuzzy
 msgid "Save a copy of this message to a mailbox"
-msgstr "Üzenet írása postafiókba"
+msgstr "Az üzenet másolatának mentése postafiókba"
 
 #. L10N: Help for Compose Function: <send-message>
 #: gui/opcodes.h:194
 #, fuzzy
 msgid "Send this message"
-msgstr "Üzenet elküldése"
+msgstr "Az üzenet elküldése"
 
 #. L10N: Help for Compose Function: <view-autocrypt-options>
 #: gui/opcodes.h:196
 #, fuzzy
 msgid "Show Autocrypt options"
-msgstr "Autocrypt szerkesztés menü opciók mutatása"
+msgstr "Az Autocrypt beállításainak megjelenítése"
 
 #. L10N: Help for Compose Envelope Function: <edit-bcc>
 #: gui/opcodes.h:201
 #, fuzzy
 msgid "Edit the 'Bcc:' address list"
-msgstr "Rejtett másolatot kap (BCC) lista szerkesztése"
+msgstr "A 'Bcc:' címzettlista szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-cc>
 #: gui/opcodes.h:203
 #, fuzzy
 msgid "Edit the 'Cc:' address list"
-msgstr "Másolatot kap lista (CC) szerkesztése"
+msgstr "A 'Cc:' címzettlista szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-followup-to>
 #: gui/opcodes.h:205
 #, fuzzy
 msgid "Edit the 'Followup-To:' newsgroups list (NNTP only)"
-msgstr "A Followup-To mező szerkesztése"
+msgstr "A 'Followup-To:' hírcsoportlista szerkesztése (csak NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-from>
 #: gui/opcodes.h:207
 #, fuzzy
 msgid "Edit the 'From:' address"
-msgstr "Feladó mező szerkesztése"
+msgstr "A 'From:' cím szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-newsgroups>
 #: gui/opcodes.h:209
 #, fuzzy
 msgid "Edit the newsgroups list (NNTP only)"
-msgstr "Hírcsoport lista szerkesztése"
+msgstr "A hírcsoportlista szerkesztése (csak NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-reply-to>
 #: gui/opcodes.h:211
 #, fuzzy
 msgid "Edit the 'Reply-to:' address"
-msgstr "A Válaszcím (Reply-To) szerkesztése"
+msgstr "A 'Reply-to:' cím szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-sent-mailbox>
 #: gui/opcodes.h:213
 #, fuzzy
 msgid "Choose the mailbox where the sent message will be saved"
-msgstr "Adj meg egy fájlnevet, ahova a levél másolatát elmentem"
+msgstr "A postafiók kiválasztása, ahová az elküldött üzenet mentésre kerül"
 
 #. L10N: Help for Compose Envelope Function: <edit-subject>
 #: gui/opcodes.h:215
 #, fuzzy
 msgid "Edit the 'Subject:' of this message"
-msgstr "Levél tárgyának szerkesztése"
+msgstr "Az üzenet 'Subject:' mezőjének szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-to>
 #: gui/opcodes.h:217
 #, fuzzy
 msgid "Edit the 'To:' address list"
-msgstr "A Címzett lista (TO) szerkesztése"
+msgstr "A 'To:' címzettlista szerkesztése"
 
 #. L10N: Help for Compose Envelope Function: <edit-x-comment-to>
 #: gui/opcodes.h:219
 #, fuzzy
 msgid "Edit the 'X-Comment-To:' field (NNTP only)"
-msgstr "Az X-Comment-To mező szerkesztése"
+msgstr "Az 'X-Comment-To:' mező szerkesztése (csak NNTP)"
 
 #. L10N: Help for Compose Function: <preview-scroll-end>
 #: gui/opcodes.h:224
 #, fuzzy
 msgid "Scroll to the bottom in the preview"
-msgstr "Ugrás az üzenet következő oldalára"
+msgstr "Ugrás az előnézet aljára"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-down>
 #: gui/opcodes.h:226
 #, fuzzy
 msgid "Scroll down half a page in the preview"
-msgstr "Ugrás az üzenet következő oldalára"
+msgstr "Fél oldalnyit lefelé görgetés az előnézetben"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-up>
 #: gui/opcodes.h:228
 #, fuzzy
 msgid "Scroll up half a page in the preview"
-msgstr "Ugrás az üzenet előző oldalára"
+msgstr "Fél oldalnyit felfelé görgetés az előnézetben"
 
 #. L10N: Help for Compose Function: <preview-scroll-home>
 #: gui/opcodes.h:230
 #, fuzzy
 msgid "Scroll to the top in the preview"
-msgstr "Ugrás az üzenet következő oldalára"
+msgstr "Ugrás az előnézet tetejére"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-down>
 #: gui/opcodes.h:232
 #, fuzzy
 msgid "Scroll down one line in the preview"
-msgstr "Mozgás egy sorral lejjebb"
+msgstr "Egy sorral lefelé görgetés az előnézetben"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-up>
 #: gui/opcodes.h:234
 #, fuzzy
 msgid "Scroll up one line in the preview"
-msgstr "Mozgás egy sorral feljebb"
+msgstr "Egy sorral felfelé görgetés az előnézetben"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-down>
 #: gui/opcodes.h:236
 #, fuzzy
 msgid "Scroll down one page in the preview"
-msgstr "Ugrás az üzenet következő oldalára"
+msgstr "Egy oldallal lefelé görgetés az előnézetben"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-up>
 #: gui/opcodes.h:238
 #, fuzzy
 msgid "Scroll up one page in the preview"
-msgstr "Ugrás az üzenet előző oldalára"
+msgstr "Egy oldallal felfelé görgetés az előnézetben"
 
 #. L10N: Help for Editor Function: <complete>
 #: gui/opcodes.h:243
 #, fuzzy
 msgid "Auto-complete (general): aliases, mailboxes, files/dir"
-msgstr "Teljes fájlnév vagy álnév"
+msgstr "Automatikus kiegészítés (általános): aliasok, postafiókok, fájlok/könyvtárak"
 
 #. L10N: Help for Editor Function: <complete-mailbox>
 #: gui/opcodes.h:245
 #, fuzzy
 msgid "Auto-complete from mailboxes with new mail"
-msgstr "Bejövő postafiókok körbejárása"
+msgstr "Automatikus kiegészítés az új leveleket tartalmazó postafiókokból"
 
 #. L10N: Help for Editor Function: <complete-query>
 #: gui/opcodes.h:247
 #, fuzzy
 msgid "Auto-complete from alias query (external command)"
-msgstr "Teljes cím lekérdezéssel"
+msgstr "Automatikus kiegészítés alias-lekérdezésből (külső parancs)"
 
 #. L10N: Help for Editor Function: <history-search>
 #: gui/opcodes.h:249
 #, fuzzy
 msgid "View the history list"
-msgstr "Keresés a történet listában"
+msgstr "Az előzménylista megjelenítése"
 
 #. L10N: Help for Editor Function: <history-select-next-entry>
 #: gui/opcodes.h:251
 #, fuzzy
 msgid "Select next newer entry in history list"
-msgstr "Lapozás lefelé az előzményekben"
+msgstr "Az előzménylista következő, újabb elemének kiválasztása"
 
 #. L10N: Help for Editor Function: <history-select-previous-entry>
 #: gui/opcodes.h:253
 #, fuzzy
 msgid "Select next older entry in history list"
-msgstr "Lapozás felfelé az előzményekben"
+msgstr "Az előzménylista következő, régebbi elemének kiválasztása"
 
 #. L10N: Help for Editor Readline Function: <capitalize-word>
 #: gui/opcodes.h:258
 #, fuzzy
 msgid "Capitalize the word in front of the cursor"
-msgstr "Szó nagy kezdőbetűssé alakítása"
+msgstr "A kurzor előtti szó nagy kezdőbetűssé alakítása"
 
 #. L10N: Help for Editor Readline Function: <delete-line>
 #: gui/opcodes.h:260
 #, fuzzy
 msgid "Delete all chars on the line"
-msgstr "Karakter törlése a sorban"
+msgstr "A sor összes karakterének törlése"
 
 #. L10N: Help for Editor Readline Function: <delete-next-char>
 #: gui/opcodes.h:262
 #, fuzzy
 msgid "Delete the char under the cursor"
-msgstr "Kurzoron álló karakter törlése"
+msgstr "A kurzor alatti karakter törlése"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-char>
 #: gui/opcodes.h:264
@@ -3878,675 +3878,675 @@ msgstr "A kurzor előtti szó törlése"
 #: gui/opcodes.h:268
 #, fuzzy
 msgid "Delete chars from the cursor to end of line"
-msgstr "Karakterek törlése a sor végéig"
+msgstr "A kurzortól a sor végéig tartó karakterek törlése"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-start>
 #: gui/opcodes.h:270
 #, fuzzy
 msgid "Delete chars from the cursor to beginning the line"
-msgstr "Karakterek törlése a kurzortól a sor elejéig"
+msgstr "A kurzortól a sor elejéig tartó karakterek törlése"
 
 #. L10N: Help for Editor Readline Function: <delete-to-word-end>
 #: gui/opcodes.h:272
 #, fuzzy
 msgid "Delete chars from the cursor to the end of the word"
-msgstr "Karakterek törlése a szó végéig"
+msgstr "A kurzortól a szó végéig tartó karakterek törlése"
 
 #. L10N: Help for Editor Readline Function: <lowercase-word>
 #: gui/opcodes.h:274
 #, fuzzy
 msgid "Convert the word in front of the cursor to lower case"
-msgstr "Szó kisbetűssé alakítása"
+msgstr "A kurzor előtti szó kisbetűssé alakítása"
 
 #. L10N: Help for Editor Readline Function: <move-char-left>
 #: gui/opcodes.h:276
 #, fuzzy
 msgid "Move the cursor one character to the left"
-msgstr "Kurzor mozgatása egy karakterrel balra"
+msgstr "A kurzor egy karakterrel balra mozgatása"
 
 #. L10N: Help for Editor Readline Function: <move-char-right>
 #: gui/opcodes.h:278
 #, fuzzy
 msgid "Move the cursor one character to the right"
-msgstr "Kurzor mozgatása egy karakterrel jobbra"
+msgstr "A kurzor egy karakterrel jobbra mozgatása"
 
 #. L10N: Help for Editor Readline Function: <move-line-end>
 #: gui/opcodes.h:280
 #, fuzzy
 msgid "Move the cursor to the end of the line"
-msgstr "Ugrás a sor végére"
+msgstr "A kurzor mozgatása a sor végére"
 
 #. L10N: Help for Editor Readline Function: <move-line-start>
 #: gui/opcodes.h:282
 #, fuzzy
 msgid "Move the cursor to the beginning of the line"
-msgstr "Ugrás a sor elejére"
+msgstr "A kurzor mozgatása a sor elejére"
 
 #. L10N: Help for Editor Readline Function: <move-word-left>
 #: gui/opcodes.h:284
 #, fuzzy
 msgid "Move the cursor to the beginning of the word"
-msgstr "Kurzor mozgatása a szó elejére"
+msgstr "A kurzor mozgatása a szó elejére"
 
 #. L10N: Help for Editor Readline Function: <move-word-right>
 #: gui/opcodes.h:286
 #, fuzzy
 msgid "Move the cursor to the end of the word"
-msgstr "Kurzor mozgatása a szó végére"
+msgstr "A kurzor mozgatása a szó végére"
 
 #. L10N: Help for Editor Readline Function: <quote-next-char>
 #: gui/opcodes.h:288
 #, fuzzy
 msgid "Quote the next typed key"
-msgstr "A következő kulcs idézése"
+msgstr "A következő beírt billentyű idézése"
 
 #. L10N: Help for Editor Readline Function: <transpose-chars>
 #: gui/opcodes.h:290
 #, fuzzy
 msgid "Transpose character under cursor with the previous one"
-msgstr "Az előző és az aktuális karakter cseréje"
+msgstr "A kurzor alatti és az előző karakter felcserélése"
 
 #. L10N: Help for Editor Readline Function: <uppercase-word>
 #: gui/opcodes.h:292
 #, fuzzy
 msgid "Convert the word in front of the cursor to upper case"
-msgstr "Szó nagybetűssé alakítása"
+msgstr "A kurzor előtti szó nagybetűssé alakítása"
 
 #. L10N: Help for Generic Dialog Function: <exit>
 #: gui/opcodes.h:298
 #, fuzzy
 msgid "Exit a menu"
-msgstr "Kilépés ebből a menüből"
+msgstr "Kilépés a menüből"
 
 #. L10N: Help for Generic Dialog Function: <quit>
 #: gui/opcodes.h:300
 #, fuzzy
 msgid "Save changes and quit"
-msgstr "Változások mentése és kilépés"
+msgstr "A módosítások mentése és kilépés"
 
 #. L10N: Help for Generic Entry Function: <pipe-entry>
 #: gui/opcodes.h:305
 #, fuzzy
 msgid "Pipe the selected entry to a shell command"
-msgstr "Üzenet/melléklet átadása csövön shell parancsnak"
+msgstr "A kiválasztott bejegyzés shell-parancs bemenetére irányítása"
 
 #. L10N: Help for Generic Entry Function: <print-entry>
 #: gui/opcodes.h:307
 #, fuzzy
 msgid "Print the selected entry"
-msgstr "Bejegyzés nyomtatása"
+msgstr "A kiválasztott bejegyzés nyomtatása"
 
 #. L10N: Help for Generic Global Function: <check-stats>
 #: gui/opcodes.h:312
 #, fuzzy
 msgid "Calculate message statistics for all mailboxes"
-msgstr "Üzenet statisztika számolása az összes postafiókhoz"
+msgstr "Üzenetstatisztikák kiszámítása az összes postafiókban"
 
 #. L10N: Help for Generic Global Function: <display-help>
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Ez a képernyő"
+msgstr "A súgóképernyő megjelenítése"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
 #, fuzzy
 msgid "Display log and debug messages"
-msgstr "Loggolási és hibajavítási üzenetek megjelenítése"
+msgstr "A napló- és hibakeresési üzenetek megjelenítése"
 
 #. L10N: Help for Generic Global Function: <forget-passphrase>
 #: gui/opcodes.h:318
 #, fuzzy
 msgid "Wipe passphrases from memory"
-msgstr "Jelszavak törlése a memóriából"
+msgstr "A jelmondatok törlése a memóriából"
 
 #. L10N: Help for Generic Global Function: <redraw-screen>
 #: gui/opcodes.h:320
 #, fuzzy
 msgid "Clear and redraw the screen"
-msgstr "Képernyő törlése és újrarajzolása"
+msgstr "A képernyő törlése és újrarajzolása"
 
 #. L10N: Help for Generic Global Function: <run-command>
 #: gui/opcodes.h:322
 #, fuzzy
 msgid "Execute a NeoMutt command"
-msgstr "Adj meg egy neomuttrc parancsot"
+msgstr "NeoMutt-parancs végrehajtása"
 
 #. L10N: Help for Generic Global Function: <run-shell-command>
 #: gui/opcodes.h:324
 #, fuzzy
 msgid "Execute an external command in a subshell"
-msgstr "Parancs végrehajtása rész-shellben"
+msgstr "Külső parancs végrehajtása alhéjban"
 
 #. L10N: Help for Generic Global Function: <show-version>
 #: gui/opcodes.h:326
 #, fuzzy
 msgid "Show the NeoMutt version number and date"
-msgstr "A NeoMutt verziójának és dátumának megjelenítése"
+msgstr "A NeoMutt verziószámának és dátumának megjelenítése"
 
 #. L10N: Help for Generic Global Function: <view-keycodes>
 #: gui/opcodes.h:328
 #, fuzzy
 msgid "Show the keycodes for key presses"
-msgstr "Billentyűleütés kódjának mutatása"
+msgstr "A billentyűleütések billentyűkódjainak megjelenítése"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-end>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-end>
 #: gui/opcodes.h:333 gui/opcodes.h:699
 #, fuzzy
 msgid "Scroll to the bottom"
-msgstr "Ugrás az üzenet aljára"
+msgstr "Görgetés az aljára"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-down>
 #: gui/opcodes.h:335 gui/opcodes.h:701
 #, fuzzy
 msgid "Scroll down half a page"
-msgstr "Fél oldal lapozás lefelé"
+msgstr "Fél oldalnyit lefelé görgetés"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-up>
 #: gui/opcodes.h:337 gui/opcodes.h:703
 #, fuzzy
 msgid "Scroll up half a page"
-msgstr "Fél oldal lapozás felfelé"
+msgstr "Fél oldalnyit felfelé görgetés"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-home>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-home>
 #: gui/opcodes.h:339 gui/opcodes.h:705
 #, fuzzy
 msgid "Scroll to the top"
-msgstr "Ugrás az üzenet tetejére"
+msgstr "Görgetés a tetejére"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-down>
 #: gui/opcodes.h:341 gui/opcodes.h:707
 #, fuzzy
 msgid "Scroll down one line"
-msgstr "Mozgás egy sorral lejjebb"
+msgstr "Görgetés egy sorral lefelé"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-up>
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Ugrás az előző oldalra"
+msgstr "Görgetés egy sorral felfelé"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
 #: gui/opcodes.h:345 gui/opcodes.h:711
 #, fuzzy
 msgid "Scroll down one page"
-msgstr "Ugrás az előző oldalra"
+msgstr "Görgetés egy oldallal lefelé"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-up>
 #: gui/opcodes.h:347 gui/opcodes.h:713
 #, fuzzy
 msgid "Scroll up one page"
-msgstr "Ugrás az előző oldalra"
+msgstr "Görgetés egy oldallal felfelé"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom>
 #: gui/opcodes.h:349
 #, fuzzy
 msgid "Scroll the selection to the bottom of the page"
-msgstr "Lapozás a képernyő aljára"
+msgstr "A kijelölés görgetése az oldal aljára"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle>
 #: gui/opcodes.h:351
 #, fuzzy
 msgid "Scroll the selection to the middle of the page"
-msgstr "Lapozás a képernyő közepére"
+msgstr "A kijelölés görgetése az oldal közepére"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-top>
 #: gui/opcodes.h:353
 #, fuzzy
 msgid "Scroll the selection to the top of the page"
-msgstr "Lapozás a képernyő tetejére"
+msgstr "A kijelölés görgetése az oldal tetejére"
 
 #. L10N: Help for Generic Searching Function: <search-backward>
 #: gui/opcodes.h:358
 #, fuzzy
 msgid "Search backward for a regular expression"
-msgstr "Reguláris kifejezés keresése visszafelé"
+msgstr "Keresés visszafelé reguláris kifejezésre"
 
 #. L10N: Help for Generic Searching Function: <search-forward>
 #: gui/opcodes.h:360
 #, fuzzy
 msgid "Search forward for a regular expression"
-msgstr "Reguláris kifejezés keresése"
+msgstr "Keresés előre reguláris kifejezésre"
 
 #. L10N: Help for Generic Searching Function: <search-next>
 #: gui/opcodes.h:362
 #, fuzzy
 msgid "Search for next match"
-msgstr "Keresés tovább"
+msgstr "Keresés a következő találatra"
 
 #. L10N: Help for Generic Searching Function: <search-previous>
 #: gui/opcodes.h:364
 #, fuzzy
 msgid "Search for next match in opposite direction"
-msgstr "Keresés visszafelé"
+msgstr "Keresés a következő találatra az ellenkező irányban"
 
 #. L10N: Help for Generic Selection Function: <activate-entry>
 #: gui/opcodes.h:369
 #, fuzzy
 msgid "Activate the selected entry"
-msgstr "Aktuális bejegyzés kijelölése"
+msgstr "A kiválasztott bejegyzés aktiválása"
 
 #. L10N: Help for Generic Selection Function: <select-entry-by-number>
 #: gui/opcodes.h:371
 #, fuzzy
 msgid "Select an entry by its index number"
-msgstr "Ugrás sorszámra"
+msgstr "Bejegyzés kiválasztása az indexszáma alapján"
 
 #. L10N: Help for Generic Selection Function: <select-first-entry>
 #: gui/opcodes.h:373
 #, fuzzy
 msgid "Select the first entry"
-msgstr "Ugrás az első bejegyzésre"
+msgstr "Az első bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-last-entry>
 #: gui/opcodes.h:375
 #, fuzzy
 msgid "Select the last entry"
-msgstr "Ugrás az utolsó bejegyzésre"
+msgstr "Az utolsó bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-next-entry>
 #: gui/opcodes.h:377
 #, fuzzy
 msgid "Select the next entry"
-msgstr "Mozgatás a következő bejegyzésre"
+msgstr "A következő bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-page-bottom>
 #: gui/opcodes.h:379
 #, fuzzy
 msgid "Select the entry at the bottom of the page"
-msgstr "Ugrás az oldal aljára"
+msgstr "Az oldal alján lévő bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-page-middle>
 #: gui/opcodes.h:381
 #, fuzzy
 msgid "Select the entry in the middle of the page"
-msgstr "Mozgatás az oldal közepére"
+msgstr "Az oldal közepén lévő bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-page-top>
 #: gui/opcodes.h:383
 #, fuzzy
 msgid "Select the entry at the top of the page"
-msgstr "Ugrás az oldal tetejére"
+msgstr "Az oldal tetején lévő bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Selection Function: <select-previous-entry>
 #: gui/opcodes.h:385
 #, fuzzy
 msgid "Select the previous entry"
-msgstr "Ugrás az előző bejegyzésre"
+msgstr "Az előző bejegyzés kiválasztása"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged>
 #: gui/opcodes.h:390
 #, fuzzy
 msgid "Apply the next function to the tagged entries"
-msgstr "Csoportos művelet végrehajtás a kijelölt üzenetekre"
+msgstr "A következő funkció alkalmazása a megjelölt bejegyzésekre"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-begin>
 #: gui/opcodes.h:392
 #, fuzzy
 msgid "Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged"
-msgstr "Kizárólag a következő funkció alkalmazása a megjelült üzenetekre"
+msgstr "A következő funkció alkalmazása a megjelölt bejegyzésekre, vagy ugrás az <apply-to-tagged-end> pontra, ha nincs megjelölés"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-end>
 #: gui/opcodes.h:394
 #, fuzzy
 msgid "End marker for <apply-to-tagged-begin>"
-msgstr "Vége a feltételes végrehajtásnak (noop)"
+msgstr "Az <apply-to-tagged-begin> zárójelölője"
 
 #. L10N: Help for Generic Tagging Function: <tag-pattern>
 #: gui/opcodes.h:396
 #, fuzzy
 msgid "Tag entries matching a pattern"
-msgstr "Adott mintára illeszkedő, nem rejtett levelek megjelölése"
+msgstr "Minta alapján illeszkedő bejegyzések megjelölése"
 
 #. L10N: Help for Generic Tagging Function: <toggle-tag>
 #: gui/opcodes.h:398
 #, fuzzy
 msgid "Tag/untag the selected entry"
-msgstr "Bejegyzés megjelölése"
+msgstr "A kiválasztott bejegyzés megjelölése vagy jelölésének törlése"
 
 #. L10N: Help for Generic Tagging Function: <untag-pattern>
 #: gui/opcodes.h:400
 #, fuzzy
 msgid "Untag entries matching a pattern"
-msgstr "Adott mintára illeszkedő, nem rejtett levelek megjelölésének visszavonása"
+msgstr "Minta alapján illeszkedő bejegyzések jelölésének törlése"
 
 #. L10N: Help for Generic Tree Function: <fold-all-trees>
 #: gui/opcodes.h:405
 #, fuzzy
 msgid "Collapse all trees"
-msgstr "Összes téma kinyitása/bezárása"
+msgstr "Az összes fa összecsukása"
 
 #. L10N: Help for Generic Tree Function: <fold-tree>
 #: gui/opcodes.h:407
 #, fuzzy
 msgid "Collapse the current tree"
-msgstr "Téma kinyitása/bezárása"
+msgstr "Az aktuális fa összecsukása"
 
 #. L10N: Help for Generic Tree Function: <select-next-subtree>
 #: gui/opcodes.h:409
 #, fuzzy
 msgid "Select the next subtree"
-msgstr "Ugrás a következő témarészre"
+msgstr "A következő részfa kiválasztása"
 
 #. L10N: Help for Generic Tree Function: <select-next-tree>
 #: gui/opcodes.h:411
 #, fuzzy
 msgid "Select the next tree"
-msgstr "Ugrás a következő témára"
+msgstr "A következő fa kiválasztása"
 
 #. L10N: Help for Generic Tree Function: <select-previous-subtree>
 #: gui/opcodes.h:413
 #, fuzzy
 msgid "Select the previous subtree"
-msgstr "Ugrás az előző témarészre"
+msgstr "Az előző részfa kiválasztása"
 
 #. L10N: Help for Generic Tree Function: <select-previous-tree>
 #: gui/opcodes.h:415
 #, fuzzy
 msgid "Select the previous tree"
-msgstr "Ugrás az előző témára"
+msgstr "Az előző fa kiválasztása"
 
 #. L10N: Help for Generic Tree Function: <select-tree-parent-entry>
 #: gui/opcodes.h:417
 #, fuzzy
 msgid "Select the parent entry in the tree"
-msgstr "Ugrás a levél előzményére ebben a témában"
+msgstr "A szülőbejegyzés kiválasztása a fában"
 
 #. L10N: Help for Generic Tree Function: <select-tree-root-entry>
 #: gui/opcodes.h:419
 #, fuzzy
 msgid "Select the root entry of the tree"
-msgstr "Ugrás ebben a témában az első üzenetre"
+msgstr "A gyökérbejegyzés kiválasztása a fában"
 
 #. L10N: Help for Generic Tree Function: <toggle-all-trees>
 #: gui/opcodes.h:421
 #, fuzzy
 msgid "Collapse/expand all trees"
-msgstr "Összes téma kinyitása/bezárása"
+msgstr "Az összes fa összecsukása vagy kibontása"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-subtree>
 #: gui/opcodes.h:423
 #, fuzzy
 msgid "Tag/untag the current subtree"
-msgstr "Témarész megjelölése"
+msgstr "Az aktuális részfa megjelölése vagy jelölésének törlése"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-tree>
 #: gui/opcodes.h:425
 #, fuzzy
 msgid "Tag/untag the current tree"
-msgstr "Téma megjelölése"
+msgstr "Az aktuális fa megjelölése vagy jelölésének törlése"
 
 #. L10N: Help for Generic Tree Function: <toggle-tree>
 #: gui/opcodes.h:427
 #, fuzzy
 msgid "Collapse/expand the current tree"
-msgstr "Téma kinyitása/bezárása"
+msgstr "Az aktuális fa összecsukása vagy kibontása"
 
 #. L10N: Help for Generic Tree Function: <unfold-all-trees>
 #: gui/opcodes.h:429
 #, fuzzy
 msgid "Expand all trees"
-msgstr "Összes téma kinyitása/bezárása"
+msgstr "Az összes fa kibontása"
 
 #. L10N: Help for Generic Tree Function: <unfold-tree>
 #: gui/opcodes.h:431
 #, fuzzy
 msgid "Expand the current tree"
-msgstr "Téma kinyitása/bezárása"
+msgstr "Az aktuális fa kibontása"
 
 #. L10N: Help for Generic View Function: <limit-entries>
 #: gui/opcodes.h:436
 #, fuzzy
 msgid "Show only entries matching a pattern"
-msgstr "Csak a mintára illeszkedő levelek mutatása"
+msgstr "Csak a mintának megfelelő bejegyzések megjelenítése"
 
 #. L10N: Help for Generic View Function: <show-limit>
 #: gui/opcodes.h:438
 #, fuzzy
 msgid "Show the currently active limit pattern"
-msgstr "Aktuális szűrőminta mutatása"
+msgstr "Az aktuálisan aktív korlátozó minta megjelenítése"
 
 #. L10N: Help for Generic View Function: <sort-entries>
 #: gui/opcodes.h:440
 #, fuzzy
 msgid "Sort entries"
-msgstr "Üzenetek rendezése"
+msgstr "A bejegyzések rendezése"
 
 #. L10N: Help for Generic View Function: <sort-entries-reverse>
 #: gui/opcodes.h:442
 #, fuzzy
 msgid "Sort entries in reverse order"
-msgstr "Üzenetek rendezése fordított sorrendben"
+msgstr "A bejegyzések fordított sorrendű rendezése"
 
 #. L10N: Help for Index Function: <break-thread>
 #: gui/opcodes.h:447
 #, fuzzy
 msgid "Break the thread in two, at the current message"
-msgstr "Téma ketté válaszás"
+msgstr "Az aktuális üzenetnél a beszélgetés két részre bontása"
 
 #. L10N: Help for Index Function: <browse-mailboxes-readonly>
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Postafiók megnyitása csak olvasásra"
+msgstr "Postafiókok böngészése csak olvasható módban"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
 #, fuzzy
 msgid "Browse mailboxes"
-msgstr "(nincs postafiók)"
+msgstr "Postafiókok böngészése"
 
 #. L10N: Help for Index Function: <change-mailbox-readonly>
 #: gui/opcodes.h:453
 #, fuzzy
 msgid "Open a different mailbox in read only mode"
-msgstr "Más postafiók megnyitása csak olvasásra"
+msgstr "Másik postafiók megnyitása csak olvasható módban"
 
 #. L10N: Help for Index Function: <change-mailbox>
 #: gui/opcodes.h:455
 #, fuzzy
 msgid "Open a different mailbox"
-msgstr "Más postafiók megnyitása"
+msgstr "Másik postafiók megnyitása"
 
 #. L10N: Help for Index Function: <change-newsgroup-readonly>
 #: gui/opcodes.h:457
 #, fuzzy
 msgid "Open a different newsgroup in read only mode"
-msgstr "Más hírcsoport megnyitása csak olvasásra"
+msgstr "Másik hírcsoport megnyitása csak olvasható módban"
 
 #. L10N: Help for Index Function: <change-newsgroup>
 #: gui/opcodes.h:459
 #, fuzzy
 msgid "Open a different newsgroup"
-msgstr "Más hírcsoport megnyitása"
+msgstr "Másik hírcsoport megnyitása"
 
 #. L10N: Help for Index Function: <compose-message>
 #: gui/opcodes.h:461
 #, fuzzy
 msgid "Compose a new mail message"
-msgstr "Új levél szerkesztése"
+msgstr "Új levél írása"
 
 #. L10N: Help for Index Function: <copy-message-decoded>
 #: gui/opcodes.h:463
 #, fuzzy
 msgid "Copy the decoded (text/plain) message to a mailbox/file"
-msgstr "Visszafejtett (sima szöveges) másolat készítése"
+msgstr "A dekódolt (text/plain) üzenet másolása postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <copy-message-decrypted>
 #: gui/opcodes.h:465
 #, fuzzy
 msgid "Copy the decrypted message to a mailbox/file"
-msgstr "Visszafejtett másolat készítése"
+msgstr "A visszafejtett üzenet másolása postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <copy-message>
 #: gui/opcodes.h:467
 #, fuzzy
 msgid "Copy the message to a mailbox/file"
-msgstr "Üzenet másolása fájlba/postafiókba"
+msgstr "Az üzenet másolása postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <create-alias>
 #: gui/opcodes.h:469
 #, fuzzy
 msgid "Create an alias from the message sender"
-msgstr "Álnév létrehozása a feladóhoz"
+msgstr "Alias létrehozása az üzenet feladójából"
 
 #. L10N: Help for Index Function: <create-message-hotkey>
 #: gui/opcodes.h:471
 #, fuzzy
 msgid "Create a hotkey macro for the current message"
-msgstr "Jelenlegi üzenethez billentyű makró létrehozása"
+msgstr "Gyorsbillentyű-makró létrehozása az aktuális üzenethez"
 
 #. L10N: Help for Index Function: <delete-message>
 #: gui/opcodes.h:473
 #, fuzzy
 msgid "Mark the current message for deletion (executed on exit or sync)"
-msgstr "Törlés NeoMutt-ról, a lemezől törlés nélkül"
+msgstr "Az aktuális üzenet megjelölése törlésre (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <delete-pattern>
 #: gui/opcodes.h:475
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)"
-msgstr "Adott mintára illeszkedő, nem rejtett levelek törlése"
+msgstr "A minta alapján illeszkedő, nem rejtett üzenetek megjelölése törlésre (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <delete-subthread>
 #: gui/opcodes.h:477
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion (executed on exit or sync"
-msgstr "Témarész összes üzenetének törlése"
+msgstr "Az aktuális beszélgetésrész összes üzenetének megjelölése törlésre (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <delete-thread>
 #: gui/opcodes.h:479
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion (executed on exit or sync)"
-msgstr "Téma összes üzenetének törlése"
+msgstr "Az aktuális beszélgetés összes üzenetének megjelölése törlésre (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <display-message-headers>
 #: gui/opcodes.h:481
 #, fuzzy
 msgid "Display the current message and toggle ignored headers"
-msgstr "Üzenet megjelenítése és a teljes fejléc ki/bekapcsolása"
+msgstr "Az aktuális üzenet megjelenítése és a figyelmen kívül hagyott fejlécek be- vagy kikapcsolása"
 
 #. L10N: Help for Index Function: <display-message>
 #: gui/opcodes.h:483
 #, fuzzy
 msgid "Display the current message"
-msgstr "Üzenet megjelenítése"
+msgstr "Az aktuális üzenet megjelenítése"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
 #, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr "Fejlécekkel együttes üzenet szerkesztés (edit és edit-raw-message szinonímák)"
+msgstr "A nyers üzenet megnyitása szerkesztőben, csak olvasható módban"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
 #, fuzzy
 msgid "Edit the raw message"
-msgstr "Üzenet szerkesztése a fejléccel együtt, ha a postafiók nem csak olvasható, egyébként csak megtekintés"
+msgstr "A nyers üzenet szerkesztése"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
 #, fuzzy
 msgid "Edit tags and then hide the message (IMAP and Notmuch only)"
-msgstr "(notmuch/imap) címkék megváltoztatása, és üzenet elrejtése"
+msgstr "Címkék szerkesztése, majd az üzenet elrejtése (csak IMAP és Notmuch)"
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
 #, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr "(notmuch/imap) címkék módosítása"
+msgstr "Címkék szerkesztése (csak IMAP és Notmuch)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
 #, fuzzy
 msgid "Edit labels (the 'X-Label:' header)"
-msgstr "Hozzáad, változtat, vagy törli az üzenet cimkéjét"
+msgstr "Címkék szerkesztése (az 'X-Label:' fejléc)"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
 #, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr "Törlés NeoMutt-ról, a lemezől törlés nélkül"
+msgstr "Az aktuális üzenet elrejtésre jelölése (a postafiók szinkronizálásakor végrehajtva)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
 #, fuzzy
 msgid "Force retrieval of mail from IMAP server"
-msgstr "Kényszerített levélletöltés az IMAP szerverről"
+msgstr "Levelek lekérésének kényszerítése az IMAP-kiszolgálóról"
 
 #. L10N: Help for Index Function: <imap-logout-all>
 #: gui/opcodes.h:499
 #, fuzzy
 msgid "Logout from all IMAP servers"
-msgstr "Kijelentkezés az IMAP szerverekről"
+msgstr "Kilépés az összes IMAP-kiszolgálóról"
 
 #. L10N: Help for Index Function: <limit-thread>
 #: gui/opcodes.h:501
 #, fuzzy
 msgid "Show only messages belonging to the current thread"
-msgstr "Nézet korlátozása aktuális témára"
+msgstr "Csak az aktuális beszélgetéshez tartozó üzenetek megjelenítése"
 
 #. L10N: Help for Index Function: <link-threads>
 #: gui/opcodes.h:503
 #, fuzzy
 msgid "Make the tagged messages children of the current message"
-msgstr "Kijelölt üzenet aktuálishoz kapcsolása"
+msgstr "A megjelölt üzenetek az aktuális üzenet gyermekévé tétele"
 
 #. L10N: Help for Index Function: <mark-subthread-read>
 #: gui/opcodes.h:505
 #, fuzzy
 msgid "Mark the current subthread as read"
-msgstr "Témarész jelölése olvasottnak"
+msgstr "Az aktuális beszélgetésrész megjelölése olvasottként"
 
 #. L10N: Help for Index Function: <mark-thread-read>
 #: gui/opcodes.h:507
 #, fuzzy
 msgid "Mark the current thread as read"
-msgstr "Téma jelölése olvasottnak"
+msgstr "Az aktuális beszélgetés megjelölése olvasottként"
 
 #. L10N: Help for Index Function: <move-message-decoded>
 #: gui/opcodes.h:509
 #, fuzzy
 msgid "Move the decoded (text/plain) message to a mailbox/file"
-msgstr "Visszafejtett (sima szöveges) másolat készítése és törlés"
+msgstr "A dekódolt (text/plain) üzenet áthelyezése postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <move-message-decrypted>
 #: gui/opcodes.h:511
 #, fuzzy
 msgid "Move the decrypted message to a mailbox/file"
-msgstr "Visszafejtett másolat készítése és törlés"
+msgstr "A visszafejtett üzenet áthelyezése postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <move-message>
 #: gui/opcodes.h:513
 #, fuzzy
 msgid "Move the message to a mailbox/file"
-msgstr "Üzenet/melléklet mentése postafiókba/fájlba"
+msgstr "Az üzenet áthelyezése postafiókba/fájlba"
 
 #. L10N: Help for Index Function: <nntp-get-children>
 #: gui/opcodes.h:515
 #, fuzzy
 msgid "Get all children of the current message"
-msgstr "Aktuális üzenet minden gyermekének mutatása"
+msgstr "Az aktuális üzenet összes gyermeküzenetének lekérése"
 
 #. L10N: Help for Index Function: <nntp-get-message>
 #: gui/opcodes.h:517
 #, fuzzy
 msgid "Get message with 'Message-ID:'"
-msgstr "Message-ID hez tartozó üzenet keresése"
+msgstr "Az üzenet lekérése a 'Message-ID:' alapján"
 
 #. L10N: Help for Index Function: <nntp-get-parent>
 #: gui/opcodes.h:519
 #, fuzzy
 msgid "Get parent of the current message"
-msgstr "Aktuális üzenet szülőjének megkeresée"
+msgstr "Az aktuális üzenet szülőüzenetének lekérése"
 
 #. L10N: Help for Index Function: <nntp-post-message>
 #: gui/opcodes.h:521
@@ -4558,543 +4558,543 @@ msgstr "Üzenet közzététele a hírcsoportban"
 #: gui/opcodes.h:523
 #, fuzzy
 msgid "Reconstruct thread containing current message"
-msgstr "Aktuális üzenetet tartalmazó téma újraépítése"
+msgstr "Az aktuális üzenetet tartalmazó beszélgetés újraépítése"
 
 #. L10N: Help for Index Function: <pop-fetch-mail>
 #: gui/opcodes.h:525
 #, fuzzy
 msgid "Retrieve mail from POP server"
-msgstr "Levelek törlése POP szerverről"
+msgstr "Levelek lekérése a POP-kiszolgálóról"
 
 #. L10N: Help for Index Function: <purge-message>
 #: gui/opcodes.h:527
 #, fuzzy
 msgid "Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Aktuális elem törlése a szemét könyvtár mellőzésével"
+msgstr "Az aktuális üzenet megjelölése végleges törlésre, a kuka megkerülésével (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <purge-pattern>
 #: gui/opcodes.h:529
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Adott mintára illeszkedő, nem rejtett levelek törlése"
+msgstr "A minta alapján illeszkedő, nem rejtett üzenetek megjelölése végleges törlésre, a kuka megkerülésével (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <purge-subthread>
 #: gui/opcodes.h:531
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Aktuális téma törlése, a szemét könyvtár mellőzésével"
+msgstr "Az aktuális beszélgetésrész összes üzenetének megjelölése végleges törlésre, a kuka megkerülésével (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <purge-thread>
 #: gui/opcodes.h:533
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Aktuális téma törlése, a szemét könyvtár mellőzésével"
+msgstr "Az aktuális beszélgetés összes üzenetének megjelölése végleges törlésre, a kuka megkerülésével (kilépéskor vagy szinkronizáláskor végrehajtva)"
 
 #. L10N: Help for Index Function: <recall-draft-message>
 #: gui/opcodes.h:535
 #, fuzzy
 msgid "Recall a postponed message"
-msgstr "Elhalasztott levél újrahívása"
+msgstr "Egy elhalasztott üzenet visszahívása"
 
 #. L10N: Help for Index Function: <select-next-new-entry>
 #: gui/opcodes.h:537
 #, fuzzy
 msgid "Select the next new message"
-msgstr "Ugrás a következő új levélre"
+msgstr "A következő új üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-next-new-or-unread-entry>
 #: gui/opcodes.h:539
 #, fuzzy
 msgid "Select the next new or unread message"
-msgstr "Ugrás a következő új vagy olvasatlan levélre"
+msgstr "A következő új vagy olvasatlan üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-next-undeleted-entry>
 #: gui/opcodes.h:541
 #, fuzzy
 msgid "Select the next undeleted message"
-msgstr "Ugrás a következő visszaállított levélre"
+msgstr "A következő nem törölt üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-next-unread-entry>
 #: gui/opcodes.h:543
 #, fuzzy
 msgid "Select the next unread message"
-msgstr "Ugrás a következő olvasatlan levélre"
+msgstr "A következő olvasatlan üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-next-unread-mailbox>
 #: gui/opcodes.h:545
 #, fuzzy
 msgid "Open next mailbox with new mail"
-msgstr "Következő új levelet tartalmazó postafiók megnyitása"
+msgstr "A következő, új levelet tartalmazó postafiók megnyitása"
 
 #. L10N: Help for Index Function: <select-previous-new-entry>
 #: gui/opcodes.h:547
 #, fuzzy
 msgid "Select the previous new message"
-msgstr "Ugrás az előző új levélre"
+msgstr "Az előző új üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-previous-new-or-unread-entry>
 #: gui/opcodes.h:549
 #, fuzzy
 msgid "Select the previous new or unread message"
-msgstr "Ugrás az előző új vagy olvasatlan levélre"
+msgstr "Az előző új vagy olvasatlan üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-previous-undeleted-entry>
 #: gui/opcodes.h:551
 #, fuzzy
 msgid "Select the previous undeleted message"
-msgstr "Ugrás az előző visszaállított levélre"
+msgstr "Az előző nem törölt üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-previous-unread-entry>
 #: gui/opcodes.h:553
 #, fuzzy
 msgid "Select the previous unread message"
-msgstr "Ugrás az előző olvasatlan levélre"
+msgstr "Az előző olvasatlan üzenet kiválasztása"
 
 #. L10N: Help for Index Function: <select-previous-unread-mailbox>
 #: gui/opcodes.h:555
 #, fuzzy
 msgid "Open previous mailbox with new mail"
-msgstr "Következő új levelet tartalmazó postafiók megnyitása"
+msgstr "Az előző, új levelet tartalmazó postafiók megnyitása"
 
 #. L10N: Help for Index Function: <send-pgp-key>
 #: gui/opcodes.h:557
 #, fuzzy
 msgid "Mail a PGP public key"
-msgstr "A PGP nyilvános kulcs elküldése"
+msgstr "PGP nyilvános kulcs küldése levélben"
 
 #. L10N: Help for Index Function: <set-flag>
 #: gui/opcodes.h:559
 #, fuzzy
 msgid "Set a message flag, e.g. important, new, replied"
-msgstr "Levél-állapotjelző beállítása"
+msgstr "Üzenetjelölő beállítása (például fontos, új vagy megválaszolt)"
 
 #. L10N: Help for Index Function: <show-mailboxes>
 #: gui/opcodes.h:561
 #, fuzzy
 msgid "Show list of mailboxes with new mail"
-msgstr "Új levelet tartalmazó postafiókok"
+msgstr "Az új levelet tartalmazó postafiókok listájának megjelenítése"
 
 #. L10N: Help for Index Function: <show-sender-address>
 #: gui/opcodes.h:563
 #, fuzzy
 msgid "Show the address of the sender"
-msgstr "A feladó teljes címének mutatása"
+msgstr "A feladó címének megjelenítése"
 
 #. L10N: Help for Index Function: <sync-mailbox>
 #: gui/opcodes.h:565
 #, fuzzy
 msgid "Commit pending changes to the mailbox, e.g. perform deletions"
-msgstr "Mentés postafiókba"
+msgstr "A postafiók függőben lévő módosításainak véglegesítése, például törlések végrehajtása"
 
 #. L10N: Help for Index Function: <toggle-important-flag>
 #: gui/opcodes.h:567
 #, fuzzy
 msgid "Toggle the 'important' flag of the current message"
-msgstr "Üzenet 'fontos' jelzőjének állítása"
+msgstr "Az aktuális üzenet 'important' jelölőjének átváltása"
 
 #. L10N: Help for Index Function: <toggle-mailbox-readonly>
 #: gui/opcodes.h:569
 #, fuzzy
 msgid "Toggle whether the mailbox will be rewritten"
-msgstr "A postafiók újraírásának ki/bekapcsolása"
+msgstr "Annak be- vagy kikapcsolása, hogy a postafiók újraíródjon"
 
 #. L10N: Help for Index Function: <toggle-new-flag>
 #: gui/opcodes.h:571
 #, fuzzy
 msgid "Toggle the 'new' flag of the current message"
-msgstr "Levél 'új' jelzőjének állítása"
+msgstr "Az aktuális üzenet 'new' jelölőjének átváltása"
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
 #, fuzzy
 msgid "Show/hide read messages (adjusts the limit pattern)"
-msgstr "Olvasott üzenetek nézetének váltása"
+msgstr "Az olvasott üzenetek megjelenítése vagy elrejtése (a korlátozó minta módosításával)"
 
 #. L10N: Help for Index Function: <undelete-message>
 #: gui/opcodes.h:575
 #, fuzzy
 msgid "Unmark the current message for deletion"
-msgstr "Aktuális bejegyzés visszaállítása"
+msgstr "Az aktuális üzenet törlésre jelölésének visszavonása"
 
 #. L10N: Help for Index Function: <undelete-pattern>
 #: gui/opcodes.h:577
 #, fuzzy
 msgid "Unmark non-hidden messages matching a pattern for deletion"
-msgstr "Adott mintára illeszkedő, nem rejtett levelek visszaállítása"
+msgstr "A minta alapján illeszkedő, nem rejtett üzenetek törlésre jelölésének visszavonása"
 
 #. L10N: Help for Index Function: <undelete-subthread>
 #: gui/opcodes.h:579
 #, fuzzy
 msgid "Unmark all messages in the current subthread for deletion"
-msgstr "A témarész összes levelének visszaállítása"
+msgstr "Az aktuális beszélgetésrész összes üzeneténél a törlésre jelölés visszavonása"
 
 #. L10N: Help for Index Function: <undelete-thread>
 #: gui/opcodes.h:581
 #, fuzzy
 msgid "Unmark all messages in the current thread for deletion"
-msgstr "A téma összes levelének visszaállítása"
+msgstr "Az aktuális beszélgetés összes üzeneténél a törlésre jelölés visszavonása"
 
 #. L10N: Help for Index Function: <unset-flag>
 #: gui/opcodes.h:583
 #, fuzzy
 msgid "Unset a message flag, e.g. important, new, replied"
-msgstr "Levél-állapotjelző törlése"
+msgstr "Üzenetjelölő törlése, például fontos, új vagy megválaszolt"
 
 #. L10N: Help for Index Function: <view-address-query>
 #: gui/opcodes.h:585
 #, fuzzy
 msgid "Look up contacts in an external address book"
-msgstr "Címek lekérdezése külső program segítségével"
+msgstr "Kapcsolatok keresése külső címjegyzékben"
 
 #. L10N: Help for Index Function: <view-aliases>
 #: gui/opcodes.h:587
 #, fuzzy
 msgid "Look up aliases in the (built-in) address book"
-msgstr "Álnevek dialógusablak megnyitása"
+msgstr "Aliasok keresése a (beépített) címjegyzékben"
 
 #. L10N: Help for Index Function: <view-attachments>
 #: gui/opcodes.h:589
 #, fuzzy
 msgid "List the attachments of the current message"
-msgstr "A MIME mellékletek mutatása"
+msgstr "Az aktuális üzenet mellékleteinek listázása"
 
 #. L10N: Help for Index Function: <view-autocrypt-accounts>
 #: gui/opcodes.h:591
 #, fuzzy
 msgid "Manage Autocrypt accounts"
-msgstr "Autocrypt fiókok kezelése"
+msgstr "Autocrypt-fiókok kezelése"
 
 #. L10N: Help for Index Function: <view-list-actions>
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Nincs levelezőlista"
+msgstr "Levelezőlista-művelet végrehajtása"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
 #, fuzzy
 msgid "Remail a message to another user"
-msgstr "Levél újraküldése egy másik felhasználónak"
+msgstr "Üzenet újraküldése egy másik felhasználónak"
 
 #. L10N: Help for Index Mail Function: <compose-to-sender>
 #: gui/opcodes.h:600
 #, fuzzy
 msgid "Compose new message to the current message sender"
-msgstr "Új üzenet készítése az aktuális küldő számára"
+msgstr "Új üzenet írása az aktuális üzenet feladójának"
 
 #. L10N: Help for Index Mail Function: <extract-keys>
 #: gui/opcodes.h:602
 #, fuzzy
 msgid "Extract keys/certificates from the message and add them to the store"
-msgstr "Támogatott nyilvános kulcsok kibontása"
+msgstr "Kulcsok/tanúsítványok kinyerése az üzenetből és hozzáadásuk a tárolóhoz"
 
 #. L10N: Help for Index Mail Function: <forward-message>
 #: gui/opcodes.h:604
 #, fuzzy
 msgid "Forward a message with comments"
-msgstr "Üzenet továbbítása kommentekkel"
+msgstr "Üzenet továbbítása megjegyzésekkel"
 
 #. L10N: Help for Index Mail Function: <nntp-followup-message>
 #: gui/opcodes.h:606
 #, fuzzy
 msgid "Followup to newsgroup"
-msgstr "Hírcsoport nyomonkövetése"
+msgstr "Válasz küldése a hírcsoportba"
 
 #. L10N: Help for Index Mail Function: <nntp-forward-to-group>
 #: gui/opcodes.h:608
 #, fuzzy
 msgid "Forward to newsgroup"
-msgstr "Hírcsoportnak továbbít"
+msgstr "Továbbítás a hírcsoportba"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
 #, fuzzy
 msgid "Reply to all recipients"
-msgstr "Válasz az összes címzettnek"
+msgstr "Válasz minden címzettnek"
 
 #. L10N: Help for Index Mail Function: <reply-to-group-chat>
 #: gui/opcodes.h:612
 #, fuzzy
 msgid "Reply to all recipients preserving 'To:' and 'Cc:'"
-msgstr "Válaszol minden címzettnek a To/Cc mezők megtartásával"
+msgstr "Válasz minden címzettnek, a 'To:' és 'Cc:' megőrzésével"
 
 #. L10N: Help for Index Mail Function: <reply-to-list>
 #: gui/opcodes.h:614
 #, fuzzy
 msgid "Reply to the mailing list"
-msgstr "Válasz a megadott levelezőlistára"
+msgstr "Válasz a levelezőlistára"
 
 #. L10N: Help for Index Mail Function: <reply-to-sender>
 #: gui/opcodes.h:616
 #, fuzzy
 msgid "Reply to a message"
-msgstr "Válasz a levélre"
+msgstr "Válasz az üzenetre"
 
 #. L10N: Help for Index Mail Function: <resend-message>
 #: gui/opcodes.h:618
 #, fuzzy
 msgid "Use the current message as a template for a new one"
-msgstr "Levél sablonként használata egy új levélhez"
+msgstr "Az aktuális üzenet használata új üzenet sablonjaként"
 
 #. L10N: Help for Index Mail Function: <test-for-inline-pgp>
 #: gui/opcodes.h:620
 #, fuzzy
 msgid "Check whether the email contains an inline PGP signature"
-msgstr "Hagyományos PGP keresése"
+msgstr "Annak ellenőrzése, hogy az e-mail tartalmaz-e beágyazott PGP-aláírást"
 
 #. L10N: Help for Index Notmuch Function: <change-vfolder>
 #: gui/opcodes.h:626
 #, fuzzy
 msgid "Open a different virtual folder"
-msgstr "Másik virtuális postafiók megnyitása"
+msgstr "Másik virtuális mappa megnyitása"
 
 #. L10N: Help for Index Notmuch Function: <fetch-entire-thread>
 #: gui/opcodes.h:628
 #, fuzzy
 msgid "Read entire thread of the current message"
-msgstr "Az aktuális üzenet teljes témájának beolvasása"
+msgstr "Az aktuális üzenet teljes beszélgetésének elolvasása"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
 #, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr "Csal olvasható virtuális könyvtár létrehozása lekérdezésből"
+msgstr "Csak olvasható virtuális mappa létrehozása egy lekérdezésből"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
 #, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr "Virtuális könyvtár létrehozása lekérdezésből"
+msgstr "Virtuális mappa létrehozása egy lekérdezésből"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
 #, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr "Virtuális könyvtár időablakát a jelenre állítja vissza"
+msgstr "A virtuális mappa időablakának visszaállítása a jelenre"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
 #, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr "Virtuális könyvtár időablakát visszább állítja"
+msgstr "Az időablak visszatolása"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
 #, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr "Virtuális könyvtár időablakát előrébb állítja"
+msgstr "Az időablak előretolása"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
 #, fuzzy
 msgid "Display key/certificate info"
-msgstr "A nyilvános kulcs ellenőrzése"
+msgstr "Kulcs/tanúsítvány adatainak megjelenítése"
 
 #. L10N: Help for Pgp, Smime Function: <show-identity>
 #: gui/opcodes.h:648
 #, fuzzy
 msgid "Show the identity of the key/certificate"
-msgstr "A kulcstulajdonos azonosítójának megtekintése"
+msgstr "A kulcs/tanúsítvány identitásának megjelenítése"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "A levelezőlista archívumának megnyitása"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Segítség kérése a levelezőlistától"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Kapcsolatfelvétel a levelezőlista tulajdonosával"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Feliratkozás hírcsoportra"
+msgstr "Üzenet küldése a levelezőlistára"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
 #, fuzzy
 msgid "Subscribe to the mailing list"
-msgstr "Feliratkozás hírcsoportra"
+msgstr "Feliratkozás a levelezőlistára"
 
 #. L10N: Help for List Function: <list-unsubscribe>
 #: gui/opcodes.h:663
 #, fuzzy
 msgid "Unsubscribe from the mailing list"
-msgstr "Leiratkozás hírcsoportról"
+msgstr "Leiratkozás a levelezőlistáról"
 
 #. L10N: Help for Pager Function: <skip-headers>
 #: gui/opcodes.h:668
 #, fuzzy
 msgid "Scroll to first line after the headers"
-msgstr "A fejléc utáni első sorra ugrás"
+msgstr "Ugrás a fejlécek utáni első sorra"
 
 #. L10N: Help for Pager Function: <skip-quoted-text>
 #: gui/opcodes.h:670
 #, fuzzy
 msgid "Scroll past the next quoted block"
-msgstr "Idézett szöveg átlépése"
+msgstr "Görgetés a következő idézett blokk utánra"
 
 #. L10N: Help for Pager Function: <toggle-quoted-text>
 #: gui/opcodes.h:672
 #, fuzzy
 msgid "Show/hide quoted text"
-msgstr "Idézett szöveg mutatása/elrejtése"
+msgstr "Az idézett szöveg megjelenítése vagy elrejtése"
 
 #. L10N: Help for Pager Function: <toggle-search-highlighting>
 #: gui/opcodes.h:674
 #, fuzzy
 msgid "Show/hide highlighting of search matches"
-msgstr "Keresett minta színezése ki/be"
+msgstr "A keresési találatok kiemelésének megjelenítése vagy elrejtése"
 
 #. L10N: Help for Attach Function: <attach-pgp-key>
 #: gui/opcodes.h:679
 #, fuzzy
 msgid "Attach a PGP public key"
-msgstr "Egy PGP nyilvános kulcs csatolása"
+msgstr "PGP nyilvános kulcs csatolása"
 
 #. L10N: Help for Compose Function: <view-pgp-options>
 #: gui/opcodes.h:681
 #, fuzzy
 msgid "Show PGP options"
-msgstr "A PGP paraméterek mutatása"
+msgstr "A PGP beállításainak megjelenítése"
 
 #. L10N: Help for Query Function: <append-address-query>
 #: gui/opcodes.h:686
 #, fuzzy
 msgid "Append more contacts from an external address book"
-msgstr "Új lekérdezés eredményének hozzáfűzése az eddigiekhez"
+msgstr "További kapcsolatok hozzáfűzése külső címjegyzékből"
 
 #. L10N: Help for Query Function: <compose-message>
 #: gui/opcodes.h:688
 #, fuzzy
 msgid "Compose a new mail message to the selected contact"
-msgstr "Új levél szerkesztése"
+msgstr "Új levél írása a kiválasztott kapcsolatnak"
 
 #. L10N: Help for Query Function: <create-alias>
 #: gui/opcodes.h:690
 #, fuzzy
 msgid "Create an alias from the selected contact"
-msgstr "Álnév létrehozása a feladóhoz"
+msgstr "Alias létrehozása a kiválasztott kapcsolatból"
 
 #. L10N: Help for Query Function: <view-address-query>
 #: gui/opcodes.h:692
 #, fuzzy
 msgid "Replace the contacts with a new external address book lookup"
-msgstr "Címek lekérdezése külső program segítségével"
+msgstr "A kapcsolatok lecserélése új külső címjegyzék-keresés eredményére"
 
 #. L10N: Help for Sidebar Function: <sidebar-activate-entry>
 #: gui/opcodes.h:697
 #, fuzzy
 msgid "Open the highlighted mailbox"
-msgstr "Kiemelt postafiók megnyitása"
+msgstr "A kiemelt postafiók megnyitása"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-bottom>
 #: gui/opcodes.h:715
 #, fuzzy
 msgid "Scroll the highlight to the bottom of the page"
-msgstr "Lapozás a képernyő aljára"
+msgstr "A kiemelés görgetése az oldal aljára"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle>
 #: gui/opcodes.h:717
 #, fuzzy
 msgid "Scroll the highlight to the middle of the page"
-msgstr "Lapozás a képernyő közepére"
+msgstr "A kiemelés görgetése az oldal közepére"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top>
 #: gui/opcodes.h:719
 #, fuzzy
 msgid "Scroll the highlight to the top of the page"
-msgstr "Lapozás a képernyő tetejére"
+msgstr "A kiemelés görgetése az oldal tetejére"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "Közelítő keresés az oldalsávban"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
 #, fuzzy
 msgid "Select a mailbox by its index number"
-msgstr "Ugrás sorszámra"
+msgstr "Postafiók kiválasztása az indexszáma alapján"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-first-entry>
 #: gui/opcodes.h:725
 #, fuzzy
 msgid "Highlight the first mailbox"
-msgstr "Kiemelés mozgatása az első postafiókra"
+msgstr "Az első postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-last-entry>
 #: gui/opcodes.h:727
 #, fuzzy
 msgid "Highlight the last mailbox"
-msgstr "Kiemelés mozgatása az utolsó postafiókra"
+msgstr "Az utolsó postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-entry>
 #: gui/opcodes.h:729
 #, fuzzy
 msgid "Highlight the next mailbox"
-msgstr "Kiemelés mozgatása az következő postafiókra"
+msgstr "A következő postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-new-entry>
 #: gui/opcodes.h:731
 #, fuzzy
 msgid "Highlight the next mailbox with new mail"
-msgstr "Kiemelés mozgatása az következő, új levelet tartalmazó postafiókra"
+msgstr "A következő, új levelet tartalmazó postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-bottom>
 #: gui/opcodes.h:733
 #, fuzzy
 msgid "Highlight the mailbox at the bottom of the page"
-msgstr "Ugrás az oldal aljára"
+msgstr "Az oldal alján lévő postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-middle>
 #: gui/opcodes.h:735
 #, fuzzy
 msgid "Highlight the mailbox in the middle of the page"
-msgstr "Mozgatás az oldal közepére"
+msgstr "Az oldal közepén lévő postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-top>
 #: gui/opcodes.h:737
 #, fuzzy
 msgid "Highlight the mailbox at the top of the page"
-msgstr "Ugrás az oldal tetejére"
+msgstr "Az oldal tetején lévő postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-entry>
 #: gui/opcodes.h:739
 #, fuzzy
 msgid "Highlight the previous mailbox"
-msgstr "Kiemelés mozgatása az előző postafiókra"
+msgstr "Az előző postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-new-entry>
 #: gui/opcodes.h:741
 #, fuzzy
 msgid "Highlight the previous mailbox with new mail"
-msgstr "Kiemelés mozgatása az új levelet tartalmazó előző postafiókra"
+msgstr "Az előző, új levelet tartalmazó postafiók kiemelése"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-virtual>
 #: gui/opcodes.h:743
 #, fuzzy
 msgid "Toggle between mailboxes and virtual mailboxes"
-msgstr "Váltás a csak postafiókok és virtuális postafiókok között"
+msgstr "Váltás a postafiókok és a virtuális postafiókok között"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-visible>
 #: gui/opcodes.h:745
 #, fuzzy
 msgid "Show/hide the sidebar"
-msgstr "Az oldalablakot láthatóvá/láthatatlanná teszi"
+msgstr "Az oldalsáv megjelenítése vagy elrejtése"
 
 #. L10N: Help for Compose Function: <view-smime-options>
 #: gui/opcodes.h:750
 #, fuzzy
 msgid "Show S/MIME options"
-msgstr "Az S/MIME opciók mutatása"
+msgstr "Az S/MIME beállításainak megjelenítése"
 
 #: gui/opcodes.h:753
 #, fuzzy
