@@ -145,6 +145,8 @@ struct Progress *progress_new(enum ProgressType type, size_t size)
   if (size_inc == 0) // The user has disabled the progress bar
     return NULL;
 
+  mutt_clear_error();
+
   const short c_time_inc = cs_subset_number(NeoMutt->sub, "time_inc");
   const bool is_bytes = (type == MUTT_PROGRESS_NET);
 
