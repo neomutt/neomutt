@@ -3227,1053 +3227,1053 @@ msgstr "Signo = %s, Okume = %o, Dekume = %d\n"
 #: gui/opcodes.h:41
 #, fuzzy
 msgid "Compose a new mail message to the selected alias"
-msgstr "Verki novan mesaĝon"
+msgstr "Verku novan retmesaĝon al la elektita kaŝnomo"
 
 #. L10N: Help for Alias Function: <delete-alias>
 #: gui/opcodes.h:43
 #, fuzzy
 msgid "Mark the selected alias for deletion (executed on exit)"
-msgstr "Forviŝi ĉiujn mesaĝojn en fadeno"
+msgstr "Marku la elektitan kaŝnomon por forigo (ekzekutita ĉe eliro)"
 
 #. L10N: Help for Alias Function: <undelete-alias>
 #: gui/opcodes.h:45
 #, fuzzy
 msgid "Unmark the selected alias for deletion"
-msgstr "Malforviŝi la aktualan registron"
+msgstr "Malmarku la elektitan kaŝnomon por forigo"
 
 #. L10N: Help for Attach Function: <attach-file>
 #: gui/opcodes.h:50
 #, fuzzy
 msgid "Attach files to this message"
-msgstr "Aldoni dosierojn al ĉi tiu mesaĝo"
+msgstr "Aldonu dosierojn al ĉi tiu mesaĝo"
 
 #. L10N: Help for Attach Function: <attach-message>
 #: gui/opcodes.h:52
 #, fuzzy
 msgid "Attach messages to this message"
-msgstr "Aldoni mesaĝojn al ĉi tiu mesaĝo"
+msgstr "Aligu mesaĝojn al ĉi tiu mesaĝo"
 
 #. L10N: Help for Attach Function: <attach-new-mime>
 #: gui/opcodes.h:54
 #, fuzzy
 msgid "Compose new attachment using mailcap entry"
-msgstr "Verki novan parton per mailcap"
+msgstr "Verku novan aldonaĵon per mailcap enskribo"
 
 #. L10N: Help for Attach Function: <attach-news-message>
 #: gui/opcodes.h:56
 #, fuzzy
 msgid "Attach news articles to this message"
-msgstr "Aldoni novaĵajn artikolojn al ĉi tiu mesaĝo"
+msgstr "Aldonu novaĵartikolojn al ĉi tiu mesaĝo"
 
 #. L10N: Help for Attach Function: <copy-attachment>
 #: gui/opcodes.h:58
 #, fuzzy
 msgid "Make a temporary copy of an attachment"
-msgstr "Akiri dumtempan kopion de parto"
+msgstr "Faru provizoran kopion de aldonaĵo"
 
 #. L10N: Help for Attach Function: <delete-attachment>
 #: gui/opcodes.h:60
 #, fuzzy
 msgid "Mark the current attachment for deletion (executed on mailbox exit or sync)"
-msgstr "Forviŝi de NeoMutt, ne tuŝi en diskon"
+msgstr "Marku la nunan aldonaĵon por forigo (ekzekutita ĉe poŝtkesto-eliro aŭ sinkronigo)"
 
 #. L10N: Help for Attach Function: <detach-file>
 #: gui/opcodes.h:62
 #, fuzzy
 msgid "Delete the current entry"
-msgstr "Forviŝi registron"
+msgstr "Forigu la nunan enskribon"
 
 #. L10N: Help for Attach Function: <edit-attachment-name>
 #: gui/opcodes.h:64
 #, fuzzy
 msgid "Rename the current attachment; does not rename the file on disk"
-msgstr "Sendi parton kun alia nomo"
+msgstr "Alinomi la nunan aldonaĵon; ne renomas la dosieron sur disko"
 
 #. L10N: Help for Attach Function: <edit-content-description>
 #: gui/opcodes.h:66
 #, fuzzy
 msgid "Edit the 'Content-Description:' of the current attachment"
-msgstr "Redakti priskribon de parto"
+msgstr "Redaktu la 'Content-Description:' de la nuna aldonaĵo"
 
 #. L10N: Help for Attach Function: <edit-content-id>
 #: gui/opcodes.h:68
 #, fuzzy
 msgid "Edit the 'Content-ID:' of the current attachment"
-msgstr "Redakti la identigilo de la kunsendaĵo"
+msgstr "Redaktu la 'Content-ID:' de la nuna aldonaĵo"
 
 #. L10N: Help for Attach Function: <edit-content-language>
 #: gui/opcodes.h:70
 #, fuzzy
 msgid "Edit the 'Content-Language:' of the current attachment"
-msgstr "Redakti la lingvon de la kunsendaĵo"
+msgstr "Redaktu la 'Content-Language:' de la nuna aldonaĵo"
 
 #. L10N: Help for Attach Function: <edit-content-transfer-encoding>
 #: gui/opcodes.h:72
 #, fuzzy
 msgid "Edit the 'Content-Transfer-Encoding:' of the current attachment"
-msgstr "Redakti kodadon de parto"
+msgstr "Redaktu la 'Content-Transfer-Encoding:' de la nuna aldonaĵo"
 
 #. L10N: Help for Attach Function: <edit-mime>
 #: gui/opcodes.h:74
 #, fuzzy
 msgid "Edit attachment using mailcap entry"
-msgstr "Redakti parton, uzante mailcap"
+msgstr "Redaktu aldonaĵon per mailcap enskribo"
 
 #. L10N: Help for Attach Function: <filter-attachment>
 #: gui/opcodes.h:76
 #, fuzzy
 msgid "Filter attachment through a shell command"
-msgstr "Filtri parton tra ŝelkomando"
+msgstr "Filtri aldonaĵon per ŝela komando"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr "Grupo markis kunsendaĵojn kiel 'multiplart/alternative'"
+msgstr "Grupigu etikeditajn aldonaĵojn en novan 'multipart/alternative'"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr "Grupo markis kunsendaĵojn kiel 'multiplart/multilingual'"
+msgstr "Grupigu etikeditajn aldonaĵojn en novan 'multipart/multilingual'"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/related'"
-msgstr "Grupo markis kunsendaĵojn per 'multipalt/related'"
+msgstr "Grupigu etikeditajn aldonaĵojn en novan 'multipart/related'"
 
 #. L10N: Help for Attach Function: <move-attachment-down>
 #: gui/opcodes.h:84
 #, fuzzy
 msgid "Move the current attachment down in the attachment list"
-msgstr "Movi kunsendaĵon malsupren en al kunsendaĵa listo"
+msgstr "Movu la nunan aldonaĵon malsupren en la aldonan liston"
 
 #. L10N: Help for Attach Function: <move-attachment-up>
 #: gui/opcodes.h:86
 #, fuzzy
 msgid "Move the current attachment up in the attachment list"
-msgstr "Movi kunsendaĵon supren en al kunsendaĵa listo"
+msgstr "Movu la nunan aldonaĵon supren en la aldonan liston"
 
 #. L10N: Help for Attach Function: <toggle-disposition>
 #: gui/opcodes.h:88
 #, fuzzy
 msgid "Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'"
-msgstr "Ŝalti dispozicion inter \"inline\" kaj \"attachment\""
+msgstr "Ŝanĝu la 'Content-Disposition:' de la nuna aldonaĵo inter 'inline' kaj 'attachment'"
 
 #. L10N: Help for Attach Function: <toggle-recode>
 #: gui/opcodes.h:90
 #, fuzzy
 msgid "Toggle recoding of this attachment"
-msgstr "Ŝalti aŭ malŝalti rekodadon de ĉi tiu parto"
+msgstr "Ŝaltu rekodigon de ĉi tiu aldonaĵo"
 
 #. L10N: Help for Attach Function: <toggle-unlink>
 #: gui/opcodes.h:92
 #, fuzzy
 msgid "Toggle whether to delete file after sending it"
-msgstr "Elekti ĉu forviŝi la dosieron post sendado"
+msgstr "Ŝaltu ĉu forigi dosieron post sendi ĝin"
 
 #. L10N: Help for Attach Function: <undelete-attachment>
 #: gui/opcodes.h:94
 #, fuzzy
 msgid "Unmark the current attachment for deletion"
-msgstr "Malforviŝi la aktualan registron"
+msgstr "Malmarku la nunan aldonaĵon por forigo"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
 #, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr "Elgrupigi 'multipart'-kunsendaĵon"
+msgstr "Malgrupigi la infanojn de la nuna 'multipart' aldonaĵo"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
 #, fuzzy
 msgid "Update an attachment's encoding info"
-msgstr "Aktualigi la kodadon de parto"
+msgstr "Ĝisdatigu la kodan informon de aldonaĵo"
 
 #. L10N: Help for Attach Function: <display-attachment-default>
 #: gui/opcodes.h:103
 #, fuzzy
 msgid "Display the attachment using built-in MIME handling or mailcap"
-msgstr "Vidigi parton, per mailcap se necesas"
+msgstr "Montru la aldonaĵon per enkonstruita MIME uzado aŭ mailcap"
 
 #. L10N: Help for Attach Function: <display-attachment-mailcap>
 #: gui/opcodes.h:105
 #, fuzzy
 msgid "Display the attachment using a mailcap entry"
-msgstr "Devigi vidigon de parto per mailcap"
+msgstr "Montru la aldonaĵon per mailcap enskribo"
 
 #. L10N: Help for Attach Function: <display-attachment-pager>
 #: gui/opcodes.h:107
 #, fuzzy
 msgid "Display the attachment in the pager using a 'copiousoutput' mailcap entry"
-msgstr "Vidigi kunsendaĵon per copiousoutput mailcap"
+msgstr "Montru la aldonaĵon en la televokilo per 'copiousoutput' mailcap eniro"
 
 #. L10N: Help for Attach Function: <display-attachment-text>
 #: gui/opcodes.h:109
 #, fuzzy
 msgid "Display the attachment as raw text in the pager"
-msgstr "Vidigi parton kiel tekston"
+msgstr "Montru la aldonaĵon kiel krudan tekston en la paĝilo"
 
 #. L10N: Help for Attach Function: <edit-content-type>
 #: gui/opcodes.h:111
 #, fuzzy
 msgid "Edit the 'Content-Type:' of the current attachment"
-msgstr "Redakti MIME-enhavospecon de parto"
+msgstr "Redaktu la 'Content-Type:' de la nuna aldonaĵo"
 
 #. L10N: Help for Attach Function: <save-attachment>
 #: gui/opcodes.h:113
 #, fuzzy
 msgid "Save message/attachment to a mailbox/file"
-msgstr "Skribi mesaĝon/parton al poŝtfako/dosiero"
+msgstr "Konservu mesaĝon/aldonaĵon al leterkesto/dosiero"
 
 #. L10N: Help for Autocrypt Function: <create-account>
 #: gui/opcodes.h:119
 #, fuzzy
 msgid "Create a new Autocrypt account"
-msgstr "Krei novan autocrypt-konton"
+msgstr "Kreu novan Autocrypt konton"
 
 #. L10N: Help for Autocrypt Function: <delete-account>
 #: gui/opcodes.h:121
 #, fuzzy
 msgid "Delete the current account"
-msgstr "Forviŝi ĉi tiun konton"
+msgstr "Forigu la nunan konton"
 
 #. L10N: Help for Autocrypt Function: <toggle-enabled>
 #: gui/opcodes.h:123
 #, fuzzy
 msgid "Enable/disable the selected account"
-msgstr "(mal)aktivigi ĉi tiun konton"
+msgstr "Ebligu/malŝalti la elektitan konton"
 
 #. L10N: Help for Autocrypt Function: <toggle-prefer-encrypt>
 #: gui/opcodes.h:125
 #, fuzzy
 msgid "Toggle the prefer-encrypt attribute of the selected account"
-msgstr "(mal)ŝalti la flagon \"preferi ĉifradon\""
+msgstr "Ŝaltu la prefer-ĉifri atributon de la elektita konto"
 
 #. L10N: Help for Browser Function: <choose-entry>
 #: gui/opcodes.h:133
 #, fuzzy
 msgid "Choose the currently selected entry"
-msgstr "(mal)kolapsigi la aktualan fadenon"
+msgstr "Elektu la nuntempe elektitan eniron"
 
 #. L10N: Help for Browser Function: <create-mailbox>
 #: gui/opcodes.h:135
 #, fuzzy
 msgid "Create a new mailbox (IMAP only)"
-msgstr "Krei novan poŝtfakon (nur IMAP)"
+msgstr "Kreu novan leterkeston (IMAP nur)"
 
 #. L10N: Help for Browser Function: <delete-mailbox>
 #: gui/opcodes.h:137
 #, fuzzy
 msgid "Delete the current mailbox (IMAP only)"
-msgstr "Forviŝi la nunan poŝtfakon (nur IMAP)"
+msgstr "Forigu la nunan leterkeston (IMAP nur)"
 
 #. L10N: Help for Browser Function: <display-file>
 #: gui/opcodes.h:139
 #, fuzzy
 msgid "Display the current file"
-msgstr "Vidigi dosieron"
+msgstr "Montru la aktualan dosieron"
 
 #. L10N: Help for Browser Function: <enter-new-filename>
 #: gui/opcodes.h:141
 #, fuzzy
 msgid "Enter a new filename to use"
-msgstr "Elekti novan dosieron en ĉi tiu dosierujo"
+msgstr "Enigu novan dosiernomon por uzi"
 
 #. L10N: Help for Browser Function: <goto-directory>
 #: gui/opcodes.h:143
 #, fuzzy
 msgid "Change the directory to a different one"
-msgstr "Ŝanĝi la dosierujon"
+msgstr "Ŝanĝu la dosierujon al alia"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
 #, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr "Interŝanĝi la nunan dosierujan pozicion kun $folder se ĝi ekzistas"
+msgstr "Ŝanĝu la dosierujon al '$folder'"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Iri al hejma dosierujo"
+msgstr "Ŝanĝu la dosierujon al la hejma dosierujo"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
 #, fuzzy
 msgid "Change the directory to the parent directory"
-msgstr "Iri al patra dosierujo"
+msgstr "Ŝanĝu la dosierujon al la gepatra dosierujo"
 
 #. L10N: Help for Browser Function: <goto-root>
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Iri al radika dosierujo"
+msgstr "Ŝanĝu la dosierujon al la radika dosierujo"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
 #, fuzzy
 msgid "Change the directory to the selected one"
-msgstr "Eniri en dosierujon"
+msgstr "Ŝanĝu la dosierujon al la elektita"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
 #, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr "Marki ĉiujn artikolojn en novaĵgrupo kiel legitajn"
+msgstr "Marku ĉiujn artikolojn en novaĵgrupo kiel legitaj"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
 #, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr "Marki ĉiujn artikolojn en novaĵgrupo kiel nelegitajn"
+msgstr "Marku ĉiujn artikolojn en novaĵgrupo kiel nelegitaj"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
 #, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr "Prezenti liston de ĉiuj novaĵgrupoj de NNTP-servilo"
+msgstr "Ŝarĝu liston de ĉiuj novaĵgrupoj de NNTP servilo"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
 #, fuzzy
 msgid "Rename the current mailbox (IMAP only)"
-msgstr "Renomi ĉi tiun poŝtfakon (nur IMAP)"
+msgstr "Alinomi la nunan leterkeston (IMAP nur)"
 
 #. L10N: Help for Browser Function: <show-full-path>
 #: gui/opcodes.h:163
 #, fuzzy
 msgid "Show the absolute path of the current entry"
-msgstr "Montri la nomon de la elektita dosiero"
+msgstr "Montru la absolutan vojon de la nuna eniro"
 
 #. L10N: Help for Browser Function: <subscribe-pattern>
 #: gui/opcodes.h:165
 #, fuzzy
 msgid "Subscribe to newsgroups matching a pattern"
-msgstr "Ekaboni novaĵgrupojn laŭ ŝablono"
+msgstr "Abonu al novaĵgrupoj kongruaj kun ŝablono"
 
 #. L10N: Help for Browser Function: <subscribe>
 #: gui/opcodes.h:167
 #, fuzzy
 msgid "Subscribe to current mbox (IMAP/NNTP only)"
-msgstr "Ekaboni la nunan leterkeston (nur IMAP aŭ NNTP)"
+msgstr "Abonu al nuna mbox (IMAP/NNTP nur)"
 
 #. L10N: Help for Browser Function: <toggle-mailboxes>
 #: gui/opcodes.h:169
 #, fuzzy
 msgid "Toggle whether to browse mailboxes or all files"
-msgstr "(mal)ŝali, ĉu vidi poŝtfakojn aŭ ĉiujn dosierojn"
+msgstr "Ŝaltu ĉu foliumi leterkestojn aŭ ĉiujn dosierojn"
 
 #. L10N: Help for Browser Function: <toggle-subscribed>
 #: gui/opcodes.h:171
 #, fuzzy
 msgid "Toggle view all/subscribed mailboxes (IMAP only)"
-msgstr "Elekti, ĉu vidi ĉiujn, aŭ nur abonitajn poŝtfakojn (nur IMAP)"
+msgstr "Baskuligi vidi ĉiujn/abonitajn leterkestojn (IMAP nur)"
 
 #. L10N: Help for Browser Function: <unsubscribe-pattern>
 #: gui/opcodes.h:173
 #, fuzzy
 msgid "Unsubscribe from newsgroups matching a pattern"
-msgstr "Malaboni de novaĵgrupoj laŭ ŝablono"
+msgstr "Malabonu de novaĵgrupoj kongruaj kun ŝablono"
 
 #. L10N: Help for Browser Function: <unsubscribe>
 #: gui/opcodes.h:175
 #, fuzzy
 msgid "Unsubscribe from current mbox (IMAP/NNTP only)"
-msgstr "Malaboni la nunan leterkeston (nur IMAP aŭ NNTP)"
+msgstr "Malabonu de nuna mbox (IMAP/NNTP nur)"
 
 #. L10N: Help for Compose Function: <check-spelling>
 #: gui/opcodes.h:180
 #, fuzzy
 msgid "Check the spelling of the message"
-msgstr "Kontroli la literumon de la mesaĝo"
+msgstr "Kontrolu la literumon de la mesaĝo"
 
 #. L10N: Help for Compose Function: <edit-file>
 #: gui/opcodes.h:182
 #, fuzzy
 msgid "Edit the file to be attached"
-msgstr "Redakti la dosieron aldonotan"
+msgstr "Redaktu la aldonotan dosieron"
 
 #. L10N: Help for Compose Function: <edit-headers>
 #: gui/opcodes.h:184
 #, fuzzy
 msgid "Edit this message with headers"
-msgstr "Redakti la mesaĝon kun ĉapoj"
+msgstr "Redaktu ĉi tiun mesaĝon per kaplinioj"
 
 #. L10N: Help for Compose Function: <edit-message>
 #: gui/opcodes.h:186
 #, fuzzy
 msgid "Edit this message"
-msgstr "Redakti la mesaĝon"
+msgstr "Redaktu ĉi tiun mesaĝon"
 
 #. L10N: Help for Compose Function: <postpone-message>
 #: gui/opcodes.h:188
 #, fuzzy
 msgid "Save this message as draft and leave the Compose Dialog"
-msgstr "Skribi ĉi tiun mesaĝon por sendi ĝin poste"
+msgstr "Konservu ĉi tiun mesaĝon kiel malneton kaj lasu la Verki Dialogon"
 
 #. L10N: Help for Compose Function: <rename-file-on-disk>
 #: gui/opcodes.h:190
 #, fuzzy
 msgid "Rename/move an attached file"
-msgstr "Renomi/movi aldonitan dosieron"
+msgstr "Alinomi/movu kunan dosieron"
 
 #. L10N: Help for Compose Function: <save-message-copy>
 #: gui/opcodes.h:192
 #, fuzzy
 msgid "Save a copy of this message to a mailbox"
-msgstr "Skribi la mesaĝon al poŝtfako"
+msgstr "Konservu kopion de ĉi tiu mesaĝo al leterkesto"
 
 #. L10N: Help for Compose Function: <send-message>
 #: gui/opcodes.h:194
 #, fuzzy
 msgid "Send this message"
-msgstr "Sendi la mesaĝon"
+msgstr "Sendu ĉi tiun mesaĝon"
 
 #. L10N: Help for Compose Function: <view-autocrypt-options>
 #: gui/opcodes.h:196
 #, fuzzy
 msgid "Show Autocrypt options"
-msgstr "Montri menuopciojn de autocrypt-verkado"
+msgstr "Montri Autocrypt eblojn"
 
 #. L10N: Help for Compose Envelope Function: <edit-bcc>
 #: gui/opcodes.h:201
 #, fuzzy
 msgid "Edit the 'Bcc:' address list"
-msgstr "Redakti la BCC-liston"
+msgstr "Redaktu la 'Bcc:' adresliston"
 
 #. L10N: Help for Compose Envelope Function: <edit-cc>
 #: gui/opcodes.h:203
 #, fuzzy
 msgid "Edit the 'Cc:' address list"
-msgstr "Redakti la CC-liston"
+msgstr "Redaktu la 'Cc:' adresliston"
 
 #. L10N: Help for Compose Envelope Function: <edit-followup-to>
 #: gui/opcodes.h:205
 #, fuzzy
 msgid "Edit the 'Followup-To:' newsgroups list (NNTP only)"
-msgstr "Redakti la kampon Reply-To"
+msgstr "Redaktu la 'Followup-To:' liston de novaĵgrupoj (NNTP nur)"
 
 #. L10N: Help for Compose Envelope Function: <edit-from>
 #: gui/opcodes.h:207
 #, fuzzy
 msgid "Edit the 'From:' address"
-msgstr "Redakti la From-kampon"
+msgstr "Redaktu la 'From:' adreson"
 
 #. L10N: Help for Compose Envelope Function: <edit-newsgroups>
 #: gui/opcodes.h:209
 #, fuzzy
 msgid "Edit the newsgroups list (NNTP only)"
-msgstr "Redakti la novaĵgrupan liston"
+msgstr "Redaktu la liston de novaĵgrupoj (NNTP nur)"
 
 #. L10N: Help for Compose Envelope Function: <edit-reply-to>
 #: gui/opcodes.h:211
 #, fuzzy
 msgid "Edit the 'Reply-to:' address"
-msgstr "Redakti la kampon Reply-To"
+msgstr "Redaktu la 'Reply-to:' adreson"
 
 #. L10N: Help for Compose Envelope Function: <edit-sent-mailbox>
 #: gui/opcodes.h:213
 #, fuzzy
 msgid "Choose the mailbox where the sent message will be saved"
-msgstr "Donu dosieron, al kiu la mesaĝo estu skribita"
+msgstr "Elektu la leterkeston kie la sendita mesaĝo estos konservita"
 
 #. L10N: Help for Compose Envelope Function: <edit-subject>
 #: gui/opcodes.h:215
 #, fuzzy
 msgid "Edit the 'Subject:' of this message"
-msgstr "Redakti la temlinion de le mesaĝo"
+msgstr "Redaktu la 'Subject:' de ĉi tiu mesaĝo"
 
 #. L10N: Help for Compose Envelope Function: <edit-to>
 #: gui/opcodes.h:217
 #, fuzzy
 msgid "Edit the 'To:' address list"
-msgstr "Redakti la liston de ricevontoj"
+msgstr "Redaktu la 'To:' adresliston"
 
 #. L10N: Help for Compose Envelope Function: <edit-x-comment-to>
 #: gui/opcodes.h:219
 #, fuzzy
 msgid "Edit the 'X-Comment-To:' field (NNTP only)"
-msgstr "Redakti la kampon X-Commment-To"
+msgstr "Redaktu la 'X-Comment-To:' kampon (NNTP nur)"
 
 #. L10N: Help for Compose Function: <preview-scroll-end>
 #: gui/opcodes.h:224
 #, fuzzy
 msgid "Scroll to the bottom in the preview"
-msgstr "Montri la sekvan paĝon de la mesaĝo"
+msgstr "Rulumu al la malsupro en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-down>
 #: gui/opcodes.h:226
 #, fuzzy
 msgid "Scroll down half a page in the preview"
-msgstr "Montri la sekvan paĝon de la mesaĝo"
+msgstr "Rulumu malsupren duonpaĝon en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-up>
 #: gui/opcodes.h:228
 #, fuzzy
 msgid "Scroll up half a page in the preview"
-msgstr "Montri la antaŭan paĝon de la mesaĝo"
+msgstr "Rulumu supren duonpaĝon en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-home>
 #: gui/opcodes.h:230
 #, fuzzy
 msgid "Scroll to the top in the preview"
-msgstr "Montri la sekvan paĝon de la mesaĝo"
+msgstr "Rulumu al la supro en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-down>
 #: gui/opcodes.h:232
 #, fuzzy
 msgid "Scroll down one line in the preview"
-msgstr "Rulumi malsupren unu linion"
+msgstr "Rulumu malsupren unu linion en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-up>
 #: gui/opcodes.h:234
 #, fuzzy
 msgid "Scroll up one line in the preview"
-msgstr "Rulumi supren unu linion"
+msgstr "Rulumu supren unu linion en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-down>
 #: gui/opcodes.h:236
 #, fuzzy
 msgid "Scroll down one page in the preview"
-msgstr "Montri la sekvan paĝon de la mesaĝo"
+msgstr "Rulumu malsupren unu paĝon en la antaŭvido"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-up>
 #: gui/opcodes.h:238
 #, fuzzy
 msgid "Scroll up one page in the preview"
-msgstr "Montri la antaŭan paĝon de la mesaĝo"
+msgstr "Rulumu supren unu paĝon en la antaŭvido"
 
 #. L10N: Help for Editor Function: <complete>
 #: gui/opcodes.h:243
 #, fuzzy
 msgid "Auto-complete (general): aliases, mailboxes, files/dir"
-msgstr "Kompletigi dosieronomon aŭ nomon el la adresaro"
+msgstr "Aŭtomate kompletigo (ĝenerale): kaŝnomoj, leterkestoj, dosieroj/dir"
 
 #. L10N: Help for Editor Function: <complete-mailbox>
 #: gui/opcodes.h:245
 #, fuzzy
 msgid "Auto-complete from mailboxes with new mail"
-msgstr "Rondiri tra enir-poŝtfakoj"
+msgstr "Aŭtomate kompletigu el leterkestoj kun nova poŝto"
 
 #. L10N: Help for Editor Function: <complete-query>
 #: gui/opcodes.h:247
 #, fuzzy
 msgid "Auto-complete from alias query (external command)"
-msgstr "Kompletigi adreson kun demando"
+msgstr "Aŭtomate kompletigu de kaŝnomo (ekstera komando)"
 
 #. L10N: Help for Editor Function: <history-search>
 #: gui/opcodes.h:249
 #, fuzzy
 msgid "View the history list"
-msgstr "Traserĉi la historioliston"
+msgstr "Rigardu la historian liston"
 
 #. L10N: Help for Editor Function: <history-select-next-entry>
 #: gui/opcodes.h:251
 #, fuzzy
 msgid "Select next newer entry in history list"
-msgstr "Rulumi malsupren tra la histori-listo"
+msgstr "Elektu sekvan pli novan eniron en historia listo"
 
 #. L10N: Help for Editor Function: <history-select-previous-entry>
 #: gui/opcodes.h:253
 #, fuzzy
 msgid "Select next older entry in history list"
-msgstr "Rulumi supren tra la histori-listo"
+msgstr "Elektu sekvan pli malnovan eniron en historia listo"
 
 #. L10N: Help for Editor Readline Function: <capitalize-word>
 #: gui/opcodes.h:258
 #, fuzzy
 msgid "Capitalize the word in front of the cursor"
-msgstr "Majuskligi la vorton"
+msgstr "Majuskle la vorton antaŭ la kursoro"
 
 #. L10N: Help for Editor Readline Function: <delete-line>
 #: gui/opcodes.h:260
 #, fuzzy
 msgid "Delete all chars on the line"
-msgstr "Forviŝi ĉiujn signojn en la linio"
+msgstr "Forigu ĉiujn signojn sur la linio"
 
 #. L10N: Help for Editor Readline Function: <delete-next-char>
 #: gui/opcodes.h:262
 #, fuzzy
 msgid "Delete the char under the cursor"
-msgstr "Forviŝi la signon sub la tajpmontrilo"
+msgstr "Forigu la signon sub la kursoro"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-char>
 #: gui/opcodes.h:264
 #, fuzzy
 msgid "Delete the char in front of the cursor"
-msgstr "Forviŝi la signon antaŭ la tajpmontrilo"
+msgstr "Forigu la signon antaŭ la kursoro"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-word>
 #: gui/opcodes.h:266
 #, fuzzy
 msgid "Delete the word in front of the cursor"
-msgstr "Forviŝi la vorton antaŭ la tajpmontrilo"
+msgstr "Forigu la vorton antaŭ la kursoro"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-end>
 #: gui/opcodes.h:268
 #, fuzzy
 msgid "Delete chars from the cursor to end of line"
-msgstr "Forviŝi signojn de la tajpmontrilo ĝis linifino"
+msgstr "Forigu signojn de la kursoro ĝis la fino de linio"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-start>
 #: gui/opcodes.h:270
 #, fuzzy
 msgid "Delete chars from the cursor to beginning the line"
-msgstr "Forviŝi signojn de la kursora pozicio ĝis la komenco de la linio"
+msgstr "Forigu signojn de la kursoro ĝis komenco de la linio"
 
 #. L10N: Help for Editor Readline Function: <delete-to-word-end>
 #: gui/opcodes.h:272
 #, fuzzy
 msgid "Delete chars from the cursor to the end of the word"
-msgstr "Forviŝi signojn de la tajpmontrilo ĝis fino de la vorto"
+msgstr "Forigu signojn de la kursoro ĝis la fino de la vorto"
 
 #. L10N: Help for Editor Readline Function: <lowercase-word>
 #: gui/opcodes.h:274
 #, fuzzy
 msgid "Convert the word in front of the cursor to lower case"
-msgstr "Konverti la vorton al minuskloj"
+msgstr "Konvertu la vorton antaŭ la kursoro al minusklo"
 
 #. L10N: Help for Editor Readline Function: <move-char-left>
 #: gui/opcodes.h:276
 #, fuzzy
 msgid "Move the cursor one character to the left"
-msgstr "Movi la tajpmontrilon unu signon maldekstren"
+msgstr "Movu la kursoron unu signon maldekstren"
 
 #. L10N: Help for Editor Readline Function: <move-char-right>
 #: gui/opcodes.h:278
 #, fuzzy
 msgid "Move the cursor one character to the right"
-msgstr "Movi la tajpmontrilon unu signon dekstren"
+msgstr "Movu la kursoron unu signon dekstren"
 
 #. L10N: Help for Editor Readline Function: <move-line-end>
 #: gui/opcodes.h:280
 #, fuzzy
 msgid "Move the cursor to the end of the line"
-msgstr "Salti al la fino de la linio"
+msgstr "Movu la kursoron al la fino de la linio"
 
 #. L10N: Help for Editor Readline Function: <move-line-start>
 #: gui/opcodes.h:282
 #, fuzzy
 msgid "Move the cursor to the beginning of the line"
-msgstr "Salti al la komenco de la linio"
+msgstr "Movu la kursoron al la komenco de la linio"
 
 #. L10N: Help for Editor Readline Function: <move-word-left>
 #: gui/opcodes.h:284
 #, fuzzy
 msgid "Move the cursor to the beginning of the word"
-msgstr "Movi la tajpmontrilon al la komenco de la vorto"
+msgstr "Movu la kursoron al la komenco de la vorto"
 
 #. L10N: Help for Editor Readline Function: <move-word-right>
 #: gui/opcodes.h:286
 #, fuzzy
 msgid "Move the cursor to the end of the word"
-msgstr "Movi la tajpmontrilon al la fino de la vorto"
+msgstr "Movu la kursoron al la fino de la vorto"
 
 #. L10N: Help for Editor Readline Function: <quote-next-char>
 #: gui/opcodes.h:288
 #, fuzzy
 msgid "Quote the next typed key"
-msgstr "Citi la sekvontan klavopremon"
+msgstr "Citu la sekvan tajpitan ŝlosilon"
 
 #. L10N: Help for Editor Readline Function: <transpose-chars>
 #: gui/opcodes.h:290
 #, fuzzy
 msgid "Transpose character under cursor with the previous one"
-msgstr "Interŝanĝi la signon sub la tajpmontrilo kun la antaŭa"
+msgstr "Transmetu signon sub kursoron kun la antaŭa"
 
 #. L10N: Help for Editor Readline Function: <uppercase-word>
 #: gui/opcodes.h:292
 #, fuzzy
 msgid "Convert the word in front of the cursor to upper case"
-msgstr "Konverti la vorton al majuskloj"
+msgstr "Konvertu la vorton antaŭ la kursoro al majusklo"
 
 #. L10N: Help for Generic Dialog Function: <exit>
 #: gui/opcodes.h:298
 #, fuzzy
 msgid "Exit a menu"
-msgstr "Eliri el ĉi tiu menuo"
+msgstr "Eliru menuon"
 
 #. L10N: Help for Generic Dialog Function: <quit>
 #: gui/opcodes.h:300
 #, fuzzy
 msgid "Save changes and quit"
-msgstr "Skribi ŝanĝojn al poŝtfako kaj eliri"
+msgstr "Konservu ŝanĝojn kaj ĉesu"
 
 #. L10N: Help for Generic Entry Function: <pipe-entry>
 #: gui/opcodes.h:305
 #, fuzzy
 msgid "Pipe the selected entry to a shell command"
-msgstr "Trakti mesaĝon/parton per ŝelkomando"
+msgstr "Tubigi la elektitan eniron al ŝela komando"
 
 #. L10N: Help for Generic Entry Function: <print-entry>
 #: gui/opcodes.h:307
 #, fuzzy
 msgid "Print the selected entry"
-msgstr "Presi la aktualan registron"
+msgstr "Presu la elektitan eniron"
 
 #. L10N: Help for Generic Global Function: <check-stats>
 #: gui/opcodes.h:312
 #, fuzzy
 msgid "Calculate message statistics for all mailboxes"
-msgstr "Kalkuli mesaĝostatistikojn de ĉiuj poŝtfakoj"
+msgstr "Kalkuli mesaĝan statistikon por ĉiuj leterkestoj"
 
 #. L10N: Help for Generic Global Function: <display-help>
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Helpa paĝo"
+msgstr "Montru la helpan ekranon"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
 #, fuzzy
 msgid "Display log and debug messages"
-msgstr "Montri protokolajn (kaj senerarigajn) mesaĝojn"
+msgstr "Montru protokolojn kaj sencimigajn mesaĝojn"
 
 #. L10N: Help for Generic Global Function: <forget-passphrase>
 #: gui/opcodes.h:318
 #, fuzzy
 msgid "Wipe passphrases from memory"
-msgstr "Forviŝi pasfrazojn el memoro"
+msgstr "Forviŝu pasfrazojn el memoro"
 
 #. L10N: Help for Generic Global Function: <redraw-screen>
 #: gui/opcodes.h:320
 #, fuzzy
 msgid "Clear and redraw the screen"
-msgstr "Rekrei la enhavon de la ekrano"
+msgstr "Malplenigu kaj redesegnu la ekranon"
 
 #. L10N: Help for Generic Global Function: <run-command>
 #: gui/opcodes.h:322
 #, fuzzy
 msgid "Execute a NeoMutt command"
-msgstr "Enigi neomuttrc-komandon"
+msgstr "Efektivigu NeoMutt komandon"
 
 #. L10N: Help for Generic Global Function: <run-shell-command>
 #: gui/opcodes.h:324
 #, fuzzy
 msgid "Execute an external command in a subshell"
-msgstr "Alvoki komandon en subŝelo"
+msgstr "Efektivigu eksteran komandon en subŝelo"
 
 #. L10N: Help for Generic Global Function: <show-version>
 #: gui/opcodes.h:326
 #, fuzzy
 msgid "Show the NeoMutt version number and date"
-msgstr "Montri la version kaj daton de NeoMutt"
+msgstr "Montru la numeron kaj daton de la versio de NeoMutt"
 
 #. L10N: Help for Generic Global Function: <view-keycodes>
 #: gui/opcodes.h:328
 #, fuzzy
 msgid "Show the keycodes for key presses"
-msgstr "Montri la klavokodon por klavopremo"
+msgstr "Montru la klavkodojn por klavpremado"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-end>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-end>
 #: gui/opcodes.h:333 gui/opcodes.h:699
 #, fuzzy
 msgid "Scroll to the bottom"
-msgstr "Salti al la fino de la mesaĝo"
+msgstr "Rulumu al la fundo"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-down>
 #: gui/opcodes.h:335 gui/opcodes.h:701
 #, fuzzy
 msgid "Scroll down half a page"
-msgstr "Rulumi malsupren duonon de paĝo"
+msgstr "Rulumu malsupren duonpaĝon"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-up>
 #: gui/opcodes.h:337 gui/opcodes.h:703
 #, fuzzy
 msgid "Scroll up half a page"
-msgstr "Rulumi supren duonon de paĝo"
+msgstr "Rulumu supren duonpaĝon"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-home>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-home>
 #: gui/opcodes.h:339 gui/opcodes.h:705
 #, fuzzy
 msgid "Scroll to the top"
-msgstr "Salti al la komenco de mesaĝo"
+msgstr "Rulumu al la supro"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-down>
 #: gui/opcodes.h:341 gui/opcodes.h:707
 #, fuzzy
 msgid "Scroll down one line"
-msgstr "Rulumi malsupren unu linion"
+msgstr "Rulumu malsupren unu linion"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-up>
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Iri al la antaŭa paĝo"
+msgstr "Rulumu supren unu linion"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
 #: gui/opcodes.h:345 gui/opcodes.h:711
 #, fuzzy
 msgid "Scroll down one page"
-msgstr "Iri al la antaŭa paĝo"
+msgstr "Rulumu malsupren unu paĝon"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-up>
 #: gui/opcodes.h:347 gui/opcodes.h:713
 #, fuzzy
 msgid "Scroll up one page"
-msgstr "Iri al la antaŭa paĝo"
+msgstr "Rulumu supren unu paĝon"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom>
 #: gui/opcodes.h:349
 #, fuzzy
 msgid "Scroll the selection to the bottom of the page"
-msgstr "Movi registron al fino de ekrano"
+msgstr "Rulumu la elekton al la malsupro de la paĝo"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle>
 #: gui/opcodes.h:351
 #, fuzzy
 msgid "Scroll the selection to the middle of the page"
-msgstr "Movi registron al mezo de ekrano"
+msgstr "Rulumu la elekton al la mezo de la paĝo"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-top>
 #: gui/opcodes.h:353
 #, fuzzy
 msgid "Scroll the selection to the top of the page"
-msgstr "Movi registron al komenco de ekrano"
+msgstr "Rulumu la elekton al la supro de la paĝo"
 
 #. L10N: Help for Generic Searching Function: <search-backward>
 #: gui/opcodes.h:358
 #, fuzzy
 msgid "Search backward for a regular expression"
-msgstr "Serĉi malantaŭen per regula esprimo"
+msgstr "Serĉu malantaŭen per regula esprimo"
 
 #. L10N: Help for Generic Searching Function: <search-forward>
 #: gui/opcodes.h:360
 #, fuzzy
 msgid "Search forward for a regular expression"
-msgstr "Serĉi pri regula esprimo"
+msgstr "Serĉu antaŭen per regula esprimo"
 
 #. L10N: Help for Generic Searching Function: <search-next>
 #: gui/opcodes.h:362
 #, fuzzy
 msgid "Search for next match"
-msgstr "Serĉi pri la sekva trafo"
+msgstr "Serĉu la sekvan kongruon"
 
 #. L10N: Help for Generic Searching Function: <search-previous>
 #: gui/opcodes.h:364
 #, fuzzy
 msgid "Search for next match in opposite direction"
-msgstr "Serĉi pri la sekva trafo en la mala direkto"
+msgstr "Serĉu la sekvan kongruon en kontraŭa direkto"
 
 #. L10N: Help for Generic Selection Function: <activate-entry>
 #: gui/opcodes.h:369
 #, fuzzy
 msgid "Activate the selected entry"
-msgstr "Elekti la aktualan registron"
+msgstr "Aktivigu la elektitan eniron"
 
 #. L10N: Help for Generic Selection Function: <select-entry-by-number>
 #: gui/opcodes.h:371
 #, fuzzy
 msgid "Select an entry by its index number"
-msgstr "Salti al indeksnumero"
+msgstr "Elektu eniron laŭ ĝia indeksa numero"
 
 #. L10N: Help for Generic Selection Function: <select-first-entry>
 #: gui/opcodes.h:373
 #, fuzzy
 msgid "Select the first entry"
-msgstr "Iri al la unua registro"
+msgstr "Elektu la unuan eniron"
 
 #. L10N: Help for Generic Selection Function: <select-last-entry>
 #: gui/opcodes.h:375
 #, fuzzy
 msgid "Select the last entry"
-msgstr "Iri al la lasta registro"
+msgstr "Elektu la lastan eniron"
 
 #. L10N: Help for Generic Selection Function: <select-next-entry>
 #: gui/opcodes.h:377
 #, fuzzy
 msgid "Select the next entry"
-msgstr "Iri al la sekva registro"
+msgstr "Elektu la sekvan eniron"
 
 #. L10N: Help for Generic Selection Function: <select-page-bottom>
 #: gui/opcodes.h:379
 #, fuzzy
 msgid "Select the entry at the bottom of the page"
-msgstr "Iri al fino de paĝo"
+msgstr "Elektu la eniron ĉe la malsupro de la paĝo"
 
 #. L10N: Help for Generic Selection Function: <select-page-middle>
 #: gui/opcodes.h:381
 #, fuzzy
 msgid "Select the entry in the middle of the page"
-msgstr "Iri al la mezo de la paĝo"
+msgstr "Elektu la eniron en la mezo de la paĝo"
 
 #. L10N: Help for Generic Selection Function: <select-page-top>
 #: gui/opcodes.h:383
 #, fuzzy
 msgid "Select the entry at the top of the page"
-msgstr "Iri al la supro de la paĝo"
+msgstr "Elektu la eniron ĉe la supro de la paĝo"
 
 #. L10N: Help for Generic Selection Function: <select-previous-entry>
 #: gui/opcodes.h:385
 #, fuzzy
 msgid "Select the previous entry"
-msgstr "Iri al la antaŭa registro"
+msgstr "Elektu la antaŭan eniron"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged>
 #: gui/opcodes.h:390
 #, fuzzy
 msgid "Apply the next function to the tagged entries"
-msgstr "Apliki la sekvan komandon al ĉiuj markitaj mesaĝoj"
+msgstr "Apliki la sekvan funkcion al la etikeditaj enskriboj"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-begin>
 #: gui/opcodes.h:392
 #, fuzzy
 msgid "Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged"
-msgstr "Apliki la sekvan funkcion NUR al markitaj mesaĝoj"
+msgstr "Apliku la sekvan funkcion al la etikeditaj enskriboj aŭ saltu al <apply-to-tagged-end> se nenio estas etikedita"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-end>
 #: gui/opcodes.h:394
 #, fuzzy
 msgid "End marker for <apply-to-tagged-begin>"
-msgstr "Fino de kondiĉa rulo (noop)"
+msgstr "Finmarko por <apply-to-tagged-begin>"
 
 #. L10N: Help for Generic Tagging Function: <tag-pattern>
 #: gui/opcodes.h:396
 #, fuzzy
 msgid "Tag entries matching a pattern"
-msgstr "Marki nekaŝitajn mesaĝojn, kiuj laŭas ŝablonon"
+msgstr "Etikedu enskribojn kongruajn kun ŝablono"
 
 #. L10N: Help for Generic Tagging Function: <toggle-tag>
 #: gui/opcodes.h:398
 #, fuzzy
 msgid "Tag/untag the selected entry"
-msgstr "Marki la aktualan registron"
+msgstr "Etikedu/maletikedu la elektitan eniron"
 
 #. L10N: Help for Generic Tagging Function: <untag-pattern>
 #: gui/opcodes.h:400
 #, fuzzy
 msgid "Untag entries matching a pattern"
-msgstr "Malmarki nekaŝitajn mesaĝojn laŭ ŝablono"
+msgstr "Maletikedu enskribojn kongruajn kun ŝablono"
 
 #. L10N: Help for Generic Tree Function: <fold-all-trees>
 #: gui/opcodes.h:405
 #, fuzzy
 msgid "Collapse all trees"
-msgstr "(mal)kolapsigi ĉiujn fadenojn"
+msgstr "Kolapsigu ĉiujn arbojn"
 
 #. L10N: Help for Generic Tree Function: <fold-tree>
 #: gui/opcodes.h:407
 #, fuzzy
 msgid "Collapse the current tree"
-msgstr "(mal)kolapsigi la aktualan fadenon"
+msgstr "Kolapsigu la nunan arbon"
 
 #. L10N: Help for Generic Tree Function: <select-next-subtree>
 #: gui/opcodes.h:409
 #, fuzzy
 msgid "Select the next subtree"
-msgstr "Salti al la sekva subfadeno"
+msgstr "Elektu la sekvan subarbon"
 
 #. L10N: Help for Generic Tree Function: <select-next-tree>
 #: gui/opcodes.h:411
 #, fuzzy
 msgid "Select the next tree"
-msgstr "Salti al la sekva fadeno"
+msgstr "Elektu la sekvan arbon"
 
 #. L10N: Help for Generic Tree Function: <select-previous-subtree>
 #: gui/opcodes.h:413
 #, fuzzy
 msgid "Select the previous subtree"
-msgstr "Salti al la antaŭa subfadeno"
+msgstr "Elektu la antaŭan subarbon"
 
 #. L10N: Help for Generic Tree Function: <select-previous-tree>
 #: gui/opcodes.h:415
 #, fuzzy
 msgid "Select the previous tree"
-msgstr "Salti al la antaŭa fadeno"
+msgstr "Elektu la antaŭan arbon"
 
 #. L10N: Help for Generic Tree Function: <select-tree-parent-entry>
 #: gui/opcodes.h:417
 #, fuzzy
 msgid "Select the parent entry in the tree"
-msgstr "Salti al patra mesaĝo en fadeno"
+msgstr "Elektu la gepatran eniron en la arbo"
 
 #. L10N: Help for Generic Tree Function: <select-tree-root-entry>
 #: gui/opcodes.h:419
 #, fuzzy
 msgid "Select the root entry of the tree"
-msgstr "Salti al radika mesaĝo de fadeno"
+msgstr "Elektu la radikan eniron de la arbo"
 
 #. L10N: Help for Generic Tree Function: <toggle-all-trees>
 #: gui/opcodes.h:421
 #, fuzzy
 msgid "Collapse/expand all trees"
-msgstr "(mal)kolapsigi ĉiujn fadenojn"
+msgstr "Kolapsigu/vastigu ĉiujn arbojn"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-subtree>
 #: gui/opcodes.h:423
 #, fuzzy
 msgid "Tag/untag the current subtree"
-msgstr "Marki la aktualan subfadenon"
+msgstr "Etikedu/maletikedu la nunan subarbon"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-tree>
 #: gui/opcodes.h:425
 #, fuzzy
 msgid "Tag/untag the current tree"
-msgstr "Marki la aktualan fadenon"
+msgstr "Etikedu/maletikedu la nunan arbon"
 
 #. L10N: Help for Generic Tree Function: <toggle-tree>
 #: gui/opcodes.h:427
 #, fuzzy
 msgid "Collapse/expand the current tree"
-msgstr "(mal)kolapsigi la aktualan fadenon"
+msgstr "Kolapsigu/vastigu la nunan arbon"
 
 #. L10N: Help for Generic Tree Function: <unfold-all-trees>
 #: gui/opcodes.h:429
 #, fuzzy
 msgid "Expand all trees"
-msgstr "(mal)kolapsigi ĉiujn fadenojn"
+msgstr "Vastigu ĉiujn arbojn"
 
 #. L10N: Help for Generic Tree Function: <unfold-tree>
 #: gui/opcodes.h:431
 #, fuzzy
 msgid "Expand the current tree"
-msgstr "(mal)kolapsigi la aktualan fadenon"
+msgstr "Vastigu la nunan arbon"
 
 #. L10N: Help for Generic View Function: <limit-entries>
 #: gui/opcodes.h:436
 #, fuzzy
 msgid "Show only entries matching a pattern"
-msgstr "Montri nur la mesaĝojn kiuj kongruas kun ŝablono"
+msgstr "Montru nur enskribojn kongruajn kun ŝablono"
 
 #. L10N: Help for Generic View Function: <show-limit>
 #: gui/opcodes.h:438
 #, fuzzy
 msgid "Show the currently active limit pattern"
-msgstr "Montri la aktivan limigŝablonon"
+msgstr "Montru la nuntempe aktivan limŝablonon"
 
 #. L10N: Help for Generic View Function: <sort-entries>
 #: gui/opcodes.h:440
 #, fuzzy
 msgid "Sort entries"
-msgstr "Ordigi mesaĝojn"
+msgstr "Ordigi enskribojn"
 
 #. L10N: Help for Generic View Function: <sort-entries-reverse>
 #: gui/opcodes.h:442
 #, fuzzy
 msgid "Sort entries in reverse order"
-msgstr "Ordigi mesaĝojn en inversa ordo"
+msgstr "Ordigi enskribojn en inversa ordo"
 
 #. L10N: Help for Index Function: <break-thread>
 #: gui/opcodes.h:447
 #, fuzzy
 msgid "Break the thread in two, at the current message"
-msgstr "Duigi la fadenon"
+msgstr "Rompu la fadenon en du, ĉe la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <browse-mailboxes-readonly>
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Foliumi leterkestojn laŭ nurlega reĝimo"
+msgstr "Foliumi leterkestojn en nurlega reĝimo"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
@@ -4285,768 +4285,768 @@ msgstr "Foliumi leterkestojn"
 #: gui/opcodes.h:453
 #, fuzzy
 msgid "Open a different mailbox in read only mode"
-msgstr "Malfermi alian poŝtfakon nurlege"
+msgstr "Malfermu malsaman leterkeston en nurlega reĝimo"
 
 #. L10N: Help for Index Function: <change-mailbox>
 #: gui/opcodes.h:455
 #, fuzzy
 msgid "Open a different mailbox"
-msgstr "Malfermi alian poŝtfakon"
+msgstr "Malfermu alian leterkeston"
 
 #. L10N: Help for Index Function: <change-newsgroup-readonly>
 #: gui/opcodes.h:457
 #, fuzzy
 msgid "Open a different newsgroup in read only mode"
-msgstr "Malfermi alian novaĵgrupon nurlege"
+msgstr "Malfermu alian novaĵgrupon en nurlega reĝimo"
 
 #. L10N: Help for Index Function: <change-newsgroup>
 #: gui/opcodes.h:459
 #, fuzzy
 msgid "Open a different newsgroup"
-msgstr "Malfermi alian novaĵgrupon"
+msgstr "Malfermu alian novaĵgrupon"
 
 #. L10N: Help for Index Function: <compose-message>
 #: gui/opcodes.h:461
 #, fuzzy
 msgid "Compose a new mail message"
-msgstr "Verki novan mesaĝon"
+msgstr "Verki novan retmesaĝon"
 
 #. L10N: Help for Index Function: <copy-message-decoded>
 #: gui/opcodes.h:463
 #, fuzzy
 msgid "Copy the decoded (text/plain) message to a mailbox/file"
-msgstr "Fari malkoditan kopion (text/plain)"
+msgstr "Kopiu la deĉifritan (tekston/klaran) mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <copy-message-decrypted>
 #: gui/opcodes.h:465
 #, fuzzy
 msgid "Copy the decrypted message to a mailbox/file"
-msgstr "Fari malĉifritan kopion"
+msgstr "Kopiu la deĉifritan mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <copy-message>
 #: gui/opcodes.h:467
 #, fuzzy
 msgid "Copy the message to a mailbox/file"
-msgstr "Kopii mesaĝon al dosiero/poŝtfako"
+msgstr "Kopiu la mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <create-alias>
 #: gui/opcodes.h:469
 #, fuzzy
 msgid "Create an alias from the message sender"
-msgstr "Aldoni sendinton al adresaro"
+msgstr "Kreu kaŝnomon de la sendinto de mesaĝo"
 
 #. L10N: Help for Index Function: <create-message-hotkey>
 #: gui/opcodes.h:471
 #, fuzzy
 msgid "Create a hotkey macro for the current message"
-msgstr "Krei fulmklavan makroon por nuna mesaĝo"
+msgstr "Kreu klavoklavon makroon por la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <delete-message>
 #: gui/opcodes.h:473
 #, fuzzy
 msgid "Mark the current message for deletion (executed on exit or sync)"
-msgstr "Forviŝi de NeoMutt, ne tuŝi en diskon"
+msgstr "Marku la nunan mesaĝon por forigo (ekzekutita ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <delete-pattern>
 #: gui/opcodes.h:475
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)"
-msgstr "Forviŝi nekaŝitajn mesaĝojn laŭ ŝablono"
+msgstr "Marki nekaŝitajn mesaĝojn kongruajn kun ŝablono por forigo (efektivigitaj ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <delete-subthread>
 #: gui/opcodes.h:477
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion (executed on exit or sync"
-msgstr "Forviŝi ĉiujn mesaĝojn en subfadeno"
+msgstr "Marku ĉiujn mesaĝojn en la nuna subfadeno por forigo (ekzekutita ĉe eliro aŭ sinkronigo"
 
 #. L10N: Help for Index Function: <delete-thread>
 #: gui/opcodes.h:479
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion (executed on exit or sync)"
-msgstr "Forviŝi ĉiujn mesaĝojn en fadeno"
+msgstr "Marku ĉiujn mesaĝojn en la nuna fadeno por forigo (ekzekutita ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <display-message-headers>
 #: gui/opcodes.h:481
 #, fuzzy
 msgid "Display the current message and toggle ignored headers"
-msgstr "Montri mesaĝon kaj (mal)ŝalti montradon de plena ĉapo"
+msgstr "Montru la nunan mesaĝon kaj malŝaltu ignoritajn kapliniojn"
 
 #. L10N: Help for Index Function: <display-message>
 #: gui/opcodes.h:483
 #, fuzzy
 msgid "Display the current message"
-msgstr "Montri mesaĝon"
+msgstr "Montru la nunan mesaĝon"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
 #, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr "Redakti la krudan mesaĝon (edit kaj edit-raw-message estas sinonimaj)"
+msgstr "Malfermu la krudan mesaĝon nurlegebla en redaktilo"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
 #, fuzzy
 msgid "Edit the raw message"
-msgstr "Redakti la krudan mesaĝon se la leterkesto ne estas nurlega; aliokaze vidigi ĝin"
+msgstr "Redaktu la krudan mesaĝon"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
 #, fuzzy
 msgid "Edit tags and then hide the message (IMAP and Notmuch only)"
-msgstr "Modifi (notmuch/IMAP) etiketojn kaj poste kaŝi mesaĝon"
+msgstr "Redaktu etikedojn kaj poste kaŝu la mesaĝon (IMAP kaj nur Notmuch)"
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
 #, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr "Modifi (notmuch/IMAP) etikedojn"
+msgstr "Redaktu etikedojn (IMAP kaj Notmuch nur)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
 #, fuzzy
 msgid "Edit labels (the 'X-Label:' header)"
-msgstr "Alkroĉi, ŝanĝi, aŭ forigi mesaĝa etikedo"
+msgstr "Redaktu etikedojn (la 'X-Label:')"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
 #, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr "Forviŝi de NeoMutt, ne tuŝi en diskon"
+msgstr "Marku la nunan mesaĝon por kaŝi (efektivitan ĉe leterkesto-sinkronigo)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
 #, fuzzy
 msgid "Force retrieval of mail from IMAP server"
-msgstr "Devigi prenadon de mesaĝoj de IMAP-servilo"
+msgstr "Devigu rehavigon de poŝto de IMAP servilo"
 
 #. L10N: Help for Index Function: <imap-logout-all>
 #: gui/opcodes.h:499
 #, fuzzy
 msgid "Logout from all IMAP servers"
-msgstr "Elsaluti el ĉiuj IMAP-serviloj"
+msgstr "Elsalutu de ĉiuj IMAP serviloj"
 
 #. L10N: Help for Index Function: <limit-thread>
 #: gui/opcodes.h:501
 #, fuzzy
 msgid "Show only messages belonging to the current thread"
-msgstr "Montri nur la nunan fadenon"
+msgstr "Montru nur mesaĝojn apartenantaj al la nuna fadeno"
 
 #. L10N: Help for Index Function: <link-threads>
 #: gui/opcodes.h:503
 #, fuzzy
 msgid "Make the tagged messages children of the current message"
-msgstr "Ligi markitan mesaĝon al ĉi tiu"
+msgstr "Faru la etikeditajn mesaĝojn infanojn de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <mark-subthread-read>
 #: gui/opcodes.h:505
 #, fuzzy
 msgid "Mark the current subthread as read"
-msgstr "Marki la aktualan subfadenon kiel legitan"
+msgstr "Marku la nunan subfadenon kiel legitan"
 
 #. L10N: Help for Index Function: <mark-thread-read>
 #: gui/opcodes.h:507
 #, fuzzy
 msgid "Mark the current thread as read"
-msgstr "Marki la aktualan fadenon kiel legitan"
+msgstr "Marku la nunan fadenon kiel legitan"
 
 #. L10N: Help for Index Function: <move-message-decoded>
 #: gui/opcodes.h:509
 #, fuzzy
 msgid "Move the decoded (text/plain) message to a mailbox/file"
-msgstr "Fari malkoditan kopion (text/plain) kaj forviŝi"
+msgstr "Movu la malkoditan (tekston/klaran) mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <move-message-decrypted>
 #: gui/opcodes.h:511
 #, fuzzy
 msgid "Move the decrypted message to a mailbox/file"
-msgstr "Fari malĉifritan kopion kaj forviŝi"
+msgstr "Movu la deĉifritan mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <move-message>
 #: gui/opcodes.h:513
 #, fuzzy
 msgid "Move the message to a mailbox/file"
-msgstr "Skribi mesaĝon/parton al poŝtfako/dosiero"
+msgstr "Movu la mesaĝon al leterkesto/dosiero"
 
 #. L10N: Help for Index Function: <nntp-get-children>
 #: gui/opcodes.h:515
 #, fuzzy
 msgid "Get all children of the current message"
-msgstr "Atingi ĉiujn ideojn de la nuna mesaĝo"
+msgstr "Akiru ĉiujn infanojn de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <nntp-get-message>
 #: gui/opcodes.h:517
 #, fuzzy
 msgid "Get message with 'Message-ID:'"
-msgstr "Atingi mesaĝon kun identigilo"
+msgstr "Ricevu mesaĝon kun 'Message-ID:'"
 
 #. L10N: Help for Index Function: <nntp-get-parent>
 #: gui/opcodes.h:519
 #, fuzzy
 msgid "Get parent of the current message"
-msgstr "Atingi patron de la nuna mesaĝo"
+msgstr "Akiru gepatron de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <nntp-post-message>
 #: gui/opcodes.h:521
 #, fuzzy
 msgid "Post message to newsgroup"
-msgstr "Afisi mesaĝon en novaĵgrupon"
+msgstr "Afiŝu mesaĝon al novaĵgrupo"
 
 #. L10N: Help for Index Function: <nntp-reconstruct-thread>
 #: gui/opcodes.h:523
 #, fuzzy
 msgid "Reconstruct thread containing current message"
-msgstr "Rekonstrui fadenon, kiu enhavas la nunan mesaĝon"
+msgstr "Rekonstruu fadenon enhavantan aktualan mesaĝon"
 
 #. L10N: Help for Index Function: <pop-fetch-mail>
 #: gui/opcodes.h:525
 #, fuzzy
 msgid "Retrieve mail from POP server"
-msgstr "Elŝuti mesaĝojn de POP-servilo"
+msgstr "Prenu poŝton de POP-servilo"
 
 #. L10N: Help for Index Function: <purge-message>
 #: gui/opcodes.h:527
 #, fuzzy
 msgid "Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Vere forviŝi ĉi tiun registron, preterpasante rubujon"
+msgstr "Marku la nunan mesaĝon por forigo preterpasante la rubujon (efektivigitan ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <purge-pattern>
 #: gui/opcodes.h:529
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Forviŝi nekaŝitajn mesaĝojn laŭ ŝablono"
+msgstr "Marku nekaŝitajn mesaĝojn kongruajn kun ŝablono por forigo preterpasante la rubujon leterkeston (efektivitan ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <purge-subthread>
 #: gui/opcodes.h:531
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Vere forviŝi la nunan fadenon, preterpasante la rubujon"
+msgstr "Marku ĉiujn mesaĝojn en la nuna subfadeno por forigo preterpasante la rubujon leterkeston (ekzekutita ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <purge-thread>
 #: gui/opcodes.h:533
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Vere forviŝi la nunan fadenon, preterpasante la rubujon"
+msgstr "Marku ĉiujn mesaĝojn en la nuna fadeno por forigo preterpasante la rubujon leterkeston (ekzekutita ĉe eliro aŭ sinkronigo)"
 
 #. L10N: Help for Index Function: <recall-draft-message>
 #: gui/opcodes.h:535
 #, fuzzy
 msgid "Recall a postponed message"
-msgstr "Revoki prokrastitan mesaĝon"
+msgstr "Memoru prokrastita mesaĝo"
 
 #. L10N: Help for Index Function: <select-next-new-entry>
 #: gui/opcodes.h:537
 #, fuzzy
 msgid "Select the next new message"
-msgstr "Salti al la unua nova mesaĝo"
+msgstr "Elektu la sekvan novan mesaĝon"
 
 #. L10N: Help for Index Function: <select-next-new-or-unread-entry>
 #: gui/opcodes.h:539
 #, fuzzy
 msgid "Select the next new or unread message"
-msgstr "Salti al la sekva nova aŭ nelegita mesaĝo"
+msgstr "Elektu la sekvan novan aŭ nelegitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-next-undeleted-entry>
 #: gui/opcodes.h:541
 #, fuzzy
 msgid "Select the next undeleted message"
-msgstr "Salti al la sekva malforviŝita mesaĝo"
+msgstr "Elektu la sekvan neforigitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-next-unread-entry>
 #: gui/opcodes.h:543
 #, fuzzy
 msgid "Select the next unread message"
-msgstr "Salti al la sekva nelegita mesaĝo"
+msgstr "Elektu la sekvan nelegitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-next-unread-mailbox>
 #: gui/opcodes.h:545
 #, fuzzy
 msgid "Open next mailbox with new mail"
-msgstr "Malfermi sekvan poŝtfakon kun nova poŝto"
+msgstr "Malfermu sekvan leterkeston kun nova poŝto"
 
 #. L10N: Help for Index Function: <select-previous-new-entry>
 #: gui/opcodes.h:547
 #, fuzzy
 msgid "Select the previous new message"
-msgstr "Salti al la antaŭa nova mesaĝo"
+msgstr "Elektu la antaŭan novan mesaĝon"
 
 #. L10N: Help for Index Function: <select-previous-new-or-unread-entry>
 #: gui/opcodes.h:549
 #, fuzzy
 msgid "Select the previous new or unread message"
-msgstr "Salti al la antaŭa nova aŭ nelegita mesaĝo"
+msgstr "Elektu la antaŭan novan aŭ nelegitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-previous-undeleted-entry>
 #: gui/opcodes.h:551
 #, fuzzy
 msgid "Select the previous undeleted message"
-msgstr "Salti al la antaŭa malforviŝita mesaĝo"
+msgstr "Elektu la antaŭan neforigitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-previous-unread-entry>
 #: gui/opcodes.h:553
 #, fuzzy
 msgid "Select the previous unread message"
-msgstr "Salti al la antaŭa nelegita mesaĝo"
+msgstr "Elektu la antaŭan nelegitan mesaĝon"
 
 #. L10N: Help for Index Function: <select-previous-unread-mailbox>
 #: gui/opcodes.h:555
 #, fuzzy
 msgid "Open previous mailbox with new mail"
-msgstr "Malfermi antaŭan leterkeston kun novaj retpoŝtaĵoj"
+msgstr "Malfermu antaŭan leterkeston kun nova poŝto"
 
 #. L10N: Help for Index Function: <send-pgp-key>
 #: gui/opcodes.h:557
 #, fuzzy
 msgid "Mail a PGP public key"
-msgstr "Sendi publikan PGP-ŝlosilon"
+msgstr "Sendu al PGP publika ŝlosilo"
 
 #. L10N: Help for Index Function: <set-flag>
 #: gui/opcodes.h:559
 #, fuzzy
 msgid "Set a message flag, e.g. important, new, replied"
-msgstr "Ŝalti flagon ĉe mesaĝo"
+msgstr "Agordu mesaĝan flagon, ekz. grava, nova, respondis"
 
 #. L10N: Help for Index Function: <show-mailboxes>
 #: gui/opcodes.h:561
 #, fuzzy
 msgid "Show list of mailboxes with new mail"
-msgstr "Listigi poŝtfakojn kun nova mesaĝo"
+msgstr "Montru liston de leterkestoj kun nova poŝto"
 
 #. L10N: Help for Index Function: <show-sender-address>
 #: gui/opcodes.h:563
 #, fuzzy
 msgid "Show the address of the sender"
-msgstr "Montri plenan adreson de sendinto"
+msgstr "Montru la adreson de la sendinto"
 
 #. L10N: Help for Index Function: <sync-mailbox>
 #: gui/opcodes.h:565
 #, fuzzy
 msgid "Commit pending changes to the mailbox, e.g. perform deletions"
-msgstr "Skribi ŝanĝojn al poŝtfako"
+msgstr "Faru pritraktatajn ŝanĝojn al la leterkesto, ekz. fari forigojn"
 
 #. L10N: Help for Index Function: <toggle-important-flag>
 #: gui/opcodes.h:567
 #, fuzzy
 msgid "Toggle the 'important' flag of the current message"
-msgstr "Ŝanĝi la flagon 'grava' de mesaĝo"
+msgstr "Ŝaltu la flagon 'important' de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <toggle-mailbox-readonly>
 #: gui/opcodes.h:569
 #, fuzzy
 msgid "Toggle whether the mailbox will be rewritten"
-msgstr "(mal)ŝalti, ĉu la poŝtfako estos reskribita"
+msgstr "Ŝaltu ĉu la leterkesto estos reverkita"
 
 #. L10N: Help for Index Function: <toggle-new-flag>
 #: gui/opcodes.h:571
 #, fuzzy
 msgid "Toggle the 'new' flag of the current message"
-msgstr "Ŝanĝi la flagon 'nova' de mesaĝo"
+msgstr "Ŝaltu la flagon 'new' de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
 #, fuzzy
 msgid "Show/hide read messages (adjusts the limit pattern)"
-msgstr "Baskuli vidon de legitaj mesaĝojn"
+msgstr "Montri/kaŝi legitajn mesaĝojn (ĝustigas la limigan ŝablonon)"
 
 #. L10N: Help for Index Function: <undelete-message>
 #: gui/opcodes.h:575
 #, fuzzy
 msgid "Unmark the current message for deletion"
-msgstr "Malforviŝi la aktualan registron"
+msgstr "Malmarku la nunan mesaĝon por forigo"
 
 #. L10N: Help for Index Function: <undelete-pattern>
 #: gui/opcodes.h:577
 #, fuzzy
 msgid "Unmark non-hidden messages matching a pattern for deletion"
-msgstr "Malforviŝi nekaŝitajn mesaĝojn laŭ ŝablono"
+msgstr "Malmarku nekaŝitajn mesaĝojn kongruajn kun ŝablono por forigo"
 
 #. L10N: Help for Index Function: <undelete-subthread>
 #: gui/opcodes.h:579
 #, fuzzy
 msgid "Unmark all messages in the current subthread for deletion"
-msgstr "Malforviŝi ĉiujn mesaĝojn en subfadeno"
+msgstr "Malmarku ĉiujn mesaĝojn en la nuna subfadeno por forigo"
 
 #. L10N: Help for Index Function: <undelete-thread>
 #: gui/opcodes.h:581
 #, fuzzy
 msgid "Unmark all messages in the current thread for deletion"
-msgstr "Malforviŝi ĉiujn mesaĝojn en fadeno"
+msgstr "Malmarku ĉiujn mesaĝojn en la nuna fadeno por forigo"
 
 #. L10N: Help for Index Function: <unset-flag>
 #: gui/opcodes.h:583
 #, fuzzy
 msgid "Unset a message flag, e.g. important, new, replied"
-msgstr "Malŝalti flagon ĉe mesaĝo"
+msgstr "Malŝalti mesaĝan flagon, ekz. grava, nova, respondis"
 
 #. L10N: Help for Index Function: <view-address-query>
 #: gui/opcodes.h:585
 #, fuzzy
 msgid "Look up contacts in an external address book"
-msgstr "Demandi eksteran programon pri adresoj"
+msgstr "Serĉu kontaktojn en ekstera adreslibro"
 
 #. L10N: Help for Index Function: <view-aliases>
 #: gui/opcodes.h:587
 #, fuzzy
 msgid "Look up aliases in the (built-in) address book"
-msgstr "Malfermi la dialogujo de alinomoj"
+msgstr "Serĉu kaŝnomojn en la (enkonstruita) adresaro"
 
 #. L10N: Help for Index Function: <view-attachments>
 #: gui/opcodes.h:589
 #, fuzzy
 msgid "List the attachments of the current message"
-msgstr "Montri MIME-partojn"
+msgstr "Listigu la aldonaĵojn de la nuna mesaĝo"
 
 #. L10N: Help for Index Function: <view-autocrypt-accounts>
 #: gui/opcodes.h:591
 #, fuzzy
 msgid "Manage Autocrypt accounts"
-msgstr "Administri autocrypt-kontojn"
+msgstr "Administri Autocrypt kontojn"
 
 #. L10N: Help for Index Function: <view-list-actions>
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Plenumi agon al dissendolisto"
+msgstr "Faru agon de dissendolisto"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
 #, fuzzy
 msgid "Remail a message to another user"
-msgstr "Redirekti mesaĝon al alia adreso"
+msgstr "Repoŝtu mesaĝon al alia uzanto"
 
 #. L10N: Help for Index Mail Function: <compose-to-sender>
 #: gui/opcodes.h:600
 #, fuzzy
 msgid "Compose new message to the current message sender"
-msgstr "Verki novan mesaĝon al la aktuala sendinto"
+msgstr "Verku novan mesaĝon al la nuna sendinto"
 
 #. L10N: Help for Index Mail Function: <extract-keys>
 #: gui/opcodes.h:602
 #, fuzzy
 msgid "Extract keys/certificates from the message and add them to the store"
-msgstr "Eltiri publikajn ŝlosilojn"
+msgstr "Eltiru ŝlosilojn/atestiloj el la mesaĝo kaj aldonu ilin al la vendejo"
 
 #. L10N: Help for Index Mail Function: <forward-message>
 #: gui/opcodes.h:604
 #, fuzzy
 msgid "Forward a message with comments"
-msgstr "Plusendi mesaĝon kun komentoj"
+msgstr "Plusendu mesaĝon kun komentoj"
 
 #. L10N: Help for Index Mail Function: <nntp-followup-message>
 #: gui/opcodes.h:606
 #, fuzzy
 msgid "Followup to newsgroup"
-msgstr "Respondi grupe en novaĵgrupo"
+msgstr "Sekvo al novaĵgrupo"
 
 #. L10N: Help for Index Mail Function: <nntp-forward-to-group>
 #: gui/opcodes.h:608
 #, fuzzy
 msgid "Forward to newsgroup"
-msgstr "Plusendi al novaĵgrupo"
+msgstr "Plusendu al novaĵgrupo"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
 #, fuzzy
 msgid "Reply to all recipients"
-msgstr "Respondi al ĉiuj ricevintoj"
+msgstr "Respondu al ĉiuj ricevantoj"
 
 #. L10N: Help for Index Mail Function: <reply-to-group-chat>
 #: gui/opcodes.h:612
 #, fuzzy
 msgid "Reply to all recipients preserving 'To:' and 'Cc:'"
-msgstr "Respondi al ĉiuj ricevintoj, konservante Al/Kopie-Al"
+msgstr "Respondu al ĉiuj ricevantoj konservante 'To:' kaj 'Cc:'"
 
 #. L10N: Help for Index Mail Function: <reply-to-list>
 #: gui/opcodes.h:614
 #, fuzzy
 msgid "Reply to the mailing list"
-msgstr "Respondi al specifita dissendolisto"
+msgstr "Respondu al la dissendolisto"
 
 #. L10N: Help for Index Mail Function: <reply-to-sender>
 #: gui/opcodes.h:616
 #, fuzzy
 msgid "Reply to a message"
-msgstr "Respondi al mesaĝo"
+msgstr "Respondu al mesaĝo"
 
 #. L10N: Help for Index Mail Function: <resend-message>
 #: gui/opcodes.h:618
 #, fuzzy
 msgid "Use the current message as a template for a new one"
-msgstr "Uzi ĉi tiun mesaĝon kiel modelon por nova mesaĝo"
+msgstr "Uzu la nunan mesaĝon kiel ŝablonon por nova"
 
 #. L10N: Help for Index Mail Function: <test-for-inline-pgp>
 #: gui/opcodes.h:620
 #, fuzzy
 msgid "Check whether the email contains an inline PGP signature"
-msgstr "Kontroli pri klasika PGP"
+msgstr "Kontrolu ĉu la retpoŝto enhavas enlinian subskribon PGP"
 
 #. L10N: Help for Index Notmuch Function: <change-vfolder>
 #: gui/opcodes.h:626
 #, fuzzy
 msgid "Open a different virtual folder"
-msgstr "Malfermi alian virtualan dosierujon"
+msgstr "Malfermu alian virtualan dosierujon"
 
 #. L10N: Help for Index Notmuch Function: <fetch-entire-thread>
 #: gui/opcodes.h:628
 #, fuzzy
 msgid "Read entire thread of the current message"
-msgstr "Legi la tutan fadenon kun la nuna mesaĝo"
+msgstr "Legu la tutan fadenon de la nuna mesaĝo"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
 #, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr "Generi nurlegan virtualan dosierujon el impormopeto"
+msgstr "Generu nurlegeblan virtualan dosierujon el demando"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
 #, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr "Generi virtualan dosierujon el informopeto"
+msgstr "Generu virtualan dosierujon el demando"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
 #, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr "Nuntempigas la tempfenestron de la virtuala dosierujo"
+msgstr "Restarigu la tempofenestron de la virtuala dosierujo al la nuntempo"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
 #, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr "Fruigas la tempfenestron de la virtuala dosierujo"
+msgstr "Movu la tempofenestron de la virtuala dosierujo malantaŭen"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
 #, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr "Malfruigas la tempfenestron de la virtuala dosierujo"
+msgstr "Movu la tempofenestron de la virtuala dosierujo antaŭen"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
 #, fuzzy
 msgid "Display key/certificate info"
-msgstr "Kontroli publikan ŝlosilon"
+msgstr "Montru informojn pri ŝlosilo/atestilo"
 
 #. L10N: Help for Pgp, Smime Function: <show-identity>
 #: gui/opcodes.h:648
 #, fuzzy
 msgid "Show the identity of the key/certificate"
-msgstr "Vidi la uzant-identigilon de la ŝlosilo"
+msgstr "Montru la identecon de la ŝlosilo/atestilo"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
 #, fuzzy
 msgid "Open the mailing list archive"
-msgstr "Ricevi informojn pri lista arĥivo."
+msgstr "Malfermu la dissendolistarkivon"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
 #, fuzzy
 msgid "Get mailing list help"
-msgstr "Ricevi listan helpilon"
+msgstr "Ricevu helpon pri dissendolisto"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
 #, fuzzy
 msgid "Contact the mailing list owner"
-msgstr "Kontakti listan estron"
+msgstr "Kontaktu la posedanton de dissendolisto"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Afiŝi al dissendolisto"
+msgstr "Afiŝu al la dissendolisto"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
 #, fuzzy
 msgid "Subscribe to the mailing list"
-msgstr "Ekaboni dissendoliston"
+msgstr "Abonu al la dissendolisto"
 
 #. L10N: Help for List Function: <list-unsubscribe>
 #: gui/opcodes.h:663
 #, fuzzy
 msgid "Unsubscribe from the mailing list"
-msgstr "Malaboni de dissendolisto"
+msgstr "Malabonu de la dissendolisto"
 
 #. L10N: Help for Pager Function: <skip-headers>
 #: gui/opcodes.h:668
 #, fuzzy
 msgid "Scroll to first line after the headers"
-msgstr "Salti al la unua lino post ĉapoj"
+msgstr "Rulumu al la unua linio post la kaplinioj"
 
 #. L10N: Help for Pager Function: <skip-quoted-text>
 #: gui/opcodes.h:670
 #, fuzzy
 msgid "Scroll past the next quoted block"
-msgstr "Supersalti cititan tekston"
+msgstr "Rulumu preter la sekva citita bloko"
 
 #. L10N: Help for Pager Function: <toggle-quoted-text>
 #: gui/opcodes.h:672
 #, fuzzy
 msgid "Show/hide quoted text"
-msgstr "Ŝalti aŭ malŝalti montradon de citita teksto"
+msgstr "Montri/kaŝi cititan tekston"
 
 #. L10N: Help for Pager Function: <toggle-search-highlighting>
 #: gui/opcodes.h:674
 #, fuzzy
 msgid "Show/hide highlighting of search matches"
-msgstr "Ŝalti aŭ malŝalti alikolorigon de serĉŝablono"
+msgstr "Montri/kaŝi reliefigon de serĉaj kongruoj"
 
 #. L10N: Help for Attach Function: <attach-pgp-key>
 #: gui/opcodes.h:679
 #, fuzzy
 msgid "Attach a PGP public key"
-msgstr "Aldoni publikan PGP-ŝlosilon"
+msgstr "Aligu PGP publikan ŝlosilon"
 
 #. L10N: Help for Compose Function: <view-pgp-options>
 #: gui/opcodes.h:681
 #, fuzzy
 msgid "Show PGP options"
-msgstr "Montri PGP-funkciojn"
+msgstr "Montri PGP eblojn"
 
 #. L10N: Help for Query Function: <append-address-query>
 #: gui/opcodes.h:686
 #, fuzzy
 msgid "Append more contacts from an external address book"
-msgstr "Aldoni novajn demandrezultojn al jamaj rezultoj"
+msgstr "Aldonu pliajn kontaktojn el ekstera adreslibro"
 
 #. L10N: Help for Query Function: <compose-message>
 #: gui/opcodes.h:688
 #, fuzzy
 msgid "Compose a new mail message to the selected contact"
-msgstr "Verki novan mesaĝon"
+msgstr "Verki novan retmesaĝon al la elektita kontakto"
 
 #. L10N: Help for Query Function: <create-alias>
 #: gui/opcodes.h:690
 #, fuzzy
 msgid "Create an alias from the selected contact"
-msgstr "Aldoni sendinton al adresaro"
+msgstr "Kreu kaŝnomon de la elektita kontakto"
 
 #. L10N: Help for Query Function: <view-address-query>
 #: gui/opcodes.h:692
 #, fuzzy
 msgid "Replace the contacts with a new external address book lookup"
-msgstr "Demandi eksteran programon pri adresoj"
+msgstr "Anstataŭigu la kontaktojn per nova serĉo de ekstera adreslibro"
 
 #. L10N: Help for Sidebar Function: <sidebar-activate-entry>
 #: gui/opcodes.h:697
 #, fuzzy
 msgid "Open the highlighted mailbox"
-msgstr "Malfermi markitan poŝtfakon"
+msgstr "Malfermu la emfazitan leterkeston"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-bottom>
 #: gui/opcodes.h:715
 #, fuzzy
 msgid "Scroll the highlight to the bottom of the page"
-msgstr "Movi registron al fino de ekrano"
+msgstr "Rulumu la kulminaĵon al la malsupro de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle>
 #: gui/opcodes.h:717
 #, fuzzy
 msgid "Scroll the highlight to the middle of the page"
-msgstr "Movi registron al mezo de ekrano"
+msgstr "Rulumu la kulminaĵon al la mezo de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top>
 #: gui/opcodes.h:719
 #, fuzzy
 msgid "Scroll the highlight to the top of the page"
-msgstr "Movi registron al komenco de ekrano"
+msgstr "Rulumu la kulminaĵon al la supro de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
 #, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr "Svage serĉi la flankan strion."
+msgstr "Neklara serĉo la flanka kolumno"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
 #, fuzzy
 msgid "Select a mailbox by its index number"
-msgstr "Malfermi specifan leterkeston"
+msgstr "Elektu leterkeston laŭ ĝia indeksa numero"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-first-entry>
 #: gui/opcodes.h:725
 #, fuzzy
 msgid "Highlight the first mailbox"
-msgstr "Movi markilon al la unua poŝtfako"
+msgstr "Emfazu la unuan leterkeston"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-last-entry>
 #: gui/opcodes.h:727
 #, fuzzy
 msgid "Highlight the last mailbox"
-msgstr "Movi markilon al la lasta poŝtfako"
+msgstr "Marku la lastan leterkeston"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-entry>
 #: gui/opcodes.h:729
 #, fuzzy
 msgid "Highlight the next mailbox"
-msgstr "Movi markilon al sekvan poŝtfakon"
+msgstr "Marku la sekvan leterkeston"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-new-entry>
 #: gui/opcodes.h:731
 #, fuzzy
 msgid "Highlight the next mailbox with new mail"
-msgstr "Movi markilon al sekvan poŝtfakon kun nova poŝto"
+msgstr "Marku la sekvan leterkeston kun nova poŝto"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-bottom>
 #: gui/opcodes.h:733
 #, fuzzy
 msgid "Highlight the mailbox at the bottom of the page"
-msgstr "Movi la prilumon al la malsupro de la paĝo"
+msgstr "Marku la leterkeston ĉe la malsupro de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-middle>
 #: gui/opcodes.h:735
 #, fuzzy
 msgid "Highlight the mailbox in the middle of the page"
-msgstr "Movi la prilumon al la mezo de la paĝo"
+msgstr "Marku la leterkeston meze de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-top>
 #: gui/opcodes.h:737
 #, fuzzy
 msgid "Highlight the mailbox at the top of the page"
-msgstr "Movi la prilumon al la supro de la paĝo"
+msgstr "Marku la leterkeston ĉe la supro de la paĝo"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-entry>
 #: gui/opcodes.h:739
 #, fuzzy
 msgid "Highlight the previous mailbox"
-msgstr "Movi markilon al antaŭan poŝtfakon"
+msgstr "Marku la antaŭan leterkeston"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-new-entry>
 #: gui/opcodes.h:741
 #, fuzzy
 msgid "Highlight the previous mailbox with new mail"
-msgstr "Movi markilon al antaŭan poŝtfakon kun nova poŝto"
+msgstr "Marku la antaŭan leterkeston kun nova poŝto"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-virtual>
 #: gui/opcodes.h:743
 #, fuzzy
 msgid "Toggle between mailboxes and virtual mailboxes"
-msgstr "Baskuli inter leterkestoj kaj virtualaj leterkestoj"
+msgstr "Ŝanĝu inter leterkestoj kaj virtualaj leterkestoj"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-visible>
 #: gui/opcodes.h:745
 #, fuzzy
 msgid "Show/hide the sidebar"
-msgstr "Kaŝi/malkaŝi la flankan strion"
+msgstr "Montri/kaŝi la flankbreton"
 
 #. L10N: Help for Compose Function: <view-smime-options>
 #: gui/opcodes.h:750
 #, fuzzy
 msgid "Show S/MIME options"
-msgstr "Montri S/MIME-funkciojn"
+msgstr "Montri S/MIME eblojn"
 
 #: gui/opcodes.h:753
 #, fuzzy
 msgid "Null operation"
-msgstr "Malplena funkcio"
+msgstr "Nula operacio"
 
 #. L10N: Help for executing a macro
 #: gui/opcodes.h:755
 #, fuzzy
 msgid "Execute a macro"
-msgstr "Ruligi makroon"
+msgstr "Efektivigu makroon"
 
 #: gui/thread.c:109
 #, c-format
