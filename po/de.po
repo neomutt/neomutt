@@ -3227,37 +3227,37 @@ msgstr "Zeichen = %s, Oktal = %o, Dezimal = %d\n"
 #: gui/opcodes.h:41
 #, fuzzy
 msgid "Compose a new mail message to the selected alias"
-msgstr "Erzeuge neue Nachricht"
+msgstr "Verfasse eine neue Nachricht an den ausgewählten Kurznamen"
 
 #. L10N: Help for Alias Function: <delete-alias>
 #: gui/opcodes.h:43
 #, fuzzy
 msgid "Mark the selected alias for deletion (executed on exit)"
-msgstr "Lösche alle Nachrichten im Diskussionsfaden"
+msgstr "Markiere den ausgewählten Kurznamen zum Löschen (wird beim Beenden ausgeführt)"
 
 #. L10N: Help for Alias Function: <undelete-alias>
 #: gui/opcodes.h:45
 #, fuzzy
 msgid "Unmark the selected alias for deletion"
-msgstr "Entferne Löschmarkierung vom aktuellen Eintrag"
+msgstr "Hebe die Löschmarkierung des ausgewählten Kurznamens auf"
 
 #. L10N: Help for Attach Function: <attach-file>
 #: gui/opcodes.h:50
 #, fuzzy
 msgid "Attach files to this message"
-msgstr "Hänge Datei(en) an diese Nachricht an"
+msgstr "Hänge Dateien an diese Nachricht an"
 
 #. L10N: Help for Attach Function: <attach-message>
 #: gui/opcodes.h:52
 #, fuzzy
 msgid "Attach messages to this message"
-msgstr "Hänge Nachricht(en) an diese Nachricht an"
+msgstr "Hänge Nachrichten an diese Nachricht an"
 
 #. L10N: Help for Attach Function: <attach-new-mime>
 #: gui/opcodes.h:54
 #, fuzzy
 msgid "Compose new attachment using mailcap entry"
-msgstr "Erzeuge neues Attachment via Mailcap"
+msgstr "Verfasse einen neuen Anhang mithilfe eines mailcap-Eintrags"
 
 #. L10N: Help for Attach Function: <attach-news-message>
 #: gui/opcodes.h:56
@@ -3269,325 +3269,325 @@ msgstr "Hänge News-Artikel an diese Nachricht an"
 #: gui/opcodes.h:58
 #, fuzzy
 msgid "Make a temporary copy of an attachment"
-msgstr "Lade eine temporäre Kopie eines Anhangs"
+msgstr "Erstelle eine temporäre Kopie eines Anhangs"
 
 #. L10N: Help for Attach Function: <delete-attachment>
 #: gui/opcodes.h:60
 #, fuzzy
 msgid "Mark the current attachment for deletion (executed on mailbox exit or sync)"
-msgstr "Nur im NeoMutt Index verbergen, kein Löschen"
+msgstr "Markiere den aktuellen Anhang zum Löschen (wird beim Verlassen oder Synchronisieren der Mailbox ausgeführt)"
 
 #. L10N: Help for Attach Function: <detach-file>
 #: gui/opcodes.h:62
 #, fuzzy
 msgid "Delete the current entry"
-msgstr "Lösche aktuellen Eintrag"
+msgstr "Lösche den aktuellen Eintrag"
 
 #. L10N: Help for Attach Function: <edit-attachment-name>
 #: gui/opcodes.h:64
 #, fuzzy
 msgid "Rename the current attachment; does not rename the file on disk"
-msgstr "Sende Anhang unter anderem Namen"
+msgstr "Benenne den aktuellen Anhang um (die Datei auf der Festplatte bleibt unverändert)"
 
 #. L10N: Help for Attach Function: <edit-content-description>
 #: gui/opcodes.h:66
 #, fuzzy
 msgid "Edit the 'Content-Description:' of the current attachment"
-msgstr "Bearbeite Beschreibung des Anhangs"
+msgstr "Bearbeite die Kopfzeile Content-Description: des aktuellen Anhangs"
 
 #. L10N: Help for Attach Function: <edit-content-id>
 #: gui/opcodes.h:68
 #, fuzzy
 msgid "Edit the 'Content-ID:' of the current attachment"
-msgstr "Bearbeite 'Content-ID' des Anhangs"
+msgstr "Bearbeite die Kopfzeile Content-ID: des aktuellen Anhangs"
 
 #. L10N: Help for Attach Function: <edit-content-language>
 #: gui/opcodes.h:70
 #, fuzzy
 msgid "Edit the 'Content-Language:' of the current attachment"
-msgstr "Bearbeite 'Content-Language'-Feld des Anhangs"
+msgstr "Bearbeite die Kopfzeile Content-Language: des aktuellen Anhangs"
 
 #. L10N: Help for Attach Function: <edit-content-transfer-encoding>
 #: gui/opcodes.h:72
 #, fuzzy
 msgid "Edit the 'Content-Transfer-Encoding:' of the current attachment"
-msgstr "Bearbeite Kodierung des Anhangs"
+msgstr "Bearbeite die Kopfzeile Content-Transfer-Encoding: des aktuellen Anhangs"
 
 #. L10N: Help for Attach Function: <edit-mime>
 #: gui/opcodes.h:74
 #, fuzzy
 msgid "Edit attachment using mailcap entry"
-msgstr "Bearbeite Anhang mittels Mailcap"
+msgstr "Bearbeite den Anhang mithilfe eines mailcap-Eintrags"
 
 #. L10N: Help for Attach Function: <filter-attachment>
 #: gui/opcodes.h:76
 #, fuzzy
 msgid "Filter attachment through a shell command"
-msgstr "Filtere Anhang durch Shell-Kommando"
+msgstr "Leite den Anhang durch einen Shell-Befehl"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr "Gruppiere markierte Anhänge als 'multipart/alternative'"
+msgstr "Fasse die markierten Anhänge zu einem neuen multipart/alternative-Anhang zusammen"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr "Gruppiere markierte Anhänge als 'multipart/multilingual'"
+msgstr "Fasse die markierten Anhänge zu einem neuen multipart/multilingual-Anhang zusammen"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
 #, fuzzy
 msgid "Group tagged attachments into a new 'multipart/related'"
-msgstr "Gruppiere markierte Anhänge als 'multipart/related'"
+msgstr "Fasse die markierten Anhänge zu einem neuen multipart/related-Anhang zusammen"
 
 #. L10N: Help for Attach Function: <move-attachment-down>
 #: gui/opcodes.h:84
 #, fuzzy
 msgid "Move the current attachment down in the attachment list"
-msgstr "Verschiebe einen Anhang innerhalb der Auflistung abwärts"
+msgstr "Verschiebe den aktuellen Anhang in der Anhangsliste nach unten"
 
 #. L10N: Help for Attach Function: <move-attachment-up>
 #: gui/opcodes.h:86
 #, fuzzy
 msgid "Move the current attachment up in the attachment list"
-msgstr "Verschiebe einen Anhang innerhalb der Auflistung aufwärts"
+msgstr "Verschiebe den aktuellen Anhang in der Anhangsliste nach oben"
 
 #. L10N: Help for Attach Function: <toggle-disposition>
 #: gui/opcodes.h:88
 #, fuzzy
 msgid "Toggle the 'Content-Disposition:' of the current attachment between 'inline' and 'attachment'"
-msgstr "Umschalten zwischen Inline/Anhang"
+msgstr "Schalte die Content-Disposition-Angabe des aktuellen Anhangs zwischen inline und attachment um"
 
 #. L10N: Help for Attach Function: <toggle-recode>
 #: gui/opcodes.h:90
 #, fuzzy
 msgid "Toggle recoding of this attachment"
-msgstr "Schalte Ändern der Kodierung für diesen Anhang ein/aus"
+msgstr "Schalte die Neukodierung dieses Anhangs ein oder aus"
 
 #. L10N: Help for Attach Function: <toggle-unlink>
 #: gui/opcodes.h:92
 #, fuzzy
 msgid "Toggle whether to delete file after sending it"
-msgstr "Wähle, ob Datei nach Versand gelöscht wird"
+msgstr "Schalte um, ob die Datei nach dem Senden gelöscht wird"
 
 #. L10N: Help for Attach Function: <undelete-attachment>
 #: gui/opcodes.h:94
 #, fuzzy
 msgid "Unmark the current attachment for deletion"
-msgstr "Entferne Löschmarkierung vom aktuellen Eintrag"
+msgstr "Hebe die Löschmarkierung des aktuellen Anhangs auf"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
 #, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr "Gruppierung der mehrteiligen Anhänge aufheben"
+msgstr "Löse die Gruppierung der untergeordneten Teile des aktuellen multipart-Anhangs auf"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
 #, fuzzy
 msgid "Update an attachment's encoding info"
-msgstr "Aktualisiere Kodierungsinformation eines Anhangs"
+msgstr "Aktualisiere die Kodierungsinformationen eines Anhangs"
 
 #. L10N: Help for Attach Function: <display-attachment-default>
 #: gui/opcodes.h:103
 #, fuzzy
 msgid "Display the attachment using built-in MIME handling or mailcap"
-msgstr "Zeige Anhang, wenn nötig via Mailcap"
+msgstr "Zeige den Anhang mit der integrierten MIME-Verarbeitung oder über mailcap an"
 
 #. L10N: Help for Attach Function: <display-attachment-mailcap>
 #: gui/opcodes.h:105
 #, fuzzy
 msgid "Display the attachment using a mailcap entry"
-msgstr "Erzwinge Ansicht des Anhangs mittels Mailcap"
+msgstr "Zeige den Anhang mithilfe eines mailcap-Eintrags an"
 
 #. L10N: Help for Attach Function: <display-attachment-pager>
 #: gui/opcodes.h:107
 #, fuzzy
 msgid "Display the attachment in the pager using a 'copiousoutput' mailcap entry"
-msgstr "Zeige Anhang in pager per mailcap"
+msgstr "Zeige den Anhang im Pager mithilfe eines mailcap-Eintrags vom Typ copiousoutput an"
 
 #. L10N: Help for Attach Function: <display-attachment-text>
 #: gui/opcodes.h:109
 #, fuzzy
 msgid "Display the attachment as raw text in the pager"
-msgstr "Zeige Anhang als Text an"
+msgstr "Zeige den Anhang im Pager als Rohtext an"
 
 #. L10N: Help for Attach Function: <edit-content-type>
 #: gui/opcodes.h:111
 #, fuzzy
 msgid "Edit the 'Content-Type:' of the current attachment"
-msgstr "Bearbeite Content-Type des Anhangs"
+msgstr "Bearbeite die Kopfzeile Content-Type: des aktuellen Anhangs"
 
 #. L10N: Help for Attach Function: <save-attachment>
 #: gui/opcodes.h:113
 #, fuzzy
 msgid "Save message/attachment to a mailbox/file"
-msgstr "Speichere Nachricht/Anhang in Mailbox/Datei"
+msgstr "Speichere die Nachricht oder den Anhang in einer Mailbox oder Datei"
 
 #. L10N: Help for Autocrypt Function: <create-account>
 #: gui/opcodes.h:119
 #, fuzzy
 msgid "Create a new Autocrypt account"
-msgstr "Neuen Autocrypt-Account erstellen"
+msgstr "Erstelle ein neues Autocrypt-Konto"
 
 #. L10N: Help for Autocrypt Function: <delete-account>
 #: gui/opcodes.h:121
 #, fuzzy
 msgid "Delete the current account"
-msgstr "Lösche aktuellen Eintrag"
+msgstr "Lösche das aktuelle Konto"
 
 #. L10N: Help for Autocrypt Function: <toggle-enabled>
 #: gui/opcodes.h:123
 #, fuzzy
 msgid "Enable/disable the selected account"
-msgstr "Aktuellen Account aktiv/inaktiv machen"
+msgstr "Aktiviere oder deaktiviere das ausgewählte Konto"
 
 #. L10N: Help for Autocrypt Function: <toggle-prefer-encrypt>
 #: gui/opcodes.h:125
 #, fuzzy
 msgid "Toggle the prefer-encrypt attribute of the selected account"
-msgstr "Verschlüsselung für aktuellen Account nicht/bevorzugen"
+msgstr "Schalte prefer-encrypt für das ausgewählte Konto ein oder aus"
 
 #. L10N: Help for Browser Function: <choose-entry>
 #: gui/opcodes.h:133
 #, fuzzy
 msgid "Choose the currently selected entry"
-msgstr "Zuklappen des aktuellen Diskussionsfadens"
+msgstr "Wähle den aktuellen Eintrag aus"
 
 #. L10N: Help for Browser Function: <create-mailbox>
 #: gui/opcodes.h:135
 #, fuzzy
 msgid "Create a new mailbox (IMAP only)"
-msgstr "Erzeuge eine neue Mailbox (nur für IMAP)"
+msgstr "Erstelle eine neue Mailbox (nur IMAP)"
 
 #. L10N: Help for Browser Function: <delete-mailbox>
 #: gui/opcodes.h:137
 #, fuzzy
 msgid "Delete the current mailbox (IMAP only)"
-msgstr "Lösche die aktuelle Mailbox (nur für IMAP)"
+msgstr "Lösche die aktuelle Mailbox (nur IMAP)"
 
 #. L10N: Help for Browser Function: <display-file>
 #: gui/opcodes.h:139
 #, fuzzy
 msgid "Display the current file"
-msgstr "Zeige Datei an"
+msgstr "Zeige die aktuelle Datei an"
 
 #. L10N: Help for Browser Function: <enter-new-filename>
 #: gui/opcodes.h:141
 #, fuzzy
 msgid "Enter a new filename to use"
-msgstr "Wähle eine neue Datei in diesem Verzeichnis aus"
+msgstr "Gib einen neuen Dateinamen ein"
 
 #. L10N: Help for Browser Function: <goto-directory>
 #: gui/opcodes.h:143
 #, fuzzy
 msgid "Change the directory to a different one"
-msgstr "Wechsle Verzeichnisse"
+msgstr "Wechsle in ein anderes Verzeichnis"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
 #, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr "Vertausche die aktuelle Ordnerposition mit $folder, falls dieser existiert"
+msgstr "Wechsle in das Verzeichnis $folder"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
 #, fuzzy
 msgid "Change the directory to the home directory"
-msgstr "Gehe zum Heimatverzeichnis"
+msgstr "Wechsle in das Home-Verzeichnis"
 
 #. L10N: Help for Browser Function: <goto-parent>
 #: gui/opcodes.h:149
 #, fuzzy
 msgid "Change the directory to the parent directory"
-msgstr "Gehe zum übergeordneten Verzeichnis"
+msgstr "Wechsle in das übergeordnete Verzeichnis"
 
 #. L10N: Help for Browser Function: <goto-root>
 #: gui/opcodes.h:151
 #, fuzzy
 msgid "Change the directory to the root directory"
-msgstr "Gehe zum Wurzelverzeichnis"
+msgstr "Wechsle in das Wurzelverzeichnis"
 
 #. L10N: Help for Browser Function: <goto-selected-directory>
 #: gui/opcodes.h:153
 #, fuzzy
 msgid "Change the directory to the selected one"
-msgstr "Verzeichnis betreten"
+msgstr "Wechsle in das ausgewählte Verzeichnis"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
 #, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr "Markiere alle Artikel in dieser Newsgroup als gelesen"
+msgstr "Markiere alle Artikel in der Newsgroup als gelesen"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
 #, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr "Markiere alle Artikel in dieser Newsgroup als ungelesen"
+msgstr "Markiere alle Artikel in der Newsgroup als ungelesen"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
 #, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr "Lade Liste aller Newsgroups vom NNTP-Server"
+msgstr "Lade die Liste aller Newsgroups vom NNTP-Server"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
 #, fuzzy
 msgid "Rename the current mailbox (IMAP only)"
-msgstr "Benenne die aktuelle Mailbox um (nur für IMAP)"
+msgstr "Benenne die aktuelle Mailbox um (nur IMAP)"
 
 #. L10N: Help for Browser Function: <show-full-path>
 #: gui/opcodes.h:163
 #, fuzzy
 msgid "Show the absolute path of the current entry"
-msgstr "Zeige den Namen der derzeit ausgewählten Datei"
+msgstr "Zeige den absoluten Pfad des aktuellen Eintrags an"
 
 #. L10N: Help for Browser Function: <subscribe-pattern>
 #: gui/opcodes.h:165
 #, fuzzy
 msgid "Subscribe to newsgroups matching a pattern"
-msgstr "Newsgroups nach Muster abonnieren"
+msgstr "Abonniere Newsgroups, die einem Muster entsprechen"
 
 #. L10N: Help for Browser Function: <subscribe>
 #: gui/opcodes.h:167
 #, fuzzy
 msgid "Subscribe to current mbox (IMAP/NNTP only)"
-msgstr "Abonniere aktuelle Mailbox (nur für IMAP/NNTP)"
+msgstr "Abonniere die aktuelle Mailbox (nur IMAP/NNTP)"
 
 #. L10N: Help for Browser Function: <toggle-mailboxes>
 #: gui/opcodes.h:169
 #, fuzzy
 msgid "Toggle whether to browse mailboxes or all files"
-msgstr "Schalte um zwischen Durchblättern von Mailboxen/allen Dateien"
+msgstr "Schalte zwischen der Anzeige von Mailboxen und allen Dateien um"
 
 #. L10N: Help for Browser Function: <toggle-subscribed>
 #: gui/opcodes.h:171
 #, fuzzy
 msgid "Toggle view all/subscribed mailboxes (IMAP only)"
-msgstr "Schalte um zwischen Ansicht aller/abonnierter Mailboxen (nur für IMAP)"
+msgstr "Schalte zwischen allen Mailboxen und den abonnierten Mailboxen um (nur IMAP)"
 
 #. L10N: Help for Browser Function: <unsubscribe-pattern>
 #: gui/opcodes.h:173
 #, fuzzy
 msgid "Unsubscribe from newsgroups matching a pattern"
-msgstr "Newsgroups nach Muster abbestellen"
+msgstr "Kündige das Abonnement von Newsgroups, die einem Muster entsprechen"
 
 #. L10N: Help for Browser Function: <unsubscribe>
 #: gui/opcodes.h:175
 #, fuzzy
 msgid "Unsubscribe from current mbox (IMAP/NNTP only)"
-msgstr "Kündige Abonnement der aktuellen Mailbox (nur für IMAP/NNTP)"
+msgstr "Kündige das Abonnement der aktuellen Mailbox (nur IMAP/NNTP)"
 
 #. L10N: Help for Compose Function: <check-spelling>
 #: gui/opcodes.h:180
 #, fuzzy
 msgid "Check the spelling of the message"
-msgstr "Rechtschreibprüfung der Nachricht"
+msgstr "Prüfe die Rechtschreibung der Nachricht"
 
 #. L10N: Help for Compose Function: <edit-file>
 #: gui/opcodes.h:182
@@ -3599,199 +3599,199 @@ msgstr "Bearbeite die anzuhängende Datei"
 #: gui/opcodes.h:184
 #, fuzzy
 msgid "Edit this message with headers"
-msgstr "Bearbeite Nachricht (einschließlich Kopf)"
+msgstr "Bearbeite diese Nachricht mit ihren Kopfzeilen"
 
 #. L10N: Help for Compose Function: <edit-message>
 #: gui/opcodes.h:186
 #, fuzzy
 msgid "Edit this message"
-msgstr "Bearbeite Nachricht"
+msgstr "Bearbeite diese Nachricht"
 
 #. L10N: Help for Compose Function: <postpone-message>
 #: gui/opcodes.h:188
 #, fuzzy
 msgid "Save this message as draft and leave the Compose Dialog"
-msgstr "Stelle Nachricht zum späteren Versand zurück"
+msgstr "Speichere diese Nachricht als Entwurf und schließe den Verfassen-Dialog"
 
 #. L10N: Help for Compose Function: <rename-file-on-disk>
 #: gui/opcodes.h:190
 #, fuzzy
 msgid "Rename/move an attached file"
-msgstr "Benenne angehängte Datei um"
+msgstr "Benenne eine angehängte Datei um oder verschiebe sie"
 
 #. L10N: Help for Compose Function: <save-message-copy>
 #: gui/opcodes.h:192
 #, fuzzy
 msgid "Save a copy of this message to a mailbox"
-msgstr "Schreibe Nachricht in Mailbox"
+msgstr "Speichere eine Kopie dieser Nachricht in einer Mailbox"
 
 #. L10N: Help for Compose Function: <send-message>
 #: gui/opcodes.h:194
 #, fuzzy
 msgid "Send this message"
-msgstr "Verschicke Nachricht"
+msgstr "Sende diese Nachricht"
 
 #. L10N: Help for Compose Function: <view-autocrypt-options>
 #: gui/opcodes.h:196
 #, fuzzy
 msgid "Show Autocrypt options"
-msgstr "Zeige Einstellungen für Autocrypt-Erstellungsmenü"
+msgstr "Zeige die Autocrypt-Optionen an"
 
 #. L10N: Help for Compose Envelope Function: <edit-bcc>
 #: gui/opcodes.h:201
 #, fuzzy
 msgid "Edit the 'Bcc:' address list"
-msgstr "Bearbeite die BCC-Liste"
+msgstr "Bearbeite die Empfängerliste im Feld Bcc:"
 
 #. L10N: Help for Compose Envelope Function: <edit-cc>
 #: gui/opcodes.h:203
 #, fuzzy
 msgid "Edit the 'Cc:' address list"
-msgstr "Bearbeite die CC-Liste"
+msgstr "Bearbeite die Empfängerliste im Feld Cc:"
 
 #. L10N: Help for Compose Envelope Function: <edit-followup-to>
 #: gui/opcodes.h:205
 #, fuzzy
 msgid "Edit the 'Followup-To:' newsgroups list (NNTP only)"
-msgstr "Bearbeite Followup-To-Feld"
+msgstr "Bearbeite die Newsgroup-Liste im Feld Followup-To: (nur NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-from>
 #: gui/opcodes.h:207
 #, fuzzy
 msgid "Edit the 'From:' address"
-msgstr "Bearbeite das From-Feld"
+msgstr "Bearbeite die Absenderadresse im Feld From:"
 
 #. L10N: Help for Compose Envelope Function: <edit-newsgroups>
 #: gui/opcodes.h:209
 #, fuzzy
 msgid "Edit the newsgroups list (NNTP only)"
-msgstr "Bearbeite Liste der Newsgroups"
+msgstr "Bearbeite die Newsgroup-Liste (nur NNTP)"
 
 #. L10N: Help for Compose Envelope Function: <edit-reply-to>
 #: gui/opcodes.h:211
 #, fuzzy
 msgid "Edit the 'Reply-to:' address"
-msgstr "Bearbeite Reply-To-Feld"
+msgstr "Bearbeite die Antwortadresse im Feld Reply-to:"
 
 #. L10N: Help for Compose Envelope Function: <edit-sent-mailbox>
 #: gui/opcodes.h:213
 #, fuzzy
 msgid "Choose the mailbox where the sent message will be saved"
-msgstr "Wähle Datei, in die die Nachricht kopiert werden soll"
+msgstr "Wähle die Mailbox aus, in der die gesendete Nachricht gespeichert wird"
 
 #. L10N: Help for Compose Envelope Function: <edit-subject>
 #: gui/opcodes.h:215
 #, fuzzy
 msgid "Edit the 'Subject:' of this message"
-msgstr "Bearbeite Betreff dieser Nachricht (Subject)"
+msgstr "Bearbeite den Betreff dieser Nachricht im Feld Subject:"
 
 #. L10N: Help for Compose Envelope Function: <edit-to>
 #: gui/opcodes.h:217
 #, fuzzy
 msgid "Edit the 'To:' address list"
-msgstr "Bearbeite Empfängerliste (To)"
+msgstr "Bearbeite die Empfängerliste im Feld To:"
 
 #. L10N: Help for Compose Envelope Function: <edit-x-comment-to>
 #: gui/opcodes.h:219
 #, fuzzy
 msgid "Edit the 'X-Comment-To:' field (NNTP only)"
-msgstr "Bearbeite X-Comment-To-Feld"
+msgstr "Bearbeite das Feld X-Comment-To: (nur NNTP)"
 
 #. L10N: Help for Compose Function: <preview-scroll-end>
 #: gui/opcodes.h:224
 #, fuzzy
 msgid "Scroll to the bottom in the preview"
-msgstr "Zeige die nächste Seite der Nachricht"
+msgstr "Scrolle in der Vorschau bis zum Ende"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-down>
 #: gui/opcodes.h:226
 #, fuzzy
 msgid "Scroll down half a page in the preview"
-msgstr "Zeige die nächste Seite der Nachricht"
+msgstr "Scrolle in der Vorschau eine halbe Seite nach unten"
 
 #. L10N: Help for Compose Function: <preview-scroll-half-up>
 #: gui/opcodes.h:228
 #, fuzzy
 msgid "Scroll up half a page in the preview"
-msgstr "Zeige die vorherige Seite der Nachricht"
+msgstr "Scrolle in der Vorschau eine halbe Seite nach oben"
 
 #. L10N: Help for Compose Function: <preview-scroll-home>
 #: gui/opcodes.h:230
 #, fuzzy
 msgid "Scroll to the top in the preview"
-msgstr "Zeige die nächste Seite der Nachricht"
+msgstr "Scrolle in der Vorschau bis zum Anfang"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-down>
 #: gui/opcodes.h:232
 #, fuzzy
 msgid "Scroll down one line in the preview"
-msgstr "Gehe eine Zeile nach unten"
+msgstr "Scrolle in der Vorschau eine Zeile nach unten"
 
 #. L10N: Help for Compose Function: <preview-scroll-line-up>
 #: gui/opcodes.h:234
 #, fuzzy
 msgid "Scroll up one line in the preview"
-msgstr "Gehe eine Zeile nach oben"
+msgstr "Scrolle in der Vorschau eine Zeile nach oben"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-down>
 #: gui/opcodes.h:236
 #, fuzzy
 msgid "Scroll down one page in the preview"
-msgstr "Zeige die nächste Seite der Nachricht"
+msgstr "Scrolle in der Vorschau eine Seite nach unten"
 
 #. L10N: Help for Compose Function: <preview-scroll-page-up>
 #: gui/opcodes.h:238
 #, fuzzy
 msgid "Scroll up one page in the preview"
-msgstr "Zeige die vorherige Seite der Nachricht"
+msgstr "Scrolle in der Vorschau eine Seite nach oben"
 
 #. L10N: Help for Editor Function: <complete>
 #: gui/opcodes.h:243
 #, fuzzy
 msgid "Auto-complete (general): aliases, mailboxes, files/dir"
-msgstr "Vervollständige Dateiname oder Kurzname"
+msgstr "Autovervollständigung (allgemein): Kurznamen, Mailboxen, Dateien und Verzeichnisse"
 
 #. L10N: Help for Editor Function: <complete-mailbox>
 #: gui/opcodes.h:245
 #, fuzzy
 msgid "Auto-complete from mailboxes with new mail"
-msgstr "Rotiere unter den Eingangs-Mailboxen"
+msgstr "Autovervollständige anhand von Mailboxen mit neuen Nachrichten"
 
 #. L10N: Help for Editor Function: <complete-query>
 #: gui/opcodes.h:247
 #, fuzzy
 msgid "Auto-complete from alias query (external command)"
-msgstr "Vervollständige Adresse mittels Abfrage (query)"
+msgstr "Autovervollständige anhand einer Abfrage nach Kurznamen (externer Befehl)"
 
 #. L10N: Help for Editor Function: <history-search>
 #: gui/opcodes.h:249
 #, fuzzy
 msgid "View the history list"
-msgstr "Durchsuche die Verlaufliste"
+msgstr "Zeige die Verlaufsliste an"
 
 #. L10N: Help for Editor Function: <history-select-next-entry>
 #: gui/opcodes.h:251
 #, fuzzy
 msgid "Select next newer entry in history list"
-msgstr "Gehe in der Verlaufliste nach unten"
+msgstr "Wähle den nächstneueren Eintrag in der Verlaufsliste aus"
 
 #. L10N: Help for Editor Function: <history-select-previous-entry>
 #: gui/opcodes.h:253
 #, fuzzy
 msgid "Select next older entry in history list"
-msgstr "Gehe in der Verlaufliste nach oben"
+msgstr "Wähle den nächstälteren Eintrag in der Verlaufsliste aus"
 
 #. L10N: Help for Editor Readline Function: <capitalize-word>
 #: gui/opcodes.h:258
 #, fuzzy
 msgid "Capitalize the word in front of the cursor"
-msgstr "Kapitalisiere das Wort (Anfang groß, Rest klein)"
+msgstr "Schreibe das Wort vor dem Cursor mit großem Anfangsbuchstaben"
 
 #. L10N: Help for Editor Readline Function: <delete-line>
 #: gui/opcodes.h:260
 #, fuzzy
 msgid "Delete all chars on the line"
-msgstr "Lösche Zeile"
+msgstr "Lösche alle Zeichen in der Zeile"
 
 #. L10N: Help for Editor Readline Function: <delete-next-char>
 #: gui/opcodes.h:262
@@ -3803,43 +3803,43 @@ msgstr "Lösche das Zeichen unter dem Cursor"
 #: gui/opcodes.h:264
 #, fuzzy
 msgid "Delete the char in front of the cursor"
-msgstr "Lösche Zeichen vor dem Cursor"
+msgstr "Lösche das Zeichen vor dem Cursor"
 
 #. L10N: Help for Editor Readline Function: <delete-prev-word>
 #: gui/opcodes.h:266
 #, fuzzy
 msgid "Delete the word in front of the cursor"
-msgstr "Lösche Wort vor Cursor"
+msgstr "Lösche das Wort vor dem Cursor"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-end>
 #: gui/opcodes.h:268
 #, fuzzy
 msgid "Delete chars from the cursor to end of line"
-msgstr "Lösche bis Ende der Zeile"
+msgstr "Lösche vom Cursor bis zum Zeilenende"
 
 #. L10N: Help for Editor Readline Function: <delete-to-line-start>
 #: gui/opcodes.h:270
 #, fuzzy
 msgid "Delete chars from the cursor to beginning the line"
-msgstr "Lösche Zeichen von Cursorposition bis Zeilenanfang"
+msgstr "Lösche vom Cursor bis zum Zeilenanfang"
 
 #. L10N: Help for Editor Readline Function: <delete-to-word-end>
 #: gui/opcodes.h:272
 #, fuzzy
 msgid "Delete chars from the cursor to the end of the word"
-msgstr "Lösche vom Cursor bis zum Ende des Wortes"
+msgstr "Lösche vom Cursor bis zum Wortende"
 
 #. L10N: Help for Editor Readline Function: <lowercase-word>
 #: gui/opcodes.h:274
 #, fuzzy
 msgid "Convert the word in front of the cursor to lower case"
-msgstr "Konvertiere Wort in Kleinbuchstaben"
+msgstr "Wandle das Wort vor dem Cursor in Kleinbuchstaben um"
 
 #. L10N: Help for Editor Readline Function: <move-char-left>
 #: gui/opcodes.h:276
 #, fuzzy
 msgid "Move the cursor one character to the left"
-msgstr "Bewege Cursor ein Zeichen nach links"
+msgstr "Bewege den Cursor ein Zeichen nach links"
 
 #. L10N: Help for Editor Readline Function: <move-char-right>
 #: gui/opcodes.h:278
@@ -3851,453 +3851,453 @@ msgstr "Bewege den Cursor ein Zeichen nach rechts"
 #: gui/opcodes.h:280
 #, fuzzy
 msgid "Move the cursor to the end of the line"
-msgstr "Springe zum Zeilenende"
+msgstr "Bewege den Cursor ans Zeilenende"
 
 #. L10N: Help for Editor Readline Function: <move-line-start>
 #: gui/opcodes.h:282
 #, fuzzy
 msgid "Move the cursor to the beginning of the line"
-msgstr "Springe zum Zeilenanfang"
+msgstr "Bewege den Cursor an den Zeilenanfang"
 
 #. L10N: Help for Editor Readline Function: <move-word-left>
 #: gui/opcodes.h:284
 #, fuzzy
 msgid "Move the cursor to the beginning of the word"
-msgstr "Springe zum Anfang des Wortes"
+msgstr "Bewege den Cursor an den Wortanfang"
 
 #. L10N: Help for Editor Readline Function: <move-word-right>
 #: gui/opcodes.h:286
 #, fuzzy
 msgid "Move the cursor to the end of the word"
-msgstr "Springe zum Ende des Wortes"
+msgstr "Bewege den Cursor ans Wortende"
 
 #. L10N: Help for Editor Readline Function: <quote-next-char>
 #: gui/opcodes.h:288
 #, fuzzy
 msgid "Quote the next typed key"
-msgstr "Übernehme nächste Taste unverändert"
+msgstr "Behandle die nächste Taste als wörtliche Eingabe"
 
 #. L10N: Help for Editor Readline Function: <transpose-chars>
 #: gui/opcodes.h:290
 #, fuzzy
 msgid "Transpose character under cursor with the previous one"
-msgstr "Ersetze Zeichen unter dem Cursor mit vorhergehendem"
+msgstr "Vertausche das Zeichen unter dem Cursor mit dem vorherigen Zeichen"
 
 #. L10N: Help for Editor Readline Function: <uppercase-word>
 #: gui/opcodes.h:292
 #, fuzzy
 msgid "Convert the word in front of the cursor to upper case"
-msgstr "Konvertiere Wort in Großbuchstaben"
+msgstr "Wandle das Wort vor dem Cursor in Großbuchstaben um"
 
 #. L10N: Help for Generic Dialog Function: <exit>
 #: gui/opcodes.h:298
 #, fuzzy
 msgid "Exit a menu"
-msgstr "Menü verlassen"
+msgstr "Verlasse das Menü"
 
 #. L10N: Help for Generic Dialog Function: <quit>
 #: gui/opcodes.h:300
 #, fuzzy
 msgid "Save changes and quit"
-msgstr "Speichere Änderungen in Mailbox und beende das Programm"
+msgstr "Speichere die Änderungen und beende"
 
 #. L10N: Help for Generic Entry Function: <pipe-entry>
 #: gui/opcodes.h:305
 #, fuzzy
 msgid "Pipe the selected entry to a shell command"
-msgstr "Bearbeite (pipe) Nachricht/Anhang mit Shell-Kommando"
+msgstr "Leite den ausgewählten Eintrag an einen Shell-Befehl weiter"
 
 #. L10N: Help for Generic Entry Function: <print-entry>
 #: gui/opcodes.h:307
 #, fuzzy
 msgid "Print the selected entry"
-msgstr "Drucke aktuellen Eintrag"
+msgstr "Drucke den ausgewählten Eintrag"
 
 #. L10N: Help for Generic Global Function: <check-stats>
 #: gui/opcodes.h:312
 #, fuzzy
 msgid "Calculate message statistics for all mailboxes"
-msgstr "Berechne Nachrichtenstatistik für alle Mailboxen"
+msgstr "Berechne die Nachrichtenstatistik für alle Mailboxen"
 
 #. L10N: Help for Generic Global Function: <display-help>
 #: gui/opcodes.h:314
 #, fuzzy
 msgid "Display the help screen"
-msgstr "Hilfebildschirm"
+msgstr "Zeige den Hilfe-Bildschirm an"
 
 #. L10N: Help for Generic Global Function: <display-log>
 #: gui/opcodes.h:316
 #, fuzzy
 msgid "Display log and debug messages"
-msgstr "Zeige Log- und Fehlerprotokoll"
+msgstr "Zeige Protokoll- und Debug-Meldungen an"
 
 #. L10N: Help for Generic Global Function: <forget-passphrase>
 #: gui/opcodes.h:318
 #, fuzzy
 msgid "Wipe passphrases from memory"
-msgstr "Entferne Mantra(s) aus Speicher"
+msgstr "Lösche Passphrasen aus dem Arbeitsspeicher"
 
 #. L10N: Help for Generic Global Function: <redraw-screen>
 #: gui/opcodes.h:320
 #, fuzzy
 msgid "Clear and redraw the screen"
-msgstr "Erzeuge Bildschirmanzeige neu"
+msgstr "Leere den Bildschirm und zeichne ihn neu"
 
 #. L10N: Help for Generic Global Function: <run-command>
 #: gui/opcodes.h:322
 #, fuzzy
 msgid "Execute a NeoMutt command"
-msgstr "Gib ein neomuttrc-Kommando ein"
+msgstr "Führe einen NeoMutt-Befehl aus"
 
 #. L10N: Help for Generic Global Function: <run-shell-command>
 #: gui/opcodes.h:324
 #, fuzzy
 msgid "Execute an external command in a subshell"
-msgstr "Rufe Kommando in Shell auf"
+msgstr "Führe einen externen Befehl in einer Subshell aus"
 
 #. L10N: Help for Generic Global Function: <show-version>
 #: gui/opcodes.h:326
 #, fuzzy
 msgid "Show the NeoMutt version number and date"
-msgstr "Zeige Versionsnummer und -datum an"
+msgstr "Zeige Versionsnummer und Datum von NeoMutt an"
 
 #. L10N: Help for Generic Global Function: <view-keycodes>
 #: gui/opcodes.h:328
 #, fuzzy
 msgid "Show the keycodes for key presses"
-msgstr "Zeige den Tastenkode einer Taste"
+msgstr "Zeige die Tastencodes der gedrückten Tasten an"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-end>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-end>
 #: gui/opcodes.h:333 gui/opcodes.h:699
 #, fuzzy
 msgid "Scroll to the bottom"
-msgstr "Springe zum Ende der Nachricht"
+msgstr "Scrolle ganz nach unten"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-down>
 #: gui/opcodes.h:335 gui/opcodes.h:701
 #, fuzzy
 msgid "Scroll down half a page"
-msgstr "Gehe halbe Seite nach unten"
+msgstr "Scrolle eine halbe Seite nach unten"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-half-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-half-up>
 #: gui/opcodes.h:337 gui/opcodes.h:703
 #, fuzzy
 msgid "Scroll up half a page"
-msgstr "Gehe halbe Seite nach oben"
+msgstr "Scrolle eine halbe Seite nach oben"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-home>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-home>
 #: gui/opcodes.h:339 gui/opcodes.h:705
 #, fuzzy
 msgid "Scroll to the top"
-msgstr "Springe zum Nachrichtenanfang"
+msgstr "Scrolle ganz nach oben"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-down>
 #: gui/opcodes.h:341 gui/opcodes.h:707
 #, fuzzy
 msgid "Scroll down one line"
-msgstr "Gehe eine Zeile nach unten"
+msgstr "Scrolle eine Zeile nach unten"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-line-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-line-up>
 #: gui/opcodes.h:343 gui/opcodes.h:709
 #, fuzzy
 msgid "Scroll up one line"
-msgstr "Gehe zur vorigen Seite"
+msgstr "Scrolle eine Zeile nach oben"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-down>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-down>
 #: gui/opcodes.h:345 gui/opcodes.h:711
 #, fuzzy
 msgid "Scroll down one page"
-msgstr "Gehe zur vorigen Seite"
+msgstr "Scrolle eine Seite nach unten"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-page-up>
 #. L10N: Help for Sidebar Function: <sidebar-scroll-page-up>
 #: gui/opcodes.h:347 gui/opcodes.h:713
 #, fuzzy
 msgid "Scroll up one page"
-msgstr "Gehe zur vorigen Seite"
+msgstr "Scrolle eine Seite nach oben"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-bottom>
 #: gui/opcodes.h:349
 #, fuzzy
 msgid "Scroll the selection to the bottom of the page"
-msgstr "Bewege Eintrag zum unteren Ende des Bildschirms"
+msgstr "Bewege die Auswahl an den unteren Seitenrand"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-middle>
 #: gui/opcodes.h:351
 #, fuzzy
 msgid "Scroll the selection to the middle of the page"
-msgstr "Bewege Eintrag zur Bildschirmmitte"
+msgstr "Bewege die Auswahl in die Seitenmitte"
 
 #. L10N: Help for Generic Scrolling Function: <scroll-selection-to-top>
 #: gui/opcodes.h:353
 #, fuzzy
 msgid "Scroll the selection to the top of the page"
-msgstr "Bewege Eintrag zum Bildschirmanfang"
+msgstr "Bewege die Auswahl an den oberen Seitenrand"
 
 #. L10N: Help for Generic Searching Function: <search-backward>
 #: gui/opcodes.h:358
 #, fuzzy
 msgid "Search backward for a regular expression"
-msgstr "Suche rückwärts nach regulärem Ausdruck"
+msgstr "Suche rückwärts nach einem regulären Ausdruck"
 
 #. L10N: Help for Generic Searching Function: <search-forward>
 #: gui/opcodes.h:360
 #, fuzzy
 msgid "Search forward for a regular expression"
-msgstr "Suche nach regulärem Ausdruck"
+msgstr "Suche vorwärts nach einem regulären Ausdruck"
 
 #. L10N: Help for Generic Searching Function: <search-next>
 #: gui/opcodes.h:362
 #, fuzzy
 msgid "Search for next match"
-msgstr "Suche nächsten Treffer"
+msgstr "Suche nach dem nächsten Treffer"
 
 #. L10N: Help for Generic Searching Function: <search-previous>
 #: gui/opcodes.h:364
 #, fuzzy
 msgid "Search for next match in opposite direction"
-msgstr "Suche nächsten Treffer in umgekehrter Richtung"
+msgstr "Suche in umgekehrter Richtung nach dem nächsten Treffer"
 
 #. L10N: Help for Generic Selection Function: <activate-entry>
 #: gui/opcodes.h:369
 #, fuzzy
 msgid "Activate the selected entry"
-msgstr "Wähle den aktuellen Eintrag aus"
+msgstr "Aktiviere den ausgewählten Eintrag"
 
 #. L10N: Help for Generic Selection Function: <select-entry-by-number>
 #: gui/opcodes.h:371
 #, fuzzy
 msgid "Select an entry by its index number"
-msgstr "Springe zu einer Indexnummer"
+msgstr "Wähle einen Eintrag anhand seiner Indexnummer aus"
 
 #. L10N: Help for Generic Selection Function: <select-first-entry>
 #: gui/opcodes.h:373
 #, fuzzy
 msgid "Select the first entry"
-msgstr "Gehe zum ersten Eintrag"
+msgstr "Wähle den ersten Eintrag aus"
 
 #. L10N: Help for Generic Selection Function: <select-last-entry>
 #: gui/opcodes.h:375
 #, fuzzy
 msgid "Select the last entry"
-msgstr "Springe zum letzten Eintrag"
+msgstr "Wähle den letzten Eintrag aus"
 
 #. L10N: Help for Generic Selection Function: <select-next-entry>
 #: gui/opcodes.h:377
 #, fuzzy
 msgid "Select the next entry"
-msgstr "Gehe zum nächsten Eintrag"
+msgstr "Wähle den nächsten Eintrag aus"
 
 #. L10N: Help for Generic Selection Function: <select-page-bottom>
 #: gui/opcodes.h:379
 #, fuzzy
 msgid "Select the entry at the bottom of the page"
-msgstr "Gehe zum Ende der Seite"
+msgstr "Wähle den Eintrag am unteren Seitenrand aus"
 
 #. L10N: Help for Generic Selection Function: <select-page-middle>
 #: gui/opcodes.h:381
 #, fuzzy
 msgid "Select the entry in the middle of the page"
-msgstr "Gehe zur Seitenmitte"
+msgstr "Wähle den Eintrag in der Seitenmitte aus"
 
 #. L10N: Help for Generic Selection Function: <select-page-top>
 #: gui/opcodes.h:383
 #, fuzzy
 msgid "Select the entry at the top of the page"
-msgstr "Springe zum Anfang der Seite"
+msgstr "Wähle den Eintrag am oberen Seitenrand aus"
 
 #. L10N: Help for Generic Selection Function: <select-previous-entry>
 #: gui/opcodes.h:385
 #, fuzzy
 msgid "Select the previous entry"
-msgstr "Gehe zum vorigen Eintrag"
+msgstr "Wähle den vorherigen Eintrag aus"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged>
 #: gui/opcodes.h:390
 #, fuzzy
 msgid "Apply the next function to the tagged entries"
-msgstr "Wende nächste Funktion auf markierte Nachrichten an"
+msgstr "Wende die nächste Funktion auf die markierten Einträge an"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-begin>
 #: gui/opcodes.h:392
 #, fuzzy
 msgid "Apply the next function to the tagged entries or skip to <apply-to-tagged-end> if nothing is tagged"
-msgstr "Wende nächste Funktion NUR auf markierte Nachrichten an"
+msgstr "Wende die nächste Funktion auf die markierten Einträge an; wenn nichts markiert ist, springe zu <apply-to-tagged-end>"
 
 #. L10N: Help for Generic Tagging Function: <apply-to-tagged-end>
 #: gui/opcodes.h:394
 #, fuzzy
 msgid "End marker for <apply-to-tagged-begin>"
-msgstr "Ende der bedingten Ausführung (noop)"
+msgstr "Endmarkierung für <apply-to-tagged-begin>"
 
 #. L10N: Help for Generic Tagging Function: <tag-pattern>
 #: gui/opcodes.h:396
 #, fuzzy
 msgid "Tag entries matching a pattern"
-msgstr "Markiere sichtbare Nachrichten nach Muster"
+msgstr "Markiere Einträge, die einem Muster entsprechen"
 
 #. L10N: Help for Generic Tagging Function: <toggle-tag>
 #: gui/opcodes.h:398
 #, fuzzy
 msgid "Tag/untag the selected entry"
-msgstr "Markiere aktuellen Eintrag"
+msgstr "Markiere oder entmarkiere den ausgewählten Eintrag"
 
 #. L10N: Help for Generic Tagging Function: <untag-pattern>
 #: gui/opcodes.h:400
 #, fuzzy
 msgid "Untag entries matching a pattern"
-msgstr "Markierung sichtbarer Nachrichten nach Muster entfernen"
+msgstr "Hebe die Markierung von Einträgen auf, die einem Muster entsprechen"
 
 #. L10N: Help for Generic Tree Function: <fold-all-trees>
 #: gui/opcodes.h:405
 #, fuzzy
 msgid "Collapse all trees"
-msgstr "Zuklappen aller Diskussionsfäden"
+msgstr "Klappe alle Diskussionsfäden ein"
 
 #. L10N: Help for Generic Tree Function: <fold-tree>
 #: gui/opcodes.h:407
 #, fuzzy
 msgid "Collapse the current tree"
-msgstr "Zuklappen des aktuellen Diskussionsfadens"
+msgstr "Klappe den aktuellen Diskussionsfaden ein"
 
 #. L10N: Help for Generic Tree Function: <select-next-subtree>
 #: gui/opcodes.h:409
 #, fuzzy
 msgid "Select the next subtree"
-msgstr "Springe zum nächsten Diskussionsfadenteil"
+msgstr "Wähle den nächsten Unterbaum aus"
 
 #. L10N: Help for Generic Tree Function: <select-next-tree>
 #: gui/opcodes.h:411
 #, fuzzy
 msgid "Select the next tree"
-msgstr "Springe zum nächsten Diskussionsfaden"
+msgstr "Wähle den nächsten Diskussionsfaden aus"
 
 #. L10N: Help for Generic Tree Function: <select-previous-subtree>
 #: gui/opcodes.h:413
 #, fuzzy
 msgid "Select the previous subtree"
-msgstr "Springe zum vorigen Diskussionsfadenteil"
+msgstr "Wähle den vorherigen Unterbaum aus"
 
 #. L10N: Help for Generic Tree Function: <select-previous-tree>
 #: gui/opcodes.h:415
 #, fuzzy
 msgid "Select the previous tree"
-msgstr "Springe zum vorigen Diskussionsfaden"
+msgstr "Wähle den vorherigen Diskussionsfaden aus"
 
 #. L10N: Help for Generic Tree Function: <select-tree-parent-entry>
 #: gui/opcodes.h:417
 #, fuzzy
 msgid "Select the parent entry in the tree"
-msgstr "Springe zur Bezugsnachricht im Diskussionsfaden"
+msgstr "Wähle den übergeordneten Eintrag im Diskussionsfaden aus"
 
 #. L10N: Help for Generic Tree Function: <select-tree-root-entry>
 #: gui/opcodes.h:419
 #, fuzzy
 msgid "Select the root entry of the tree"
-msgstr "Springe zur obersten Bezugsnachricht im Diskussionsfaden"
+msgstr "Wähle den obersten Eintrag im Diskussionsfaden aus"
 
 #. L10N: Help for Generic Tree Function: <toggle-all-trees>
 #: gui/opcodes.h:421
 #, fuzzy
 msgid "Collapse/expand all trees"
-msgstr "Auf- und Zuklappen aller Diskussionsfäden"
+msgstr "Klappe alle Diskussionsfäden ein oder aus"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-subtree>
 #: gui/opcodes.h:423
 #, fuzzy
 msgid "Tag/untag the current subtree"
-msgstr "Markiere aktuellen Diskussionsfadenteil"
+msgstr "Schalte die Markierung des aktuellen Unterbaums um"
 
 #. L10N: Help for Generic Tree Function: <toggle-tag-tree>
 #: gui/opcodes.h:425
 #, fuzzy
 msgid "Tag/untag the current tree"
-msgstr "Markiere aktuellen Diskussionsfaden"
+msgstr "Schalte die Markierung des aktuellen Diskussionsfadens um"
 
 #. L10N: Help for Generic Tree Function: <toggle-tree>
 #: gui/opcodes.h:427
 #, fuzzy
 msgid "Collapse/expand the current tree"
-msgstr "Auf- und Zuklappen des aktuellen Diskussionsfadens"
+msgstr "Klappe den aktuellen Diskussionsfaden ein oder aus"
 
 #. L10N: Help for Generic Tree Function: <unfold-all-trees>
 #: gui/opcodes.h:429
 #, fuzzy
 msgid "Expand all trees"
-msgstr "Aufklappen aller Diskussionsfäden"
+msgstr "Klappe alle Diskussionsfäden aus"
 
 #. L10N: Help for Generic Tree Function: <unfold-tree>
 #: gui/opcodes.h:431
 #, fuzzy
 msgid "Expand the current tree"
-msgstr "Aufklappen des aktuellen Diskussionsfadens"
+msgstr "Klappe den aktuellen Diskussionsfaden aus"
 
 #. L10N: Help for Generic View Function: <limit-entries>
 #: gui/opcodes.h:436
 #, fuzzy
 msgid "Show only entries matching a pattern"
-msgstr "Wähle anzuzeigende Nachrichten mit Muster aus"
+msgstr "Zeige nur Einträge an, die einem Muster entsprechen"
 
 #. L10N: Help for Generic View Function: <show-limit>
 #: gui/opcodes.h:438
 #, fuzzy
 msgid "Show the currently active limit pattern"
-msgstr "Zeige derzeit aktives Begrenzungsmuster"
+msgstr "Zeige das aktuell aktive Einschränkungsmuster an"
 
 #. L10N: Help for Generic View Function: <sort-entries>
 #: gui/opcodes.h:440
 #, fuzzy
 msgid "Sort entries"
-msgstr "Sortiere Nachrichten"
+msgstr "Sortiere die Einträge"
 
 #. L10N: Help for Generic View Function: <sort-entries-reverse>
 #: gui/opcodes.h:442
 #, fuzzy
 msgid "Sort entries in reverse order"
-msgstr "Sortiere Nachrichten in umgekehrter Reihenfolge"
+msgstr "Sortiere die Einträge in umgekehrter Reihenfolge"
 
 #. L10N: Help for Index Function: <break-thread>
 #: gui/opcodes.h:447
 #, fuzzy
 msgid "Break the thread in two, at the current message"
-msgstr "Zerlege Diskussionsfaden in zwei"
+msgstr "Teile den Diskussionsfaden an der aktuellen Nachricht in zwei Teile"
 
 #. L10N: Help for Index Function: <browse-mailboxes-readonly>
 #: gui/opcodes.h:449
 #, fuzzy
 msgid "Browse mailboxes in read only mode"
-msgstr "Durchstöbere Postfächer schreibgeschützt"
+msgstr "Durchsuche Mailboxen im schreibgeschützten Modus"
 
 #. L10N: Help for Index Function: <browse-mailboxes>
 #: gui/opcodes.h:451
 #, fuzzy
 msgid "Browse mailboxes"
-msgstr "Durchstöbere Postfächer"
+msgstr "Durchsuche Mailboxen"
 
 #. L10N: Help for Index Function: <change-mailbox-readonly>
 #: gui/opcodes.h:453
 #, fuzzy
 msgid "Open a different mailbox in read only mode"
-msgstr "Öffne eine andere Mailbox im Nur-Lesen-Modus"
+msgstr "Öffne eine andere Mailbox im schreibgeschützten Modus"
 
 #. L10N: Help for Index Function: <change-mailbox>
 #: gui/opcodes.h:455
 #, fuzzy
 msgid "Open a different mailbox"
-msgstr "Öffne einen anderen Ordner"
+msgstr "Öffne eine andere Mailbox"
 
 #. L10N: Help for Index Function: <change-newsgroup-readonly>
 #: gui/opcodes.h:457
 #, fuzzy
 msgid "Open a different newsgroup in read only mode"
-msgstr "Öffne eine andere Newsgroup schreibgeschützt"
+msgstr "Öffne eine andere Newsgroup im schreibgeschützten Modus"
 
 #. L10N: Help for Index Function: <change-newsgroup>
 #: gui/opcodes.h:459
@@ -4309,139 +4309,139 @@ msgstr "Öffne eine andere Newsgroup"
 #: gui/opcodes.h:461
 #, fuzzy
 msgid "Compose a new mail message"
-msgstr "Erzeuge neue Nachricht"
+msgstr "Verfasse eine neue Nachricht"
 
 #. L10N: Help for Index Function: <copy-message-decoded>
 #: gui/opcodes.h:463
 #, fuzzy
 msgid "Copy the decoded (text/plain) message to a mailbox/file"
-msgstr "Erzeuge dekodierte Kopie (text/plain)"
+msgstr "Kopiere die dekodierte Nachricht (text/plain) in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <copy-message-decrypted>
 #: gui/opcodes.h:465
 #, fuzzy
 msgid "Copy the decrypted message to a mailbox/file"
-msgstr "Erzeuge dechiffrierte Kopie"
+msgstr "Kopiere die entschlüsselte Nachricht in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <copy-message>
 #: gui/opcodes.h:467
 #, fuzzy
 msgid "Copy the message to a mailbox/file"
-msgstr "Kopiere Nachricht in Datei/Mailbox"
+msgstr "Kopiere die Nachricht in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <create-alias>
 #: gui/opcodes.h:469
 #, fuzzy
 msgid "Create an alias from the message sender"
-msgstr "Erzeuge Kurzname aus dem Absender"
+msgstr "Lege aus dem Absender der Nachricht einen Kurznamen an"
 
 #. L10N: Help for Index Function: <create-message-hotkey>
 #: gui/opcodes.h:471
 #, fuzzy
 msgid "Create a hotkey macro for the current message"
-msgstr "Erzeuge ein Kurztastenmakro für die aktuelle Nachricht"
+msgstr "Erstelle ein Makro mit einer Kurztaste für die aktuelle Nachricht"
 
 #. L10N: Help for Index Function: <delete-message>
 #: gui/opcodes.h:473
 #, fuzzy
 msgid "Mark the current message for deletion (executed on exit or sync)"
-msgstr "Nur im NeoMutt Index verbergen, kein Löschen"
+msgstr "Markiere die aktuelle Nachricht zum Löschen (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <delete-pattern>
 #: gui/opcodes.h:475
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion (executed on exit or sync)"
-msgstr "Lösche sichtbare Nachrichten nach Muster"
+msgstr "Markiere alle nicht ausgeblendeten Nachrichten, die einem Muster entsprechen, zum Löschen (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <delete-subthread>
 #: gui/opcodes.h:477
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion (executed on exit or sync"
-msgstr "Lösche alle Nachrichten im Diskussionsfadenteil"
+msgstr "Markiere alle Nachrichten im aktuellen Unterfaden zum Löschen (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <delete-thread>
 #: gui/opcodes.h:479
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion (executed on exit or sync)"
-msgstr "Lösche alle Nachrichten im Diskussionsfaden"
+msgstr "Markiere alle Nachrichten im aktuellen Diskussionsfaden zum Löschen (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <display-message-headers>
 #: gui/opcodes.h:481
 #, fuzzy
 msgid "Display the current message and toggle ignored headers"
-msgstr "Zeige Nachricht an und schalte zwischen allen/ausgesuchten Headern um"
+msgstr "Zeige die aktuelle Nachricht an und schalte die Anzeige ignorierter Kopfzeilen um"
 
 #. L10N: Help for Index Function: <display-message>
 #: gui/opcodes.h:483
 #, fuzzy
 msgid "Display the current message"
-msgstr "Zeige Nachricht an"
+msgstr "Zeige die aktuelle Nachricht an"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
 #, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr "Bearbeite die Rohnachricht (edit und edit-raw-message ist das Gleiche)"
+msgstr "Öffne die Nachricht im Rohformat schreibgeschützt in einem Editor"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
 #, fuzzy
 msgid "Edit the raw message"
-msgstr "Bearbeite die Rohnachricht, falls die Mailbox nicht schreibgeschützt ist, andernfalls zeige sie an"
+msgstr "Bearbeite die Nachricht im Rohformat"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
 #, fuzzy
 msgid "Edit tags and then hide the message (IMAP and Notmuch only)"
-msgstr "Ändere das (Notmuch/IMAP) Etikett und verbirg die Nachricht dann"
+msgstr "Bearbeite die Markierungen und blende danach die Nachricht aus (nur IMAP und Notmuch)"
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
 #, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr "Ändere (Notmuch/IMAP) Markierungen"
+msgstr "Bearbeite die Markierungen (nur IMAP und Notmuch)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
 #, fuzzy
 msgid "Edit labels (the 'X-Label:' header)"
-msgstr "Nachrichtenetikett hinzufügen, ändern oder löschen"
+msgstr "Bearbeite die Bezeichnungen (Kopfzeile X-Label)"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
 #, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr "Nur im NeoMutt Index verbergen, kein Löschen"
+msgstr "Markiere die aktuelle Nachricht zum Ausblenden (wird beim Synchronisieren der Mailbox ausgeführt)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
 #, fuzzy
 msgid "Force retrieval of mail from IMAP server"
-msgstr "Hole Nachrichten vom IMAP-Server"
+msgstr "Rufe Nachrichten vom IMAP-Server ab"
 
 #. L10N: Help for Index Function: <imap-logout-all>
 #: gui/opcodes.h:499
 #, fuzzy
 msgid "Logout from all IMAP servers"
-msgstr "Abmeldung von allen IMAP-Servern"
+msgstr "Melde dich von allen IMAP-Servern ab"
 
 #. L10N: Help for Index Function: <limit-thread>
 #: gui/opcodes.h:501
 #, fuzzy
 msgid "Show only messages belonging to the current thread"
-msgstr "Beschränke Ansicht auf aktuellen Diskussionsfaden"
+msgstr "Zeige nur Nachrichten aus dem aktuellen Diskussionsfaden an"
 
 #. L10N: Help for Index Function: <link-threads>
 #: gui/opcodes.h:503
 #, fuzzy
 msgid "Make the tagged messages children of the current message"
-msgstr "Markierte Nachrichten mit der aktuellen verbinden"
+msgstr "Ordne die markierten Nachrichten als untergeordnete Nachrichten der aktuellen Nachricht ein"
 
 #. L10N: Help for Index Function: <mark-subthread-read>
 #: gui/opcodes.h:505
 #, fuzzy
 msgid "Mark the current subthread as read"
-msgstr "Markiere den aktuellen Diskussionsfadenteil als gelesen"
+msgstr "Markiere den aktuellen Unterfaden als gelesen"
 
 #. L10N: Help for Index Function: <mark-thread-read>
 #: gui/opcodes.h:507
@@ -4453,283 +4453,283 @@ msgstr "Markiere den aktuellen Diskussionsfaden als gelesen"
 #: gui/opcodes.h:509
 #, fuzzy
 msgid "Move the decoded (text/plain) message to a mailbox/file"
-msgstr "Erzeuge dekodierte Kopie (text/plain) und lösche"
+msgstr "Verschiebe die dekodierte Nachricht (text/plain) in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <move-message-decrypted>
 #: gui/opcodes.h:511
 #, fuzzy
 msgid "Move the decrypted message to a mailbox/file"
-msgstr "Erzeuge dechiffrierte Kopie und lösche"
+msgstr "Verschiebe die entschlüsselte Nachricht in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <move-message>
 #: gui/opcodes.h:513
 #, fuzzy
 msgid "Move the message to a mailbox/file"
-msgstr "Speichere Nachricht/Anhang in Mailbox/Datei"
+msgstr "Verschiebe die Nachricht in eine Mailbox oder Datei"
 
 #. L10N: Help for Index Function: <nntp-get-children>
 #: gui/opcodes.h:515
 #, fuzzy
 msgid "Get all children of the current message"
-msgstr "Alle Folgenachrichten der aktuellen Nachricht laden"
+msgstr "Lade alle untergeordneten Nachrichten zur aktuellen Nachricht"
 
 #. L10N: Help for Index Function: <nntp-get-message>
 #: gui/opcodes.h:517
 #, fuzzy
 msgid "Get message with 'Message-ID:'"
-msgstr "Lade Nachricht mit Message-ID"
+msgstr "Lade die Nachricht anhand ihrer Message-ID"
 
 #. L10N: Help for Index Function: <nntp-get-parent>
 #: gui/opcodes.h:519
 #, fuzzy
 msgid "Get parent of the current message"
-msgstr "Lade Bezugsnachricht der aktuellen"
+msgstr "Lade die übergeordnete Nachricht der aktuellen Nachricht"
 
 #. L10N: Help for Index Function: <nntp-post-message>
 #: gui/opcodes.h:521
 #, fuzzy
 msgid "Post message to newsgroup"
-msgstr "Artikel in der Newsgroup veröffentlichen"
+msgstr "Veröffentliche eine Nachricht in der Newsgroup"
 
 #. L10N: Help for Index Function: <nntp-reconstruct-thread>
 #: gui/opcodes.h:523
 #, fuzzy
 msgid "Reconstruct thread containing current message"
-msgstr "Diskussionsfaden um die aktuelle Nachricht neu erstellen"
+msgstr "Baue den Diskussionsfaden der aktuellen Nachricht neu auf"
 
 #. L10N: Help for Index Function: <pop-fetch-mail>
 #: gui/opcodes.h:525
 #, fuzzy
 msgid "Retrieve mail from POP server"
-msgstr "Hole Nachrichten vom POP-Server"
+msgstr "Rufe Nachrichten vom POP-Server ab"
 
 #. L10N: Help for Index Function: <purge-message>
 #: gui/opcodes.h:527
 #, fuzzy
 msgid "Mark the current message for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Lösche aktuellen Eintrag endgültig, umgehe den Papierkorb"
+msgstr "Markiere die aktuelle Nachricht zum endgültigen Löschen unter Umgehung des Papierkorbs (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <purge-pattern>
 #: gui/opcodes.h:529
 #, fuzzy
 msgid "Mark non-hidden messages matching a pattern for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Lösche sichtbare Nachrichten nach Muster"
+msgstr "Markiere alle nicht ausgeblendeten Nachrichten, die einem Muster entsprechen, zum endgültigen Löschen unter Umgehung des Papierkorbs (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <purge-subthread>
 #: gui/opcodes.h:531
 #, fuzzy
 msgid "Mark all messages in the current subthread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Lösche aktuellen Diskussionsfaden endgültig, umgehe den Papierkorb"
+msgstr "Markiere alle Nachrichten im aktuellen Unterfaden zum endgültigen Löschen unter Umgehung des Papierkorbs (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <purge-thread>
 #: gui/opcodes.h:533
 #, fuzzy
 msgid "Mark all messages in the current thread for deletion bypassing the trash mailbox (executed on exit or sync)"
-msgstr "Lösche aktuellen Diskussionsfaden endgültig, umgehe den Papierkorb"
+msgstr "Markiere alle Nachrichten im aktuellen Diskussionsfaden zum endgültigen Löschen unter Umgehung des Papierkorbs (wird beim Beenden oder Synchronisieren ausgeführt)"
 
 #. L10N: Help for Index Function: <recall-draft-message>
 #: gui/opcodes.h:535
 #, fuzzy
 msgid "Recall a postponed message"
-msgstr "Bearbeite eine zuvor zurückgestellte Nachricht"
+msgstr "Rufe eine zurückgestellte Nachricht zum Bearbeiten ab"
 
 #. L10N: Help for Index Function: <select-next-new-entry>
 #: gui/opcodes.h:537
 #, fuzzy
 msgid "Select the next new message"
-msgstr "Springe zur nächsten neuen Nachricht"
+msgstr "Wähle die nächste neue Nachricht aus"
 
 #. L10N: Help for Index Function: <select-next-new-or-unread-entry>
 #: gui/opcodes.h:539
 #, fuzzy
 msgid "Select the next new or unread message"
-msgstr "Springe zur nächsten neuen oder ungelesenen Nachricht"
+msgstr "Wähle die nächste neue oder ungelesene Nachricht aus"
 
 #. L10N: Help for Index Function: <select-next-undeleted-entry>
 #: gui/opcodes.h:541
 #, fuzzy
 msgid "Select the next undeleted message"
-msgstr "Springe zur nächsten ungelöschten Nachricht"
+msgstr "Wähle die nächste nicht gelöschte Nachricht aus"
 
 #. L10N: Help for Index Function: <select-next-unread-entry>
 #: gui/opcodes.h:543
 #, fuzzy
 msgid "Select the next unread message"
-msgstr "Springe zur nächsten ungelesenen Nachricht"
+msgstr "Wähle die nächste ungelesene Nachricht aus"
 
 #. L10N: Help for Index Function: <select-next-unread-mailbox>
 #: gui/opcodes.h:545
 #, fuzzy
 msgid "Open next mailbox with new mail"
-msgstr "Öffne nächste Mailbox mit neuen Nachrichten"
+msgstr "Öffne die nächste Mailbox mit neuen Nachrichten"
 
 #. L10N: Help for Index Function: <select-previous-new-entry>
 #: gui/opcodes.h:547
 #, fuzzy
 msgid "Select the previous new message"
-msgstr "Springe zur vorigen neuen Nachricht"
+msgstr "Wähle die vorherige neue Nachricht aus"
 
 #. L10N: Help for Index Function: <select-previous-new-or-unread-entry>
 #: gui/opcodes.h:549
 #, fuzzy
 msgid "Select the previous new or unread message"
-msgstr "Springe zur vorigen neuen oder ungelesenen Nachricht"
+msgstr "Wähle die vorherige neue oder ungelesene Nachricht aus"
 
 #. L10N: Help for Index Function: <select-previous-undeleted-entry>
 #: gui/opcodes.h:551
 #, fuzzy
 msgid "Select the previous undeleted message"
-msgstr "Springe zur vorigen ungelöschten Nachricht"
+msgstr "Wähle die vorherige nicht gelöschte Nachricht aus"
 
 #. L10N: Help for Index Function: <select-previous-unread-entry>
 #: gui/opcodes.h:553
 #, fuzzy
 msgid "Select the previous unread message"
-msgstr "Springe zur vorigen ungelesenen Nachricht"
+msgstr "Wähle die vorherige ungelesene Nachricht aus"
 
 #. L10N: Help for Index Function: <select-previous-unread-mailbox>
 #: gui/opcodes.h:555
 #, fuzzy
 msgid "Open previous mailbox with new mail"
-msgstr "Öffne vorherige Mailbox mit neuen Nachrichten"
+msgstr "Öffne die vorherige Mailbox mit neuen Nachrichten"
 
 #. L10N: Help for Index Function: <send-pgp-key>
 #: gui/opcodes.h:557
 #, fuzzy
 msgid "Mail a PGP public key"
-msgstr "Verschicke öffentlichen PGP-Schlüssel"
+msgstr "Sende einen öffentlichen PGP-Schlüssel per E-Mail"
 
 #. L10N: Help for Index Function: <set-flag>
 #: gui/opcodes.h:559
 #, fuzzy
 msgid "Set a message flag, e.g. important, new, replied"
-msgstr "Setze Statusindikator einer Nachricht"
+msgstr "Setze eine Nachrichtenmarkierung, z. B. wichtig, neu oder beantwortet"
 
 #. L10N: Help for Index Function: <show-mailboxes>
 #: gui/opcodes.h:561
 #, fuzzy
 msgid "Show list of mailboxes with new mail"
-msgstr "Liste Mailboxen mit neuen Nachrichten"
+msgstr "Zeige die Liste der Mailboxen mit neuen Nachrichten an"
 
 #. L10N: Help for Index Function: <show-sender-address>
 #: gui/opcodes.h:563
 #, fuzzy
 msgid "Show the address of the sender"
-msgstr "Zeige komplette Absenderadresse"
+msgstr "Zeige die Absenderadresse an"
 
 #. L10N: Help for Index Function: <sync-mailbox>
 #: gui/opcodes.h:565
 #, fuzzy
 msgid "Commit pending changes to the mailbox, e.g. perform deletions"
-msgstr "Speichere Änderungen in Mailbox"
+msgstr "Speichere ausstehende Änderungen in der Mailbox, z. B. Löschungen"
 
 #. L10N: Help for Index Function: <toggle-important-flag>
 #: gui/opcodes.h:567
 #, fuzzy
 msgid "Toggle the 'important' flag of the current message"
-msgstr "Schalte 'Wichtig'-Statusindikator der Nachricht ein/aus"
+msgstr "Schalte die Markierung „wichtig“ für die aktuelle Nachricht um"
 
 #. L10N: Help for Index Function: <toggle-mailbox-readonly>
 #: gui/opcodes.h:569
 #, fuzzy
 msgid "Toggle whether the mailbox will be rewritten"
-msgstr "Schalte Sichern von Änderungen ein/aus"
+msgstr "Schalte um, ob die Mailbox neu geschrieben wird"
 
 #. L10N: Help for Index Function: <toggle-new-flag>
 #: gui/opcodes.h:571
 #, fuzzy
 msgid "Toggle the 'new' flag of the current message"
-msgstr "Setze/Entferne den \"Neu\"-Statusindikator einer Nachricht"
+msgstr "Schalte die Markierung „neu“ für die aktuelle Nachricht um"
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
 #, fuzzy
 msgid "Show/hide read messages (adjusts the limit pattern)"
-msgstr "Schalte um zwischen Ansicht gelesener/ungelesener Nachrichten"
+msgstr "Blende gelesene Nachrichten ein oder aus (passt das Begrenzungsmuster an)"
 
 #. L10N: Help for Index Function: <undelete-message>
 #: gui/opcodes.h:575
 #, fuzzy
 msgid "Unmark the current message for deletion"
-msgstr "Entferne Löschmarkierung vom aktuellen Eintrag"
+msgstr "Hebe die Löschmarkierung der aktuellen Nachricht auf"
 
 #. L10N: Help for Index Function: <undelete-pattern>
 #: gui/opcodes.h:577
 #, fuzzy
 msgid "Unmark non-hidden messages matching a pattern for deletion"
-msgstr "Löschen sichtbarer Nachrichten nach Muster widerrufen"
+msgstr "Hebe die Löschmarkierung nicht ausgeblendeter Nachrichten auf, die einem Muster entsprechen"
 
 #. L10N: Help for Index Function: <undelete-subthread>
 #: gui/opcodes.h:579
 #, fuzzy
 msgid "Unmark all messages in the current subthread for deletion"
-msgstr "Entferne Löschmarkierung von allen Nachrichten im Diskussionsfadenteil"
+msgstr "Hebe die Löschmarkierung aller Nachrichten im aktuellen Unterfaden auf"
 
 #. L10N: Help for Index Function: <undelete-thread>
 #: gui/opcodes.h:581
 #, fuzzy
 msgid "Unmark all messages in the current thread for deletion"
-msgstr "Entferne Löschmarkierung von allen Nachrichten im Diskussionsfaden"
+msgstr "Hebe die Löschmarkierung aller Nachrichten im aktuellen Diskussionsfaden auf"
 
 #. L10N: Help for Index Function: <unset-flag>
 #: gui/opcodes.h:583
 #, fuzzy
 msgid "Unset a message flag, e.g. important, new, replied"
-msgstr "Entferne einen Statusindikator"
+msgstr "Entferne eine Nachrichtenmarkierung, z. B. wichtig, neu oder beantwortet"
 
 #. L10N: Help for Index Function: <view-address-query>
 #: gui/opcodes.h:585
 #, fuzzy
 msgid "Look up contacts in an external address book"
-msgstr "Externe Adressabfrage"
+msgstr "Suche Kontakte in einem externen Adressbuch"
 
 #. L10N: Help for Index Function: <view-aliases>
 #: gui/opcodes.h:587
 #, fuzzy
 msgid "Look up aliases in the (built-in) address book"
-msgstr "Öffne den aliases Dialog"
+msgstr "Suche Kurznamen im integrierten Adressbuch"
 
 #. L10N: Help for Index Function: <view-attachments>
 #: gui/opcodes.h:589
 #, fuzzy
 msgid "List the attachments of the current message"
-msgstr "Zeige MIME-Anhänge"
+msgstr "Liste die Anhänge der aktuellen Nachricht auf"
 
 #. L10N: Help for Index Function: <view-autocrypt-accounts>
 #: gui/opcodes.h:591
 #, fuzzy
 msgid "Manage Autocrypt accounts"
-msgstr "Autocrypt-Accounts verwalten"
+msgstr "Verwalte Autocrypt-Konten"
 
 #. L10N: Help for Index Function: <view-list-actions>
 #: gui/opcodes.h:593
 #, fuzzy
 msgid "Perform a mailing list action"
-msgstr "Keine Mailinglistenaktion gefunden"
+msgstr "Führe eine Mailinglistenaktion aus"
 
 #. L10N: Help for Index Mail Function: <bounce-message>
 #: gui/opcodes.h:598
 #, fuzzy
 msgid "Remail a message to another user"
-msgstr "Versende Nachricht erneut an anderen Empfänger"
+msgstr "Sende die Nachricht erneut an einen anderen Benutzer"
 
 #. L10N: Help for Index Mail Function: <compose-to-sender>
 #: gui/opcodes.h:600
 #, fuzzy
 msgid "Compose new message to the current message sender"
-msgstr "Erzeuge neue Nachricht an den aktuellen Absender"
+msgstr "Verfasse eine neue Nachricht an den Absender der aktuellen Nachricht"
 
 #. L10N: Help for Index Mail Function: <extract-keys>
 #: gui/opcodes.h:602
 #, fuzzy
 msgid "Extract keys/certificates from the message and add them to the store"
-msgstr "Extrahiere unterstützte öffentliche Schlüssel"
+msgstr "Extrahiere Schlüssel oder Zertifikate aus der Nachricht und füge sie zum Schlüsselspeicher hinzu"
 
 #. L10N: Help for Index Mail Function: <forward-message>
 #: gui/opcodes.h:604
 #, fuzzy
 msgid "Forward a message with comments"
-msgstr "Leite Nachricht mit Kommentar weiter"
+msgstr "Leite eine Nachricht mit Kommentaren weiter"
 
 #. L10N: Help for Index Mail Function: <nntp-followup-message>
 #: gui/opcodes.h:606
@@ -4741,312 +4741,312 @@ msgstr "Antworte in der Newsgroup"
 #: gui/opcodes.h:608
 #, fuzzy
 msgid "Forward to newsgroup"
-msgstr "Leite in die Newsgroup weiter"
+msgstr "Leite eine Nachricht an die Newsgroup weiter"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
 #, fuzzy
 msgid "Reply to all recipients"
-msgstr "Antworte an alle Empfänger"
+msgstr "Antworte allen Empfängern"
 
 #. L10N: Help for Index Mail Function: <reply-to-group-chat>
 #: gui/opcodes.h:612
 #, fuzzy
 msgid "Reply to all recipients preserving 'To:' and 'Cc:'"
-msgstr "Antworte an alle Empfänger und übernimm To/Cc"
+msgstr "Antworte allen Empfängern und behalte To und Cc bei"
 
 #. L10N: Help for Index Mail Function: <reply-to-list>
 #: gui/opcodes.h:614
 #, fuzzy
 msgid "Reply to the mailing list"
-msgstr "Antworte an Mailingliste"
+msgstr "Antworte an die Mailingliste"
 
 #. L10N: Help for Index Mail Function: <reply-to-sender>
 #: gui/opcodes.h:616
 #, fuzzy
 msgid "Reply to a message"
-msgstr "Beantworte Nachricht"
+msgstr "Beantworte die Nachricht"
 
 #. L10N: Help for Index Mail Function: <resend-message>
 #: gui/opcodes.h:618
 #, fuzzy
 msgid "Use the current message as a template for a new one"
-msgstr "Verwende aktuelle Nachricht als Vorlage für neue Nachricht"
+msgstr "Verwende die aktuelle Nachricht als Vorlage für eine neue"
 
 #. L10N: Help for Index Mail Function: <test-for-inline-pgp>
 #: gui/opcodes.h:620
 #, fuzzy
 msgid "Check whether the email contains an inline PGP signature"
-msgstr "Suche nach klassischem PGP"
+msgstr "Prüfe, ob die E-Mail eine eingebettete PGP-Signatur enthält"
 
 #. L10N: Help for Index Notmuch Function: <change-vfolder>
 #: gui/opcodes.h:626
 #, fuzzy
 msgid "Open a different virtual folder"
-msgstr "Öffne eine andere virtuelle Mailbox"
+msgstr "Öffne einen anderen virtuellen Ordner"
 
 #. L10N: Help for Index Notmuch Function: <fetch-entire-thread>
 #: gui/opcodes.h:628
 #, fuzzy
 msgid "Read entire thread of the current message"
-msgstr "Lies den vollständigen Diskussionsfaden zur aktuellen Nachricht"
+msgstr "Lies den gesamten Diskussionsfaden der aktuellen Nachricht"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
 #, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr "Erzeuge nur lesbare virtuelle Mailbox aus der Abfrage"
+msgstr "Erstelle aus einer Abfrage einen schreibgeschützten virtuellen Ordner"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
 #, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr "Erzeuge virtuelle Mailbox aus der Abfrage"
+msgstr "Erstelle aus einer Abfrage einen virtuellen Ordner"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
 #, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr "Stellt das Zeitfenster des virtuellen Ordners auf heute"
+msgstr "Setze das Zeitfenster des virtuellen Ordners auf den aktuellen Zeitpunkt zurück"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
 #, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr "Verschiebt das Zeitfenster des virtuellen Ordners in die Vergangenheit"
+msgstr "Verschiebe das Zeitfenster des virtuellen Ordners zurück"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
 #, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr "Verschiebt das Zeitfenster des virtuellen Ordners in die Zukunft"
+msgstr "Verschiebe das Zeitfenster des virtuellen Ordners vorwärts"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
 #, fuzzy
 msgid "Display key/certificate info"
-msgstr "Prüfe öffentlichen Schlüssel"
+msgstr "Zeige Informationen zum Schlüssel oder Zertifikat an"
 
 #. L10N: Help for Pgp, Smime Function: <show-identity>
 #: gui/opcodes.h:648
 #, fuzzy
 msgid "Show the identity of the key/certificate"
-msgstr "Zeige Nutzer-ID zu Schlüssel an"
+msgstr "Zeige die Identität des Schlüssels oder Zertifikats an"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
 #, fuzzy
 msgid "Open the mailing list archive"
-msgstr "Hole Listenarchivinfo"
+msgstr "Öffne das Archiv der Mailingliste"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
 #, fuzzy
 msgid "Get mailing list help"
-msgstr "Hole Listenhilfe"
+msgstr "Rufe die Hilfe zur Mailingliste ab"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
 #, fuzzy
 msgid "Contact the mailing list owner"
-msgstr "Kontaktiere Listeneigentümer"
+msgstr "Kontaktiere den Eigentümer der Mailingliste"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
 #, fuzzy
 msgid "Post to the mailing list"
-msgstr "Schreibe an eine Mailingliste"
+msgstr "Veröffentliche einen Beitrag in der Mailingliste"
 
 #. L10N: Help for List Function: <list-subscribe>
 #: gui/opcodes.h:661
 #, fuzzy
 msgid "Subscribe to the mailing list"
-msgstr "Abonniere eine Mailingliste"
+msgstr "Abonniere die Mailingliste"
 
 #. L10N: Help for List Function: <list-unsubscribe>
 #: gui/opcodes.h:663
 #, fuzzy
 msgid "Unsubscribe from the mailing list"
-msgstr "Abonnement einer Mailingliste beenden"
+msgstr "Kündige das Abonnement der Mailingliste"
 
 #. L10N: Help for Pager Function: <skip-headers>
 #: gui/opcodes.h:668
 #, fuzzy
 msgid "Scroll to first line after the headers"
-msgstr "Springe zur ersten Zeile nach den headers"
+msgstr "Scrolle zur ersten Zeile nach den Kopfzeilen"
 
 #. L10N: Help for Pager Function: <skip-quoted-text>
 #: gui/opcodes.h:670
 #, fuzzy
 msgid "Scroll past the next quoted block"
-msgstr "Übergehe zitierten Text"
+msgstr "Scrolle über den nächsten zitierten Block hinaus"
 
 #. L10N: Help for Pager Function: <toggle-quoted-text>
 #: gui/opcodes.h:672
 #, fuzzy
 msgid "Show/hide quoted text"
-msgstr "Schalte Anzeige von zitiertem Text ein/aus"
+msgstr "Blende zitierten Text ein oder aus"
 
 #. L10N: Help for Pager Function: <toggle-search-highlighting>
 #: gui/opcodes.h:674
 #, fuzzy
 msgid "Show/hide highlighting of search matches"
-msgstr "Schalte Hervorhebung für Suchtreffer ein/aus"
+msgstr "Blende die Hervorhebung von Suchtreffern ein oder aus"
 
 #. L10N: Help for Attach Function: <attach-pgp-key>
 #: gui/opcodes.h:679
 #, fuzzy
 msgid "Attach a PGP public key"
-msgstr "Hänge öffentlichen PGP-Schlüssel an"
+msgstr "Hänge einen öffentlichen PGP-Schlüssel an"
 
 #. L10N: Help for Compose Function: <view-pgp-options>
 #: gui/opcodes.h:681
 #, fuzzy
 msgid "Show PGP options"
-msgstr "Zeige PGP-Optionen"
+msgstr "Zeige die PGP-Optionen an"
 
 #. L10N: Help for Query Function: <append-address-query>
 #: gui/opcodes.h:686
 #, fuzzy
 msgid "Append more contacts from an external address book"
-msgstr "Füge neue Abfrageergebnisse bestehenden hinzu"
+msgstr "Füge weitere Kontakte aus einem externen Adressbuch hinzu"
 
 #. L10N: Help for Query Function: <compose-message>
 #: gui/opcodes.h:688
 #, fuzzy
 msgid "Compose a new mail message to the selected contact"
-msgstr "Erzeuge neue Nachricht"
+msgstr "Verfasse eine neue Nachricht an den ausgewählten Kontakt"
 
 #. L10N: Help for Query Function: <create-alias>
 #: gui/opcodes.h:690
 #, fuzzy
 msgid "Create an alias from the selected contact"
-msgstr "Erzeuge Kurzname aus dem Absender"
+msgstr "Lege aus dem ausgewählten Kontakt einen Kurznamen an"
 
 #. L10N: Help for Query Function: <view-address-query>
 #: gui/opcodes.h:692
 #, fuzzy
 msgid "Replace the contacts with a new external address book lookup"
-msgstr "Externe Adressabfrage"
+msgstr "Ersetze die Kontakte durch eine neue Suche im externen Adressbuch"
 
 #. L10N: Help for Sidebar Function: <sidebar-activate-entry>
 #: gui/opcodes.h:697
 #, fuzzy
 msgid "Open the highlighted mailbox"
-msgstr "Öffne ausgewähltes Postfach"
+msgstr "Öffne die hervorgehobene Mailbox"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-bottom>
 #: gui/opcodes.h:715
 #, fuzzy
 msgid "Scroll the highlight to the bottom of the page"
-msgstr "Bewege Eintrag zum unteren Ende des Bildschirms"
+msgstr "Bewege die aktuelle Auswahl zum unteren Seitenrand"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-middle>
 #: gui/opcodes.h:717
 #, fuzzy
 msgid "Scroll the highlight to the middle of the page"
-msgstr "Bewege Eintrag zur Bildschirmmitte"
+msgstr "Bewege die aktuelle Auswahl in die Seitenmitte"
 
 #. L10N: Help for Sidebar Function: <sidebar-scroll-selection-to-top>
 #: gui/opcodes.h:719
 #, fuzzy
 msgid "Scroll the highlight to the top of the page"
-msgstr "Bewege Eintrag zum Bildschirmanfang"
+msgstr "Bewege die aktuelle Auswahl zum oberen Seitenrand"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
 #, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr "Fuzzy Suche in Seitenleiste"
+msgstr "Führe eine unscharfe Suche in der Seitenleiste aus"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
 #, fuzzy
 msgid "Select a mailbox by its index number"
-msgstr "Springe zu einem bestimmten Postfach"
+msgstr "Wähle eine Mailbox anhand ihrer Indexnummer aus"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-first-entry>
 #: gui/opcodes.h:725
 #, fuzzy
 msgid "Highlight the first mailbox"
-msgstr "Bewege Auswahl in die erste Mailbox"
+msgstr "Hebe die erste Mailbox hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-last-entry>
 #: gui/opcodes.h:727
 #, fuzzy
 msgid "Highlight the last mailbox"
-msgstr "Bewege Auswahl in die letzte Mailbox"
+msgstr "Hebe die letzte Mailbox hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-entry>
 #: gui/opcodes.h:729
 #, fuzzy
 msgid "Highlight the next mailbox"
-msgstr "Bewege Auswahl in die nächste Mailbox"
+msgstr "Hebe die nächste Mailbox hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-next-new-entry>
 #: gui/opcodes.h:731
 #, fuzzy
 msgid "Highlight the next mailbox with new mail"
-msgstr "Bewege Auswahl in die nächste Mailbox mit neuen Nachrichten"
+msgstr "Hebe die nächste Mailbox mit neuen Nachrichten hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-bottom>
 #: gui/opcodes.h:733
 #, fuzzy
 msgid "Highlight the mailbox at the bottom of the page"
-msgstr "Bewege Auswahl ans Ende der Seite"
+msgstr "Hebe die Mailbox am unteren Seitenrand hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-middle>
 #: gui/opcodes.h:735
 #, fuzzy
 msgid "Highlight the mailbox in the middle of the page"
-msgstr "Bewege Auswahl zur Mitte der Seite"
+msgstr "Hebe die Mailbox in der Seitenmitte hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-page-top>
 #: gui/opcodes.h:737
 #, fuzzy
 msgid "Highlight the mailbox at the top of the page"
-msgstr "Bewege Auswahl an den Anfang der Seite"
+msgstr "Hebe die Mailbox am oberen Seitenrand hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-entry>
 #: gui/opcodes.h:739
 #, fuzzy
 msgid "Highlight the previous mailbox"
-msgstr "Bewege Auswahl in die vorhergehende Mailbox"
+msgstr "Hebe die vorherige Mailbox hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-previous-new-entry>
 #: gui/opcodes.h:741
 #, fuzzy
 msgid "Highlight the previous mailbox with new mail"
-msgstr "Bewege Auswahl in die vorhergehende Mailbox mit neuen Nachrichten"
+msgstr "Hebe die vorherige Mailbox mit neuen Nachrichten hervor"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-virtual>
 #: gui/opcodes.h:743
 #, fuzzy
 msgid "Toggle between mailboxes and virtual mailboxes"
-msgstr "Schalte um zwischen Mailboxen/virtuellen Mailboxen"
+msgstr "Schalte zwischen Mailboxen und virtuellen Mailboxen um"
 
 #. L10N: Help for Sidebar Function: <sidebar-toggle-visible>
 #: gui/opcodes.h:745
 #, fuzzy
 msgid "Show/hide the sidebar"
-msgstr "Schalte um zwischen Seitenleiste sichtbar/unsichtbar"
+msgstr "Blende die Seitenleiste ein oder aus"
 
 #. L10N: Help for Compose Function: <view-smime-options>
 #: gui/opcodes.h:750
 #, fuzzy
 msgid "Show S/MIME options"
-msgstr "Zeige S/MIME-Optionen"
+msgstr "Zeige die S/MIME-Optionen an"
 
 #: gui/opcodes.h:753
 #, fuzzy
 msgid "Null operation"
-msgstr "Leere Funktion"
+msgstr "Führe keine Aktion aus"
 
 #. L10N: Help for executing a macro
 #: gui/opcodes.h:755
 #, fuzzy
 msgid "Execute a macro"
-msgstr "Führe Makro aus"
+msgstr "Führe ein Makro aus"
 
 #: gui/thread.c:109
 #, c-format
