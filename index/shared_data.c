@@ -141,9 +141,7 @@ static int index_shared_email_observer(struct NotifyCallback *nc)
 
   if (nc->event_subtype == NT_EMAIL_DELETE)
   {
-    shared->email = NULL;
-    mutt_debug(LL_NOTIFY, "NT_INDEX_EMAIL: %p\n", (void *) shared->email);
-    notify_send(shared->notify, NT_INDEX, NT_INDEX_EMAIL, shared);
+    index_shared_data_set_email(shared, NULL);
   }
 
   mutt_debug(LL_NOTIFY, "relay NT_EMAIL %p to shared data observers\n",
@@ -264,7 +262,7 @@ void index_shared_data_set_email(struct IndexSharedData *shared, struct Email *e
 bool index_shared_data_is_cur_email(const struct IndexSharedData *shared,
                                     const struct Email *e)
 {
-  if (!shared)
+  if (!shared || !shared->email || !e)
     return false;
 
   return shared->email_seq == e->sequence;
