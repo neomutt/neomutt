@@ -254,6 +254,7 @@ static void update_tables(struct MailboxView *mv, bool committing)
   m->changed = false;
   m->msg_flagged = 0;
   padding = mx_msg_padding_size(m);
+  struct EmailArray removed = ARRAY_HEAD_INITIALIZER;
   const bool c_maildir_trash = cs_subset_bool(NeoMutt->sub, "maildir_trash");
   for (i = 0, j = 0; i < m->msg_count; i++)
   {
@@ -327,11 +328,33 @@ static void update_tables(struct MailboxView *mv, bool committing)
       if (m->type == MUTT_IMAP)
         imap_notify_delete_email(m, m->emails[i]);
 
-      mailbox_gc_add(m->emails[i]);
+      ARRAY_ADD(&removed, m->emails[i]);
       m->emails[i] = NULL;
     }
   }
   m->msg_count = j;
+
+  struct Email **ep = NULL;
+  /* Notify observers after compaction so mailbox counts are consistent,
+   * and free e->notify so deferred email_free() does not notify twice. */
+  ARRAY_FOREACH(ep, &removed)
+  {
+    struct Email *e = *ep;
+    if (e->notify)
+    {
+      mutt_debug(LL_NOTIFY, "NT_EMAIL_DELETE: %p\n", (void *) e);
+      struct EventEmail ev_e = { 1, &e };
+      notify_send(e->notify, NT_EMAIL, NT_EMAIL_DELETE, &ev_e);
+      notify_free(&e->notify);
+    }
+  }
+  /* Queue for GC in a separate pass so overflowing the GC buffer cannot free
+   * earlier evicted emails while later observers are still running. */
+  ARRAY_FOREACH(ep, &removed)
+  {
+    mailbox_gc_add(*ep);
+  }
+  ARRAY_FREE(&removed);
 }
 
 /**
