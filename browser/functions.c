@@ -83,6 +83,7 @@ static const struct MenuFuncOp OpBrowser[] = { /* map: browser */
   { "reload-active",                 OP_BRO_RELOAD_ACTIVE },
   { "rename-mailbox",                OP_BRO_RENAME_MAILBOX },
   { "show-full-path",                OP_BRO_SHOW_FULL_PATH },
+  { "show-mailboxes",                OP_IND_SHOW_MAILBOXES },
   { "subscribe",                     OP_BRO_SUBSCRIBE },
   { "subscribe-pattern",             OP_BRO_SUBSCRIBE_PATTERN },
   { "toggle-mailboxes",              OP_BRO_TOGGLE_MAILBOXES },
