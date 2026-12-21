@@ -139,7 +139,7 @@ void km_menu_add_bindings(struct MenuDefinition *md, const struct MenuOpSeq bind
   {
     if (bindings[i].seq)
     {
-      km_bind(md, bindings[i].seq, bindings[i].op, NULL, NULL, NULL);
+      km_bind_flags(md, bindings[i].seq, bindings[i].op, NULL, NULL, bindings[i].flags, NULL);
     }
   }
 }

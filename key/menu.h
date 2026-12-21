@@ -26,6 +26,7 @@
 #include <stdbool.h>
 #include "mutt/lib.h"
 #include "get.h"
+#include "keymap.h"
 
 struct MenuDefinition;
 struct SubMenu;
@@ -45,8 +46,9 @@ struct MenuFuncOp
  */
 struct MenuOpSeq
 {
-  int op;           ///< Operation, e.g. OP_IND_DELETE_MESSAGE
-  const char *seq;  ///< Default key binding
+  int         op;     ///< Operation, e.g. OP_IND_DELETE_MESSAGE
+  const char *seq;    ///< Default key binding
+  KeymapFlags flags;  ///< Flags, e.g. #KMF_PRIMARY
 };
 
 /**

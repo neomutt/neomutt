@@ -63,7 +63,7 @@ for (my $i = 0; $i <= $#lines; $i++) {
     die "unknown map $map" unless $MAP_FUNC_TO_OP{$map};
     while (defined($_ = $lines[++$i])) {
       last if (/^}/);
-      if (/{\s*(\w+)\s*,\s*"(.+)"\s*}/) {
+      if (/{\s*(\w+)\s*,\s*"((?:[^"\\]|\\.)+)"(?:\s*,\s*[^}]+)?\s*}/) {
         my ($op, $binding) = ($1, $2);
 
         # If the $op is NOT in the current map, but it IS in an

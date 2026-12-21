@@ -25,12 +25,23 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include "mutt/lib.h"
 
 /// Type for key storage, the rest of neomutt works fine with int type
 typedef short keycode_t;
 
 struct Mapping *keymap_get_key_names(void);
+
+/**
+ * enum KeymapFlag - Flags for keybindings, e.g. #KMF_PRIMARY
+ */
+enum KeymapFlag
+{
+  KMF_NONE    =       0,  ///< No flags are set
+  KMF_PRIMARY = 1U << 0,  ///< Preferred binding displayed by km_find_func()
+};
+typedef uint8_t KeymapFlags;
 
 /**
  * struct Keymap - A keyboard mapping
@@ -46,6 +57,7 @@ struct Keymap
   short op;                     ///< Operation to perform
   short eq;                     ///< Number of leading keys equal to next entry
   short len;                    ///< Length of key sequence (unit: sizeof (keycode_t))
+  KeymapFlags flags;            ///< Flags, e.g. #KMF_PRIMARY
   keycode_t *keys;              ///< Key sequence
   STAILQ_ENTRY(Keymap) entries; ///< Linked list
 };
