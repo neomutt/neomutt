@@ -582,13 +582,16 @@ void mw_what_key(void)
     keymap_get_name(ch, key);
 
     buf_printf(text, _("Char = %s, Octal = %o, Decimal = %d\n"), buf_string(key), ch, ch);
-    mutt_debug(LL_MESSAGE, "what-key: Char = %s, Hex = %x, Octal = %o, Decimal = %d",
-               buf_string(key), ch, ch, ch);
 
     msgwin_add_text(win, buf_string(text), ac_normal);
     msgwin_add_text(win, buf_string(prompt), ac_prompt);
     msgwin_add_text(win, NULL, NULL);
     window_redraw(NULL);
+
+    buf_printf(text, "what-key: Char = %s, Hex = %x, Octal = %o, Decimal = %d",
+               buf_string(key), ch, ch, ch);
+    log_disp_file(0, __FILE__, __LINE__, __func__, LL_MESSAGE, "%s", buf_string(text));
+    log_disp_queue(0, __FILE__, __LINE__, __func__, LL_MESSAGE, "%s", buf_string(text));
   }
   // ---------------------------------------------------------------------------
 
