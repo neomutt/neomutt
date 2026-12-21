@@ -1399,7 +1399,10 @@ static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct Key
 
   if (op == OP_BRO_GOTO_FOLDER)
   {
-    /* When in mailboxes mode, disables this feature */
+    /* When in mailboxes or news mode, disable this feature */
+    if (priv->state.is_mailbox_list || OptNews)
+      return FR_NO_ACTION;
+
     const char *const c_folder = cs_subset_string(NeoMutt->sub, "folder");
     if (c_folder)
     {
@@ -1409,12 +1412,15 @@ static int op_toggle_mailboxes(struct BrowserPrivateData *priv, const struct Key
       {
         if (!mutt_str_equal(buf_string(&mod_data->last_dir), c_folder))
         {
-          struct stat st = { 0 };
-
-          if (stat(c_folder, &st) != 0 || !S_ISDIR(st.st_mode))
+          if (imap_path_probe(c_folder, NULL) != MUTT_IMAP)
           {
-            mutt_warning(_("$folder directory does not exist: %s"), c_folder);
-            return FR_ERROR;
+            struct stat st = { 0 };
+
+            if ((stat(c_folder, &st) != 0) || !S_ISDIR(st.st_mode))
+            {
+              mutt_warning(_("$folder directory does not exist: %s"), c_folder);
+              return FR_ERROR;
+            }
           }
 
           /* Stores into goto_swapper LastDir, and swaps to `$folder` */
