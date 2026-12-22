@@ -1130,7 +1130,7 @@ coverage: all test
 @if COMPILE_COMMANDS
 compile_commands.json: $(ALLOBJS)
 	echo '[' > compile_commands.json
-	cat $(ALLOBJS:.o=.o.json) >> compile_commands.json
+	sed '$$s/,$$//' $(ALLOBJS:.o=.o.json) >> compile_commands.json
 	echo ']' >> compile_commands.json
 
 clean-compile_commands.json:
