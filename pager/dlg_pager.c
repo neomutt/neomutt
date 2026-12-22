@@ -37,7 +37,7 @@
 #include "config.h"
 #include <inttypes.h>
 #include <stdbool.h>
-#include <string.h>
+#include <stddef.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include "mutt/lib.h"
@@ -48,7 +48,6 @@
 #include "mutt.h"
 #include "debug/lib.h"
 #include "lib.h"
-#include "color/lib.h"
 #include "expando/lib.h"
 #include "index/lib.h"
 #include "key/lib.h"
@@ -275,20 +274,11 @@ int dlg_pager(struct PagerView *pview)
   int op = 0;
   enum MailboxType mailbox_type = shared->mailbox ? shared->mailbox->type : MUTT_UNKNOWN;
   struct PagerPrivateData *priv = pview->win_pager->parent->wdata;
-  priv->rc = -1;
-  priv->searchctx = 0;
-  priv->first = true;
-  priv->wrapped = false;
-  priv->delay_read_timestamp = 0;
-  priv->pager_redraw = false;
 
   // Wipe any previous state info
-  struct Notify *notify = priv->notify;
-  int prc = priv->rc;
-  memset(priv, 0, sizeof(*priv));
-  priv->rc = prc;
-  priv->notify = notify;
-  TAILQ_INIT(&priv->ansi_list);
+  pager_private_data_clear(priv);
+  priv->rc = -1;
+  priv->first = true;
 
   //---------- setup flags ----------------------------------------------------
   if (!(pview->flags & MUTT_SHOWCOLOR))
@@ -337,19 +327,14 @@ int dlg_pager(struct PagerView *pview)
   if (!priv->fp)
   {
     mutt_perror("%s", pview->pdata->fname);
-    for (size_t i = 0; i < priv->lines_max; i++)
-      FREE(&priv->lines[i].syntax);
-    FREE(&priv->lines);
+    pager_private_data_clear(priv);
     return -1;
   }
 
   if (stat(pview->pdata->fname, &priv->st) != 0)
   {
     mutt_perror("%s", pview->pdata->fname);
-    mutt_file_fclose(&priv->fp);
-    for (size_t i = 0; i < priv->lines_max; i++)
-      FREE(&priv->lines[i].syntax);
-    FREE(&priv->lines);
+    pager_private_data_clear(priv);
     return -1;
   }
   unlink(pview->pdata->fname);
@@ -550,42 +535,18 @@ int dlg_pager(struct PagerView *pview)
   // END OF ACT 3: Read user input loop - while (op != OP_ABORT)
   //-------------------------------------------------------------------------
 
-  mutt_file_fclose(&priv->fp);
   if (pview->mode == PAGER_MODE_EMAIL)
   {
     if (shared->mailbox_view)
       shared->mailbox_view->msg_in_pager = -1;
   }
 
-  qstyle_free_tree(&priv->quote_list);
+  const enum PagerLoopMode loop = priv->loop;
+  const int rc = priv->rc;
+  pager_private_data_clear(priv);
 
-  for (size_t i = 0; i < priv->lines_max; i++)
-  {
-    FREE(&(priv->lines[i].syntax));
-    if (priv->search_compiled && priv->lines[i].search)
-      FREE(&(priv->lines[i].search));
-  }
-  if (priv->search_compiled)
-  {
-    regfree(&priv->search_re);
-    priv->search_compiled = false;
-  }
-  FREE(&priv->lines);
-  {
-    struct AttrColor *ac = NULL;
-    int count = 0;
-    TAILQ_FOREACH(ac, &priv->ansi_list, entries)
-    {
-      count++;
-    }
-    color_debug(LL_DEBUG5, "AnsiColors %d\n", count);
-  }
-  attr_color_list_clear(&priv->ansi_list);
-
-  priv->pview = NULL;
-
-  if (priv->loop == PAGER_LOOP_RELOAD)
+  if (loop == PAGER_LOOP_RELOAD)
     return PAGER_LOOP_RELOAD;
 
-  return (priv->rc != -1) ? priv->rc : 0;
+  return (rc != -1) ? rc : 0;
 }

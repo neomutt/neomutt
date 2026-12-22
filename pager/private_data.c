@@ -27,9 +27,60 @@
  */
 
 #include "config.h"
+#include <regex.h>
+#include <stddef.h>
+#include <string.h>
 #include "mutt/lib.h"
 #include "private_data.h"
 #include "lib.h"
+#include "color/lib.h"
+#include "display.h"
+
+/**
+ * pager_private_data_clear - Clear Pager Data
+ * @param priv Pager Data to clear
+ */
+void pager_private_data_clear(struct PagerPrivateData *priv)
+{
+  if (!priv)
+    return;
+
+  mutt_file_fclose(&priv->fp);
+  qstyle_free_tree(&priv->quote_list);
+
+  if (priv->lines)
+  {
+    for (int i = 0; i < priv->lines_max; i++)
+    {
+      FREE(&(priv->lines[i].syntax));
+      FREE(&(priv->lines[i].search));
+    }
+    FREE(&priv->lines);
+  }
+
+  if (priv->search_compiled)
+  {
+    regfree(&priv->search_re);
+    priv->search_compiled = false;
+  }
+
+  if (!TAILQ_EMPTY(&priv->ansi_list))
+  {
+    struct AttrColor *ac = NULL;
+    int count = 0;
+    TAILQ_FOREACH(ac, &priv->ansi_list, entries)
+    {
+      count++;
+    }
+    color_debug(LL_DEBUG5, "AnsiColors %d\n", count);
+    attr_color_list_clear(&priv->ansi_list);
+  }
+
+  struct Notify *notify = priv->notify;
+  memset(priv, 0, sizeof(*priv));
+  priv->notify = notify;
+  TAILQ_INIT(&priv->ansi_list);
+}
 
 /**
  * pager_private_data_free - Free Pager Data
@@ -47,7 +98,7 @@ void pager_private_data_free(struct MuttWindow *win, void **ptr)
   notify_send(priv->notify, NT_PAGER, NT_PAGER_DELETE, priv);
   notify_free(&priv->notify);
 
-  attr_color_list_clear(&priv->ansi_list);
+  pager_private_data_clear(priv);
 
   FREE(ptr);
 }
