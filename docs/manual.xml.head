@@ -4847,31 +4847,6 @@ set alias_file=~/.mail_aliases
                 <entry>\177</entry>
                 <entry><literal>&lt;backspace&gt;</literal></entry>
               </row>
-              <row>
-                <entry>index</entry>
-                <entry>&lt;enter&gt;</entry>
-                <entry><literal>&lt;display-message&gt;</literal></entry>
-              </row>
-              <row>
-                <entry>index</entry>
-                <entry>&lt;return&gt;</entry>
-                <entry><literal>&lt;display-message&gt;</literal></entry>
-              </row>
-              <row>
-                <entry>pager</entry>
-                <entry>?</entry>
-                <entry><literal>&lt;help&gt;</literal></entry>
-              </row>
-              <row>
-                <entry>pager</entry>
-                <entry>q</entry>
-                <entry><literal>&lt;exit&gt;</literal></entry>
-              </row>
-              <row>
-                <entry>pager</entry>
-                <entry>:</entry>
-                <entry><literal>&lt;enter-command&gt;</literal></entry>
-              </row>
             </tbody>
           </tgroup>
         </table>

@@ -1022,7 +1022,7 @@ static int op_display_message(struct IndexFunctionData *fdata, const struct KeyE
 
   int op = event->op;
 
-  if (op == OP_IND_DISPLAY_MESSAGE)
+  if ((op == OP_IND_DISPLAY_MESSAGE) || (op == OP_GSL_ACTIVATE_ENTRY))
   {
     if (!window_is_focused(priv->win_index))
       return FR_SUCCESS;
