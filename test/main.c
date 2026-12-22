@@ -504,6 +504,7 @@ void test_fini(void);
   /* gui */                                                                    \
   NEOMUTT_TEST_ITEM(test_mutt_str_expand_tabs)                                 \
   NEOMUTT_TEST_ITEM(test_mview_update_tables)                                  \
+  NEOMUTT_TEST_ITEM(test_view_keycodes)                                        \
   NEOMUTT_TEST_ITEM(test_window_reflow)                                        \
   NEOMUTT_TEST_ITEM(test_window_swap)                                          \
   NEOMUTT_TEST_ITEM(test_window_visible)                                       \

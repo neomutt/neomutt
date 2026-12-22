@@ -59,6 +59,6 @@ void         mutt_str_expand_tabs(char **str, size_t *len, int tabwidth);
 size_t       mutt_strwidth(const char *s);
 size_t       mutt_strnwidth(const char *s, size_t len);
 size_t       mutt_wstr_trunc(const char *src, size_t maxlen, size_t maxwid, size_t *width);
-void         mw_what_key(void);
+void         mw_view_keycodes(void);
 
 #endif /* MUTT_GUI_CURS_LIB_H */

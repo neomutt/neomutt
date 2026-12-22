@@ -442,6 +442,7 @@ GUI_OBJS	= test/gui/mutt_str_expand_tabs.o \
 		  test/gui/mview_update_tables.o \
 		  test/gui/reflow.o \
 		  test/gui/swap.o \
+		  test/gui/view_keycodes.o \
 		  test/gui/visible.o
 
 HASH_OBJS	= test/hash/mutt_hash_delete.o \

@@ -4677,10 +4677,35 @@ set alias_file=~/.mail_aliases
           </tgroup>
         </table>
         <para>
-          The <literal>&lt;what-key&gt;</literal> function can be used to explore
-          keycode and symbolic names for other keys on your keyboard. Executing
-          this function will display information about each key pressed, until
-          terminated by <literal>^G</literal>.
+          Use <literal>&lt;view-keycodes&gt;</literal> to inspect keys for
+          bindings. Press a key to display its octal, hexadecimal and decimal
+          codes above the prompt, with its character or symbolic name after
+          the prompt. In a UTF-8 locale, for example, <literal>ß</literal>
+          produces the octal
+          sequence <literal>&lt;303&gt;&lt;237&gt;</literal>, which can be
+          used as a key in a <command>bind</command> command. Named special
+          keys, such as <literal>&lt;Down&gt;</literal>, show their curses
+          keycode instead of bytes. NUL is shown as <literal>000</literal>,
+          but cannot be specified as an octal key binding.
+        </para>
+        <para>
+          When the terminal sends Escape followed by another key for an Alt
+          keypress, it is shown as, for example,
+          <literal>&lt;Esc&gt;d</literal>, which can be used in a binding.
+          Control-Alt-a is shown as <literal>&lt;Esc&gt;\Ca</literal>. A
+          separate Escape followed quickly by a key is indistinguishable from
+          an Alt keypress.
+        </para>
+        <para>
+          Multibyte characters are displayed one Unicode code point at a time
+          when the locale supports UTF-8; combining characters and some emoji
+          may therefore appear separately. Invalid or incomplete input is
+          shown as raw bytes. Long results may be truncated on narrow screens.
+          Each result is also available through
+          <literal>&lt;display-log&gt;</literal>. Press the configured
+          <link linkend="abort-key">$abort_key</link> (normally Ctrl-G) to
+          exit. The old name <literal>&lt;what-key&gt;</literal> remains
+          available as a deprecated alias.
         </para>
         <para>
           <emphasis>key</emphasis> does not need to be enclosed in quotes unless
