@@ -176,8 +176,8 @@ static int pager_repaint(struct MuttWindow *win)
     int i = -1;
     int j = -1;
     const PagerFlags flags = priv->has_types | priv->search_flag |
-                             (priv->pview->flags & MUTT_PAGER_NOWRAP) |
-                             (priv->pview->flags & MUTT_PAGER_STRIPES);
+                             (priv->pview->flags &
+                              (MUTT_PAGER_NOWRAP | MUTT_PAGER_STRIPES | MUTT_PAGER_LOGS));
 
     while (display_line(priv->fp, &priv->bytes_read, &priv->lines, ++i,
                         &priv->lines_used, &priv->lines_max, flags, &priv->quote_list,
