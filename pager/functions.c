@@ -208,7 +208,7 @@ bool jump_to_bottom(struct PagerPrivateData *priv, struct PagerView *pview)
   /* make sure the types are defined to the end of file */
   while (display_line(priv->fp, &priv->bytes_read, &priv->lines, line_num,
                       &priv->lines_used, &priv->lines_max,
-                      priv->has_types | (pview->flags & MUTT_PAGER_NOWRAP),
+                      priv->has_types | (pview->flags & (MUTT_PAGER_NOWRAP | MUTT_PAGER_LOGS)),
                       &priv->quote_list, &priv->q_level, &priv->force_redraw,
                       &priv->search_re, priv->pview->win_pager, &priv->ansi_list) == 0)
   {
@@ -530,7 +530,8 @@ static int op_pager_search(struct PagerFunctionData *fdata, const struct KeyEven
     int line_num = 0;
     while (display_line(priv->fp, &priv->bytes_read, &priv->lines, line_num,
                         &priv->lines_used, &priv->lines_max,
-                        MUTT_SEARCH | (pview->flags & MUTT_PAGER_NOWRAP) | priv->has_types,
+                        MUTT_SEARCH | (pview->flags & (MUTT_PAGER_NOWRAP | MUTT_PAGER_LOGS)) |
+                            priv->has_types,
                         &priv->quote_list, &priv->q_level, &priv->force_redraw,
                         &priv->search_re, priv->pview->win_pager, &priv->ansi_list) == 0)
     {
