@@ -130,6 +130,19 @@ static int pager_recalc(struct MuttWindow *win)
 }
 
 /**
+ * line_reset_syntax - Reset a Line's syntax array to a single empty entry
+ * @param line Line to reset
+ */
+static void line_reset_syntax(struct Line *line)
+{
+  line->syntax_arr_size = 0;
+  MUTT_MEM_REALLOC(&line->syntax, 1, struct TextSyntax);
+  line->syntax[0].attr_color = NULL;
+  line->syntax[0].first = -1;
+  line->syntax[0].last = -1;
+}
+
+/**
  * pager_repaint - Repaint the Pager display - Implements MuttWindow::repaint() - @ingroup window_repaint
  */
 static int pager_repaint(struct MuttWindow *win)
@@ -154,17 +167,13 @@ static int pager_repaint(struct MuttWindow *win)
       priv->lines[i].offset = 0;
       priv->lines[i].cid = -1;
       priv->lines[i].cont_line = false;
-      priv->lines[i].syntax_arr_size = 0;
+      priv->lines[i].cont_header = false;
       priv->lines[i].search_arr_size = -1;
       priv->lines[i].quote = NULL;
 
-      MUTT_MEM_REALLOC(&(priv->lines[i].syntax), 1, struct TextSyntax);
-      priv->lines[i].syntax[0].attr_color = NULL;
-      priv->lines[i].syntax[0].first = -1;
-      priv->lines[i].syntax[0].last = -1;
+      line_reset_syntax(&priv->lines[i]);
 
-      if (priv->search_compiled && priv->lines[i].search)
-        FREE(&(priv->lines[i].search));
+      FREE(&(priv->lines[i].search));
     }
 
     if (!repopulate)
@@ -175,7 +184,8 @@ static int pager_repaint(struct MuttWindow *win)
 
     int i = -1;
     int j = -1;
-    const PagerFlags flags = priv->has_types | priv->search_flag |
+    const PagerFlags flags = priv->has_types |
+                             (priv->search_compiled ? MUTT_SEARCH : 0) |
                              (priv->pview->flags &
                               (MUTT_PAGER_NOWRAP | MUTT_PAGER_STRIPES | MUTT_PAGER_LOGS));
 
@@ -188,7 +198,7 @@ static int pager_repaint(struct MuttWindow *win)
       {
         if (!repopulate)
           priv->top_line = i;
-        if (!priv->search_flag)
+        if (!priv->search_compiled)
           break;
       }
     }
@@ -268,21 +278,23 @@ static int pager_color_observer(struct NotifyCallback *nc)
     qstyle_recolor(priv->quote_list);
   }
 
-  if (ev_c->cid == MT_COLOR_MAX)
+  if ((priv->pview->mode == PAGER_MODE_EMAIL) &&
+      ((ev_c->cid == MT_COLOR_MAX) || (ev_c->cid == MT_COLOR_HEADER) ||
+       (ev_c->cid == MT_COLOR_HDRDEFAULT) || (ev_c->cid == MT_COLOR_BODY) ||
+       (ev_c->cid == MT_COLOR_ATTACHMENT) || (ev_c->cid == MT_COLOR_ATTACH_HEADERS)))
   {
-    for (size_t i = 0; i < priv->lines_max; i++)
-    {
-      FREE(&(priv->lines[i].syntax));
-    }
-    priv->lines_used = 0;
+    for (int i = 0; i < priv->lines_max; i++)
+      line_reset_syntax(&priv->lines[i]);
+
+    pager_queue_redraw(priv, PAGER_REDRAW_FLOW);
+    notify_send(priv->notify, NT_PAGER, NT_PAGER_VIEW, priv);
   }
-  else if ((ev_c->cid == MT_COLOR_ATTACHMENT) || (ev_c->cid == MT_COLOR_ATTACH_HEADERS) ||
-           (ev_c->cid == MT_COLOR_BODY) || (ev_c->cid == MT_COLOR_BOLD) ||
-           (ev_c->cid == MT_COLOR_ERROR) || (ev_c->cid == MT_COLOR_HDRDEFAULT) ||
-           (ev_c->cid == MT_COLOR_HEADER) || (ev_c->cid == MT_COLOR_ITALIC) ||
-           (ev_c->cid == MT_COLOR_MARKERS) || (ev_c->cid == MT_COLOR_MESSAGE) ||
-           (ev_c->cid == MT_COLOR_NORMAL) || (ev_c->cid == MT_COLOR_SEARCH) ||
-           (ev_c->cid == MT_COLOR_SIGNATURE) || (ev_c->cid == MT_COLOR_STRIPE_EVEN) ||
+  else if ((ev_c->cid == MT_COLOR_MAX) || COLOR_QUOTED(ev_c->cid) ||
+           (ev_c->cid == MT_COLOR_BOLD) || (ev_c->cid == MT_COLOR_ERROR) ||
+           (ev_c->cid == MT_COLOR_ITALIC) || (ev_c->cid == MT_COLOR_MARKERS) ||
+           (ev_c->cid == MT_COLOR_MESSAGE) || (ev_c->cid == MT_COLOR_NORMAL) ||
+           (ev_c->cid == MT_COLOR_SEARCH) || (ev_c->cid == MT_COLOR_SIGNATURE) ||
+           (ev_c->cid == MT_COLOR_STRIPE_EVEN) ||
            (ev_c->cid == MT_COLOR_STRIPE_ODD) || (ev_c->cid == MT_COLOR_TILDE) ||
            (ev_c->cid == MT_COLOR_UNDERLINE) || (ev_c->cid == MT_COLOR_WARNING))
   {
