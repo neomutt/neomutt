@@ -47,6 +47,7 @@
 #include "menu/lib.h"
 #include "ncrypt/lib.h"
 #include "question/lib.h"
+#include "external.h"
 #include "globals.h"
 #include "module_data.h"
 #include "mx.h"
@@ -145,6 +146,29 @@ static void process_protected_headers(struct Mailbox *m, struct Email *e)
 }
 
 /**
+ * check_traditional_pgp - Check an open message for inline PGP
+ */
+static void check_traditional_pgp(struct Message *msg, struct Email *e)
+{
+  mutt_parse_mime_message(e, msg->fp);
+
+  const bool c_pgp_auto_decode = cs_subset_bool(NeoMutt->sub, "pgp_auto_decode");
+  if (!c_pgp_auto_decode || !(WithCrypto & APPLICATION_PGP) ||
+      (e->security & PGP_TRADITIONAL_CHECKED))
+  {
+    return;
+  }
+
+  if (crypt_pgp_check_traditional(msg->fp, e->body, false))
+  {
+    e->security = crypt_query(e->body);
+    e->attr_color = NULL;
+    notify_send(e->notify, NT_EMAIL, NT_EMAIL_CHANGE_SECURITY, e);
+  }
+  e->security |= PGP_TRADITIONAL_CHECKED;
+}
+
+/**
  * email_to_file - Decrypt, decode and weed an Email into a file
  * @param msg      Raw Email
  * @param tempfile Temporary filename for result
@@ -165,7 +189,7 @@ static int email_to_file(struct Message *msg, struct Buffer *tempfile,
   int rc = 0;
   pid_t filterpid = -1;
 
-  mutt_parse_mime_message(e, msg->fp);
+  check_traditional_pgp(msg, e);
 
   char columns[16] = { 0 };
   // win_pager might not be visible and have a size yet, so use win_index
@@ -302,6 +326,8 @@ int external_pager(struct MailboxView *mv, struct Email *e, const char *command)
   struct Message *msg = mx_msg_open(m, e);
   if (!msg)
     return -1;
+
+  check_traditional_pgp(msg, e);
 
   struct Buffer *buf = buf_pool_get();
   const struct Expando *c_pager_format = cs_subset_expando(NeoMutt->sub, "pager_format");
