@@ -330,7 +330,7 @@ int mw_get_field_notify(const char *prompt, struct Buffer *buf, CompletionFlags 
 
   mbstate_t mbstate = { 0 };
   // clang-format off
-  struct EnterWindowData wdata = { buf, complete, es, hclass, comp_api, cdata, prompt, ENTER_REDRAW_NONE, (complete & MUTT_COMP_PASS), true, NULL, 0, &mbstate, 0, false, NULL, 0, 0 };
+  struct EnterWindowData wdata = { buf, complete, es, hclass, comp_api, cdata, md, prompt, ENTER_REDRAW_NONE, (complete & MUTT_COMP_PASS), true, NULL, 0, &mbstate, 0, false, NULL, 0, 0 };
   // clang-format on
 
   win->wdata = &wdata;

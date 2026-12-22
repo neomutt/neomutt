@@ -523,7 +523,8 @@ static int op_editor_transpose_chars(struct EnterFunctionData *fdata,
  */
 static int op_display_help(struct EnterFunctionData *fdata, const struct KeyEvent *event)
 {
-  mutt_help(fdata->mod_data->md_editor);
+  struct EnterWindowData *wdata = fdata->wdata;
+  mutt_help(wdata->md);
   return FR_SUCCESS;
 }
 

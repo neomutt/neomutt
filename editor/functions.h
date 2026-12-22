@@ -38,9 +38,9 @@ struct MenuDefinition *editor_get_menu_definition(void);
  */
 struct EnterFunctionData
 {
-  struct NeoMutt *n;                ///< NeoMutt application data
-  struct EditorModuleData *mod_data; ///< Editor module data
-  struct EnterWindowData *wdata;    ///< Enter window data
+  struct NeoMutt          *n;         ///< NeoMutt application data
+  struct EditorModuleData *mod_data;  ///< Editor module data
+  struct EnterWindowData  *wdata;     ///< Enter window data
 };
 
 /**
