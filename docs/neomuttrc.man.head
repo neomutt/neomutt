@@ -222,9 +222,13 @@ allowed). The currently defined \fImap\fPs are:
 .IP
 \fIkey\fP is the key (or key sequence) you wish to bind, e.g.\&
 \(lq\fB\(rsCa\fP\(rq for control-A. In addition, \fIkey\fP may be specified as
-a three digit octal number prefixed with a \(lq\fB\(rs\fP\(rq or as a symbolic
-name. The \fB<what-key>\fP function can be used to explore keycode and
-symbolic names for the keys on your keyboard.
+an octal keycode enclosed in angle brackets, a three-digit octal number
+prefixed with \(lq\fB\(rs\fP\(rq, or a symbolic name. Use
+\fB<view-keycodes>\fP to inspect the hexadecimal, decimal and octal codes for
+key presses. Multibyte characters have a separate octal code for each byte;
+the displayed sequence can be used as a key binding. NUL is shown as
+\fB000\fP but cannot be specified as an octal key binding. Press the
+configured \fB$abort_key\fP (normally Ctrl-G) to exit.
 .IP
 Characters that are special to the config parser
 (\fB#\fP, \fB;\fP, \fB"\fP, \fB'\fP, \fB\(rs\fP, \fB`\fP, \fB$\fP,

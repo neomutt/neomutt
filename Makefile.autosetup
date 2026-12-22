@@ -499,7 +499,7 @@ LIBGUIOBJS=	gui/bottombar.o gui/config.o gui/curs_lib.o gui/dialog.o \
 		gui/msgwin_wdata.o gui/mutt_curses.o gui/mutt_window.o \
 		gui/mview.o gui/opcodes.o gui/reflow.o gui/resize.o \
 		gui/rootwin.o gui/sbar.o gui/selection.o gui/simple.o gui/terminal.o \
-		gui/thread.o gui/utilwin.o
+		gui/thread.o gui/utilwin.o gui/view_keycodes.o
 CLEANFILES+=	$(LIBGUI) $(LIBGUIOBJS)
 ALLOBJS+=	$(LIBGUIOBJS)
 

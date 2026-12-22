@@ -60,6 +60,7 @@
 #include "mutt_window.h"
 #include "opcodes.h"
 #include "thread.h"
+#include "view_keycodes.h"
 
 /**
  * mutt_beep - Irritate the user
@@ -506,16 +507,47 @@ size_t mutt_strnwidth(const char *s, size_t n)
 }
 
 /**
- * mw_what_key - Display the value of a key - @ingroup gui_mw
- *
- * This function uses the message window.
- *
- * Displays the octal value back to the user. e.g.
- * `Char = h, Octal = 150, Decimal = 104`
+ * view_keycodes_render - Display the prompt and the latest keycode event
+ * @param win Message Window
+ * @param prompt Prompt text
+ * @param event Latest event, or NULL
+ */
+static void view_keycodes_render(struct MuttWindow *win, const char *prompt,
+                                 const struct ViewKeycodesEvent *event)
+{
+  struct Buffer *first = buf_pool_get();
+  struct Buffer *second = buf_pool_get();
+  struct Buffer *fitted_prompt = buf_pool_get();
+  const int cols = win->state.cols;
+
+  view_keycodes_fit(prompt, cols, fitted_prompt);
+  msgwin_set_text(win, NULL, MT_COLOR_NORMAL);
+  if (event)
+  {
+    const int prompt_width = mutt_strwidth(buf_string(fitted_prompt));
+    view_keycodes_format(event, cols, MAX(cols - prompt_width, 0), first, second);
+    msgwin_add_text(win, buf_string(first), simple_color_get(MT_COLOR_NORMAL));
+    msgwin_add_text(win, "\n", simple_color_get(MT_COLOR_NORMAL));
+  }
+
+  msgwin_add_text(win, buf_string(fitted_prompt), simple_color_get(MT_COLOR_PROMPT));
+  if (event)
+    msgwin_add_text(win, buf_string(second), simple_color_get(MT_COLOR_NORMAL));
+
+  msgwin_add_text(win, NULL, NULL);
+  window_redraw(NULL);
+
+  buf_pool_release(&fitted_prompt);
+  buf_pool_release(&second);
+  buf_pool_release(&first);
+}
+
+/**
+ * mw_view_keycodes - Display the value of a key - @ingroup gui_mw
  *
  * Press the $abort_key (default Ctrl-G) to exit.
  */
-void mw_what_key(void)
+void mw_view_keycodes(void)
 {
   struct MuttWindow *win = msgwin_new(true);
   if (!win)
@@ -524,7 +556,6 @@ void mw_what_key(void)
   struct KeyModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_KEY);
   struct Buffer *key = buf_pool_get();
   struct Buffer *prompt = buf_pool_get();
-  struct Buffer *text = buf_pool_get();
 
   keymap_get_name(mod_data->abort_key, key);
 
@@ -534,9 +565,14 @@ void mw_what_key(void)
   msgcont_push_window(win);
   struct MuttWindow *old_focus = window_set_focus(win);
   window_redraw(win);
+  view_keycodes_render(win, buf_string(prompt), NULL);
 
-  const struct AttrColor *ac_normal = simple_color_get(MT_COLOR_NORMAL);
-  const struct AttrColor *ac_prompt = simple_color_get(MT_COLOR_PROMPT);
+  char *charset = mutt_ch_get_langinfo_charset();
+  const bool utf8 = mutt_ch_is_utf8(charset);
+  FREE(&charset);
+  struct ViewKeycodesState state = { 0 };
+  struct ViewKeycodesEvent event = { 0 };
+  bool have_event = false;
 
   // ---------------------------------------------------------------------------
   // Event Loop
@@ -554,6 +590,9 @@ void mw_what_key(void)
       {
         // do nothing
       }
+      timeout(1000);
+      if (ch == mod_data->abort_key)
+        break;
     }
 
     if (ch == ERR)
@@ -566,35 +605,38 @@ void mw_what_key(void)
         SigWinch = false;
         notify_send(NeoMutt->notify_resize, NT_RESIZE, 0, NULL);
         window_redraw(NULL);
+        view_keycodes_render(win, buf_string(prompt), have_event ? &event : NULL);
       }
       else
       {
         notify_send(NeoMutt->notify_timeout, NT_TIMEOUT, 0, NULL);
+        if (view_keycodes_flush(&state, &event))
+        {
+          have_event = true;
+          view_keycodes_log(&event);
+          view_keycodes_render(win, buf_string(prompt), &event);
+        }
       }
 
       continue;
     }
 
-    // Clear the text without hiding the Window
-    msgwin_set_text(win, NULL, MT_COLOR_NORMAL);
-
-    buf_reset(key);
-    keymap_get_name(ch, key);
-
-    buf_printf(text, _("Char = %s, Octal = %o, Decimal = %d\n"), buf_string(key), ch, ch);
-    mutt_debug(LL_MESSAGE, "what-key: Char = %s, Hex = %x, Octal = %o, Decimal = %d",
-               buf_string(key), ch, ch, ch);
-
-    msgwin_add_text(win, buf_string(text), ac_normal);
-    msgwin_add_text(win, buf_string(prompt), ac_prompt);
-    msgwin_add_text(win, NULL, NULL);
-    window_redraw(NULL);
+    enum ViewKeycodesResult result = VKC_MORE;
+    do
+    {
+      result = view_keycodes_input(&state, ch, utf8, &event);
+      if (result != VKC_MORE)
+      {
+        have_event = true;
+        view_keycodes_log(&event);
+        view_keycodes_render(win, buf_string(prompt), &event);
+      }
+    } while (result == VKC_RETRY);
   }
   // ---------------------------------------------------------------------------
 
   buf_pool_release(&key);
   buf_pool_release(&prompt);
-  buf_pool_release(&text);
 
   win = msgcont_pop_window();
   window_set_focus(old_focus);
