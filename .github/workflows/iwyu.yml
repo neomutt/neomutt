@@ -63,7 +63,7 @@ jobs:
           # real compile_commands.json, letting all six targeted files
           # through unfiltered -- caught by flatcap running the Action
           # locally and diffing against his own manual IWYU runs (#4964).
-          tac compile_commands.json | sed '2 s/.$//' | tac | jq -r '.[] | .file' \
+          jq -r '.[] | .file' compile_commands.json \
             | grep -vE '(^|/)debug/[^/]+\.[ch]$|(^|/)color/debug\.[ch]$|(^|/)conn/openssl\.c$|(^|/)gui/resize\.c$|(^|/)gui/terminal\.c$|(^|/)imap/auth_sasl\.c$|(^|/)git_ver\.c$|(^|/)conststrings\.c$' \
             | xargs iwyu-tool/bin/iwyu.sh 2>&1 | tee iwyu-report.txt || true
 

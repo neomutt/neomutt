@@ -34,13 +34,6 @@ jobs:
       - name: Build (generates compile_commands.json)
         run: make -j "$(nproc)" compile_commands.json
 
-      - name: Fix trailing comma in compile_commands.json
-        # The Makefile's own JSON assembly leaves a trailing comma before the
-        # closing bracket -- same known quirk iwyu.yml works around.
-        run: |
-          tac compile_commands.json | sed '2 s/,$//' | tac > compile_commands.json.fixed
-          mv compile_commands.json.fixed compile_commands.json
-
       - name: Run clang-tidy
         run: |
           jq -r '.[] | .file' compile_commands.json \
