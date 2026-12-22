@@ -79,7 +79,8 @@ struct PagerPrivateData
   enum PagerLoopMode loop;       ///< What the Event Loop should do next, e.g. #PAGER_LOOP_CONTINUE
 };
 
-void                     pager_private_data_free(struct MuttWindow *win, void **ptr);
-struct PagerPrivateData *pager_private_data_new (void);
+void                     pager_private_data_clear(struct PagerPrivateData *priv);
+void                     pager_private_data_free (struct MuttWindow *win, void **ptr);
+struct PagerPrivateData *pager_private_data_new  (void);
 
 #endif /* MUTT_PAGER_PRIVATE_DATA_H */

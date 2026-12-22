@@ -258,7 +258,7 @@ static int pager_color_observer(struct NotifyCallback *nc)
   struct EventColor *ev_c = nc->event_data;
   struct MuttWindow *win_pager = nc->global_data;
   struct PagerPrivateData *priv = win_pager->wdata;
-  if (!priv)
+  if (!priv || !priv->pview || !priv->lines)
     return 0;
 
   // MT_COLOR_MAX is sent on `uncolor *`
