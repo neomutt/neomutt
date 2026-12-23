@@ -1015,6 +1015,7 @@ static enum MxStatus mh_check(struct Mailbox *m)
     if (md && md->email && email_cmp_strict(e, md->email))
     {
       /* found the right message */
+      e->active = true;
       if (!e->changed)
         if (mh_update_flags(m, e, md->email))
           flags_changed = true;
@@ -1024,6 +1025,7 @@ static enum MxStatus mh_check(struct Mailbox *m)
     else /* message has disappeared */
     {
       occult = true;
+      e->active = false;
     }
   }
 
@@ -1031,9 +1033,13 @@ static enum MxStatus mh_check(struct Mailbox *m)
 
   mutt_hash_free(&fnames);
 
-  /* If we didn't just get new mail, update the tables. */
+  /* Remove the vanished messages and rebuild the tables. */
   if (occult)
+  {
+    mailbox_changed(m, NT_MAILBOX_UPDATE);
+    mailbox_reindex_emails(m);
     mailbox_changed(m, NT_MAILBOX_RESORT);
+  }
 
   /* Incorporate new messages */
   num_new = mh_move_to_mailbox(m, &mha);
@@ -1096,6 +1102,9 @@ static enum MxStatus mh_mbox_sync(struct Mailbox *m)
     progress_update(progress, i, -1);
 
     struct Email *e = m->emails[i];
+    if (e && !e->active)
+      continue; // the file has vanished
+
     if (mh_sync_mailbox_message(m, e, hc) == -1)
     {
       progress_free(&progress);
