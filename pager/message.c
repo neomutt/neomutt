@@ -47,6 +47,7 @@
 #include "menu/lib.h"
 #include "ncrypt/lib.h"
 #include "question/lib.h"
+#include "external.h"
 #include "globals.h"
 #include "module_data.h"
 #include "mx.h"
@@ -457,6 +458,16 @@ int mutt_display_message(struct MuttWindow *win_index, struct IndexSharedData *s
   int rc = PAGER_LOOP_QUIT;
   do
   {
+    // The Pager may have moved to an Email that the Index hasn't checked
+    const bool c_pgp_auto_decode = cs_subset_bool(shared->sub, "pgp_auto_decode");
+    if (c_pgp_auto_decode && !(shared->email->security & PGP_TRADITIONAL_CHECKED))
+    {
+      struct EmailArray ea = ARRAY_HEAD_INITIALIZER;
+      ARRAY_ADD(&ea, shared->email);
+      mutt_check_traditional_pgp(shared->mailbox, &ea);
+      ARRAY_FREE(&ea);
+    }
+
     msg = mx_msg_open(shared->mailbox, shared->email);
     if (!msg)
       break;
