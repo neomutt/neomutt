@@ -418,7 +418,8 @@ if {1} {
   cc-check-function-in-lib nanosleep rt
 
   cc-with {-includes sys/stat.h} {
-    cc-check-members "struct stat.st_atim.tv_nsec"
+    cc-check-members "struct stat.st_atim.tv_nsec" "struct stat.st_mtim.tv_nsec" \
+                     "struct stat.st_ctim.tv_nsec"
   }
 
   cc-with {-includes time.h} {
