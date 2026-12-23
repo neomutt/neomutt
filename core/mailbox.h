@@ -202,6 +202,7 @@ void            mailbox_free      (struct Mailbox **ptr);
 int             mailbox_gen       (void);
 struct Mailbox *mailbox_new       (void);
 bool            mailbox_set_subset(struct Mailbox *m, struct ConfigSubset *sub);
+void            mailbox_reindex_emails(struct Mailbox *m);
 void            mailbox_size_add  (struct Mailbox *m, const struct Email *e);
 void            mailbox_size_sub  (struct Mailbox *m, const struct Email *e);
 void            mailbox_update    (struct Mailbox *m);

@@ -31,6 +31,7 @@
 
 #include "config.h"
 #include <sys/stat.h>
+#include "mutt/lib.h"
 #include "config/lib.h"
 #include "email/lib.h"
 #include "mailbox.h"
@@ -282,6 +283,44 @@ void mailbox_size_add(struct Mailbox *m, const struct Email *e)
 void mailbox_size_sub(struct Mailbox *m, const struct Email *e)
 {
   m->size -= email_get_size(e);
+}
+
+/**
+ * email_index_sort - Compare two Emails by their index - Implements ::sort_t - @ingroup sort_api
+ */
+static int email_index_sort(const void *a, const void *b, void *sdata)
+{
+  const struct Email *e_a = *(struct Email const *const *) a;
+  const struct Email *e_b = *(struct Email const *const *) b;
+
+  return mutt_numeric_cmp(e_a->index, e_b->index);
+}
+
+/**
+ * mailbox_reindex_emails - Renumber the Emails' indexes, keeping their order
+ * @param m Mailbox
+ *
+ * After Emails have been removed, make Email.index run from 0 to msg_count-1
+ * again, so that Emails appended later don't reuse an index.
+ */
+void mailbox_reindex_emails(struct Mailbox *m)
+{
+  if (!m || (m->msg_count == 0))
+    return;
+
+  struct Email **emails = MUTT_MEM_CALLOC(m->msg_count, struct Email *);
+  int count = 0;
+  for (int i = 0; i < m->msg_count; i++)
+  {
+    if (m->emails[i])
+      emails[count++] = m->emails[i];
+  }
+
+  mutt_qsort_r(emails, count, sizeof(struct Email *), email_index_sort, NULL);
+  for (int i = 0; i < count; i++)
+    emails[i]->index = i;
+
+  FREE(&emails);
 }
 
 /**
