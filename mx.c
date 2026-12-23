@@ -1024,7 +1024,7 @@ enum MxStatus mx_mbox_sync(struct Mailbox *m)
       /* IMAP does this automatically after handling EXPUNGE */
       if (m->type != MUTT_IMAP)
       {
-        mailbox_changed(m, NT_MAILBOX_UPDATE);
+        mailbox_changed(m, NT_MAILBOX_COMMIT);
         mailbox_changed(m, NT_MAILBOX_RESORT);
       }
     }

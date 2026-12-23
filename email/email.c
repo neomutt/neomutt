@@ -50,9 +50,12 @@ void email_free(struct Email **ptr)
 
   struct Email *e = *ptr;
 
-  mutt_debug(LL_NOTIFY, "NT_EMAIL_DELETE: %p\n", (void *) e);
-  struct EventEmail ev_e = { 1, &e };
-  notify_send(e->notify, NT_EMAIL, NT_EMAIL_DELETE, &ev_e);
+  if (e->notify)
+  {
+    mutt_debug(LL_NOTIFY, "NT_EMAIL_DELETE: %p\n", (void *) e);
+    struct EventEmail ev_e = { 1, &e };
+    notify_send(e->notify, NT_EMAIL, NT_EMAIL_DELETE, &ev_e);
+  }
 
   if (e->edata_free && e->edata)
     e->edata_free(&e->edata);
@@ -80,6 +83,7 @@ struct Email *email_new(void)
 
   struct Email *e = MUTT_MEM_CALLOC(1, struct Email);
   STAILQ_INIT(&e->tags);
+  e->active = true;
   e->visible = true;
   e->sequence = sequence++;
   e->notify = notify_new();

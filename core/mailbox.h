@@ -181,7 +181,8 @@ enum NotifyMailbox
    * Eventually, they'll be eliminated. */
   NT_MAILBOX_INVALID,    ///< Email list was changed
   NT_MAILBOX_RESORT,     ///< Email list needs resorting
-  NT_MAILBOX_UPDATE,     ///< Update internal tables
+  NT_MAILBOX_UPDATE,     ///< Update internal tables (non-committing)
+  NT_MAILBOX_COMMIT,     ///< Update internal tables (committing sync)
   NT_MAILBOX_UNTAG,      ///< Clear the 'last-tagged' pointer
 };
 
