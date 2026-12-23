@@ -361,21 +361,25 @@ void mutt_sort_headers(struct MailboxView *mv, bool init)
     return;
 
   struct Mailbox *m = mv->mailbox;
-  if (!m || !m->emails[0])
+  if (!m)
     return;
-
-  OptNeedResort = false;
 
   if (m->msg_count == 0)
   {
     /* this function gets called by mutt_sync_mailbox(), which may have just
      * deleted all the messages.  the virtual message numbers are not updated
      * in that routine, so we must make sure to zero the vcount member.  */
+    OptNeedResort = false;
     m->vcount = 0;
     mutt_clear_threads(mv->threads);
     mv->vsize = 0;
     return; /* nothing to do! */
   }
+
+  if (!m->emails || !m->emails[0])
+    return;
+
+  OptNeedResort = false;
 
   if (m->verbose)
     mutt_message(_("Sorting mailbox..."));

@@ -817,22 +817,23 @@ void mutt_clear_threads(struct ThreadsContext *tctx)
     return;
 
   struct Mailbox *m = mv->mailbox;
-  if (!m || !m->emails)
-    return;
-
-  for (int i = 0; i < m->msg_count; i++)
+  if (m && m->emails)
   {
-    struct Email *e = m->emails[i];
-    if (!e)
+    for (int i = 0; i < m->msg_count; i++)
     {
-      // Keep processing, in case there are other holes in the Email array
-      continue;
-    }
+      struct Email *e = m->emails[i];
+      if (!e)
+      {
+        // Keep processing, in case there are other holes in the Email array
+        continue;
+      }
 
-    /* mailbox may have been only partially read */
-    e->thread = NULL;
-    e->threaded = false;
+      /* mailbox may have been only partially read */
+      e->thread = NULL;
+      e->threaded = false;
+    }
   }
+
   tctx->tree = NULL;
   mutt_hash_free(&tctx->hash);
 }
