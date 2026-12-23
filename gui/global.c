@@ -162,7 +162,7 @@ static int op_show_version(struct MuttWindow *win, const struct KeyEvent *event)
  */
 static int op_view_keycodes(struct MuttWindow *win, const struct KeyEvent *event)
 {
-  mw_what_key();
+  mw_view_keycodes();
   return FR_SUCCESS;
 }
 

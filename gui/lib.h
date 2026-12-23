@@ -50,6 +50,7 @@
  * | gui/terminal.c      | @subpage gui_terminal      |
  * | gui/thread.c        | @subpage gui_thread        |
  * | gui/utilwin.c       | @subpage gui_utilwin       |
+ * | gui/view_keycodes.c | @subpage gui_view_keycodes |
  */
 
 #ifndef MUTT_GUI_LIB_H
