@@ -214,6 +214,9 @@ static void mh_update_emails(struct MhEmailArray *mha, struct MhSequences *mhs)
   ARRAY_FOREACH(mdp, mha)
   {
     md = *mdp;
+    if (!md->email)
+      continue;
+
     char *p = strrchr(md->email->path, '/');
     if (p)
       p++;
@@ -994,6 +997,9 @@ static enum MxStatus mh_check(struct Mailbox *m)
   ARRAY_FOREACH(mdp, &mha)
   {
     md = *mdp;
+    if (!md->email)
+      continue;
+
     /* the hash key must survive past the header, which is freed below. */
     md->canon_fname = mutt_str_dup(md->email->path);
     mutt_hash_insert(fnames, md->canon_fname, md);
