@@ -1,0 +1,5 @@
+* 172 EXISTS
+* 1 RECENT
+* FLAGS (\Answered \Flagged \Draft \Deleted \Seen)
+* OK [PERMANENTFLAGS ()] Flags permitted
+A0004 OK done
