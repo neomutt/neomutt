@@ -573,16 +573,21 @@ static int smtp_auth_gsasl(struct SmtpAccountData *adata, const char *mechlist)
 
     buf_addch(output_buf, ' ');
     buf_addstr(output_buf, gsasl_step_output);
+    buf_addstr(output_buf, "\r\n");
     gsasl_free(gsasl_step_output);
+
+    if (mutt_socket_send_redacted(adata->conn, buf_string(output_buf), "AUTH PLAIN *") < 0)
+      goto fail;
   }
-
-  buf_addstr(output_buf, "\r\n");
-
-  do
+  else
   {
+    buf_addstr(output_buf, "\r\n");
     if (mutt_socket_send(adata->conn, buf_string(output_buf)) < 0)
       goto fail;
+  }
 
+  while (true)
+  {
     if (smtp_get_auth_response(adata->conn, input_buf, &smtp_rc, smtp_response_buf) < 0)
       goto fail;
 
@@ -604,18 +609,20 @@ static int smtp_auth_gsasl(struct SmtpAccountData *adata, const char *mechlist)
 
     char *gsasl_step_output = NULL;
     gsasl_rc = gsasl_step64(gsasl_session, buf_string(smtp_response_buf), &gsasl_step_output);
-    if ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK))
-    {
-      buf_strcpy(output_buf, gsasl_step_output);
-      buf_addstr(output_buf, "\r\n");
-      gsasl_free(gsasl_step_output);
-    }
-    else
+    if ((gsasl_rc != GSASL_NEEDS_MORE) && (gsasl_rc != GSASL_OK))
     {
       mutt_debug(LL_DEBUG1, "gsasl_step64() failed (%d): %s\n", gsasl_rc,
                  gsasl_strerror(gsasl_rc));
+      break;
     }
-  } while ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK));
+
+    buf_strcpy(output_buf, gsasl_step_output);
+    buf_addstr(output_buf, "\r\n");
+    gsasl_free(gsasl_step_output);
+
+    if (mutt_socket_send_redacted(adata->conn, buf_string(output_buf), "*") < 0)
+      goto fail;
+  }
 
   if (smtp_rc == SMTP_READY)
   {
@@ -695,19 +702,26 @@ static int smtp_auth_sasl(struct SmtpAccountData *adata, const char *mechlist)
   buf_printf(output_buf, "AUTH %s", mech);
   if (data_len > 0)
   {
+    char redacted[128] = { 0 };
+    snprintf(redacted, sizeof(redacted), "AUTH %s *", mech);
     buf_addch(output_buf, ' ');
     mutt_b64_buffer_encode(temp_buf, data, data_len);
     buf_addstr(output_buf, buf_string(temp_buf));
+    buf_addstr(output_buf, "\r\n");
+    if (mutt_socket_send_redacted(adata->conn, buf_string(output_buf), redacted) < 0)
+      goto fail;
   }
-  buf_addstr(output_buf, "\r\n");
+  else
+  {
+    buf_addstr(output_buf, "\r\n");
+    if (mutt_socket_send(adata->conn, buf_string(output_buf)) < 0)
+      goto fail;
+  }
 
   /* Main SASL challenge/response loop: send base64-encoded data to the
    * server, decode its response, and pass it to sasl_client_step() */
-  do
+  while (true)
   {
-    if (mutt_socket_send(adata->conn, buf_string(output_buf)) < 0)
-      goto fail;
-
     if (smtp_get_auth_response(adata->conn, temp_buf, &rc_smtp, smtp_response_buf) < 0)
       goto fail;
 
@@ -728,13 +742,18 @@ static int smtp_auth_sasl(struct SmtpAccountData *adata, const char *mechlist)
         mutt_sasl_interact(interaction);
     } while (rc_sasl == SASL_INTERACT);
 
+    if (rc_sasl == SASL_FAIL)
+      break;
+
     if (data_len > 0)
       mutt_b64_buffer_encode(output_buf, data, data_len);
     else
       buf_reset(output_buf);
 
     buf_addstr(output_buf, "\r\n");
-  } while (rc_sasl != SASL_FAIL);
+    if (mutt_socket_send_redacted(adata->conn, buf_string(output_buf), "*") < 0)
+      goto fail;
+  }
 
   /* Check final SMTP result and set up SASL security layer on success */
   if (smtp_success(rc_smtp))
@@ -796,7 +815,7 @@ static int smtp_auth_oauth_xoauth2(struct SmtpAccountData *adata, const char *me
   }
 
   buf_printf(input_buf, "%s\r\n", oauthbearer);
-  if (mutt_socket_send(adata->conn, buf_string(input_buf)) < 0)
+  if (mutt_socket_send_redacted(adata->conn, buf_string(input_buf), "*") < 0)
     goto done;
   if (smtp_get_auth_response(adata->conn, input_buf, &auth_rc, response_buf) < 0)
     goto done;
@@ -871,7 +890,8 @@ static int smtp_auth_plain(struct SmtpAccountData *adata, const char *method)
   buf_add_printf(buf, "\r\n");
 
   /* Send request, receive response (with a check for OK code). */
-  if ((mutt_socket_send(adata->conn, buf_string(buf)) < 0) || smtp_get_resp(adata))
+  if ((mutt_socket_send_redacted(adata->conn, buf_string(buf), "AUTH PLAIN *") < 0) ||
+      smtp_get_resp(adata))
     goto error;
 
   rc = 0; // Auth was successful
@@ -924,7 +944,7 @@ static int smtp_auth_login(struct SmtpAccountData *adata, const char *method)
   size_t len = snprintf(buf, sizeof(buf), "%s", adata->conn->account.user);
   mutt_b64_encode(buf, len, b64, sizeof(b64));
   snprintf(buf, sizeof(buf), "%s\r\n", b64);
-  if (mutt_socket_send(adata->conn, buf) < 0)
+  if (mutt_socket_send_redacted(adata->conn, buf, "*") < 0)
   {
     goto error;
   }
@@ -940,7 +960,7 @@ static int smtp_auth_login(struct SmtpAccountData *adata, const char *method)
   len = snprintf(buf, sizeof(buf), "%s", adata->conn->account.pass);
   mutt_b64_encode(buf, len, b64, sizeof(b64));
   snprintf(buf, sizeof(buf), "%s\r\n", b64);
-  if (mutt_socket_send(adata->conn, buf) < 0)
+  if (mutt_socket_send_redacted(adata->conn, buf, "*") < 0)
   {
     goto error;
   }
