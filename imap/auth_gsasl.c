@@ -104,18 +104,17 @@ enum ImapAuthRes imap_auth_gsasl(struct ImapAccountData *adata, const char *meth
     if ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK))
     {
       buf_strcpy(output_buf, gsasl_step_output);
+      buf_addstr(output_buf, "\r\n");
       gsasl_free(gsasl_step_output);
+      mutt_socket_send_redacted(adata->conn, buf_string(output_buf), "*");
     }
     else
     {
       // sasl error occurred, send an abort string
       mutt_debug(LL_DEBUG1, "gsasl_step64() failed (%d): %s\n", gsasl_rc,
                  gsasl_strerror(gsasl_rc));
-      buf_strcpy(output_buf, "*");
+      mutt_socket_send(adata->conn, "*\r\n");
     }
-
-    buf_addstr(output_buf, "\r\n");
-    mutt_socket_send(adata->conn, buf_string(output_buf));
   } while ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK));
 
   if (imap_step_rc != IMAP_RES_OK)
