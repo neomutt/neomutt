@@ -441,6 +441,17 @@ int dlg_pager(struct PagerView *pview)
 
         if ((check == MX_STATUS_NEW_MAIL) || (check == MX_STATUS_REOPENED))
         {
+          /* Emails were added or removed: move the Index's selection back
+           * onto the Email being displayed */
+          if (shared->mailbox_view)
+          {
+            // Don't let sorting overwrite the new mail message
+            const bool verbose = shared->mailbox->verbose;
+            shared->mailbox->verbose = false;
+            update_index(shared->mailbox_view->menu, shared->mailbox_view,
+                         check, oldcount, shared);
+            shared->mailbox->verbose = verbose;
+          }
           pager_queue_redraw(priv, PAGER_REDRAW_PAGER);
           mutt_pattern_free(&shared->search_state->pattern);
         }
