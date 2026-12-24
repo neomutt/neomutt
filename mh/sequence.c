@@ -292,7 +292,7 @@ void mh_seq_update(struct Mailbox *m)
     if (!e)
       break;
 
-    if (e->deleted)
+    if (e->deleted || !e->active)
       continue;
 
     p = strrchr(e->path, '/');

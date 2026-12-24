@@ -181,7 +181,8 @@ enum NotifyMailbox
    * Eventually, they'll be eliminated. */
   NT_MAILBOX_INVALID,    ///< Email list was changed
   NT_MAILBOX_RESORT,     ///< Email list needs resorting
-  NT_MAILBOX_UPDATE,     ///< Update internal tables
+  NT_MAILBOX_UPDATE,     ///< Update internal tables (non-committing)
+  NT_MAILBOX_COMMIT,     ///< Update internal tables (committing sync)
   NT_MAILBOX_UNTAG,      ///< Clear the 'last-tagged' pointer
 };
 
@@ -201,6 +202,7 @@ void            mailbox_free      (struct Mailbox **ptr);
 int             mailbox_gen       (void);
 struct Mailbox *mailbox_new       (void);
 bool            mailbox_set_subset(struct Mailbox *m, struct ConfigSubset *sub);
+void            mailbox_reindex_emails(struct Mailbox *m);
 void            mailbox_size_add  (struct Mailbox *m, const struct Email *e);
 void            mailbox_size_sub  (struct Mailbox *m, const struct Email *e);
 void            mailbox_update    (struct Mailbox *m);
