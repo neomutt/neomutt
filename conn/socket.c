@@ -172,6 +172,26 @@ int mutt_socket_write_d(struct Connection *conn, const char *buf, int len, int d
 }
 
 /**
+ * mutt_socket_send_redacted - Write a line to a socket with redacted debug logging
+ * @param conn     Connection to a server
+ * @param buf      String to write
+ * @param redacted Replacement text to log below #MUTT_SOCK_LOG_FULL, without a
+ *                 trailing newline
+ * @retval >0 Number of bytes written
+ * @retval -1 Error
+ */
+int mutt_socket_send_redacted(struct Connection *conn, const char *buf, const char *redacted)
+{
+  if (!conn || !buf || !redacted)
+    return -1;
+
+  if (cs_subset_number(NeoMutt->sub, "debug_level") < MUTT_SOCK_LOG_FULL)
+    mutt_debug(MUTT_SOCK_LOG_CMD, "%d> %s\n", conn->fd, redacted);
+
+  return mutt_socket_send_d(conn, buf, MUTT_SOCK_LOG_FULL);
+}
+
+/**
  * mutt_socket_poll - Checks whether reads would block
  * @param conn Connection to a server
  * @param wait_secs How long to wait for a response
