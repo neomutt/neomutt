@@ -1,0 +1,1 @@
+imaps://fred:secret@imap.example.com:993/INBOX?ssl_verify_host=no

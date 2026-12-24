@@ -22,6 +22,7 @@ fuzz/mbox-fuzz
 fuzz/nntp-newsrc-fuzz
 fuzz/pattern-fuzz
 fuzz/rfc2047-fuzz
+fuzz/url-parser-fuzz
 
 # Build products
 *.o
