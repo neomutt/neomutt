@@ -823,7 +823,14 @@ static int smtp_auth_oauth_xoauth2(struct SmtpAccountData *adata, const char *me
   if (auth_rc == SMTP_READY)
   {
     if (mutt_b64_buffer_decode(input_buf, buf_string(response_buf)) < 0)
+    {
       buf_copy(input_buf, response_buf);
+    }
+    else
+    {
+      buf_addch(input_buf, '\0');
+      buf_fix_dptr(input_buf);
+    }
     // L10N: First %s is the authentication method name: OAUTHBEARER or XOAUTH2. Second is server's
     // error message.
     mutt_error(_("%s authentication failed: %s"), authtype, buf_string(input_buf));
