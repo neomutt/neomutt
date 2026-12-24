@@ -83,15 +83,15 @@ static enum PopAuthRes pop_auth_gsasl(struct PopAccountData *adata, const char *
   input_buf = buf_pool_get();
   buf_printf(output_buf, "AUTH %s\r\n", chosen_mech);
 
-  do
+  if (mutt_socket_send(adata->conn, buf_string(output_buf)) < 0)
   {
-    if (mutt_socket_send(adata->conn, buf_string(output_buf)) < 0)
-    {
-      adata->status = POP_DISCONNECTED;
-      rc = POP_A_SOCKET;
-      goto fail;
-    }
+    adata->status = POP_DISCONNECTED;
+    rc = POP_A_SOCKET;
+    goto fail;
+  }
 
+  while (true)
+  {
     if (mutt_socket_buffer_readln(input_buf, adata->conn) < 0)
     {
       adata->status = POP_DISCONNECTED;
@@ -115,18 +115,24 @@ static enum PopAuthRes pop_auth_gsasl(struct PopAccountData *adata, const char *
 
     char *gsasl_step_output = NULL;
     gsasl_rc = gsasl_step64(gsasl_session, pop_auth_data, &gsasl_step_output);
-    if ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK))
-    {
-      buf_strcpy(output_buf, gsasl_step_output);
-      buf_addstr(output_buf, "\r\n");
-      gsasl_free(gsasl_step_output);
-    }
-    else
+    if ((gsasl_rc != GSASL_NEEDS_MORE) && (gsasl_rc != GSASL_OK))
     {
       mutt_debug(LL_DEBUG1, "gsasl_step64() failed (%d): %s\n", gsasl_rc,
                  gsasl_strerror(gsasl_rc));
+      break;
     }
-  } while ((gsasl_rc == GSASL_NEEDS_MORE) || (gsasl_rc == GSASL_OK));
+
+    buf_strcpy(output_buf, gsasl_step_output);
+    buf_addstr(output_buf, "\r\n");
+    gsasl_free(gsasl_step_output);
+
+    if (mutt_socket_send_redacted(adata->conn, buf_string(output_buf), "*") < 0)
+    {
+      adata->status = POP_DISCONNECTED;
+      rc = POP_A_SOCKET;
+      goto fail;
+    }
+  }
 
   if (mutt_strn_equal(buf_string(input_buf), "+ ", 2))
   {
@@ -207,14 +213,12 @@ static enum PopAuthRes pop_auth_sasl(struct PopAccountData *adata, const char *m
   size_t bufsize = MAX((olen * 2), 1024);
   char *buf = MUTT_MEM_MALLOC(bufsize, char);
 
-  snprintf(buf, bufsize, "AUTH %s", mech);
-  olen = strlen(buf);
+  snprintf(buf, bufsize, "AUTH %s\r\n", mech);
+  mutt_socket_send(adata->conn, buf);
 
   /* looping protocol */
   while (true)
   {
-    mutt_str_copy(buf + olen, "\r\n", bufsize - olen);
-    mutt_socket_send(adata->conn, buf);
     if (mutt_socket_readln_d(inbuf, sizeof(inbuf), adata->conn, MUTT_SOCK_LOG_FULL) < 0)
     {
       sasl_dispose(&saslconn);
@@ -284,6 +288,13 @@ static enum PopAuthRes pop_auth_sasl(struct PopAccountData *adata, const char *m
         goto bail;
       }
     }
+    else
+    {
+      olen = 0;
+    }
+
+    mutt_str_copy(buf + olen, "\r\n", bufsize - olen);
+    mutt_socket_send_redacted(adata->conn, buf, "*");
   }
 
   if (rc != SASL_OK)
