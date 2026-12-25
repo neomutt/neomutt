@@ -1018,8 +1018,12 @@ enum MxStatus mx_mbox_sync(struct Mailbox *m)
      * sort order in order to synchronize folders.
      *
      * MH and maildir are safe.  mbox-style seems to need re-sorting,
-     * at least with the new threading code.  */
-    if (purge || ((m->type != MUTT_MAILDIR) && (m->type != MUTT_MH)))
+     * at least with the new threading code.
+     *
+     * If the sync found new mail or a reopened mailbox, only the backend knows
+     * whether it wrote our changes, so it updates the tables itself.  */
+    if ((rc == MX_STATUS_OK) &&
+        (purge || ((m->type != MUTT_MAILDIR) && (m->type != MUTT_MH))))
     {
       /* IMAP does this automatically after handling EXPUNGE */
       if (m->type != MUTT_IMAP)
