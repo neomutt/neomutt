@@ -29,12 +29,16 @@
  */
 
 #include "config.h"
+#include <errno.h>
 #include <gnutls/gnutls.h>
 #include <gnutls/x509.h>
+#include <poll.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <time.h>
 #include "private.h"
 #include "mutt/lib.h"
@@ -851,25 +855,119 @@ static int tls_set_priority(struct TlsSockData *data)
 #endif
 
 /**
- * tls_socket_poll_with_timeout - Poll a socket with configured timeout
- * @param conn Connection to poll
- * @retval true  Socket is ready
- * @retval false Timeout or error occurred
+ * tls_timeout_remaining_ms - Compute remaining socket timeout budget
+ * @param conn     Connection (for error reporting)
+ * @param start_ms Pointer to operation start timestamp in milliseconds
+ * @retval -1 Wait indefinitely (socket_timeout <= 0)
+ * @retval  0 Timeout exhausted (error emitted)
+ * @retval >0 Remaining milliseconds to wait
  */
-static bool tls_socket_poll_with_timeout(struct Connection *conn)
+static int tls_timeout_remaining_ms(struct Connection *conn, uint64_t *start_ms)
 {
   const short c_socket_timeout = cs_subset_number(NeoMutt->sub, "socket_timeout");
-  const int poll_rc = raw_socket_poll(conn, c_socket_timeout);
-  if (poll_rc <= 0)
-  {
-    // Timeout or error
-    if (poll_rc == 0)
-      mutt_error(_("Connection to %s timed out"), conn->account.host);
+  if (c_socket_timeout <= 0)
+    return -1;
 
+  const uint64_t timeout_ms = (uint64_t) c_socket_timeout * 1000;
+  const uint64_t now_ms = mutt_date_monotonic_ms();
+  if (now_ms < *start_ms)
+    *start_ms = now_ms;
+
+  const uint64_t elapsed_ms = now_ms - *start_ms;
+  if (elapsed_ms >= timeout_ms)
+  {
+    mutt_error(_("Connection to %s timed out"), conn->account.host);
+    return 0;
+  }
+
+  return (int) (timeout_ms - elapsed_ms);
+}
+
+/**
+ * tls_socket_poll_with_timeout - Poll a socket with configured timeout
+ * @param conn     Connection to poll
+ * @param session  GnuTLS session (used to determine poll direction)
+ * @param start_ms Pointer to operation start timestamp in milliseconds
+ * @retval true  Socket is ready
+ * @retval false Timeout, interrupt, or error occurred
+ */
+static bool tls_socket_poll_with_timeout(struct Connection *conn,
+                                         gnutls_session_t session, uint64_t *start_ms)
+{
+  if (conn->fd < 0)
+  {
+    mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(EBADF));
     return false;
   }
 
-  return true;
+  const short events = gnutls_record_get_direction(session) ? POLLOUT : POLLIN;
+  struct pollfd pfd = { .fd = conn->fd, .events = events };
+
+  while (true)
+  {
+    const int remaining_ms = tls_timeout_remaining_ms(conn, start_ms);
+    if (remaining_ms == 0)
+      return false;
+
+    const int poll_rc = poll(&pfd, 1, remaining_ms);
+    if (poll_rc > 0)
+    {
+      if (pfd.revents & POLLNVAL)
+      {
+        mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(EBADF));
+        return false;
+      }
+      return true;
+    }
+
+    if (poll_rc == 0)
+    {
+      mutt_error(_("Connection to %s timed out"), conn->account.host);
+      return false;
+    }
+
+    if (errno == EINTR)
+    {
+      if (SigInt)
+      {
+        mutt_error(_("Connection to %s has been aborted"), conn->account.host);
+        SigInt = false;
+        return false;
+      }
+      continue;
+    }
+
+    mutt_error(_("Error talking to %s (%s)"), conn->account.host, strerror(errno));
+    return false;
+  }
+}
+
+/**
+ * tls_socket_should_retry - Check whether a GnuTLS operation should be retried
+ * @param conn     Connection to retry on
+ * @param session  GnuTLS session
+ * @param rc       GnuTLS return code
+ * @param start_ms Pointer to operation start timestamp in milliseconds
+ * @retval true  Operation should be retried
+ * @retval false Non-retryable code, or aborted/timed out/failed (error emitted)
+ */
+static bool tls_socket_should_retry(struct Connection *conn, gnutls_session_t session,
+                                    ssize_t rc, uint64_t *start_ms)
+{
+  if ((rc != GNUTLS_E_AGAIN) && (rc != GNUTLS_E_INTERRUPTED))
+    return false;
+
+  if (SigInt)
+  {
+    mutt_error(_("Connection to %s has been aborted"), conn->account.host);
+    SigInt = false;
+    return false;
+  }
+
+  if (rc == GNUTLS_E_INTERRUPTED)
+    return tls_timeout_remaining_ms(conn, start_ms) != 0;
+
+  return tls_socket_poll_with_timeout(conn, session, start_ms);
 }
 
 /**
@@ -947,16 +1045,13 @@ static int tls_negotiate(struct Connection *conn)
 
   gnutls_credentials_set(data->session, GNUTLS_CRD_CERTIFICATE, data->xcred);
 
+  uint64_t start_ms = mutt_date_monotonic_ms();
+  mutt_sig_allow_interrupt(true);
   do
   {
     err = gnutls_handshake(data->session);
-    if (err == GNUTLS_E_AGAIN)
-    {
-      // Socket would block, wait for data to become available
-      if (!tls_socket_poll_with_timeout(conn))
-        goto fail;
-    }
-  } while ((err == GNUTLS_E_AGAIN) || (err == GNUTLS_E_INTERRUPTED));
+  } while (tls_socket_should_retry(conn, data->session, err, &start_ms));
+  mutt_sig_allow_interrupt(false);
 
   if (err < 0)
   {
@@ -965,7 +1060,7 @@ static int tls_negotiate(struct Connection *conn)
       mutt_error("gnutls_handshake: %s(%s)", gnutls_strerror(err),
                  gnutls_alert_get_name(gnutls_alert_get(data->session)));
     }
-    else
+    else if ((err != GNUTLS_E_AGAIN) && (err != GNUTLS_E_INTERRUPTED))
     {
       mutt_error("gnutls_handshake: %s", gnutls_strerror(err));
     }
@@ -1069,25 +1164,23 @@ static int tls_socket_read(struct Connection *conn, char *buf, size_t count)
     return -1;
   }
 
-  int rc;
+  uint64_t start_ms = mutt_date_monotonic_ms();
+  ssize_t rc = 0;
+  mutt_sig_allow_interrupt(true);
   do
   {
     rc = gnutls_record_recv(data->session, buf, count);
-    if (rc == GNUTLS_E_AGAIN)
-    {
-      // Socket would block, wait for data to become available
-      if (!tls_socket_poll_with_timeout(conn))
-        return -1;
-    }
-  } while ((rc == GNUTLS_E_AGAIN) || (rc == GNUTLS_E_INTERRUPTED));
+  } while (tls_socket_should_retry(conn, data->session, rc, &start_ms));
+  mutt_sig_allow_interrupt(false);
 
   if (rc < 0)
   {
-    mutt_error("tls_socket_read (%s)", gnutls_strerror(rc));
+    if ((rc != GNUTLS_E_AGAIN) && (rc != GNUTLS_E_INTERRUPTED))
+      mutt_error("tls_socket_read (%s)", gnutls_strerror((int) rc));
     return -1;
   }
 
-  return rc;
+  return (int) rc;
 }
 
 /**
@@ -1104,27 +1197,34 @@ static int tls_socket_write(struct Connection *conn, const char *buf, size_t cou
     return -1;
   }
 
+  if (count == 0)
+    return 0;
+
   do
   {
-    int rc;
+    uint64_t start_ms = mutt_date_monotonic_ms();
+    ssize_t rc = 0;
+    mutt_sig_allow_interrupt(true);
     do
     {
       rc = gnutls_record_send(data->session, buf + sent, count - sent);
-      if (rc == GNUTLS_E_AGAIN)
-      {
-        // Socket would block, wait for data to become available
-        if (!tls_socket_poll_with_timeout(conn))
-          return -1;
-      }
-    } while ((rc == GNUTLS_E_AGAIN) || (rc == GNUTLS_E_INTERRUPTED));
+    } while (tls_socket_should_retry(conn, data->session, rc, &start_ms));
+    mutt_sig_allow_interrupt(false);
 
-    if (rc < 0)
+    if (rc <= 0)
     {
-      mutt_error("tls_socket_write (%s)", gnutls_strerror(rc));
+      if ((rc < 0) && (rc != GNUTLS_E_AGAIN) && (rc != GNUTLS_E_INTERRUPTED))
+        mutt_error("tls_socket_write (%s)", gnutls_strerror((int) rc));
       return -1;
     }
 
     sent += rc;
+    if ((sent < count) && SigInt)
+    {
+      mutt_error(_("Connection to %s has been aborted"), conn->account.host);
+      SigInt = false;
+      return -1;
+    }
   } while (sent < count);
 
   // Narrowed to int for the Connection::write() interface; see #4940.
