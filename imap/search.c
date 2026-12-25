@@ -240,12 +240,12 @@ bool imap_search(struct Mailbox *m, const struct PatternList *pat)
   if (check_pattern_list(pat) == 0)
     return true;
 
-  struct Buffer *buf = buf_pool_get();
-  buf_addstr(buf, "UID SEARCH ");
-
   struct ImapAccountData *adata = imap_adata_get(m);
   if (!adata)
     return false;
+
+  struct Buffer *buf = buf_pool_get();
+  buf_addstr(buf, "UID SEARCH ");
 
   const bool ok = compile_search(adata, SLIST_FIRST(pat), buf) &&
                   (imap_exec(adata, buf_string(buf), IMAP_CMD_NONE) == IMAP_EXEC_SUCCESS);
