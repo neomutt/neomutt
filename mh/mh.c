@@ -214,9 +214,6 @@ static void mh_update_emails(struct MhEmailArray *mha, struct MhSequences *mhs)
   ARRAY_FOREACH(mdp, mha)
   {
     md = *mdp;
-    if (!md->email)
-      continue;
-
     char *p = strrchr(md->email->path, '/');
     if (p)
       p++;
@@ -563,13 +560,24 @@ static void mh_delayed_parsing(struct Mailbox *m, struct MhEmailArray *mha,
   struct HeaderCache *hc = hcache_open(c_header_cache, mailbox_path(m), NULL, true);
 #endif
 
+  int keep = 0;
   struct MhEmail *md = NULL;
   struct MhEmail **mdp = NULL;
   ARRAY_FOREACH(mdp, mha)
   {
     md = *mdp;
-    if (!md || !md->email || md->header_parsed)
+    if (!md || !md->email)
+    {
+      mh_entry_free(&md);
       continue;
+    }
+
+    if (md->header_parsed)
+    {
+      ARRAY_SET(mha, keep, md);
+      keep++;
+      continue;
+    }
 
     progress_update(progress, ARRAY_FOREACH_IDX_mdp, -1);
 
@@ -601,10 +609,15 @@ static void mh_delayed_parsing(struct Mailbox *m, struct MhEmailArray *mha,
       }
       else
       {
-        email_free(&md->email);
+        mh_entry_free(&md);
+        continue;
       }
     }
+
+    ARRAY_SET(mha, keep, md);
+    keep++;
   }
+  ARRAY_SHRINK(mha, ARRAY_SIZE(mha) - keep);
 #ifdef USE_HCACHE
   hcache_close(&hc);
 #endif
@@ -997,9 +1010,6 @@ static enum MxStatus mh_check(struct Mailbox *m)
   ARRAY_FOREACH(mdp, &mha)
   {
     md = *mdp;
-    if (!md->email)
-      continue;
-
     /* the hash key must survive past the header, which is freed below. */
     md->canon_fname = mutt_str_dup(md->email->path);
     mutt_hash_insert(fnames, md->canon_fname, md);
