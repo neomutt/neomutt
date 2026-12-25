@@ -2456,17 +2456,13 @@ static enum MxStatus imap_mbox_close(struct Mailbox *m)
   struct ImapAccountData *adata = imap_adata_get(m);
   struct ImapMboxData *mdata = imap_mdata_get(m);
 
-  /* Check to see if the mailbox is actually open */
-  if (!adata || !mdata)
-    return MX_STATUS_OK;
-
   /* imap_mbox_open_append() borrows the struct ImapAccountData temporarily,
    * just for the connection.
    *
    * So when these are equal, it means we are actually closing the
    * mailbox and should clean up adata.  Otherwise, we don't want to
    * touch adata - it's still being used.  */
-  if (m == adata->mailbox)
+  if (adata && (m == adata->mailbox))
   {
     if ((adata->status != IMAP_FATAL) && (adata->state >= IMAP_SELECTED))
     {
@@ -2485,8 +2481,10 @@ static enum MxStatus imap_mbox_close(struct Mailbox *m)
     adata->mailbox = adata->prev_mailbox;
     adata->prev_mailbox = NULL;
     imap_mbox_select(adata->mailbox);
-    imap_mdata_cache_reset(m->mdata);
   }
+
+  if (mdata)
+    imap_mdata_cache_reset(mdata);
 
   return MX_STATUS_OK;
 }
