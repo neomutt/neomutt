@@ -545,6 +545,7 @@ void test_fini(void);
   NEOMUTT_TEST_ITEM(test_imap_msg_set)                                         \
                                                                                \
   /* key */                                                                    \
+  NEOMUTT_TEST_ITEM(test_km_find_func)                                         \
   NEOMUTT_TEST_ITEM(test_mutt_push_macro_repeated)                             \
                                                                                \
   /* list */                                                                   \

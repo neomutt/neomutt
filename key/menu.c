@@ -32,25 +32,28 @@
 #include "core/lib.h"
 #include "gui/lib.h"
 #include "menu.h"
+#include "commands.h"
 #include "get.h"
 #include "keymap.h"
 #include "module_data.h"
 
 /**
- * km_bind - Set up a key binding
+ * km_bind_flags - Set up a key binding with flags
  * @param md      Menu Definition
  * @param key_str Key string
  * @param op      Operation, e.g. OP_IND_DELETE_MESSAGE
  * @param macro   Macro string
  * @param desc    Description of macro (OPTIONAL)
+ * @param flags   Flags, e.g. #KMF_PRIMARY
  * @param err     Buffer for error message
  * @retval #CommandResult Result e.g. #MUTT_CMD_SUCCESS
  *
  * Insert a key sequence into the specified map.
  * The map is sorted by ASCII value (lowest to highest)
  */
-enum CommandResult km_bind(const struct MenuDefinition *md, const char *key_str,
-                           int op, char *macro, char *desc, struct Buffer *err)
+enum CommandResult km_bind_flags(const struct MenuDefinition *md,
+                                 const char *key_str, int op, char *macro,
+                                 char *desc, KeymapFlags flags, struct Buffer *err)
 {
   if (!md || ARRAY_EMPTY(&md->submenus))
     return MUTT_CMD_ERROR;
@@ -70,6 +73,7 @@ enum CommandResult km_bind(const struct MenuDefinition *md, const char *key_str,
 
   struct Keymap *map = keymap_alloc(len, buf);
   map->op = op;
+  map->flags = flags;
   map->macro = mutt_str_dup(macro);
   map->desc = mutt_str_dup(desc);
 
@@ -133,6 +137,25 @@ enum CommandResult km_bind(const struct MenuDefinition *md, const char *key_str,
 }
 
 /**
+ * km_bind - Set up a key binding
+ * @param md      Menu Definition
+ * @param key_str Key string
+ * @param op      Operation, e.g. OP_IND_DELETE_MESSAGE
+ * @param macro   Macro string
+ * @param desc    Description of macro (OPTIONAL)
+ * @param err     Buffer for error message
+ * @retval #CommandResult Result e.g. #MUTT_CMD_SUCCESS
+ *
+ * Insert a key sequence into the specified map.
+ * The map is sorted by ASCII value (lowest to highest)
+ */
+enum CommandResult km_bind(const struct MenuDefinition *md, const char *key_str,
+                           int op, char *macro, char *desc, struct Buffer *err)
+{
+  return km_bind_flags(md, key_str, op, macro, desc, KMF_NONE, err);
+}
+
+/**
  * km_find_func - Find a function's mapping in a Menu
  * @param md    Menu Definition
  * @param func  Function, e.g. OP_IND_DELETE_MESSAGE
@@ -148,13 +171,23 @@ struct Keymap *km_find_func(const struct MenuDefinition *md, int func)
   ARRAY_FOREACH(smp, &md->submenus)
   {
     struct SubMenu *sm = *smp;
+    struct Keymap *fallback = NULL;
 
     struct Keymap *map = NULL;
     STAILQ_FOREACH(map, &sm->keymaps, entries)
     {
-      if (map->op == func)
+      if (map->op != func)
+        continue;
+
+      if (map->flags & KMF_PRIMARY)
         return map;
+
+      if (!fallback)
+        fallback = map;
     }
+
+    if (fallback)
+      return fallback;
   }
 
   return NULL;
