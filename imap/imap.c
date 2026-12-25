@@ -424,19 +424,19 @@ static int sync_helper(struct Mailbox *m, struct Email **emails, int num_emails,
   select_email_uids(emails, num_emails, flag, true, false, &uida);
   snprintf(buf, sizeof(buf), "+FLAGS.SILENT (%s)", name);
   int rc = imap_exec_msg_set(adata, "UID STORE", buf, &uida);
+  ARRAY_FREE(&uida);
   if (rc < 0)
     return rc;
   count += rc;
-  ARRAY_FREE(&uida);
 
   // Clear the flag (-FLAGS) on non-matching emails
   select_email_uids(emails, num_emails, flag, true, true, &uida);
   buf[0] = '-';
   rc = imap_exec_msg_set(adata, "UID STORE", buf, &uida);
+  ARRAY_FREE(&uida);
   if (rc < 0)
     return rc;
   count += rc;
-  ARRAY_FREE(&uida);
 
   return count;
 }
