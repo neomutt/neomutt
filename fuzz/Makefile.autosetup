@@ -3,13 +3,13 @@ FUZZ_OBJS   = fuzz/address.o fuzz/body.o fuzz/cli.o fuzz/date.o fuzz/mbox.o \
 
 CFLAGS	+= -I$(SRCDIR)/fuzz
 
-FUZZ_ADDRESS = fuzz/address-fuzz$(EXEEXT)
-FUZZ_BODY = fuzz/body-fuzz$(EXEEXT)
-FUZZ_CLI = fuzz/cli-fuzz$(EXEEXT)
-FUZZ_DATE = fuzz/date-fuzz$(EXEEXT)
-FUZZ_MBOX = fuzz/mbox-fuzz$(EXEEXT)
-FUZZ_PATTERN = fuzz/pattern-fuzz$(EXEEXT)
-FUZZ_RFC2047 = fuzz/rfc2047-fuzz$(EXEEXT)
+FUZZ_ADDRESS	= fuzz/address-fuzz$(EXEEXT)
+FUZZ_BODY	= fuzz/body-fuzz$(EXEEXT)
+FUZZ_CLI	= fuzz/cli-fuzz$(EXEEXT)
+FUZZ_DATE	= fuzz/date-fuzz$(EXEEXT)
+FUZZ_MBOX	= fuzz/mbox-fuzz$(EXEEXT)
+FUZZ_PATTERN	= fuzz/pattern-fuzz$(EXEEXT)
+FUZZ_RFC2047	= fuzz/rfc2047-fuzz$(EXEEXT)
 
 .PHONY: fuzz
 fuzz:	$(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) $(FUZZ_MBOX) \
