@@ -1,19 +1,26 @@
-FUZZ_OBJS   = fuzz/address.o fuzz/body.o fuzz/cli.o fuzz/date.o fuzz/mbox.o \
-	      fuzz/pattern.o fuzz/rfc2047.o
+FUZZ_OBJS   = fuzz/address.o fuzz/body.o fuzz/cli.o fuzz/date.o \
+	      fuzz/imap-parser.o fuzz/maildir-mh.o fuzz/mbox.o \
+	      fuzz/nntp-newsrc.o fuzz/pattern.o fuzz/rfc2047.o \
+	      fuzz/url-parser.o
 
 CFLAGS	+= -I$(SRCDIR)/fuzz
 
-FUZZ_ADDRESS = fuzz/address-fuzz$(EXEEXT)
-FUZZ_BODY = fuzz/body-fuzz$(EXEEXT)
-FUZZ_CLI = fuzz/cli-fuzz$(EXEEXT)
-FUZZ_DATE = fuzz/date-fuzz$(EXEEXT)
-FUZZ_MBOX = fuzz/mbox-fuzz$(EXEEXT)
-FUZZ_PATTERN = fuzz/pattern-fuzz$(EXEEXT)
-FUZZ_RFC2047 = fuzz/rfc2047-fuzz$(EXEEXT)
+FUZZ_ADDRESS	= fuzz/address-fuzz$(EXEEXT)
+FUZZ_BODY	= fuzz/body-fuzz$(EXEEXT)
+FUZZ_CLI	= fuzz/cli-fuzz$(EXEEXT)
+FUZZ_DATE	= fuzz/date-fuzz$(EXEEXT)
+FUZZ_IMAPPARSER	= fuzz/imap-parser-fuzz$(EXEEXT)
+FUZZ_MAILDIRMH	= fuzz/maildir-mh-fuzz$(EXEEXT)
+FUZZ_MBOX	= fuzz/mbox-fuzz$(EXEEXT)
+FUZZ_NNTPNEWSRC	= fuzz/nntp-newsrc-fuzz$(EXEEXT)
+FUZZ_PATTERN	= fuzz/pattern-fuzz$(EXEEXT)
+FUZZ_RFC2047	= fuzz/rfc2047-fuzz$(EXEEXT)
+FUZZ_URLPARSER	= fuzz/url-parser-fuzz$(EXEEXT)
 
 .PHONY: fuzz
-fuzz:	$(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) $(FUZZ_MBOX) \
-	$(FUZZ_PATTERN) $(FUZZ_RFC2047)
+fuzz:	$(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) \
+	$(FUZZ_IMAPPARSER) $(FUZZ_MAILDIRMH) $(FUZZ_MBOX) $(FUZZ_NNTPNEWSRC) \
+	$(FUZZ_PATTERN) $(FUZZ_RFC2047) $(FUZZ_URLPARSER)
 
 $(FUZZ_ADDRESS): fuzz/address.o $(NEOMUTTOBJS) $(LIBCOMMANDS) \
 		$(LIBHOOKS) $(MUTTLIBS) $(NEOMUTTLIBS)
@@ -43,9 +50,30 @@ $(FUZZ_DATE): fuzz/date.o $(NEOMUTTOBJS) $(LIBCOMMANDS) $(LIBHOOKS) \
 		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
 		$(LIB_FUZZING_ENGINE)
 
+$(FUZZ_IMAPPARSER): fuzz/imap-parser.o $(NEOMUTTOBJS) $(LIBCOMMANDS) \
+		$(LIBHOOKS) $(MUTTLIBS) $(NEOMUTTLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ fuzz/imap-parser.o $(NEOMUTTOBJS) \
+		$(LIBCOMMANDS) $(LIBHOOKS) $(MUTTLIBS) $(LIBCOMMANDS) \
+		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
+		$(LIB_FUZZING_ENGINE)
+
+$(FUZZ_MAILDIRMH): fuzz/maildir-mh.o $(NEOMUTTOBJS) $(LIBCOMMANDS) \
+		$(LIBHOOKS) $(MUTTLIBS) $(NEOMUTTLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ fuzz/maildir-mh.o $(NEOMUTTOBJS) \
+		$(LIBCOMMANDS) $(LIBHOOKS) $(MUTTLIBS) $(LIBCOMMANDS) \
+		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
+		$(LIB_FUZZING_ENGINE)
+
 $(FUZZ_MBOX): fuzz/mbox.o $(NEOMUTTOBJS) $(LIBCOMMANDS) $(LIBHOOKS) \
 		$(MUTTLIBS) $(NEOMUTTLIBS)
 	$(CXX) $(CXXFLAGS) -o $@ fuzz/mbox.o $(NEOMUTTOBJS) \
+		$(LIBCOMMANDS) $(LIBHOOKS) $(MUTTLIBS) $(LIBCOMMANDS) \
+		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
+		$(LIB_FUZZING_ENGINE)
+
+$(FUZZ_NNTPNEWSRC): fuzz/nntp-newsrc.o $(NEOMUTTOBJS) $(LIBCOMMANDS) \
+		$(LIBHOOKS) $(MUTTLIBS) $(NEOMUTTLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ fuzz/nntp-newsrc.o $(NEOMUTTOBJS) \
 		$(LIBCOMMANDS) $(LIBHOOKS) $(MUTTLIBS) $(LIBCOMMANDS) \
 		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
 		$(LIB_FUZZING_ENGINE)
@@ -64,13 +92,23 @@ $(FUZZ_RFC2047): fuzz/rfc2047.o $(NEOMUTTOBJS) $(LIBCOMMANDS) $(LIBHOOKS) \
 		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
 		$(LIB_FUZZING_ENGINE)
 
-all-fuzz: $(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) $(FUZZ_MBOX) \
-	  $(FUZZ_PATTERN) $(FUZZ_RFC2047)
+$(FUZZ_URLPARSER): fuzz/url-parser.o $(NEOMUTTOBJS) $(LIBCOMMANDS) \
+		$(LIBHOOKS) $(MUTTLIBS) $(NEOMUTTLIBS)
+	$(CXX) $(CXXFLAGS) -o $@ fuzz/url-parser.o $(NEOMUTTOBJS) \
+		$(LIBCOMMANDS) $(LIBHOOKS) $(MUTTLIBS) $(LIBCOMMANDS) \
+		$(LIBPARSE) $(LIBCONFIG) $(NEOMUTTLIBS) $(LDFLAGS) $(LIBS) \
+		$(LIB_FUZZING_ENGINE)
+
+all-fuzz: $(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) \
+	  $(FUZZ_IMAPPARSER) $(FUZZ_MAILDIRMH) $(FUZZ_MBOX) $(FUZZ_NNTPNEWSRC) \
+	  $(FUZZ_PATTERN) $(FUZZ_RFC2047) $(FUZZ_URLPARSER)
 
 clean-fuzz:
 	$(RM) $(FUZZ_ADDRESS) $(FUZZ_BODY) $(FUZZ_CLI) $(FUZZ_DATE) \
-		$(FUZZ_MBOX) $(FUZZ_PATTERN) $(FUZZ_RFC2047) \
-		$(FUZZ_OBJS) $(FUZZ_OBJS:.o=.Po)
+	      $(FUZZ_IMAPPARSER) $(FUZZ_MAILDIRMH) $(FUZZ_MBOX) \
+	      $(FUZZ_NNTPNEWSRC) $(FUZZ_PATTERN) $(FUZZ_RFC2047) \
+	      $(FUZZ_URLPARSER) \
+	      $(FUZZ_OBJS) $(FUZZ_OBJS:.o=.Po)
 
 install-fuzz:
 uninstall-fuzz:

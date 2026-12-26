@@ -16,9 +16,13 @@ fuzz/address-fuzz
 fuzz/body-fuzz
 fuzz/cli-fuzz
 fuzz/date-fuzz
+fuzz/imap-parser-fuzz
+fuzz/maildir-mh-fuzz
 fuzz/mbox-fuzz
+fuzz/nntp-newsrc-fuzz
 fuzz/pattern-fuzz
 fuzz/rfc2047-fuzz
+fuzz/url-parser-fuzz
 
 # Build products
 *.o
