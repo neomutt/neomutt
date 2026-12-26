@@ -816,7 +816,7 @@ msgstr "Löschen"
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "Tgl Aktiv"
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -836,7 +836,7 @@ msgstr "Autocrypt-Accounts"
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
 msgid "enabled"
-msgstr ""
+msgstr "aktiviert"
 
 #
 #. L10N: Autocrypt Account menu.
