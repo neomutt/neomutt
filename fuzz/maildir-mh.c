@@ -21,9 +21,11 @@
  */
 
 #include "config.h"
+#include <limits.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 #include "mutt/lib.h"
 #include "config/lib.h"
@@ -85,7 +87,6 @@ static const struct Module *Modules[] = {
 };
 
 #define MAX_MSGS 32
-#define BASE_DIR "/tmp/mutt-fuzz-md"
 
 /**
  * write_file - Write a buffer to a file under the mailbox tree
@@ -97,7 +98,7 @@ static const struct Module *Modules[] = {
  */
 static bool write_file(const char *dir, const char *name, const uint8_t *data, size_t len)
 {
-  char path[512];
+  char path[PATH_MAX] = { 0 };
   snprintf(path, sizeof(path), "%s/%s", dir, name);
   FILE *fp = fopen(path, "wb");
   if (!fp)
@@ -121,6 +122,19 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
   if (size > 32768)
     return -1;
 
+  const char *tmpdir = getenv("TMPDIR");
+  if (!tmpdir || !*tmpdir)
+    tmpdir = "/tmp";
+
+  char base_dir[PATH_MAX - 256] = { 0 };
+
+  int len = snprintf(base_dir, sizeof(base_dir), "%s/mutt-fuzz-md-XXXXXX", tmpdir);
+  if ((len < 0) || ((size_t) len >= sizeof(base_dir)))
+    return -1;
+
+  if (!mkdtemp(base_dir))
+    return -1;
+
   MuttLogger = log_disp_null;
 
   NeoMutt = neomutt_new();
@@ -142,17 +156,14 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
   const uint8_t *p = data + 1;
   size_t remain = size - 1;
 
-  mutt_file_rmtree(BASE_DIR);
-  mkdir(BASE_DIR, 0777);
-
   // Split the input into NUL-separated records and lay out the tree.
   if (type == MUTT_MAILDIR)
   {
-    char sub[256];
+    char sub[PATH_MAX] = { 0 };
     static const char *const subdirs[3] = { "tmp", "new", "cur" };
     for (int i = 0; i < 3; i++)
     {
-      snprintf(sub, sizeof(sub), "%s/%s", BASE_DIR, subdirs[i]);
+      snprintf(sub, sizeof(sub), "%s/%s", base_dir, subdirs[i]);
       mkdir(sub, 0777);
     }
   }
@@ -167,7 +178,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 
     if (rec_len > 0)
     {
-      char name[256];
+      char name[256] = { 0 };
       if (type == MUTT_MAILDIR)
       {
         if (msg & 1)
@@ -183,17 +194,17 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         {
           snprintf(name, sizeof(name), "new/%d.mutt.fuzz", msg);
         }
-        write_file(BASE_DIR, name, rec, rec_len);
+        write_file(base_dir, name, rec, rec_len);
       }
       else if (msg == 0)
       {
         // MH: first record becomes the .mh_sequences control file
-        write_file(BASE_DIR, ".mh_sequences", rec, rec_len);
+        write_file(base_dir, ".mh_sequences", rec, rec_len);
       }
       else
       {
         snprintf(name, sizeof(name), "%d", msg);
-        write_file(BASE_DIR, name, rec, rec_len);
+        write_file(base_dir, name, rec, rec_len);
       }
       msg++;
     }
@@ -204,7 +215,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 
   // Open the tree through the real mx path and parse every message body.
   struct Mailbox *m = mailbox_new();
-  buf_addstr(&m->pathbuf, BASE_DIR);
+  buf_addstr(&m->pathbuf, base_dir);
   m->type = type;
   m->mx_ops = mx_get_ops(m->type);
 
@@ -219,13 +230,13 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
       if (!msgp)
         continue;
       mutt_parse_part(msgp->fp, e->body);
-      message_free(&msgp);
+      mx_msg_close(m, &msgp);
     }
     mx_mbox_close(m);
   }
   mailbox_free(&m);
 
-  mutt_file_rmtree(BASE_DIR);
+  mutt_file_rmtree(base_dir);
 
   neomutt_cleanup(NeoMutt);
   neomutt_free(&NeoMutt);

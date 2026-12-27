@@ -93,7 +93,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 
   // NUL-terminated copy for the C-string APIs below (raw `data` is not
   // NUL-terminated and must never be passed to them directly).
-  char value[8192 + 1];
+  char value[8192 + 1] = { 0 };
   memcpy(value, data, size);
   value[size] = '\0';
 
