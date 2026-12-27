@@ -1,0 +1,11 @@
+From alice@example.com Mon Jan  1 00:00:00 2024
+Subject: Invalid length
+Content-Length: 999999999
+Lines: 2
+
+Short body.
+
+From bob@example.com Tue Jan  2 12:34:56 2024
+Subject: Next
+
+Text.

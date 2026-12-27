@@ -1,0 +1,14 @@
+From alice@example.com Mon Jan  1 00:00:00 2024
+From: alice@example.com
+Subject: First
+Status: RO
+X-Status: AF
+
+First message.
+>From escaped body line
+
+From bob@example.com Tue Jan  2 12:34:56 2024
+From: bob@example.com
+Subject: Second
+
+Second message.

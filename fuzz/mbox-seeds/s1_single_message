@@ -1,0 +1,7 @@
+From alice@example.com Mon Jan  1 00:00:00 2024
+From: Alice <alice@example.com>
+To: bob@example.com
+Subject: Hello
+Date: Mon, 1 Jan 2024 00:00:00 +0000
+
+Hello, Bob.

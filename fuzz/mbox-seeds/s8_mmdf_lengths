@@ -1,0 +1,15 @@
+
+From alice@example.com Mon Jan  1 00:00:00 2024
+Subject: MMDF length
+Content-Length: 6
+Lines: 1
+
+hello
+
+
+Subject: Second
+Content-Length: 9999
+Lines: 1
+
+world
+

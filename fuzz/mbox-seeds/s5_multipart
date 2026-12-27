@@ -1,0 +1,16 @@
+From alice@example.com Mon Jan  1 00:00:00 2024
+Subject: Multipart message
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="boundary"
+
+--boundary
+Content-Type: text/plain
+
+Hello.
+--boundary
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="hello.txt"
+Content-Transfer-Encoding: base64
+
+SGVsbG8K
+--boundary--
