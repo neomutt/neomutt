@@ -151,6 +151,42 @@ void test_expando_filter(void)
     TEST_CHECK_STR_EQ(buf_string(buf), ">apple<");
     expando_free(&exp);
 
+    // If the output of the filter ends in %, it's parsed as a format string
+    static const struct Mapping filter_tests[] = {
+      // clang-format off
+      { "echo '>%%a<%%'|",   7 }, // >%a<%  -> >apple<
+      { "echo '>%%3a<%%'|",  7 }, // >%3a<% -> >apple<
+      { "echo '>%%a<'|",     4 }, // >%a<   -> unchanged
+      { "echo '>%%a<%%%%'|", 5 }, // >%a<%% -> >%a<%
+      { "echo '>%%z<%%'|",   5 }, // >%z<%  -> unchanged, unknown expando
+      { "echo '%%'|",        0 }, // %      -> empty
+      // clang-format on
+    };
+    static const char *filter_results[] = {
+      ">apple<", ">apple<", ">%a<", ">%a<%", ">%z<%", "",
+    };
+
+    for (size_t i = 0; i < countof(filter_tests); i++)
+    {
+      TEST_CASE(filter_tests[i].name);
+      buf_reset(buf);
+      exp = expando_parse(filter_tests[i].name, TestFormatDef, err);
+      TEST_CHECK(exp != NULL);
+      rc = expando_filter(exp, TestRenderCallback, NULL, MUTT_FORMAT_NONE, -1, EnvList, buf);
+      TEST_CHECK_NUM_EQ(rc, filter_tests[i].value);
+      TEST_CHECK_STR_EQ(buf_string(buf), filter_results[i]);
+      expando_free(&exp);
+    }
+
+    // The parsed output has to fit the screen, too
+    buf_reset(buf);
+    exp = expando_parse("echo '>%%a<%%'|", TestFormatDef, err);
+    TEST_CHECK(exp != NULL);
+    rc = expando_filter(exp, TestRenderCallback, NULL, MUTT_FORMAT_NONE, 4, EnvList, buf);
+    TEST_CHECK_NUM_EQ(rc, 4);
+    TEST_CHECK_STR_EQ(buf_string(buf), ">app");
+    expando_free(&exp);
+
     buf_pool_release(&buf);
     buf_pool_release(&err);
   }

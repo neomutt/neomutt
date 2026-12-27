@@ -39,8 +39,9 @@ struct ExpandoDefinition;
  */
 struct Expando
 {
-  const char         *string;  ///< Pointer to the parsed string
-  struct ExpandoNode *node;    ///< Parsed tree
+  const char *string;                   ///< Pointer to the parsed string
+  struct ExpandoNode *node;             ///< Parsed tree
+  const struct ExpandoDefinition *defs; ///< Definitions used to parse the string
 };
 
 void            expando_free(struct Expando **ptr);

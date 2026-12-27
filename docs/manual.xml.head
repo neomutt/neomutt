@@ -7961,7 +7961,8 @@ mailboxes $my_mx +mailbox3
           spaces as separator. The string returned will be used for display. If
           the returned string ends in %, it will be passed through the
           formatter a second time. This allows the filter to generate
-          a replacement format string including % expandos.
+          a replacement format string including % expandos. To display a % at
+          the end of the line, the string must end in %%.
         </para>
         <para>
           All % expandos in a format string are expanded before the script is
