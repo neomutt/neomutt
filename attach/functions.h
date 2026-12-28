@@ -23,8 +23,12 @@
 #ifndef MUTT_ATTACH_FUNCTIONS_H
 #define MUTT_ATTACH_FUNCTIONS_H
 
+#include <stdbool.h>
+
 struct KeyEvent;
 struct MuttWindow;
+struct AttachCtx;
+struct AttachPtrArray;
 
 /**
  * struct AttachFunctionData - Data passed to Attach worker functions
@@ -60,5 +64,9 @@ struct AttachFunction
 };
 
 int attach_function_dispatcher(struct MuttWindow *win, const struct KeyEvent *event);
+void attach_apply_set_deleted(struct AttachCtx *actx, struct AttachPtrArray *apa,
+                              bool deleted, int *num_changed, int *num_blocked);
+int attach_resolve_index(struct AttachCtx *actx, struct AttachPtrArray *apa,
+                         int index, int count, bool deleting);
 
 #endif /* MUTT_ATTACH_FUNCTIONS_H */

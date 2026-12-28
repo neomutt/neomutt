@@ -29,6 +29,7 @@
 #include "email/lib.h"
 #include "attach/lib.h"
 #include "menu/lib.h"
+#include "attach/functions.h"
 #include "test_common.h"
 
 static void check_attach_selection(struct AttachPtrArray *aa,
@@ -121,6 +122,70 @@ void test_aa_add_selection(void)
     b4.tagged = false;
     ARRAY_FREE(&aa);
   }
+}
+
+void test_attach_resolve_index(void)
+{
+  struct Body bodies[6] = { 0 };
+  struct AttachPtr a = { .body = &bodies[0], .level = 1, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr b = { .body = &bodies[1], .level = 2, .parent = &a, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr c = { .body = &bodies[2], .level = 2, .parent = &a, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr d = { .body = &bodies[3], .level = 3, .parent = &c, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr e = { .body = &bodies[4], .level = 1, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr f = { .body = &bodies[5], .level = 1, .parent_type = TYPE_MULTIPART };
+  struct AttachPtr *idx[] = { &a, &b, &c, &d, &e, &f };
+  short expanded[] = { 0, 1, 2, 3, 4, 5 };
+  short collapsed[] = { 0, 4, 5 };
+  struct AttachCtx actx = { .idx = idx, .idxlen = 6, .v2r = expanded, .vcount = 6 };
+  struct Menu menu = { .current = 0 };
+  struct AttachPtrArray selected = ARRAY_HEAD_INITIALIZER;
+
+  TEST_CASE("Expanded subtree is skipped on delete and undelete");
+  aa_add_selection(&selected, &actx, &menu, false, 1);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 1, true), 4);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 1, false), 4);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 0, true), 4);
+  actx.vcount = 4;
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 1, true), 0);
+  actx.vcount = 6;
+  ARRAY_FREE(&selected);
+
+  TEST_CASE("Repeat count includes selected ancestors and descendants");
+  aa_add_selection(&selected, &actx, &menu, false, 2);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 2, true), 4);
+  ARRAY_FREE(&selected);
+  menu.current = 1;
+  aa_add_selection(&selected, &actx, &menu, false, 2);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 1, 2, false), 4);
+  ARRAY_FREE(&selected);
+
+  TEST_CASE("Collapsed descendants do not count as visible entries");
+  a.collapsed = true;
+  actx.v2r = collapsed;
+  actx.vcount = 3;
+  menu.current = 0;
+  aa_add_selection(&selected, &actx, &menu, false, 1);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 1, true), 1);
+  ARRAY_FREE(&selected);
+  aa_add_selection(&selected, &actx, &menu, false, 2);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 2, false), 2);
+  ARRAY_FREE(&selected);
+
+  TEST_CASE("No following item leaves the cursor in place");
+  menu.current = 2;
+  aa_add_selection(&selected, &actx, &menu, false, 1);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 2, 1, true), 2);
+  ARRAY_FREE(&selected);
+
+  TEST_CASE("A rejected selection does not cause its descendants to be skipped");
+  a.collapsed = false;
+  actx.v2r = expanded;
+  actx.vcount = 6;
+  a.parent_type = TYPE_MESSAGE;
+  menu.current = 0;
+  aa_add_selection(&selected, &actx, &menu, false, 2);
+  TEST_CHECK_NUM_EQ(attach_resolve_index(&actx, &selected, 0, 2, true), 2);
+  ARRAY_FREE(&selected);
 }
 
 void test_ba_add_selection(void)

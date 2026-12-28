@@ -1058,7 +1058,7 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
 }
 
 /**
- * mutt_generate_recvattach_list - Create a list of attachments
+ * generate_recvattach_list - Add a level of the received attachment tree
  * @param actx        Attachment context
  * @param e           Email
  * @param b           Body of email
@@ -1066,10 +1066,11 @@ int mutt_attach_display_loop(struct ConfigSubset *sub, struct Menu *menu, int op
  * @param parent_type Type, e.g. #TYPE_MULTIPART
  * @param level       Attachment depth
  * @param decrypted   True if attachment has been decrypted
+ * @param parent      Parent entry, or NULL at the root
  */
-void mutt_generate_recvattach_list(struct AttachCtx *actx, struct Email *e,
-                                   struct Body *b, FILE *fp, int parent_type,
-                                   int level, bool decrypted)
+static void generate_recvattach_list(struct AttachCtx *actx, struct Email *e,
+                                     struct Body *b, FILE *fp, int parent_type, int level,
+                                     bool decrypted, const struct AttachPtr *parent)
 {
   struct Body *bp = NULL;
   struct Body *new_body = NULL;
@@ -1129,7 +1130,7 @@ void mutt_generate_recvattach_list(struct AttachCtx *actx, struct Email *e,
     {
       mutt_actx_add_fp(actx, fp_new);
       mutt_actx_add_body(actx, new_body);
-      mutt_generate_recvattach_list(actx, e, new_body, fp_new, parent_type, level, 1);
+      generate_recvattach_list(actx, e, new_body, fp_new, parent_type, level, true, parent);
       continue;
     }
 
@@ -1144,21 +1145,39 @@ void mutt_generate_recvattach_list(struct AttachCtx *actx, struct Email *e,
     ap->body = bp;
     ap->fp = fp;
     bp->aptr = ap;
+    ap->parent = parent;
     ap->parent_type = parent_type;
     ap->level = level;
     ap->decrypted = decrypted;
 
     if (mutt_is_message_type(bp->type, bp->subtype))
     {
-      mutt_generate_recvattach_list(actx, bp->email, bp->parts, fp, bp->type,
-                                    level + 1, decrypted);
+      generate_recvattach_list(actx, bp->email, bp->parts, fp, bp->type,
+                               level + 1, decrypted, ap);
       e->security |= bp->email->security;
     }
     else
     {
-      mutt_generate_recvattach_list(actx, e, bp->parts, fp, bp->type, level + 1, decrypted);
+      generate_recvattach_list(actx, e, bp->parts, fp, bp->type, level + 1, decrypted, ap);
     }
   }
+}
+
+/**
+ * mutt_generate_recvattach_list - Create a list of received attachments
+ * @param actx        Attachment context
+ * @param e           Email
+ * @param b           Body of email
+ * @param fp          File to read from
+ * @param parent_type Type, e.g. #TYPE_MULTIPART
+ * @param level       Attachment depth
+ * @param decrypted   True if attachment has been decrypted
+ */
+void mutt_generate_recvattach_list(struct AttachCtx *actx, struct Email *e,
+                                   struct Body *b, FILE *fp, int parent_type,
+                                   int level, bool decrypted)
+{
+  generate_recvattach_list(actx, e, b, fp, parent_type, level, decrypted, NULL);
 }
 
 /**

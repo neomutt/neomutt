@@ -57,7 +57,7 @@ const char *opcodes_get_name       (int op);
   /* L10N: Help for Attach Function: <copy-attachment> */ \
   _fmt(OP_ATT_COPY_ATTACHMENT,                    N_("Make a temporary copy of an attachment")) \
   /* L10N: Help for Attach Function: <delete-attachment> */ \
-  _fmt(OP_ATT_DELETE_ATTACHMENT,                  N_("Mark the current attachment for deletion (executed on mailbox exit or sync)")) \
+  _fmt(OP_ATT_DELETE_ATTACHMENT,                  N_("Mark the current attachment and its children for deletion (on mailbox exit or sync)")) \
   /* L10N: Help for Attach Function: <detach-file> */ \
   _fmt(OP_ATT_DETACH_FILE,                        N_("Delete the current entry")) \
   /* L10N: Help for Attach Function: <edit-attachment-name> */ \

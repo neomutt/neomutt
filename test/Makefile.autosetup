@@ -44,7 +44,8 @@ ATOI_OBJS	= test/atoi/mutt_str_atoi.o \
 		  test/atoi/mutt_str_atoull.o \
 		  test/atoi/mutt_str_atous.o
 
-ATTACH_OBJS	= test/attach/mutt_actx_add_attach.o \
+ATTACH_OBJS	= test/attach/deleted.o \
+		  test/attach/mutt_actx_add_attach.o \
 		  test/attach/mutt_actx_add_body.o \
 		  test/attach/mutt_actx_add_fp.o \
 		  test/attach/mutt_actx_entries_free.o \

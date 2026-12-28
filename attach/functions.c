@@ -278,16 +278,18 @@ static int op_toggle_attachment_tree(struct AttachFunctionData *fdata,
 
 /**
  * attach_apply_set_deleted - Apply the deleted flag to a working set of attachments
+ * @param[in]  actx        Attachment context
  * @param[in]  apa         Working set of AttachPtr pointers
  * @param[in]  deleted     true to mark as deleted, false to undelete
  * @param[out] num_changed Number of attachments actually changed
  * @param[out] num_blocked Number of attachments rejected (non-multipart)
  *
- * Only multipart attachments may be deleted. Non-multipart attachments in
- * the working set are skipped and counted in @a num_blocked.
+ * Only attachments with a multipart parent may be deleted directly.
+ * Other selected attachments are skipped and counted in @a num_blocked,
+ * unless a selected ancestor covers them.
  */
-static void attach_apply_set_deleted(struct AttachPtrArray *apa, bool deleted,
-                                     int *num_changed, int *num_blocked)
+void attach_apply_set_deleted(struct AttachCtx *actx, struct AttachPtrArray *apa,
+                              bool deleted, int *num_changed, int *num_blocked)
 {
   int changed = 0;
   int blocked = 0;
@@ -303,11 +305,39 @@ static void attach_apply_set_deleted(struct AttachPtrArray *apa, bool deleted,
 
       if (deleted && (ap->parent_type != TYPE_MULTIPART))
       {
-        blocked++;
+        bool covered = false;
+        const struct AttachPtr *parent = ap->parent;
+        for (; parent && !covered; parent = parent->parent)
+        {
+          struct AttachPtr **selected = NULL;
+          ARRAY_FOREACH(selected, apa)
+          {
+            if ((*selected == parent) && (parent->parent_type == TYPE_MULTIPART))
+            {
+              covered = true;
+              break;
+            }
+          }
+        }
+        if (!covered)
+          blocked++;
         continue;
       }
 
       ap->body->deleted = deleted;
+      for (int i = 0; actx && (i < actx->idxlen); i++)
+      {
+        struct AttachPtr *child = actx->idx[i];
+        for (const struct AttachPtr *parent = child->parent; parent;
+             parent = parent->parent)
+        {
+          if (parent == ap)
+          {
+            child->body->deleted = deleted;
+            break;
+          }
+        }
+      }
       changed++;
     }
   }
@@ -316,6 +346,48 @@ static void attach_apply_set_deleted(struct AttachPtrArray *apa, bool deleted,
     *num_changed = changed;
   if (num_blocked)
     *num_blocked = blocked;
+}
+
+/**
+ * attach_resolve_index - Find the next visible attachment after a selection
+ * @param actx     Attachment context
+ * @param apa      Selected attachments
+ * @param index    Current visible index
+ * @param count    Number of visible entries selected
+ * @param deleting True when deleting, false when undeleting
+ * @retval num Next index, or the current index if there is no next entry
+ */
+int attach_resolve_index(struct AttachCtx *actx, struct AttachPtrArray *apa,
+                         int index, int count, bool deleting)
+{
+  int n = (count > 1) ? count : 1;
+  if (n > (actx->vcount - index))
+    n = actx->vcount - index;
+
+  int next = index + n;
+  while (next < actx->vcount)
+  {
+    bool covered = false;
+    const struct AttachPtr *ap = actx->idx[actx->v2r[next]];
+    for (const struct AttachPtr *parent = ap->parent; parent && !covered;
+         parent = parent->parent)
+    {
+      struct AttachPtr **selected = NULL;
+      ARRAY_FOREACH(selected, apa)
+      {
+        if ((*selected == parent) && (!deleting || (parent->parent_type == TYPE_MULTIPART)))
+        {
+          covered = true;
+          break;
+        }
+      }
+    }
+    if (!covered)
+      break;
+    next++;
+  }
+
+  return (next < actx->vcount) ? next : index;
 }
 
 /**
@@ -372,33 +444,31 @@ static int op_delete_attachment(struct AttachFunctionData *fdata, const struct K
 
   int changed = 0;
   int blocked = 0;
-  attach_apply_set_deleted(&aa, true, &changed, &blocked);
-  const int num = ARRAY_SIZE(&aa);
-  ARRAY_FREE(&aa);
+  attach_apply_set_deleted(priv->actx, &aa, true, &changed, &blocked);
 
   if (blocked > 0)
     mutt_message(_("Only deletion of multipart attachments is supported"));
 
   if (changed == 0)
-    return blocked ? FR_ERROR : FR_NO_ACTION;
-
-  if (priv->menu->tag_prefix)
   {
-    menu_queue_redraw(priv->menu, MENU_REDRAW_INDEX);
+    ARRAY_FREE(&aa);
+    return blocked ? FR_ERROR : FR_NO_ACTION;
   }
-  else
+
+  if (!priv->menu->tag_prefix)
   {
     const bool c_resolve = cs_subset_bool(fdata->n->sub, "resolve");
-    const int next = menu_get_index(priv->menu) + num;
-    if (c_resolve && (next < priv->menu->max))
+    if (c_resolve)
     {
-      menu_set_index(priv->menu, next);
-    }
-    else
-    {
-      menu_queue_redraw(priv->menu, (num > 1) ? MENU_REDRAW_INDEX : MENU_REDRAW_CURRENT);
+      const int index = menu_get_index(priv->menu);
+      const int next = attach_resolve_index(priv->actx, &aa, index, event->count, true);
+      if (next != index)
+        menu_set_index(priv->menu, next);
     }
   }
+  ARRAY_FREE(&aa);
+  // Descendants may also gain a deletion marker.
+  menu_queue_redraw(priv->menu, MENU_REDRAW_INDEX);
 
   return FR_SUCCESS;
 }
@@ -484,27 +554,22 @@ static int op_undelete_attachment(struct AttachFunctionData *fdata, const struct
     return FR_NO_ACTION;
   }
 
-  attach_apply_set_deleted(&aa, false, NULL, NULL);
-  const int num = ARRAY_SIZE(&aa);
-  ARRAY_FREE(&aa);
+  attach_apply_set_deleted(priv->actx, &aa, false, NULL, NULL);
 
-  if (priv->menu->tag_prefix)
-  {
-    menu_queue_redraw(priv->menu, MENU_REDRAW_INDEX);
-  }
-  else
+  if (!priv->menu->tag_prefix)
   {
     const bool c_resolve = cs_subset_bool(fdata->n->sub, "resolve");
-    const int next = menu_get_index(priv->menu) + num;
-    if (c_resolve && (next < priv->menu->max))
+    if (c_resolve)
     {
-      menu_set_index(priv->menu, next);
-    }
-    else
-    {
-      menu_queue_redraw(priv->menu, (num > 1) ? MENU_REDRAW_INDEX : MENU_REDRAW_CURRENT);
+      const int index = menu_get_index(priv->menu);
+      const int next = attach_resolve_index(priv->actx, &aa, index, event->count, false);
+      if (next != index)
+        menu_set_index(priv->menu, next);
     }
   }
+  ARRAY_FREE(&aa);
+  // Descendants may also lose a deletion marker.
+  menu_queue_redraw(priv->menu, MENU_REDRAW_INDEX);
 
   return FR_SUCCESS;
 }

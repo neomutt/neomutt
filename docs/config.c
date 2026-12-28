@@ -280,7 +280,7 @@
 ** .dt \fBShort\fP .dd \fBLong Name\fP           .dd \fBDescription\fP
 ** .dt \fC%C\fP    .dd \fC%{charset}\fP          .dd Charset
 ** .dt \fC%c\fP    .dd \fC%{charset-convert}\fP  .dd Requires charset conversion (\fCn\fP or \fCc\fP)
-** .dt \fC%D\fP    .dd \fC%{deleted}\fP          .dd Deleted flag
+** .dt \fC%D\fP    .dd \fC%{deleted}\fP          .dd Attachment or parent marked for deletion
 ** .dt \fC%d\fP    .dd \fC%{description}\fP      .dd Description (if none, falls back to \fC%F\fP)
 ** .dt \fC%e\fP    .dd \fC%{mime-encoding}\fP    .dd MIME content-transfer-encoding
 ** .dt \fC%F\fP    .dd \fC%{file-disposition}\fP .dd Filename in content-disposition header (if none, falls back to \fC%f\fP)

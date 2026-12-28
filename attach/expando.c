@@ -130,6 +130,21 @@ static void body_charset_convert(const struct ExpandoNode *node, void *data,
 }
 
 /**
+ * attach_is_deleted - Check whether this entry will be removed on sync
+ * @param aptr Attachment entry
+ * @retval true The entry or an ancestor is marked for deletion
+ */
+static bool attach_is_deleted(const struct AttachPtr *aptr)
+{
+  for (; aptr; aptr = aptr->parent)
+  {
+    if (aptr->body->deleted)
+      return true;
+  }
+  return false;
+}
+
+/**
  * body_deleted - Body: Deleted - Implements ::get_string_t - @ingroup expando_get_string_api
  */
 static void body_deleted(const struct ExpandoNode *node, void *data,
@@ -138,7 +153,7 @@ static void body_deleted(const struct ExpandoNode *node, void *data,
   const struct AttachPtr *aptr = data;
 
   // NOTE(g0mb4): use $to_chars?
-  const char *s = aptr->body->deleted ? "D" : " ";
+  const char *s = attach_is_deleted(aptr) ? "D" : " ";
   buf_strcpy(buf, s);
 }
 
@@ -148,7 +163,7 @@ static void body_deleted(const struct ExpandoNode *node, void *data,
 static long body_deleted_num(const struct ExpandoNode *node, void *data, MuttFormatFlags flags)
 {
   const struct AttachPtr *aptr = data;
-  return aptr->body->deleted;
+  return attach_is_deleted(aptr);
 }
 
 /**

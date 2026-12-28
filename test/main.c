@@ -83,6 +83,8 @@ void test_fini(void);
                                                                                \
   /* attach */                                                                 \
   NEOMUTT_TEST_ITEM(test_aa_add_selection)                                     \
+  NEOMUTT_TEST_ITEM(test_attach_deleted)                                       \
+  NEOMUTT_TEST_ITEM(test_attach_resolve_index)                                 \
   NEOMUTT_TEST_ITEM(test_ba_add_selection)                                     \
   NEOMUTT_TEST_ITEM(test_mutt_actx_add_attach)                                 \
   NEOMUTT_TEST_ITEM(test_mutt_actx_add_body)                                   \
