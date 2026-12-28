@@ -393,6 +393,7 @@ void test_fini(void);
   NEOMUTT_TEST_ITEM(test_expando_helpers)                                      \
   NEOMUTT_TEST_ITEM(test_expando_if_else_false_render)                         \
   NEOMUTT_TEST_ITEM(test_expando_if_else_true_render)                          \
+  NEOMUTT_TEST_ITEM(test_expando_index_subject)                                \
   NEOMUTT_TEST_ITEM(test_expando_justify)                                      \
   NEOMUTT_TEST_ITEM(test_expando_nested_if_else)                               \
   NEOMUTT_TEST_ITEM(test_expando_nested_if_else_render)                        \

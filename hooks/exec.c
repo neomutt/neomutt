@@ -200,7 +200,8 @@ static int addr_hook(struct Buffer *path, enum CommandId id, struct Mailbox *m,
           hook->regex.pat_not)
       {
         buf_alloc(path, PATH_MAX);
-        mutt_make_string(path, -1, hook->expando, m, -1, e, MUTT_FORMAT_PLAIN, NULL);
+        mutt_make_string(path, -1, hook->expando, m, -1, e,
+                         MUTT_FORMAT_PLAIN | MUTT_FORMAT_RAW_SUBJECT, NULL);
         buf_fix_dptr(path);
         return 0;
       }

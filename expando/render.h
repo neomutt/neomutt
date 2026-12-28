@@ -41,6 +41,7 @@ enum MuttFormatFlag
   MUTT_FORMAT_ARROWCURSOR = 1U << 3,  ///< Reserve space for arrow_cursor
   MUTT_FORMAT_INDEX       = 1U << 4,  ///< This is a main index entry
   MUTT_FORMAT_PLAIN       = 1U << 5,  ///< Do not prepend DISP_TO, DISP_CC ...
+  MUTT_FORMAT_RAW_SUBJECT = 1U << 6,  ///< Do not apply the subject-regex rules
 };
 typedef uint8_t MuttFormatFlags;
 

@@ -723,8 +723,8 @@ static void email_index_hook(const struct ExpandoNode *node, void *data,
   if (!exp)
     return;
 
-  expando_filter(exp, IndexRenderCallbacks, data, MUTT_FORMAT_NONE, buf->dsize,
-                 NeoMutt->env, buf);
+  expando_filter(exp, IndexRenderCallbacks, data,
+                 flags & MUTT_FORMAT_RAW_SUBJECT, buf->dsize, NeoMutt->env, buf);
 }
 
 /**
@@ -1444,6 +1444,12 @@ static void envelope_subject(const struct ExpandoNode *node, void *data,
 
   if (flags & MUTT_FORMAT_INDEX)
     node_expando_set_color(node, MT_COLOR_INDEX_SUBJECT);
+
+  if (flags & MUTT_FORMAT_RAW_SUBJECT)
+  {
+    buf_strcpy(buf, e->env->subject);
+    return;
+  }
 
   subjectrx_apply_mods(e->env);
 

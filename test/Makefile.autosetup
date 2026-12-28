@@ -352,6 +352,7 @@ EXPANDO_OBJS	= test/expando/colors_render.o \
 		  test/expando/helpers.o \
 		  test/expando/if_else_false_render.o \
 		  test/expando/if_else_true_render.o \
+		  test/expando/index_subject.o \
 		  test/expando/justify.o \
 		  test/expando/nested_if_else.o \
 		  test/expando/nested_if_else_render.o \
