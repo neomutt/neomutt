@@ -136,7 +136,7 @@ static int pager_recalc(struct MuttWindow *win)
 static void line_reset_syntax(struct Line *line)
 {
   line->syntax_arr_size = 0;
-  MUTT_MEM_REALLOC(&line->syntax, 1, struct TextSyntax);
+  mutt_mem_realloc_T(&line->syntax, 1, struct TextSyntax);
   line->syntax[0].attr_color = NULL;
   line->syntax[0].first = -1;
   line->syntax[0].last = -1;
