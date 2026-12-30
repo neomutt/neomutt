@@ -55,7 +55,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-14 15:10+0000\n"
+"POT-Creation-Date: 2026-12-30 14:59+0000\n"
 "PO-Revision-Date: 2019-05-15 01:16-0400\n"
 "Last-Translator: Ivan Vilata i Balaguer <ivan@selidor.net>\n"
 "Language-Team: Catalan <ca@dodds.net>\n"
@@ -114,7 +114,7 @@ msgstr "Voleu acceptar?"
 
 #: alias/alias.c:523 attach/recvattach.c:322 attach/recvattach.c:345
 #: attach/recvattach.c:363 attach/recvattach.c:380 attach/recvattach.c:497
-#: pager/functions.c:935
+#: pager/functions.c:936
 msgid "Save to file: "
 msgstr "Desa al fitxer: "
 
@@ -152,7 +152,7 @@ msgstr "S’ha afegit l’àlies"
 #: hooks/parse.c:1211 imap/imap.c:100 imap/imap.c:151 index/subjectrx.c:74
 #: index/subjectrx.c:113 index/subjectrx.c:122 index/subjectrx.c:200
 #: index/subjectrx.c:232 key/commands.c:161 key/commands.c:212
-#: key/commands.c:463 key/commands.c:817 lua/commands.c:64 lua/commands.c:107
+#: key/commands.c:445 key/commands.c:799 lua/commands.c:64 lua/commands.c:107
 #: send/my_header.c:59 send/my_header.c:113 sidebar/commands.c:53
 #: sidebar/commands.c:84
 #, c-format
@@ -263,14 +263,14 @@ msgstr "unsubscribe { * | <regex> ... }"
 #: autocrypt/dlg_autocrypt.c:91 browser/dlg_browser.c:112
 #: browser/dlg_browser.c:124 conn/dlg_verifycert.c:67 history/dlg_history.c:82
 #: mlist/dlg_mlist.c:45 ncrypt/dlg_gpgme.c:94 ncrypt/dlg_pgp.c:93
-#: ncrypt/dlg_smime.c:75 pager/dlg_pager.c:68 pager/dlg_pager.c:79
-#: pager/dlg_pager.c:90 pager/dlg_pager.c:105 pattern/dlg_pattern.c:90
+#: ncrypt/dlg_smime.c:75 pager/dlg_pager.c:67 pager/dlg_pager.c:78
+#: pager/dlg_pager.c:89 pager/dlg_pager.c:104 pattern/dlg_pattern.c:90
 #: postpone/dlg_postpone.c:90
 msgid "Exit"
 msgstr "Ix"
 
 #: alias/dlg_alias.c:103 index/dlg_index.c:104 index/dlg_index.c:119
-#: pager/dlg_pager.c:94 pager/dlg_pager.c:110 postpone/dlg_postpone.c:91
+#: pager/dlg_pager.c:93 pager/dlg_pager.c:109 postpone/dlg_postpone.c:91
 msgid "Del"
 msgstr "Esborra"
 
@@ -298,8 +298,8 @@ msgstr "Selecciona"
 #: compose/dlg_compose.c:120 conn/dlg_verifycert.c:68 editor/window.c:50
 #: history/dlg_history.c:85 index/dlg_index.c:110 index/dlg_index.c:125
 #: mlist/dlg_mlist.c:47 mlist/functions.c:47 ncrypt/dlg_gpgme.c:97
-#: ncrypt/dlg_pgp.c:96 ncrypt/dlg_smime.c:77 pager/dlg_pager.c:71
-#: pager/dlg_pager.c:97 pager/dlg_pager.c:112 pattern/dlg_pattern.c:92
+#: ncrypt/dlg_pgp.c:96 ncrypt/dlg_smime.c:77 pager/dlg_pager.c:70
+#: pager/dlg_pager.c:96 pager/dlg_pager.c:111 pattern/dlg_pattern.c:92
 #: postpone/dlg_postpone.c:94
 msgid "Help"
 msgstr "Ajuda"
@@ -345,7 +345,7 @@ msgstr "No s’ha definit cap ordre de consulta"
 msgid "Query: "
 msgstr "Consulta: "
 
-#: alias/functions.c:338 browser/functions.c:960 index/functions.c:1363
+#: alias/functions.c:338 browser/functions.c:961 index/functions.c:1363
 msgid "Invalid message number"
 msgstr "El número de missatge no és vàlid"
 
@@ -472,11 +472,11 @@ msgstr "Imprimeix"
 msgid "Attachments"
 msgstr "Adjuncions"
 
-#: attach/functions.c:53 index/functions.c:3970
+#: attach/functions.c:53 index/functions.c:3972
 msgid "Function not permitted in attach-message mode"
 msgstr "No es permet aquesta funció al mode d’adjuntar missatges"
 
-#: attach/functions.c:221 flags.c:530 index/functions.c:3964 mx.c:930
+#: attach/functions.c:221 flags.c:530 index/functions.c:3966 mx.c:932
 msgid "Mailbox is read-only"
 msgstr "La bústia és de només lectura"
 
@@ -510,7 +510,7 @@ msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 msgid "You may only followup to message/rfc822 parts"
 msgstr "Només es poden redirigir parts de tipus «message/rfc822»"
 
-#: attach/functions.c:773 index/functions.c:3705
+#: attach/functions.c:773 index/functions.c:3707
 msgid "Reply by mail as poster prefers?"
 msgstr ""
 
@@ -524,8 +524,8 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "Cal que l’entrada «compose» de «mailcap» continga «%%s»."
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2539 gui/curs_lib.c:125 index/dlg_index.c:1240
-#: index/dlg_index.c:1285 pager/dlg_pager.c:460 pager/do_pager.c:166
+#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
 msgid "Error running \"%s\""
@@ -569,8 +569,8 @@ msgstr "No hi ha cap entrada adequada a «mailcap».  Es visualitza com a text."
 msgid "MIME type not defined.  Can't view attachment."
 msgstr "No s’ha definit el tipus MIME.  No es pot veure l’adjunció."
 
-#: attach/mutt_attach.c:576 attach/mutt_attach.c:776 attach/mutt_attach.c:1214
-#: attach/mutt_attach.c:1279 email/handler.c:609 ncrypt/functions_pgp.c:168
+#: attach/mutt_attach.c:576 attach/mutt_attach.c:776 attach/mutt_attach.c:1211
+#: attach/mutt_attach.c:1274 email/handler.c:609 ncrypt/functions_pgp.c:168
 #: ncrypt/pgpkey.c:307
 msgid "Can't create filter"
 msgstr "No s’ha pogut crear el filtre."
@@ -597,16 +597,16 @@ msgstr "---Adjunció: %s: %s"
 msgid "---Attachment: %s"
 msgstr "---Adjunció: %s"
 
-#: attach/mutt_attach.c:1011
+#: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: attach/mutt_attach.c:1026 attach/mutt_attach.c:1034
+#: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
 msgstr "Error d’escriptura."
 
-#: attach/mutt_attach.c:1303
+#: attach/mutt_attach.c:1296
 msgid "I don't know how to print that"
 msgstr "Es desconeix com imprimir l’adjunció."
 
@@ -642,23 +642,23 @@ msgstr "Redirigeix a: "
 
 #. L10N: s gets replaced by a MIME type, e.g. "text/plain" or
 #. application/octet-stream.
-#: attach/recvattach.c:786
+#: attach/recvattach.c:784
 #, c-format
 msgid "I don't know how to print %s attachments"
 msgstr "Es desconeix com imprimir adjuncions de tipus «%s»."
 
-#: attach/recvattach.c:874
+#: attach/recvattach.c:872
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
 msgstr[0] "Voleu imprimir l’adjunció?"
 msgstr[1] "Voleu imprimir l’adjunció?"
 
-#: attach/recvattach.c:915
+#: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
 msgstr "No es permeten els canvis estructurals als adjunts desxifrats."
 
-#: attach/recvattach.c:1143
+#: attach/recvattach.c:1139
 msgid "Can't decrypt encrypted message"
 msgstr "No s’ha pogut desxifrar el missatge xifrat."
 
@@ -1050,7 +1050,7 @@ msgstr "Dessubscriure"
 msgid "Catchup"
 msgstr ""
 
-#: browser/dlg_browser.c:291 browser/functions.c:677 browser/functions.c:1121
+#: browser/dlg_browser.c:291 browser/functions.c:678 browser/functions.c:1122
 #, c-format
 msgid "%s is not a directory"
 msgstr "«%s» no és un directori"
@@ -1086,117 +1086,122 @@ msgstr "Directori [%s], màscara de fitxers: %s"
 msgid "Can't attach a directory"
 msgstr "No es pot adjuntar un directori."
 
-#: browser/functions.c:238
+#: browser/functions.c:239
 msgid "New file name: "
 msgstr "Nom del nou fitxer: "
 
-#: browser/functions.c:319
+#: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
 msgstr "No hi ha cap fitxer que concorde amb la màscara de fitxers."
 
-#: browser/functions.c:320 sidebar/functions_fuzzy.c:190
+#: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
 #, fuzzy
 msgid "There are no mailboxes"
 msgstr "No hi ha cap missatge"
 
-#: browser/functions.c:431 browser/functions.c:897 browser/functions.c:983
+#: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
 msgstr "No hi ha cap fitxer que concorde amb la màscara de fitxers."
 
-#: browser/functions.c:446
+#: browser/functions.c:447
 msgid "Can't view a directory"
 msgstr "No es pot veure un directori."
 
-#: browser/functions.c:462
+#: browser/functions.c:463
 msgid "Error trying to view file"
 msgstr "Error en intentar veure el fitxer."
 
-#: browser/functions.c:585
+#: browser/functions.c:586
 msgid "Chdir to: "
 msgstr "Canvia al directori: "
 
-#: browser/functions.c:663 browser/functions.c:890
+#: browser/functions.c:664 browser/functions.c:891
 msgid "Error scanning directory"
 msgstr "Error en llegir el directori"
 
-#: browser/functions.c:698
+#: browser/functions.c:699
 msgid "Create is only supported for IMAP mailboxes"
 msgstr "Només es poden crear bústies amb IMAP."
 
-#: browser/functions.c:789
+#: browser/functions.c:790
 msgid "Delete is only supported for IMAP mailboxes"
 msgstr "Només es poden esborrar bústies amb IMAP."
 
-#: browser/functions.c:798
+#: browser/functions.c:799
 #, fuzzy
 msgid "Can't delete currently selected mailbox"
 msgstr "Mostra el nom del fitxer seleccionat actualment."
 
-#: browser/functions.c:808
+#: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
 msgstr "Voleu realment esborrar la bústia «%s»?"
 
-#: browser/functions.c:813
+#: browser/functions.c:814
 #, c-format
 msgid "Really delete mailbox \"%s\"?"
 msgstr "Voleu realment esborrar la bústia «%s»?"
 
-#: browser/functions.c:817
+#: browser/functions.c:818
 msgid "Mailbox not deleted"
 msgstr "No s’ha esborrat la bústia"
 
-#: browser/functions.c:828
+#: browser/functions.c:829
 msgid "Mailbox deletion failed"
 msgstr "L’esborrat la bústia ha fallat"
 
-#: browser/functions.c:830
+#: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
 msgstr "S’ha esborrat la bústia"
 
-#: browser/functions.c:832
+#: browser/functions.c:833
 msgid "Mailbox deleted"
 msgstr "S’ha esborrat la bústia"
 
 # ivb (2001/12/08)
 # ivb  Nooop!  Només mostra el límit actual.
-#: browser/functions.c:847
+#: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
 msgstr "Límit: %s"
 
-#: browser/functions.c:1202
+#: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
 msgstr "Només es poden reanomenar bústies amb IMAP."
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: browser/functions.c:1236
+#: browser/functions.c:1237
 msgid "Reverse sort by (d)ate, (a)lpha, si(z)e, d(e)scription, (c)ount, ne(w) count, or do(n)'t sort?"
 msgstr ""
 
 #. L10N: The highlighted letters must match the "Reverse Sort" options
-#: browser/functions.c:1238
+#: browser/functions.c:1239
 msgid "Sort by (d)ate, (a)lpha, si(z)e, d(e)scription, (c)ount, ne(w) count, or do(n)'t sort?"
 msgstr ""
 
 #. L10N: These must match the highlighted letters from "Sort" and "Reverse Sort"
-#: browser/functions.c:1240
+#: browser/functions.c:1241
 msgid "dazecwn"
 msgstr ""
 
-#: browser/functions.c:1312
+#: browser/functions.c:1313
 #, fuzzy, c-format
 msgid "Subscribe pattern: "
 msgstr "S’ha subscrit a «%s»."
 
-#: browser/functions.c:1314
+#: browser/functions.c:1315
 #, fuzzy, c-format
 msgid "Unsubscribe pattern: "
 msgstr "S’ha dessubscrit de «%s»."
+
+#: browser/functions.c:1421
+#, c-format
+msgid "$folder directory does not exist: %s"
+msgstr ""
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
@@ -1256,8 +1261,8 @@ msgstr "%s: El terminal no permet aquest color."
 #: hooks/parse.c:87 hooks/parse.c:134 hooks/parse.c:219 hooks/parse.c:387
 #: hooks/parse.c:469 hooks/parse.c:578 hooks/parse.c:707 hooks/parse.c:816
 #: hooks/parse.c:957 hooks/parse.c:1130 imap/imap.c:113 imap/imap.c:162
-#: key/commands.c:222 key/commands.c:276 key/commands.c:533 key/commands.c:747
-#: lua/commands.c:127
+#: key/commands.c:222 key/commands.c:276 key/commands.c:515 key/commands.c:729
+#: lua/commands.c:127 parse/dump.c:107
 #, c-format
 msgid "%s: too many arguments"
 msgstr "%s: Sobren arguments."
@@ -1332,7 +1337,7 @@ msgstr ""
 
 #. L10N: '%s' is the file name of the temporary file
 #: color/dump.c:460 commands/parse.c:149 commands/setenv.c:97 hooks/dump.c:254
-#: imap/message.c:1169 key/dump.c:400 parse/dump.c:63
+#: imap/message.c:1167 key/dump.c:400 parse/dump.c:67 parse/dump.c:118
 #, c-format
 msgid "Could not create temporary file %s"
 msgstr "No s’ha pogut crear el fitxer temporal «%s»."
@@ -1375,118 +1380,126 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
-msgid "Conditionally include config commands if symbol defined"
+msgid "List Expando format strings"
 msgstr ""
 
 #: commands/commands.c:59
-#, fuzzy
-msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
-msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
+msgid "formats"
+msgstr ""
 
 #: commands/commands.c:62
-msgid "Conditionally include if symbol is not defined"
+msgid "Conditionally include config commands if symbol defined"
 msgstr ""
 
 #: commands/commands.c:63
 #, fuzzy
-msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
-msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
+msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
+msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
 #: commands/commands.c:66
-msgid "Define a list of mailboxes to watch"
+msgid "Conditionally include if symbol is not defined"
 msgstr ""
 
 #: commands/commands.c:67
 #, fuzzy
-msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
-msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
+msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
+msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
 #: commands/commands.c:70
-msgid "Define a list of labelled mailboxes to watch"
+msgid "Define a list of mailboxes to watch"
 msgstr ""
 
 #: commands/commands.c:71
 #, fuzzy
-msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
-msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
+msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
+msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
 #: commands/commands.c:74
-msgid "Reset a config option to its initial value"
+msgid "Define a list of labelled mailboxes to watch"
 msgstr ""
 
 #: commands/commands.c:75
 #, fuzzy
-msgid "reset <variable> [ <variable> ... ]"
-msgstr "reset <variable> [ <variable> ... ]"
+msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
+msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
 #: commands/commands.c:78
-msgid "Set a config variable"
+msgid "Reset a config option to its initial value"
 msgstr ""
 
 #: commands/commands.c:79
 #, fuzzy
-msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
-msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
+msgid "reset <variable> [ <variable> ... ]"
+msgstr "reset <variable> [ <variable> ... ]"
 
 #: commands/commands.c:82
-msgid "Set an environment variable"
+msgid "Set a config variable"
 msgstr ""
 
 #: commands/commands.c:83
 #, fuzzy
-msgid "setenv { <variable>? | <variable>=<value> }"
-msgstr "setenv { <variable>? | <variable>=<value> }"
+msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
+msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
 #: commands/commands.c:86
-msgid "Read and execute commands from a config file"
+msgid "Set an environment variable"
 msgstr ""
 
 #: commands/commands.c:87
 #, fuzzy
-msgid "source <filename> [ <filename> ... ]"
-msgstr "source <filename> [ <filename> ... ]"
+msgid "setenv { <variable>? | <variable>=<value> }"
+msgstr "setenv { <variable>? | <variable>=<value> }"
 
 #: commands/commands.c:90
-msgid "Toggle the value of a boolean/quad config option"
+msgid "Read and execute commands from a config file"
 msgstr ""
 
 #: commands/commands.c:91
 #, fuzzy
-msgid "toggle <variable> [ ... ]"
-msgstr "toggle <variable> [ ... ]"
+msgid "source <filename> [ <filename> ... ]"
+msgstr "source <filename> [ <filename> ... ]"
 
 #: commands/commands.c:94
-msgid "Remove mailboxes from the watch list"
+msgid "Toggle the value of a boolean/quad config option"
 msgstr ""
 
 #: commands/commands.c:95
 #, fuzzy
-msgid "unmailboxes { * | <mailbox> ... }"
-msgstr "unmailboxes { * | <mailbox> ... }"
+msgid "toggle <variable> [ ... ]"
+msgstr "toggle <variable> [ ... ]"
 
 #: commands/commands.c:98
-msgid "Reset a config option to false/empty"
+msgid "Remove mailboxes from the watch list"
 msgstr ""
 
 #: commands/commands.c:99
 #, fuzzy
-msgid "unset <variable> [ <variable> ... ]"
-msgstr "unset <variable> [ <variable> ... ]"
+msgid "unmailboxes { * | <mailbox> ... }"
+msgstr "unmailboxes { * | <mailbox> ... }"
 
 #: commands/commands.c:102
-msgid "Unset an environment variable"
+msgid "Reset a config option to false/empty"
 msgstr ""
 
 #: commands/commands.c:103
 #, fuzzy
-msgid "unsetenv <variable>"
-msgstr "unsetenv <variable>"
+msgid "unset <variable> [ <variable> ... ]"
+msgstr "unset <variable> [ <variable> ... ]"
 
 #: commands/commands.c:106
-msgid "Show NeoMutt version and build information"
+msgid "Unset an environment variable"
 msgstr ""
 
 #: commands/commands.c:107
+#, fuzzy
+msgid "unsetenv <variable>"
+msgstr "unsetenv <variable>"
+
+#: commands/commands.c:110
+msgid "Show NeoMutt version and build information"
+msgstr ""
+
+#: commands/commands.c:111
 #, fuzzy
 msgid "version"
 msgstr "version"
@@ -1742,12 +1755,12 @@ msgstr "No es pot esborrar l’única adjunció"
 msgid "Selected attachments must be siblings"
 msgstr "Edita la descripció d’una adjunció."
 
-#: compose/functions.c:805 compose/functions.c:1908 compose/functions.c:1927
+#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
 #, fuzzy
 msgid "Attachment is already at bottom"
 msgstr "S’ha filtrat l’adjunció"
 
-#: compose/functions.c:805 compose/functions.c:1967
+#: compose/functions.c:805 compose/functions.c:1960
 #, fuzzy
 msgid "Attachment is already at top"
 msgstr "S’ha desat l’adjunció"
@@ -1794,154 +1807,154 @@ msgstr "Marqueu els missatges que voleu adjuntar."
 msgid "Unable to attach"
 msgstr "No s’ha pogut adjuntar."
 
-#: compose/functions.c:1459
+#: compose/functions.c:1452
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
 msgstr ""
 
-#: compose/functions.c:1578
+#: compose/functions.c:1571
 msgid "Invalid encoding"
 msgstr "La codificació no és vàlida"
 
-#: compose/functions.c:1635
+#: compose/functions.c:1628
 msgid "Empty 'Content-Language'"
 msgstr ""
 
-#: compose/functions.c:1731
+#: compose/functions.c:1724
 #, fuzzy
 msgid "Can't filter multipart attachments"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: compose/functions.c:1774
+#: compose/functions.c:1767
 #, fuzzy
 msgid "Can't get multipart attachments"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: compose/functions.c:1806
+#: compose/functions.c:1799
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
 msgstr ""
 
-#: compose/functions.c:1827
+#: compose/functions.c:1820
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
 msgstr ""
 
-#: compose/functions.c:1841
+#: compose/functions.c:1834
 msgid "Not all parts have 'Content-Language' set, continue?"
 msgstr ""
 
-#: compose/functions.c:1845
+#: compose/functions.c:1838
 #, fuzzy
 msgid "Not sending this message"
 msgstr "Error en enviar el missatge"
 
-#: compose/functions.c:1867
+#: compose/functions.c:1860
 msgid "Grouping 'related' requires at least 2 selected attachments"
 msgstr ""
 
-#: compose/functions.c:1914 compose/functions.c:1972
+#: compose/functions.c:1907 compose/functions.c:1965
 msgid "Attachment can't be moved out of group"
 msgstr ""
 
-#: compose/functions.c:2001
+#: compose/functions.c:1994
 msgid "New file: "
 msgstr "Nou fitxer: "
 
-#: compose/functions.c:2021
+#: compose/functions.c:2014
 msgid "Content-Type is of the form base/sub"
 msgstr "«Content-Type» ha de tenir la forma «base/sub»."
 
-#: compose/functions.c:2028
+#: compose/functions.c:2021
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "El valor de «Content-Type» «%s» no és conegut."
 
-#: compose/functions.c:2036
+#: compose/functions.c:2029
 #, c-format
 msgid "Can't create file %s"
 msgstr "No s’ha pogut crear el fitxer «%s»."
 
 # ivb (2001/11/20)
 # ivb  Curiosa forma d’emetre un error…
-#: compose/functions.c:2043
+#: compose/functions.c:2036
 #, fuzzy
 msgid "Error attaching file"
 msgstr "El que ocorre aquí és que no s’ha pogut incloure una adjunció."
 
-#: compose/functions.c:2093
+#: compose/functions.c:2086
 #, fuzzy
 msgid "Can't print multipart attachments"
 msgstr "Voleu imprimir les adjuncions seleccionades?"
 
-#: compose/functions.c:2124
+#: compose/functions.c:2117
 msgid "Send attachment with name: "
 msgstr "Envia l’adjunt amb el nom: "
 
-#: compose/functions.c:2157
+#: compose/functions.c:2150
 #, fuzzy
 msgid "Can't save multipart attachments"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: compose/functions.c:2234
+#: compose/functions.c:2227
 msgid "Recoding only affects text attachments"
 msgstr "La recodificació només afecta les adjuncions de tipus text"
 
-#: compose/functions.c:2243
+#: compose/functions.c:2236
 msgid "The current attachment won't be converted"
 msgstr "No es convertirà l’adjunció actual"
 
-#: compose/functions.c:2245
+#: compose/functions.c:2238
 msgid "The current attachment will be converted"
 msgstr "Es convertirà l’adjunció actual"
 
-#: compose/functions.c:2303
+#: compose/functions.c:2296
 #, fuzzy
 msgid "Attachment is not 'multipart'"
 msgstr "S’ha desat l’adjunció"
 
 # El primer camp és una capçalera de correu.  ivb
-#: compose/functions.c:2423 send/send.c:2673
+#: compose/functions.c:2416 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "L’IDN de «%s» no és vàlid: %s"
 
-#: compose/functions.c:2457
+#: compose/functions.c:2450
 #, fuzzy
 msgid "Can't edit multipart attachments"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2572
 #, fuzzy
 msgid "Can't rename multipart attachments"
 msgstr "Només es poden esborrar les adjuncions dels missatges «multipart»"
 
-#: compose/functions.c:2586
+#: compose/functions.c:2579
 msgid "Rename to: "
 msgstr "Reanomena a: "
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2594 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "Ha fallat stat() sobre «%s»: %s"
 
-#: compose/functions.c:2633
+#: compose/functions.c:2626
 msgid "Save a copy of this message?"
 msgstr "Voleu desar una còpia d’aquest missatge?"
 
-#: compose/functions.c:2660
+#: compose/functions.c:2653
 msgid "Write message to mailbox"
 msgstr "Escriu el missatge a la bústia"
 
-#: compose/functions.c:2664
+#: compose/functions.c:2657
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "S’està escrivint el missatge a «%s»…"
 
-#: compose/functions.c:2672
+#: compose/functions.c:2665
 msgid "Message written"
 msgstr "S’ha escrit el missatge"
 
-#: compose/functions.c:2750
+#: compose/functions.c:2743
 #, fuzzy
 msgid "Save (postpone) draft message?"
 msgstr "Voleu recuperar un missatge posposat?"
@@ -2982,7 +2995,7 @@ msgstr "No s’ha trobat cap entrada pel tipus «%s» a «mailcap»"
 msgid "mailcap entry with field '%s' for type %s not found"
 msgstr "No s’ha trobat cap entrada pel tipus «%s» a «mailcap»"
 
-#: email/parse.c:1748
+#: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
 msgstr "El missatge «multipart» no té paràmetre «boundary»."
 
@@ -3262,169 +3275,169 @@ msgstr "Redirigeix els missatges marcats a: "
 msgid "Can't create filter process"
 msgstr "No s’ha pogut crear el procés filtre."
 
-#: external.c:411
+#: external.c:409
 msgid "Pipe to command: "
 msgstr "Redirigeix a l’ordre: "
 
-#: external.c:446
+#: external.c:444
 msgid "No printing command has been defined"
 msgstr "No s’ha definit cap ordre d’impressió"
 
-#: external.c:451
+#: external.c:449
 msgid "Print message?"
 msgid_plural "Print tagged messages?"
 msgstr[0] "Voleu imprimir el missatge?"
 msgstr[1] "Voleu imprimir els missatges marcats?"
 
-#: external.c:461
+#: external.c:459
 msgid "Message printed"
 msgid_plural "Messages printed"
 msgstr[0] "S’ha imprès el missatge"
 msgstr[1] "S’ha imprès el missatge"
 
-#: external.c:465
+#: external.c:463
 msgid "Message could not be printed"
 msgid_plural "Messages could not be printed"
 msgstr[0] "No s’ha pogut imprimir el missatge"
 msgstr[1] "No s’ha pogut imprimir el missatge"
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: external.c:481
+#: external.c:479
 msgid "Rev-Sort (d)ate,(f)rm,(r)ecv,(s)ubj,t(o),(t)hread,(u)nsort,si(z)e,s(c)ore,s(p)am,(l)abel?"
 msgstr "Descendent per (d)ata,(o)rig,(r)ebut,(t)ema,de(s)t,(f)il,(c)ap,(m)ida,(p)unts,sp(a)m,(e)tiqueta?"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: external.c:483
+#: external.c:481
 msgid "Sort (d)ate,(f)rm,(r)ecv,(s)ubj,t(o),(t)hread,(u)nsort,si(z)e,s(c)ore,s(p)am,(l)abel?"
 msgstr "Ascendent per (d)ata,(o)rig,(r)ebut,(t)ema,de(s)t,(f)il,(c)ap,(m)ida,(p)unts,sp(a)m,(e)tiqueta?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: external.c:485
+#: external.c:483
 msgid "dfrsotuzcpl"
 msgstr "dortsfcmpae"
 
-#: external.c:586
+#: external.c:584
 msgid "Shell command: "
 msgstr "Ordre per a l’intèrpret: "
 
 #. L10N: Progress meter message when copying tagged messages
-#: external.c:810
+#: external.c:806
 msgid "Copying tagged messages..."
 msgstr "S’estan copiant els missatges marcats…"
 
-#: external.c:814
+#: external.c:810
 #, fuzzy
 msgid "Copy tagged to mailbox"
 msgstr "Copia els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:814
+#: external.c:810
 #, fuzzy
 msgid "Copy to mailbox"
 msgstr "Copia a la bústia"
 
-#: external.c:817
+#: external.c:813
 #, fuzzy
 msgid "Decrypt-copy tagged to mailbox"
 msgstr "Desxifra i copia els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:818
+#: external.c:814
 #, fuzzy
 msgid "Decrypt-copy to mailbox"
 msgstr "Desxifra i copia a la bústia"
 
-#: external.c:821
+#: external.c:817
 #, fuzzy
 msgid "Decode-copy tagged to mailbox"
 msgstr "Descodifica i copia els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:822
+#: external.c:818
 #, fuzzy
 msgid "Decode-copy to mailbox"
 msgstr "Descodifica i copia a la bústia"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:829
+#: external.c:825
 msgid "Saving tagged messages..."
 msgstr "S’estan desant els missatges marcats…"
 
-#: external.c:833
+#: external.c:829
 #, fuzzy
 msgid "Save tagged to mailbox"
 msgstr "Desa els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:833
+#: external.c:829
 #, fuzzy
 msgid "Save to mailbox"
 msgstr "Desa a la bústia"
 
-#: external.c:836
+#: external.c:832
 #, fuzzy
 msgid "Decrypt-save tagged to mailbox"
 msgstr "Desxifra i desa els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:837
+#: external.c:833
 #, fuzzy
 msgid "Decrypt-save to mailbox"
 msgstr "Desxifra i desa a la bústia"
 
-#: external.c:840
+#: external.c:836
 #, fuzzy
 msgid "Decode-save tagged to mailbox"
 msgstr "Descodifica i desa els marcats a la bústia"
 
 # «%s» podria ser « els marcats».  ivb
-#: external.c:841
+#: external.c:837
 #, fuzzy
 msgid "Decode-save to mailbox"
 msgstr "Descodifica i desa a la bústia"
 
-#: external.c:884
+#: external.c:880
 #, c-format
 msgid "Copying to %s..."
 msgstr "S’està copiant a «%s»…"
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1038
+#: external.c:1034
 msgid "Error saving tagged messages"
 msgstr "Error en desar els missatges marcats"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1043
+#: external.c:1039
 msgid "Error saving message"
 msgstr "Error en desar el missatge"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1050
+#: external.c:1046
 msgid "Error copying tagged messages"
 msgstr "Error en copiar els missatges marcats"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1055
+#: external.c:1051
 msgid "Error copying message"
 msgstr "Error en copiar el missatge"
 
 # «%s» és un codi de caràcters.  ivb
-#: external.c:1125
+#: external.c:1121
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "Voleu convertir en %s en enviar?"
 
-#: external.c:1136
+#: external.c:1132
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "S’ha canviat «Content-Type» a «%s»"
 
-#: external.c:1141
+#: external.c:1137
 #, fuzzy, c-format
 msgid "Character set changed to %s; not converting"
 msgstr "S’ha canviat el joc de caràcters a %s; es farà conversió"
 
-#: external.c:1142
+#: external.c:1138
 #, fuzzy, c-format
 msgid "Character set changed to %s; converting"
 msgstr "S’ha canviat el joc de caràcters a %s; no es farà conversió"
@@ -3456,16 +3469,16 @@ msgstr "Voleu abandonar NeoMutt sense desar els canvis?"
 msgid "Press any key to continue..."
 msgstr "Premeu qualsevol tecla per a continuar…"
 
-#: gui/curs_lib.c:253
+#: gui/curs_lib.c:263
 msgid " ('?' for list): "
 msgstr " («?» llista): "
 
-#: gui/curs_lib.c:521
+#: gui/curs_lib.c:531
 #, fuzzy, c-format
 msgid "Enter keys (%s to abort): "
 msgstr "Premeu les tecles («^G» avorta): "
 
-#: gui/curs_lib.c:574
+#: gui/curs_lib.c:584
 #, c-format
 msgid "Char = %s, Octal = %o, Decimal = %d\n"
 msgstr "Caràcter = %s, Octal = %o, Decimal = %d\n"
@@ -5300,7 +5313,7 @@ msgstr ""
 #. It shows the minimum and maximum values, e.g. 'between 1 and 22'
 #. L10N: This applies to the "$wrap_headers" config variable.
 #. L10N: This applies to the "$key_timeout_idle" and "$key_timeout_partial" config variables.
-#: hcache/config.c:157 mutt_config.c:65 send/config.c:69
+#: hcache/config.c:157 mutt_config.c:66 send/config.c:69
 #, c-format
 msgid "Option %s must be between %d and %d inclusive"
 msgstr ""
@@ -5776,7 +5789,7 @@ msgstr ""
 msgid "Could not subscribe to %s"
 msgstr "S’ha subscrit a «%s»."
 
-#: imap/imap.c:126 imap/imap.c:1453
+#: imap/imap.c:126 imap/imap.c:1452
 #, c-format
 msgid "Subscribed to %s"
 msgstr "S’ha subscrit a «%s»."
@@ -5786,7 +5799,7 @@ msgstr "S’ha subscrit a «%s»."
 msgid "Could not unsubscribe from %s"
 msgstr "S’ha dessubscrit de «%s»."
 
-#: imap/imap.c:175 imap/imap.c:1455
+#: imap/imap.c:175 imap/imap.c:1454
 #, c-format
 msgid "Unsubscribed from %s"
 msgstr "S’ha dessubscrit de «%s»."
@@ -5818,104 +5831,104 @@ msgstr "Aquest servidor IMAP és antic. NeoMutt no pot funcionar amb ell."
 msgid "CREATE failed: %s"
 msgstr "L’ordre «CREATE» ha fallat: %s"
 
-#: imap/imap.c:684
+#: imap/imap.c:683
 #, c-format
 msgid "Closing connection to %s..."
 msgstr "S’està tancant la connexió amb «%s»…"
 
-#: imap/imap.c:739
+#: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
 msgstr "S’ha interromput la cerca"
 
-#: imap/imap.c:752
+#: imap/imap.c:751
 #, c-format
 msgid "Download stalled - no data received for %d seconds"
 msgstr ""
 
-#: imap/imap.c:952 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
+#: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
 msgstr "Voleu protegir la connexió emprant TLS?"
 
-#: imap/imap.c:975 nntp/nntp.c:1883 pop/lib.c:362 send/smtp.c:1125
+#: imap/imap.c:974 nntp/nntp.c:1883 pop/lib.c:362 send/smtp.c:1125
 msgid "Could not negotiate TLS connection"
 msgstr "No s’ha pogut negociar la connexió TLS."
 
-#: imap/imap.c:984 imap/imap.c:1001 pop/lib.c:379
+#: imap/imap.c:983 imap/imap.c:1000 pop/lib.c:379
 msgid "Encrypted connection unavailable"
 msgstr "No s’ha pogut establir una connexió xifrada."
 
-#: imap/imap.c:1422
+#: imap/imap.c:1421
 #, c-format
 msgid "Subscribing to %s..."
 msgstr "S’està subscrivint a «%s»…"
 
-#: imap/imap.c:1424
+#: imap/imap.c:1423
 #, c-format
 msgid "Unsubscribing from %s..."
 msgstr "S’està dessubscrivint de «%s»…"
 
-#: imap/imap.c:1623 imap/message.c:1831
+#: imap/imap.c:1622 imap/message.c:1827
 #, fuzzy, c-format
 msgid "Copying %d message to %s..."
 msgid_plural "Copying %d messages to %s..."
 msgstr[0] "S’estan copiant %d missatges a «%s»…"
 msgstr[1] "S’estan copiant %d missatges a «%s»…"
 
-#: imap/imap.c:1641 imap/imap.c:2414 imap/message.c:1849 muttlib.c:753
+#: imap/imap.c:1640 imap/imap.c:2422 imap/message.c:1845 muttlib.c:753
 #, c-format
 msgid "Create %s?"
 msgstr "Voleu crear «%s»?"
 
-#: imap/imap.c:1734
+#: imap/imap.c:1733
 msgid "Expunge failed"
 msgstr "No s’han pogut eliminar els missatges."
 
-#: imap/imap.c:1753
+#: imap/imap.c:1752
 #, fuzzy, c-format
 msgid "Marking %d message deleted..."
 msgid_plural "Marking %d messages deleted..."
 msgstr[0] "S’estan marcant %d missatges com a esborrats…"
 msgstr[1] "S’estan marcant %d missatges com a esborrats…"
 
-#: imap/imap.c:1792
+#: imap/imap.c:1791
 #, fuzzy, c-format
 msgid "Saving changed message... [%d/%d]"
 msgid_plural "Saving changed messages... [%d/%d]"
 msgstr[0] "S’estan desant els missatges canviats… [%d/%d]"
 msgstr[1] "S’estan desant els missatges canviats… [%d/%d]"
 
-#: imap/imap.c:1835
+#: imap/imap.c:1834
 msgid "Error saving flags. Close anyway?"
 msgstr "Error en desar els senyaladors.  Voleu tancar igualment?"
 
-#: imap/imap.c:1844
+#: imap/imap.c:1843
 msgid "Error saving flags"
 msgstr "Error en desar els senyaladors."
 
-#: imap/imap.c:1876
+#: imap/imap.c:1875
 msgid "Expunging messages from server..."
 msgstr "S’estan eliminant missatges del servidor…"
 
-#: imap/imap.c:1882
+#: imap/imap.c:1881
 msgid "imap_sync_mailbox: EXPUNGE failed"
 msgstr "imap_sync_mailbox: Ha fallat «EXPUNGE»."
 
-#: imap/imap.c:2333 nntp/nntp.c:2462
+#: imap/imap.c:2341 nntp/nntp.c:2462
 #, c-format
 msgid "Selecting %s..."
 msgstr "S’està seleccionant la bústia «%s»…"
 
-#: imap/imap.c:2377
+#: imap/imap.c:2385
 msgid "Error opening mailbox"
 msgstr "Error en obrir la bústia."
 
-#: imap/imap.c:2526
+#: imap/imap.c:2534
 #, fuzzy
 msgid "IMAP server doesn't support custom flags"
 msgstr "El servidor SMTP no admet autenticació."
 
-#: imap/imap.c:2570
+#: imap/imap.c:2578
 #, fuzzy
 msgid "Invalid IMAP flags"
 msgstr "No vàlid    "
@@ -5925,43 +5938,43 @@ msgstr "No vàlid    "
 msgid "Abort download and close mailbox?"
 msgstr "Voleu avortar la descàrrega i tancar la bústia?"
 
-#: imap/message.c:717 imap/message.c:860
+#: imap/message.c:716 imap/message.c:859
 msgid "Evaluating cache..."
 msgstr "S’està avaluant la memòria cau…"
 
-#: imap/message.c:954
+#: imap/message.c:952
 msgid "Fetching flag updates..."
 msgstr "S’estan recollint els canvis als senyaladors…"
 
 #. L10N: After opening an IMAP mailbox using QRESYNC, Mutt performs a quick
 #. sanity check.  If that fails, Mutt reopens the mailbox using a normal
 #. download.
-#: imap/message.c:1087
+#: imap/message.c:1085
 msgid "QRESYNC failed.  Reopening mailbox."
 msgstr "L’ordre «QRESYNC» ha fallat.  Es reobrirà la bústia."
 
-#: imap/message.c:1156
+#: imap/message.c:1154
 msgid "Unable to fetch headers from this IMAP server version"
 msgstr "No s’han pogut recollir les capçaleres d’aquesta versió de servidor IMAP."
 
-#: imap/message.c:1179 index/functions.c:3452 nntp/nntp.c:1291 pop/pop.c:391
+#: imap/message.c:1176 index/functions.c:3454 nntp/nntp.c:1291 pop/pop.c:391
 msgid "Fetching message headers..."
 msgstr "S’estan recollint les capçaleres dels missatges…"
 
-#: imap/message.c:1597
+#: imap/message.c:1593
 msgid "Uploading message..."
 msgstr "S’està penjant el missatge…"
 
-#: imap/message.c:1767
+#: imap/message.c:1763
 #, c-format
 msgid "Copying message %d to %s..."
 msgstr "S’està copiant el missatge %d a «%s»…"
 
-#: imap/message.c:2037 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
 msgid "Fetching message..."
 msgstr "S’està recollint el missatge…"
 
-#: imap/message.c:2088 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1047
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "L’índex del missatge no és correcte.  Proveu de reobrir la bústia."
 
@@ -6019,7 +6032,7 @@ msgstr "Ix"
 
 # ivb (2001/12/08)
 # ivb  Menú superpoblat: mantenir _molt_ curt!
-#: index/dlg_index.c:108 pager/dlg_pager.c:95
+#: index/dlg_index.c:108 pager/dlg_pager.c:94
 msgid "Reply"
 msgstr "Respon"
 
@@ -6028,13 +6041,13 @@ msgid "Group"
 msgstr "Grup"
 
 #: index/dlg_index.c:122 mlist/dlg_mlist.c:49 mlist/functions.c:48
-#: pager/dlg_pager.c:108
+#: pager/dlg_pager.c:107
 msgid "Post"
 msgstr "Enviar"
 
 # ivb (2001/12/07)
 # ivb  El primer «%s» és una adreça de correu i el segon potser «,...».
-#: index/dlg_index.c:123 pager/dlg_pager.c:109
+#: index/dlg_index.c:123 pager/dlg_pager.c:108
 #, fuzzy
 msgid "Followup"
 msgstr "Voleu escriure un seguiment a %s%s?"
@@ -6054,27 +6067,27 @@ msgstr ""
 msgid "%s is not a mailbox"
 msgstr "«%s» no és una bústia."
 
-#: index/dlg_index.c:1220
+#: index/dlg_index.c:1232
 msgid "Mailbox was externally modified.  Flags may be wrong."
 msgstr "S’ha modificat la bústia des de fora.  Els senyaladors poden ser incorrectes."
 
-#: index/dlg_index.c:1229 pager/dlg_pager.c:435
+#: index/dlg_index.c:1241 pager/dlg_pager.c:420
 msgid "New mail in this mailbox"
 msgstr "Hi ha correu nou en aquesta bústia"
 
-#: index/dlg_index.c:1249
+#: index/dlg_index.c:1261
 msgid "Mailbox was externally modified"
 msgstr "S’ha modificat la bústia des de fora"
 
-#: index/dlg_index.c:1361 index/functions.c:3944 pattern/message.c:289
+#: index/dlg_index.c:1373 index/functions.c:3946 pattern/message.c:289
 msgid "No mailbox is open"
 msgstr "No hi ha cap bústia oberta"
 
-#: index/dlg_index.c:1369
+#: index/dlg_index.c:1381
 msgid "No tagged messages"
 msgstr "No hi ha cap missatge marcat"
 
-#: index/dlg_index.c:1374 index/functions.c:1349
+#: index/dlg_index.c:1386 index/functions.c:1349
 msgid "Nothing to do"
 msgstr "No hi ha res per fer"
 
@@ -6218,7 +6231,7 @@ msgstr "S’han enllaçat els fils."
 msgid "No thread linked"
 msgstr "No s’ha enllaçat cap fil."
 
-#: index/functions.c:1925 mx.c:1284 mx.c:1304
+#: index/functions.c:1925 mx.c:1286 mx.c:1306
 #, fuzzy
 msgid "Folder doesn't support tagging, aborting"
 msgstr "El servidor SMTP no admet autenticació"
@@ -6252,12 +6265,12 @@ msgstr "No hi ha cap missatge no llegit en aquesta vista limitada"
 msgid "No unread messages"
 msgstr "No hi ha cap missatge no llegit"
 
-#: index/functions.c:2175 menu/functions.c:118 pager/functions.c:652
+#: index/functions.c:2175 menu/functions.c:118 pager/functions.c:653
 #: pattern/pattern.c:543 pattern/pattern.c:698
 msgid "Search wrapped to top"
 msgstr "La cerca ha tornat al principi"
 
-#: index/functions.c:2180 pager/functions.c:684 pattern/pattern.c:556
+#: index/functions.c:2180 pager/functions.c:685 pattern/pattern.c:556
 #: pattern/pattern.c:711
 msgid "Search wrapped to bottom"
 msgstr "La cerca ha tornat al final"
@@ -6365,88 +6378,88 @@ msgstr "No es pot canviar el senyalador «nou»"
 msgid "Can't undelete message"
 msgstr "No es pot restaurar el missatge"
 
-#: index/functions.c:3397
+#: index/functions.c:3399
 msgid "Logged out of IMAP servers"
 msgstr "S’ha eixit dels servidors IMAP"
 
-#: index/functions.c:3448
+#: index/functions.c:3450
 msgid "No Message-ID. Unable to perform operation."
 msgstr ""
 
-#: index/functions.c:3519
+#: index/functions.c:3521
 #, fuzzy
 msgid "No deleted messages found in the thread"
 msgstr "Esborra tots els missatges d’un fil"
 
-#: index/functions.c:3547
+#: index/functions.c:3549
 #, fuzzy
 msgid "Enter Message-ID: "
 msgstr "Entreu l’ID de clau: "
 
-#: index/functions.c:3558
+#: index/functions.c:3560
 msgid "Article has no parent reference"
 msgstr ""
 
-#: index/functions.c:3581
+#: index/functions.c:3583
 #, fuzzy
 msgid "Message is not visible in limited view"
 msgstr "El missatge pare no és visible en aquesta vista limitada"
 
-#: index/functions.c:3586
+#: index/functions.c:3588
 #, fuzzy, c-format
 msgid "Fetching %s from server..."
 msgstr "S’estan eliminant missatges del servidor…"
 
-#: index/functions.c:3599 nntp/nntp.c:2729
+#: index/functions.c:3601 nntp/nntp.c:2729
 #, c-format
 msgid "Article %s not found on the server"
 msgstr ""
 
 # És una pregunta.  -- ivb
-#: index/functions.c:3630
+#: index/functions.c:3632
 #, fuzzy
 msgid "Open newsgroup in read-only mode"
 msgstr "Obri en mode de només lectura la bústia"
 
-#: index/functions.c:3635
+#: index/functions.c:3637
 msgid "Open newsgroup"
 msgstr ""
 
-#: index/functions.c:3710
+#: index/functions.c:3712
 msgid "Posting to this group not allowed, may be moderated. Continue?"
 msgstr ""
 
-#: index/functions.c:3747
+#: index/functions.c:3749
 #, fuzzy
 msgid "No virtual folder and no Message-ID, aborting"
 msgstr "S’avorta el missatge sense assumpte"
 
-#: index/functions.c:3779
+#: index/functions.c:3781
 msgid "failed to find message in notmuch database. try running 'notmuch new'."
 msgstr ""
 
-#: index/functions.c:3791
+#: index/functions.c:3793
 msgid "Failed to read thread, aborting"
 msgstr ""
 
-#: index/functions.c:3832
+#: index/functions.c:3834
 #, fuzzy
 msgid "No query, aborting"
 msgstr "S’avorta el missatge sense assumpte"
 
-#: index/functions.c:3878
+#: index/functions.c:3880
 msgid "Windowed queries disabled"
 msgstr ""
 
-#: index/functions.c:3884
+#: index/functions.c:3886
 msgid "No notmuch vfolder currently loaded"
 msgstr ""
 
-#: index/functions.c:3950
+#: index/functions.c:3952
 msgid "There are no messages"
 msgstr "No hi ha cap missatge"
 
-#: index/functions.c:3958
+#: index/functions.c:3960
 msgid "No visible messages"
 msgstr "No hi ha cap missatge visible"
 
@@ -6470,11 +6483,11 @@ msgstr "%s: La seqüència de tecles és nul·la."
 msgid "%s: no such function: %s"
 msgstr "%s: La funció no existeix."
 
-#: key/commands.c:736
+#: key/commands.c:718
 msgid "macro: empty key sequence"
 msgstr "macro: La seqüència de tecles és buida."
 
-#: key/commands.c:838
+#: key/commands.c:820
 #, c-format
 msgid "%s: no such function"
 msgstr "%s: La funció no existeix."
@@ -6605,24 +6618,24 @@ msgid "maildir_field_delimiter cannot be alphanumeric or '-.\\/'"
 msgstr ""
 
 # NeoMutt usa «scan» quan es refereix a llegir una bústia Maildir.  ivb
-#: maildir/mailbox.c:500 mh/mh.c:680
+#: maildir/mailbox.c:500 mh/mh.c:683
 #, c-format
 msgid "Scanning %s..."
 msgstr "S’està llegint «%s»…"
 
-#: maildir/mailbox.c:520 mbox/mbox.c:214 mbox/mbox.c:395 mh/mh.c:702 mx.c:353
+#: maildir/mailbox.c:520 mbox/mbox.c:214 mbox/mbox.c:395 mh/mh.c:705 mx.c:353
 #, c-format
 msgid "Reading %s..."
 msgstr "S’està llegint «%s»…"
 
 #. L10N: Displayed before/as a mailbox is being synced
-#: maildir/mailbox.c:861 mbox/mbox.c:1202 mh/mh.c:1085 mx.c:458
+#: maildir/mailbox.c:861 mbox/mbox.c:1202 mh/mh.c:1091 mx.c:460
 #: notmuch/notmuch.c:2259
 #, c-format
 msgid "Writing %s..."
 msgstr "S’està escrivint «%s»…"
 
-#: maildir/message.c:373 mh/mh.c:255
+#: maildir/message.c:373 mh/mh.c:258
 msgid "Could not flush message to disk"
 msgstr "No s’ha pogut escriure el missatge a disc."
 
@@ -6756,8 +6769,8 @@ msgstr "Cerca: "
 msgid "Reverse search for: "
 msgstr "Cerca cap enrere: "
 
-#: menu/functions.c:138 pager/functions.c:576 pager/functions.c:648
-#: pager/functions.c:680 pattern/pattern.c:607 pattern/pattern.c:759
+#: menu/functions.c:138 pager/functions.c:577 pager/functions.c:649
+#: pager/functions.c:681 pattern/pattern.c:607 pattern/pattern.c:759
 msgid "Not found"
 msgstr "No s’ha trobat"
 
@@ -6916,12 +6929,12 @@ msgstr "L’expressió regular no és vàlida: %s"
 msgid "Not enough subexpressions for template"
 msgstr "Hi ha més referències cap enrere que subexpressions definides"
 
-#: mutt_config.c:211
+#: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
 msgstr "%s: La variable no és coneguda."
 
-#: mutt_config.c:234
+#: mutt_config.c:235
 #, c-format
 msgid "index-hook cannot be used as a condition"
 msgstr ""
@@ -6985,21 +6998,21 @@ msgstr "Voleu afegir els missatges a «%s»?"
 msgid "Can't save message to news server"
 msgstr "No s’han pogut deixar els missatges al servidor"
 
-#: mx.c:374
+#: mx.c:376
 #, fuzzy, c-format
 msgid "Reading from %s interrupted..."
 msgstr "S’ha interromput la cerca."
 
 # Condició d’error.  ivb
 #. L10N: Displayed if a mailbox sync fails
-#: mx.c:468
+#: mx.c:470
 #, c-format
 msgid "Unable to write %s"
 msgstr "No s’ha pogut escriure «%s»."
 
 #. L10N: Although we know the precise number of messages, we do not show it to the user.
 #. So feel free to use a "generic plural" as plural translation if your language has one.
-#: mx.c:525
+#: mx.c:527
 #, fuzzy
 msgid "message not deleted"
 msgid_plural "messages not deleted"
@@ -7007,22 +7020,22 @@ msgstr[0] "No s’han pogut esborrar els missatges."
 msgstr[1] "No s’han pogut esborrar els missatges."
 
 # Condició d’error.  ivb
-#: mx.c:545
+#: mx.c:547
 msgid "Can't open trash folder"
 msgstr "No s’ha pogut obrir la carpeta paperera."
 
 #. L10N: Displayed if appending to $trash fails when syncing or closing a mailbox
-#: mx.c:563
+#: mx.c:565
 msgid "Unable to append to trash folder"
 msgstr "No s’ha pogut afegir a la carpeta paperera"
 
-#: mx.c:621
+#: mx.c:623
 msgid "Mark all articles read?"
 msgstr ""
 
 #. L10N: The first argument is the number of read messages to be
 #. moved, the second argument is the target mailbox.
-#: mx.c:670
+#: mx.c:672
 #, fuzzy, c-format
 msgid "Move %d read message to %s?"
 msgid_plural "Move %d read messages to %s?"
@@ -7031,69 +7044,69 @@ msgstr[1] "Voleu moure %d missatges llegits a «%s»?"
 
 # ivb (2001/12/08)
 # ivb  Ací «%d» sempre és 1.
-#: mx.c:683 mx.c:946
+#: mx.c:685 mx.c:948
 #, c-format
 msgid "Purge %d deleted message?"
 msgid_plural "Purge %d deleted messages?"
 msgstr[0] "Voleu eliminar %d missatge esborrat?"
 msgstr[1] "Voleu eliminar %d missatge esborrat?"
 
-#: mx.c:706
+#: mx.c:708
 #, c-format
 msgid "Moving read messages to %s..."
 msgstr "S’estan movent els missatges llegits a «%s»…"
 
-#: mx.c:791 mx.c:937
+#: mx.c:793 mx.c:939
 msgid "Mailbox is unchanged"
 msgstr "No s’ha modificat la bústia"
 
-#: mx.c:849
+#: mx.c:851
 #, c-format
 msgid "%d kept, %d moved, %d deleted"
 msgstr "%d mantinguts, %d moguts, %d esborrats"
 
-#: mx.c:854 mx.c:999
+#: mx.c:856 mx.c:1001
 #, c-format
 msgid "%d kept, %d deleted"
 msgstr "%d mantinguts, %d esborrats"
 
 # ivb (2001/12/08)
 # ivb  Pot anar darrere de la següent de la següent.
-#: mx.c:918
+#: mx.c:920
 #, c-format
 msgid " Press '%s' to toggle write"
 msgstr "Premeu «%s» per a habilitar l’escriptura."
 
 # ivb (2001/12/08)
 # ivb  Pot anar darrere de la següent.
-#: mx.c:920
+#: mx.c:922
 msgid "Use 'toggle-write' to re-enable write"
 msgstr "Habiliteu l’escriptura amb «toggle-write»."
 
 # Precedeix alguna de les anteriors.  Mantenir breu.  ivb
-#: mx.c:922
+#: mx.c:924
 #, c-format
 msgid "Mailbox is marked unwritable. %s"
 msgstr "Bústia en estat de només lectura.  %s"
 
-#: mx.c:994
+#: mx.c:996
 msgid "Mailbox checkpointed"
 msgstr "S’ha establert un punt de control a la bústia"
 
-#: mx.c:1349
+#: mx.c:1351
 #, fuzzy, c-format
 msgid "Can't open %s: it is a pipe"
 msgstr "No s’ha pogut obrir el fitxer missatge: %s"
 
-#: mx.c:1828
+#: mx.c:1835
 msgid "Can't toggle write on a readonly mailbox"
 msgstr "No es pot establir si una bústia de només lectura pot ser modificada."
 
-#: mx.c:1835
+#: mx.c:1842
 msgid "Changes to folder will be written on folder exit"
 msgstr "S’escriuran els canvis a la carpeta en abandonar-la"
 
-#: mx.c:1840
+#: mx.c:1847
 msgid "Changes to folder will not be written"
 msgstr "No s’escriuran els canvis a la carpeta"
 
@@ -7187,7 +7200,7 @@ msgstr ""
 "[-- Error: La signatura de «multipart/signed» manca o és feta malbé. --]\n"
 "\n"
 
-#: ncrypt/crypt.c:1351
+#: ncrypt/crypt.c:1354
 #, c-format
 msgid ""
 "[-- Warning: We can't verify %s/%s signatures --]\n"
@@ -7196,11 +7209,11 @@ msgstr ""
 "[-- Avís: No es poden verificar les signatures «%s/%s». --]\n"
 "\n"
 
-#: ncrypt/crypt.c:1363
+#: ncrypt/crypt.c:1366
 msgid "[-- The following data is signed --]\n"
 msgstr "[-- Les dades següents es troben signades: --]\n"
 
-#: ncrypt/crypt.c:1371
+#: ncrypt/crypt.c:1374
 msgid ""
 "[-- Warning: Can't find any signatures --]\n"
 "\n"
@@ -7208,7 +7221,7 @@ msgstr ""
 "[-- Avís: No s’ha trobat cap signatura. --]\n"
 "\n"
 
-#: ncrypt/crypt.c:1378
+#: ncrypt/crypt.c:1381
 msgid "[-- End of signed data --]\n"
 msgstr "[-- Final de les dades signades. --]\n"
 
@@ -8440,27 +8453,27 @@ msgstr ""
 
 # ivb (2001/12/08)
 # ivb  Menú superpoblat: mantenir _molt_ curt!
-#: pager/dlg_pager.c:69 pager/dlg_pager.c:80 pager/dlg_pager.c:91
-#: pager/dlg_pager.c:106
+#: pager/dlg_pager.c:68 pager/dlg_pager.c:79 pager/dlg_pager.c:90
+#: pager/dlg_pager.c:105
 msgid "PrevPg"
 msgstr "RePàg"
 
 # ivb (2001/12/08)
 # ivb  Menú superpoblat: mantenir _molt_ curt!
-#: pager/dlg_pager.c:70 pager/dlg_pager.c:81 pager/dlg_pager.c:92
-#: pager/dlg_pager.c:107
+#: pager/dlg_pager.c:69 pager/dlg_pager.c:80 pager/dlg_pager.c:91
+#: pager/dlg_pager.c:106
 msgid "NextPg"
 msgstr "AvPàg"
 
 # ivb (2001/12/08)
 # ivb  Menú superpoblat: mantenir _molt_ curt!
-#: pager/dlg_pager.c:93
+#: pager/dlg_pager.c:92
 msgid "View Attachm."
 msgstr "Adjuncs."
 
 # ivb (2001/12/08)
 # ivb  Menú superpoblat: mantenir _molt_ curt!
-#: pager/dlg_pager.c:96 pager/dlg_pager.c:111
+#: pager/dlg_pager.c:95 pager/dlg_pager.c:110
 msgid "Next"
 msgstr "Segnt."
 
@@ -8472,15 +8485,15 @@ msgstr "No es troba disponible en aquest menú"
 #. there is no text past the headers.
 #. (I don't think this is actually possible in Mutt's code, but
 #. display some kind of message in case it somehow occurs.)
-#: pager/functions.c:740
+#: pager/functions.c:741
 msgid "No text past headers"
 msgstr "No hi ha cap text després de les capçaleres"
 
-#: pager/functions.c:904
+#: pager/functions.c:905
 msgid "Help is currently being shown"
 msgstr "Ja s’està mostrant l’ajuda"
 
-#: pager/functions.c:958
+#: pager/functions.c:959
 #, c-format
 msgid "Saved to: %s"
 msgstr ""
@@ -9241,7 +9254,7 @@ msgstr "No hi ha cap missatge posposat"
 #. L10N: Progress bar: `%s` loading text, `%s` pretty size (e.g. 4.6K),
 #. `%d` is the number, `%%` is the percent symbol.
 #. `%d` and `%%` may be reordered, or space inserted, if you wish.
-#: progress/window.c:182
+#: progress/window.c:186
 #, c-format
 msgid "%s %s (%d%%)"
 msgstr "%s %s (%d%%)"
@@ -9249,19 +9262,19 @@ msgstr "%s %s (%d%%)"
 #. L10N: Progress bar: `%s` loading text, `%zu` position,
 #. `%d` is the number, `%%` is the percent symbol.
 #. `%d` and `%%` may be reordered, or space inserted, if you wish.
-#: progress/window.c:190
+#: progress/window.c:194
 #, c-format
 msgid "%s %zu (%d%%)"
 msgstr "%s %zu (%d%%)"
 
 #. L10N: Progress bar: `%s` loading text, `%s` position/size
-#: progress/window.c:199
+#: progress/window.c:203
 #, c-format
 msgid "%s %s"
 msgstr "%s %s"
 
 #. L10N: Progress bar: `%s` loading text, `%zu` position
-#: progress/window.c:204
+#: progress/window.c:208
 #, c-format
 msgid "%s %zu"
 msgstr "%s %zu"
@@ -9269,7 +9282,7 @@ msgstr "%s %zu"
 #. L10N: Progress bar: `%s` loading text, `%s/%s` position/size,
 #. `%d` is the number, `%%` is the percent symbol.
 #. `%d` and `%%` may be reordered, or space inserted, if you wish.
-#: progress/window.c:215
+#: progress/window.c:219
 #, c-format
 msgid "%s %s/%s (%d%%)"
 msgstr "%s %s/%s (%d%%)"
@@ -9277,7 +9290,7 @@ msgstr "%s %s/%s (%d%%)"
 #. L10N: Progress bar: `%s` loading text, `%zu/%zu` position/size,
 #. `%d` is the number, `%%` is the percent symbol.
 #. `%d` and `%%` may be reordered, or space inserted, if you wish.
-#: progress/window.c:223
+#: progress/window.c:227
 #, c-format
 msgid "%s %zu/%zu (%d%%)"
 msgstr "%s %zu/%zu (%d%%)"
