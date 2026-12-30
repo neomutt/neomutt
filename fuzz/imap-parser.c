@@ -162,7 +162,7 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
   MuttLogger = log_disp_null;
 
   NeoMutt = neomutt_new();
-  char **tmp_env = MUTT_MEM_CALLOC(2, char *);
+  char **tmp_env = mutt_mem_calloc_T(2, char *);
   neomutt_init(NeoMutt, tmp_env, Modules);
   FREE(&tmp_env);
 
@@ -178,9 +178,9 @@ int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
   // instead (zeroed command slots are IMAP_RES_OK, which keeps the tagged
   // completion loop a no-op), and use the official imap_adata_free() to
   // release whatever the parser allocated (buf, capstr, cmds).
-  struct ImapAccountData *adata = MUTT_MEM_CALLOC(1, struct ImapAccountData);
+  struct ImapAccountData *adata = mutt_mem_calloc_T(1, struct ImapAccountData);
   adata->cmdslots = 2;
-  adata->cmds = MUTT_MEM_CALLOC(adata->cmdslots, struct ImapCommand);
+  adata->cmds = mutt_mem_calloc_T(adata->cmdslots, struct ImapCommand);
   adata->conn = &conn;
   adata->state = IMAP_AUTHENTICATED;
 
