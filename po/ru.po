@@ -11,11 +11,22 @@
 # Valeri Sergeev <valsy@mail.ru>, 2020
 # Ivan Shmakov <ivan at siamics dot net>, 2021, copyright disclaimed per CC0
 #
+# AI-assisted proposals; human review required
+#   tag (marking items for batch actions) -> «отметить» («отмеченные»);
+#     distinct from message status flag -> «флаг».
+#     Evidence: "Tag the messages you want to attach"; "Set flag".
+#   mailbox (storage object) -> «почтовый ящик».
+#     Evidence: "Mailbox is read-only".
+#   message (mail message) -> «сообщение».
+#     Evidence: "Invalid message number".
+#   Question: for folder meaning a filesystem directory, should Russian use
+#     «папка» or «каталог», distinct from mailbox «почтовый ящик»?
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-30 14:59+0000\n"
+"POT-Creation-Date: 2026-12-31 01:53+0000\n"
 "PO-Revision-Date: 2021-05-16 19:33+0000\n"
 "Last-Translator: Ivan Shmakov\n"
 "Language-Team: \n"
@@ -30,7 +41,7 @@ msgstr ""
 #: expando/config_type.c:69 expando/config_type.c:167
 #, fuzzy, c-format
 msgid "Option %s may not be empty"
-msgstr "Опция %s не может быть пуста"
+msgstr "Параметр %s не может быть пустым"
 
 #. L10N: prompt to add a new alias
 #: alias/alias.c:398
@@ -64,8 +75,9 @@ msgid "Comment: "
 msgstr "Комментарий: "
 
 #: alias/alias.c:476
+#, fuzzy
 msgid "Tags (comma-separated): "
-msgstr ""
+msgstr "Метки (через запятую): "
 
 #: alias/alias.c:505
 msgid "Accept?"
@@ -128,8 +140,9 @@ msgid "Warning: Bad IDN '%s' in alias '%s'"
 msgstr "Предупреждение: некорректный IDN \"%s\" в псевдониме \"%s\""
 
 #: alias/commands.c:364
+#, fuzzy
 msgid "Define an alias (name to email address)"
-msgstr ""
+msgstr "Задать псевдоним (имя для адреса электронной почты)"
 
 #: alias/commands.c:365
 #, fuzzy
@@ -137,8 +150,9 @@ msgid "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 msgstr "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 
 #: alias/commands.c:368
+#, fuzzy
 msgid "Define a list of alternate email addresses for the user"
-msgstr ""
+msgstr "Задать список альтернативных адресов электронной почты пользователя"
 
 #: alias/commands.c:369
 #, fuzzy
@@ -146,8 +160,9 @@ msgid "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 msgstr "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 
 #: alias/commands.c:372
+#, fuzzy
 msgid "Add addresses to an address group"
-msgstr ""
+msgstr "Добавить адреса в группу адресов"
 
 #: alias/commands.c:373
 #, fuzzy
@@ -155,8 +170,9 @@ msgid "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 msgstr "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:376
+#, fuzzy
 msgid "Add address to the list of mailing lists"
-msgstr ""
+msgstr "Добавить адрес в список почтовых рассылок"
 
 #: alias/commands.c:377
 #, fuzzy
@@ -164,8 +180,9 @@ msgid "lists [ -group <name> ... ] <regex> [ ... ]"
 msgstr "lists [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:380
+#, fuzzy
 msgid "Add address to the list of subscribed mailing lists"
-msgstr ""
+msgstr "Добавить адрес в список рассылок, на которые оформлена подписка"
 
 #: alias/commands.c:381
 #, fuzzy
@@ -173,8 +190,9 @@ msgid "subscribe [ -group <name> ... ] <regex> [ ... ]"
 msgstr "subscribe [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:384
+#, fuzzy
 msgid "Remove an alias definition"
-msgstr ""
+msgstr "Удалить определение псевдонима"
 
 #: alias/commands.c:385
 #, fuzzy
@@ -182,8 +200,9 @@ msgid "unalias { * | <key> ... }"
 msgstr "unalias { * | <key> ... }"
 
 #: alias/commands.c:388
+#, fuzzy
 msgid "Remove addresses from `alternates` list"
-msgstr ""
+msgstr "Удалить адреса из списка `alternates`"
 
 #: alias/commands.c:389
 #, fuzzy
@@ -191,8 +210,9 @@ msgid "unalternates { * | <regex> ... }"
 msgstr "unalternates { * | <regex> ... }"
 
 #: alias/commands.c:392
+#, fuzzy
 msgid "Remove addresses from an address `group`"
-msgstr ""
+msgstr "Удалить адреса из группы адресов `group`"
 
 #: alias/commands.c:393
 #, fuzzy
@@ -200,8 +220,9 @@ msgid "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ...
 msgstr "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:396
+#, fuzzy
 msgid "Remove address from the list of mailing lists"
-msgstr ""
+msgstr "Удалить адрес из списка почтовых рассылок"
 
 #: alias/commands.c:397
 #, fuzzy
@@ -209,8 +230,9 @@ msgid "unlists { * | <regex> ... }"
 msgstr "unlists { * | <regex> ... }"
 
 #: alias/commands.c:400
+#, fuzzy
 msgid "Remove address from the list of subscribed mailing lists"
-msgstr ""
+msgstr "Удалить адрес из списка рассылок, на которые оформлена подписка"
 
 #: alias/commands.c:401
 #, fuzzy
@@ -238,12 +260,14 @@ msgid "Undel"
 msgstr "Восстановить"
 
 #: alias/dlg_alias.c:105 alias/dlg_query.c:105
+#, fuzzy
 msgid "Sort"
-msgstr ""
+msgstr "Сортировка"
 
 #: alias/dlg_alias.c:106 alias/dlg_query.c:106
+#, fuzzy
 msgid "Rev-Sort"
-msgstr ""
+msgstr "Обратная сортировка"
 
 #: alias/dlg_alias.c:107 history/dlg_history.c:83 ncrypt/dlg_gpgme.c:95
 #: ncrypt/dlg_pgp.c:94 ncrypt/dlg_smime.c:76 pattern/dlg_pattern.c:91
@@ -298,7 +322,7 @@ msgstr "Запрос"
 msgid "Query command not defined"
 msgstr "Команда запроса не определена"
 
-#: alias/dlg_query.c:506 alias/functions.c:483 alias/functions.c:502
+#: alias/dlg_query.c:506 alias/functions.c:486 alias/functions.c:505
 msgid "Query: "
 msgstr "Запрос: "
 
@@ -306,35 +330,41 @@ msgstr "Запрос: "
 msgid "Invalid message number"
 msgstr "Неверный номер сообщения"
 
-#: alias/functions.c:425
+#. L10N: Prompt for an alias pattern used to filter the Alias menu
+#: alias/functions.c:426
 #, fuzzy
 msgid "Limit to addresses matching: "
-msgstr "Ограничиться сообщениями, соответствующими: "
+msgstr "Ограничить адресами, соответствующими: "
 
-#: alias/functions.c:445
+#. L10N: Prompt for an alias pattern used to tag matching addresses
+#: alias/functions.c:447
 #, fuzzy
 msgid "Tag addresses matching: "
-msgstr "Пометить сообщения по образцу: "
+msgstr "Отметить адреса, соответствующие: "
 
-#: alias/functions.c:462
+#. L10N: Prompt for an alias pattern used to untag matching addresses
+#: alias/functions.c:465
 #, fuzzy
 msgid "Untag addresses matching: "
-msgstr "Снять пометку с сообщений по образцу: "
+msgstr "Снять отметку с адресов, соответствующих: "
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: alias/functions.c:583
+#: alias/functions.c:586
+#, fuzzy
 msgid "Rev-Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr ""
+msgstr "Обратная сортировка: (a) псевдоним, (n) имя, (e) адрес эл. почты или (u) без сортировки?"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: alias/functions.c:585
+#: alias/functions.c:588
+#, fuzzy
 msgid "Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr ""
+msgstr "Сортировка: (a) псевдоним, (n) имя, (e) адрес эл. почты или (u) без сортировки?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: alias/functions.c:587
+#: alias/functions.c:590
+#, fuzzy
 msgid "aneu"
-msgstr ""
+msgstr "aneu"
 
 #: alias/group.c:63
 msgid "-group: no group name"
@@ -354,8 +384,9 @@ msgstr "%s: отсутствует -rx или -addr"
 msgid "%s: warning: bad IDN '%s'"
 msgstr "%s: предупреждение: некорректный IDN \"%s\""
 
+#. L10N: %s is the current Alias menu filter pattern
 #. L10N: ask for a limit to apply
-#: alias/gui.c:88 index/functions.c:2555
+#: alias/gui.c:89 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
 msgstr "Шаблон ограничения: %s"
@@ -373,8 +404,9 @@ msgid "unattachments: invalid disposition"
 msgstr "unattachments: неверное значение параметра disposition"
 
 #: attach/commands.c:685
+#, fuzzy
 msgid "Set attachment counting rules"
-msgstr ""
+msgstr "Задать правила подсчёта вложений"
 
 #: attach/commands.c:686
 #, fuzzy
@@ -382,8 +414,9 @@ msgid "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 msgstr "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 
 #: attach/commands.c:689
+#, fuzzy
 msgid "Map specified MIME types/subtypes to display handlers"
-msgstr ""
+msgstr "Связать указанные типы/подтипы MIME с обработчиками отображения"
 
 #: attach/commands.c:690
 #, fuzzy
@@ -391,8 +424,9 @@ msgid "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: attach/commands.c:693
+#, fuzzy
 msgid "Remove attachment counting rules"
-msgstr ""
+msgstr "Удалить правила подсчёта вложений"
 
 #: attach/commands.c:694
 #, fuzzy
@@ -400,8 +434,9 @@ msgid "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 msgstr "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 
 #: attach/commands.c:697
+#, fuzzy
 msgid "Remove custom MIME-type handlers"
-msgstr ""
+msgstr "Удалить пользовательские обработчики MIME-типов"
 
 #: attach/commands.c:698
 #, fuzzy
@@ -443,7 +478,7 @@ msgstr "Удаление вложений не поддерживается POP-
 #: attach/functions.c:345
 #, fuzzy
 msgid "Can't delete attachment from news server"
-msgstr "Удаление вложений не поддерживается сервером новостей"
+msgstr "Не удалось удалить вложение с сервера новостей"
 
 #: attach/functions.c:351
 msgid "Deletion of attachments from encrypted messages is unsupported"
@@ -460,7 +495,7 @@ msgstr "Для составных вложений поддерживается 
 #: attach/functions.c:768
 #, fuzzy
 msgid "You may only followup to message/rfc822 parts"
-msgstr "Вы можете перенаправлять только части типа message/rfc822"
+msgstr "Отвечать можно только на части message/rfc822"
 
 #: attach/functions.c:773 index/functions.c:3707
 msgid "Reply by mail as poster prefers?"
@@ -476,7 +511,7 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "Указанный в mailcap способ создания требует наличия параметра %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: compose/functions.c:2534 gui/curs_lib.c:125 index/dlg_index.c:1252
 #: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
@@ -547,7 +582,7 @@ msgstr "---Вложение: %s"
 #: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Невозможно сохранить вложение поверх самого себя"
 
 #: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
@@ -597,9 +632,9 @@ msgstr "Неизвестно как печатать %s вложения"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "Напечатать вложение?"
-msgstr[1] "Напечатать вложение?"
-msgstr[2] "Напечатать вложение?"
+msgstr[0] "Распечатать %d вложение?"
+msgstr[1] "Распечатать %d вложения?"
+msgstr[2] "Распечатать %d вложений?"
 
 #: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
@@ -620,12 +655,12 @@ msgstr "Предупреждение: сообщение не содержит �
 #: attach/recvcmd.c:186 external.c:112
 #, fuzzy
 msgid "Bounce message to: "
-msgstr "Перенаправить сообщение: "
+msgstr "Перенаправить сообщение адресату: "
 
 #: attach/recvcmd.c:188
 #, fuzzy
 msgid "Bounce messages to: "
-msgstr "Перенаправить сообщение: "
+msgstr "Перенаправить сообщения адресату: "
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -635,9 +670,9 @@ msgstr "Ошибка разбора адреса"
 #, fuzzy, c-format
 msgid "Bounce message to %s?"
 msgid_plural "Bounce messages to %s?"
-msgstr[0] "Перенаправить сообщение %s?"
-msgstr[1] "Перенаправить сообщения %s?"
-msgstr[2] "Перенаправить сообщения %s?"
+msgstr[0] "Перенаправить сообщение адресату %s?"
+msgstr[1] "Перенаправить сообщения адресату %s?"
+msgstr[2] "Перенаправить сообщения адресату %s?"
 
 #: attach/recvcmd.c:224 external.c:146
 #, fuzzy
@@ -675,7 +710,7 @@ msgstr "Переслать как вложения?"
 #: attach/recvcmd.c:523
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "Удалось раскодировать не все вложения. Переслать остальные в виде MIME?"
+msgstr "Не удалось декодировать все выбранные вложения. Переслать остальные как MIME?"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -689,7 +724,7 @@ msgstr "Не удалось создать %s"
 #: attach/recvcmd.c:793
 #, fuzzy
 msgid "Can't find any selected messages"
-msgstr "Помеченные сообщения отсутствуют"
+msgstr "Не удалось найти ни одного выбранного сообщения"
 
 #: attach/recvcmd.c:826 send/send.c:1130
 msgid "No mailing lists found"
@@ -698,14 +733,14 @@ msgstr "Списков рассылки не найдено"
 #: attach/recvcmd.c:933
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
-msgstr "Удалось раскодировать не все вложения. Инкапсулировать остальные в MIME?"
+msgstr "Не удалось декодировать все выбранные вложения. Инкапсулировать остальные в MIME?"
 
 #. L10N: You will see this error message if you invoke <compose-to-sender>
 #. when you are on a normal attachment.
 #: attach/recvcmd.c:1080
 #, fuzzy
 msgid "You may only compose to sender with message/rfc822 parts"
-msgstr "Вы можете перенаправлять только части типа message/rfc822"
+msgstr "Написать отправителю можно только для частей message/rfc822"
 
 #. L10N: s is a directory.  NeoMutt is looking for a directory it needs
 #. for some reason (e.g. autocrypt, header cache, bcache), but it
@@ -843,8 +878,9 @@ msgstr "Удалить"
 #. It currently has the content:
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
+#, fuzzy
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "Переключить включение"
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -863,15 +899,16 @@ msgstr "Учётные записи autocrypt"
 #. L10N: Autocrypt Account menu.
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
+#, fuzzy
 msgid "enabled"
-msgstr ""
+msgstr "включено"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account is disabled
 #: autocrypt/expando.c:67
 #, fuzzy
 msgid "disabled"
-msgstr "[Запрещён]"
+msgstr "отключено"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account has prefer-encrypt set
@@ -973,7 +1010,7 @@ msgstr "Перейти"
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
 #, fuzzy
 msgid "Limit"
-msgstr "Шаблон ограничения: %s"
+msgstr "Ограничение"
 
 #: browser/dlg_browser.c:125
 msgid "List"
@@ -1014,12 +1051,12 @@ msgstr "Почтовые ящики [%d]"
 #: browser/dlg_browser.c:605
 #, fuzzy, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "Подключение [%s], маска файла: %s"
+msgstr "Подписка [%s], ограничение: %s"
 
 #: browser/dlg_browser.c:610
 #, fuzzy, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "Каталог [%s], маска файла: %s"
+msgstr "Каталог [%s], ограничение: %s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1032,18 +1069,18 @@ msgstr "Новое имя файла: "
 #: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "Нет групп удовлетворяющих данной маске"
+msgstr "Нет групп новостей, соответствующих ограничению обозревателя"
 
 #: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
 #, fuzzy
 msgid "There are no mailboxes"
-msgstr "Сообщений нет"
+msgstr "Нет почтовых ящиков"
 
 #: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
-msgstr "Нет файлов, удовлетворяющих данной маске"
+msgstr "Нет файлов, соответствующих ограничению обозревателя"
 
 #: browser/functions.c:447
 msgid "Can't view a directory"
@@ -1076,7 +1113,7 @@ msgstr "Невозможно удалить выбранный почтовый 
 #: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
-msgstr "Удалить почтовый ящик \"%s\"?"
+msgstr "Действительно удалить %d отмеченных почтовых ящиков?"
 
 #: browser/functions.c:814
 #, c-format
@@ -1094,7 +1131,7 @@ msgstr "Не удалось удалить почтовый ящик"
 #: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
-msgstr "Почтовый ящик удален"
+msgstr "Удалено почтовых ящиков: %d"
 
 #: browser/functions.c:833
 msgid "Mailbox deleted"
@@ -1103,7 +1140,7 @@ msgstr "Почтовый ящик удален"
 #: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
-msgstr "Шаблон ограничения: %s"
+msgstr "Ограничение: "
 
 #: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1121,8 +1158,9 @@ msgstr "Упорядочить по (d)дате, (a)имени, (z)размер�
 
 #. L10N: These must match the highlighted letters from "Sort" and "Reverse Sort"
 #: browser/functions.c:1241
+#, fuzzy
 msgid "dazecwn"
-msgstr ""
+msgstr "dazecwn"
 
 #: browser/functions.c:1313
 #, c-format
@@ -1135,40 +1173,40 @@ msgid "Unsubscribe pattern: "
 msgstr "Отписаться по шаблону: "
 
 #: browser/functions.c:1421
-#, c-format
+#, fuzzy, c-format
 msgid "$folder directory does not exist: %s"
-msgstr ""
+msgstr "Каталог $folder не существует: %s"
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
 #: cli/parse.c:163
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid option syntax: %s (use space instead of '=')"
-msgstr ""
+msgstr "Неверный синтаксис параметра: %s (используйте пробел вместо '=')"
 
 #. L10N: e.g. `neomutt -X`
 #: cli/parse.c:438
 #, fuzzy, c-format
 msgid "Invalid option: -%c"
-msgstr "Недопустимое длинное целое: %s"
+msgstr "Недопустимый параметр: -%c"
 
 #. L10N: e.g. `neomutt --foobar`
 #: cli/parse.c:443
 #, fuzzy, c-format
 msgid "Invalid option: %s"
-msgstr "Недопустимое длинное целое: %s"
+msgstr "Недопустимый параметр: %s"
 
 #. L10N: e.g. `neomutt -F`
 #: cli/parse.c:451
-#, c-format
+#, fuzzy, c-format
 msgid "Option -%c requires an argument"
-msgstr ""
+msgstr "Для параметра -%c требуется аргумент"
 
 #. L10N: e.g. `neomutt --config`
 #: cli/parse.c:456
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s requires an argument"
-msgstr ""
+msgstr "Для параметра %s требуется аргумент"
 
 #: color/commands.c:180
 #, c-format
@@ -1176,14 +1214,14 @@ msgid "%s: no such object"
 msgstr "%s: нет такого объекта"
 
 #: color/commands.c:337
-#, c-format
+#, fuzzy, c-format
 msgid "Direct colors support not compiled in: %s"
-msgstr ""
+msgstr "Поддержка прямых цветов не включена при сборке: %s"
 
 #: color/commands.c:344
 #, fuzzy, c-format
 msgid "Direct colors support disabled: %s"
-msgstr "цвета по умолчанию не поддерживаются"
+msgstr "Поддержка прямых цветов отключена: %s"
 
 #: color/commands.c:351 color/parse_color.c:189 color/parse_color.c:228
 #, c-format
@@ -1207,8 +1245,9 @@ msgid "%s: invalid number: %s"
 msgstr "%s: недопустимое число: %s"
 
 #: color/commands.c:574
+#, fuzzy
 msgid "Define colors for the user interface"
-msgstr ""
+msgstr "Задать цвета интерфейса пользователя"
 
 #: color/commands.c:575
 #, fuzzy
@@ -1216,8 +1255,9 @@ msgid "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 msgstr "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 
 #: color/commands.c:578
+#, fuzzy
 msgid "Deprecated: Use `color` instead"
-msgstr ""
+msgstr "Устарело: используйте `color`"
 
 #: color/commands.c:579
 #, fuzzy
@@ -1225,8 +1265,9 @@ msgid "mono <object> <attribute> [ <pattern> | <regex> ]"
 msgstr "mono <object> <attribute> [ <pattern> | <regex> ]"
 
 #: color/commands.c:582
+#, fuzzy
 msgid "Remove a `color` definition"
-msgstr ""
+msgstr "Удалить определение `color`"
 
 #: color/commands.c:583
 #, fuzzy
@@ -1234,8 +1275,9 @@ msgid "uncolor <object> { * | <pattern> ... }"
 msgstr "uncolor <object> { * | <pattern> ... }"
 
 #: color/commands.c:586
+#, fuzzy
 msgid "Deprecated: Use `uncolor` instead"
-msgstr ""
+msgstr "Устарело: используйте `uncolor`"
 
 #: color/commands.c:587
 #, fuzzy
@@ -1243,30 +1285,34 @@ msgid "unmono <object> { * | <pattern> ... }"
 msgstr "unmono <object> { * | <pattern> ... }"
 
 #: color/curses.c:101
-#, c-format
+#, fuzzy, c-format
 msgid "Too many colors: %d / %d"
-msgstr ""
+msgstr "Слишком много цветов: %d / %d"
 
 #: color/dump.c:231
+#, fuzzy
 msgid "# Quoted Colors\n"
-msgstr ""
+msgstr "# Цвета в кавычках\n"
 
 #: color/dump.c:277
-#, c-format
+#, fuzzy, c-format
 msgid "# Regex Color %s\n"
-msgstr ""
+msgstr "# Цвет по регулярному выражению %s\n"
 
 #: color/dump.c:323
+#, fuzzy
 msgid "# Simple Colors\n"
-msgstr ""
+msgstr "# Простые цвета\n"
 
 #: color/dump.c:357
+#, fuzzy
 msgid "# Compose Colors\n"
-msgstr ""
+msgstr "# Цвета окна составления\n"
 
 #: color/dump.c:406
+#, fuzzy
 msgid "# Status Colors\n"
-msgstr ""
+msgstr "# Цвета строки состояния\n"
 
 #. L10N: '%s' is the file name of the temporary file
 #: color/dump.c:460 commands/parse.c:149 commands/setenv.c:97 hooks/dump.c:254
@@ -1286,8 +1332,9 @@ msgid "%s: no such attribute"
 msgstr "%s: нет такого атрибута"
 
 #: commands/commands.c:46
+#, fuzzy
 msgid "Change NeoMutt's current working directory"
-msgstr ""
+msgstr "Изменить текущий рабочий каталог NeoMutt"
 
 #: commands/commands.c:47
 #, fuzzy
@@ -1295,8 +1342,9 @@ msgid "cd [ <directory> ]"
 msgstr "cd [ <directory> ]"
 
 #: commands/commands.c:50
+#, fuzzy
 msgid "Print a message to the status line"
-msgstr ""
+msgstr "Вывести сообщение в строку состояния"
 
 #: commands/commands.c:51
 #, fuzzy
@@ -1304,8 +1352,9 @@ msgid "echo <message>"
 msgstr "echo <message>"
 
 #: commands/commands.c:54
+#, fuzzy
 msgid "Stop reading current config file"
-msgstr ""
+msgstr "Прекратить чтение текущего файла конфигурации"
 
 #: commands/commands.c:55
 #, fuzzy
@@ -1313,126 +1362,142 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
+#, fuzzy
 msgid "List Expando format strings"
-msgstr ""
+msgstr "Вывести список форматов Expando"
 
-#: commands/commands.c:59
+#. L10N: This is the literal command name and must not be translated.
+#: commands/commands.c:60
+#, fuzzy
 msgid "formats"
-msgstr ""
-
-#: commands/commands.c:62
-msgid "Conditionally include config commands if symbol defined"
-msgstr ""
+msgstr "formats"
 
 #: commands/commands.c:63
+#, fuzzy
+msgid "Conditionally include config commands if symbol defined"
+msgstr "Условно включить команды конфигурации, если символ определён"
+
+#: commands/commands.c:64
 #, fuzzy
 msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:66
-msgid "Conditionally include if symbol is not defined"
-msgstr ""
-
 #: commands/commands.c:67
+#, fuzzy
+msgid "Conditionally include if symbol is not defined"
+msgstr "Условно включить команды, если символ не определён"
+
+#: commands/commands.c:68
 #, fuzzy
 msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:70
-msgid "Define a list of mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:71
+#, fuzzy
+msgid "Define a list of mailboxes to watch"
+msgstr "Задать список почтовых ящиков для наблюдения"
+
+#: commands/commands.c:72
 #, fuzzy
 msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
-#: commands/commands.c:74
-msgid "Define a list of labelled mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:75
+#, fuzzy
+msgid "Define a list of labelled mailboxes to watch"
+msgstr "Задать список подписанных почтовых ящиков для наблюдения"
+
+#: commands/commands.c:76
 #, fuzzy
 msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
-#: commands/commands.c:78
-msgid "Reset a config option to its initial value"
-msgstr ""
-
 #: commands/commands.c:79
+#, fuzzy
+msgid "Reset a config option to its initial value"
+msgstr "Сбросить параметр конфигурации к исходному значению"
+
+#: commands/commands.c:80
 #, fuzzy
 msgid "reset <variable> [ <variable> ... ]"
 msgstr "reset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:82
-msgid "Set a config variable"
-msgstr ""
-
 #: commands/commands.c:83
+#, fuzzy
+msgid "Set a config variable"
+msgstr "Задать переменную конфигурации"
+
+#: commands/commands.c:84
 #, fuzzy
 msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
-#: commands/commands.c:86
-msgid "Set an environment variable"
-msgstr ""
-
 #: commands/commands.c:87
+#, fuzzy
+msgid "Set an environment variable"
+msgstr "Задать переменную среды"
+
+#: commands/commands.c:88
 #, fuzzy
 msgid "setenv { <variable>? | <variable>=<value> }"
 msgstr "setenv { <variable>? | <variable>=<value> }"
 
-#: commands/commands.c:90
-msgid "Read and execute commands from a config file"
-msgstr ""
-
 #: commands/commands.c:91
+#, fuzzy
+msgid "Read and execute commands from a config file"
+msgstr "Прочитать и выполнить команды из файла конфигурации"
+
+#: commands/commands.c:92
 #, fuzzy
 msgid "source <filename> [ <filename> ... ]"
 msgstr "source <filename> [ <filename> ... ]"
 
-#: commands/commands.c:94
-msgid "Toggle the value of a boolean/quad config option"
-msgstr ""
-
 #: commands/commands.c:95
+#, fuzzy
+msgid "Toggle the value of a boolean/quad config option"
+msgstr "Переключить значение логического/четырёхпозиционного параметра конфигурации"
+
+#: commands/commands.c:96
 #, fuzzy
 msgid "toggle <variable> [ ... ]"
 msgstr "toggle <variable> [ ... ]"
 
-#: commands/commands.c:98
-msgid "Remove mailboxes from the watch list"
-msgstr ""
-
 #: commands/commands.c:99
+#, fuzzy
+msgid "Remove mailboxes from the watch list"
+msgstr "Удалить почтовые ящики из списка наблюдения"
+
+#: commands/commands.c:100
 #, fuzzy
 msgid "unmailboxes { * | <mailbox> ... }"
 msgstr "unmailboxes { * | <mailbox> ... }"
 
-#: commands/commands.c:102
-msgid "Reset a config option to false/empty"
-msgstr ""
-
 #: commands/commands.c:103
+#, fuzzy
+msgid "Reset a config option to false/empty"
+msgstr "Сбросить параметр конфигурации в false/пустое значение"
+
+#: commands/commands.c:104
 #, fuzzy
 msgid "unset <variable> [ <variable> ... ]"
 msgstr "unset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:106
-msgid "Unset an environment variable"
-msgstr ""
-
 #: commands/commands.c:107
+#, fuzzy
+msgid "Unset an environment variable"
+msgstr "Удалить переменную среды"
+
+#: commands/commands.c:108
 #, fuzzy
 msgid "unsetenv <variable>"
 msgstr "unsetenv <variable>"
 
-#: commands/commands.c:110
-msgid "Show NeoMutt version and build information"
-msgstr ""
-
 #: commands/commands.c:111
+#, fuzzy
+msgid "Show NeoMutt version and build information"
+msgstr "Показать версию NeoMutt и сведения о сборке"
+
+#: commands/commands.c:112
 #, fuzzy
 msgid "version"
 msgstr "version"
@@ -1445,17 +1510,17 @@ msgstr "Ошибка: %s"
 #: commands/setenv.c:135 commands/setenv.c:170 parse/set.c:572
 #, fuzzy, c-format
 msgid "Can't query option with the '%s' command"
-msgstr "Недопустимо обращаться к переменной в команде «%s»"
+msgstr "Невозможно запросить параметр с помощью команды '%s'"
 
 #: commands/setenv.c:152 commands/setenv.c:160
 #, fuzzy, c-format
 msgid "%s: invalid variable name '%s'"
-msgstr "%s: недопустимое число: %s"
+msgstr "%s: недопустимое имя переменной '%s'"
 
 #: commands/setenv.c:176 parse/set.c:566
 #, fuzzy
 msgid "Can't use a prefix when querying a variable"
-msgstr "Недопустимо использовать префикс при обращении к переменной"
+msgstr "При запросе переменной нельзя использовать префикс"
 
 #: commands/setenv.c:209
 #, c-format
@@ -1463,9 +1528,9 @@ msgid "%s is unset"
 msgstr "%s: значение не определено"
 
 #: commands/source.c:96
-#, c-format
+#, fuzzy, c-format
 msgid "Error: Can't build path of '%s'"
-msgstr ""
+msgstr "Ошибка: не удалось построить путь к '%s'"
 
 #: commands/source.c:109
 #, c-format
@@ -1473,9 +1538,9 @@ msgid "Error: Cyclic sourcing of configuration file '%s'"
 msgstr "Ошибка: Циклическое source-включение файла «%s»"
 
 #: commands/source.c:186
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' exited with status %d"
-msgstr ""
+msgstr "Команда '%s' завершилась с кодом %d"
 
 #: commands/source.c:196
 #, c-format
@@ -1506,8 +1571,9 @@ msgid "source: file %s could not be sourced"
 msgstr "source: файл %s не может быть прочитан"
 
 #: compmbox/compress.c:65
+#, fuzzy
 msgid "Define command to append to a compressed mailbox"
-msgstr ""
+msgstr "Задать команду для добавления данных в сжатый почтовый ящик"
 
 #: compmbox/compress.c:66
 #, fuzzy
@@ -1515,8 +1581,9 @@ msgid "append-hook <regex> <shell-command>"
 msgstr "append-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:69
+#, fuzzy
 msgid "Define command to close a compressed mailbox"
-msgstr ""
+msgstr "Задать команду для закрытия сжатого почтового ящика"
 
 #: compmbox/compress.c:70
 #, fuzzy
@@ -1524,8 +1591,9 @@ msgid "close-hook <regex> <shell-command>"
 msgstr "close-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:73
+#, fuzzy
 msgid "Define command to open a compressed mailbox"
-msgstr ""
+msgstr "Задать команду для открытия сжатого почтового ящика"
 
 #: compmbox/compress.c:74
 #, fuzzy
@@ -1586,8 +1654,9 @@ msgstr "Ошибка. Временный файл оставлен: %s"
 
 #. L10N: $compose_format default format
 #: compose/config.c:80
+#, fuzzy
 msgid "-- NeoMutt: Compose  [Approx. msg size: %l   Atts: %a]%>-"
-msgstr ""
+msgstr "-- NeoMutt: Создание  [Примерный размер: %l   Вложения: %a]%>-"
 
 #: compose/dlg_compose.c:96 compose/dlg_compose.c:114
 msgid "Send"
@@ -1629,8 +1698,9 @@ msgid "-- Attachments"
 msgstr "-- Вложения"
 
 #: compose/dlg_compose.c:346 compose/preview.c:145
+#, fuzzy
 msgid "-- Preview"
-msgstr ""
+msgstr "-- Предпросмотр"
 
 #: compose/functions.c:269
 msgid "There are no attachments"
@@ -1665,29 +1735,30 @@ msgstr "Вы не можете удалить единственное влож�
 #: compose/functions.c:432
 #, fuzzy
 msgid "Really delete the main message?"
-msgstr "Удалить почтовый ящик \"%s\"?"
+msgstr "Действительно удалить основное сообщение?"
 
 #: compose/functions.c:448 compose/functions.c:885
 #, fuzzy
 msgid "Can't leave group with only one attachment"
-msgstr "Вы не можете удалить единственное вложение"
+msgstr "Нельзя покинуть группу, содержащую только одно вложение"
 
 #: compose/functions.c:764
 #, fuzzy
 msgid "Selected attachments must be siblings"
-msgstr "Текущие настройки вложения:"
+msgstr "Выбранные вложения должны быть элементами одного уровня"
 
-#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
+#: compose/functions.c:805 compose/functions.c:1903 compose/functions.c:1922
 msgid "Attachment is already at bottom"
 msgstr "Вложение уже в самом низу"
 
-#: compose/functions.c:805 compose/functions.c:1960
+#: compose/functions.c:805 compose/functions.c:1962
 msgid "Attachment is already at top"
 msgstr "Вложение уже в самом верху"
 
 #: compose/functions.c:853 compose/functions.c:867
+#, fuzzy
 msgid "Attachments to be grouped must have the same parent"
-msgstr ""
+msgstr "У группируемых вложений должен быть один родитель"
 
 #: compose/functions.c:1078
 msgid "Attaching selected file..."
@@ -1701,195 +1772,204 @@ msgstr[2] "Вкладываются выбранные файлы..."
 msgid "Unable to attach %s"
 msgstr "Не удалось вложить %s"
 
-#: compose/functions.c:1153
+#. L10N: Prompt for the mailbox containing the message to attach
+#: compose/functions.c:1154
 msgid "Open mailbox to attach message from"
 msgstr "Вложить сообщение из почтового ящика"
 
-#: compose/functions.c:1164
+#. L10N: Prompt for the newsgroup containing the message to attach
+#: compose/functions.c:1166
 msgid "Open newsgroup to attach message from"
 msgstr "Открыть группу для вложения сообщения из"
 
-#: compose/functions.c:1218 main.c:1620
+#: compose/functions.c:1220 main.c:1620
 #, c-format
 msgid "Unable to open mailbox %s"
 msgstr "Не удалось открыть почтовый ящик %s"
 
-#: compose/functions.c:1229
+#: compose/functions.c:1231
 msgid "No messages in that folder"
 msgstr "В этом почтовом ящике/файле нет сообщений"
 
-#: compose/functions.c:1238
+#: compose/functions.c:1240
 msgid "Tag the messages you want to attach"
 msgstr "Пометьте сообщения, которые вы хотите вложить"
 
-#: compose/functions.c:1275
+#: compose/functions.c:1277
 msgid "Unable to attach"
 msgstr "Не удалось создать вложение"
 
-#: compose/functions.c:1452
+#: compose/functions.c:1454
+#, fuzzy
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
-msgstr ""
+msgstr "Content-ID может содержать только символы: -.0-9@A-Z_a-z"
 
-#: compose/functions.c:1571
+#: compose/functions.c:1573
 msgid "Invalid encoding"
 msgstr "Неверная кодировка"
 
-#: compose/functions.c:1628
+#: compose/functions.c:1630
 msgid "Empty 'Content-Language'"
 msgstr "Поле «Content-Language» пусто"
 
-#: compose/functions.c:1724
+#: compose/functions.c:1726
 #, fuzzy
 msgid "Can't filter multipart attachments"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Нельзя фильтровать составные вложения"
 
-#: compose/functions.c:1767
+#: compose/functions.c:1769
 #, fuzzy
 msgid "Can't get multipart attachments"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Не удалось получить составные вложения"
 
-#: compose/functions.c:1799
+#: compose/functions.c:1801
+#, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Для группировки 'alternatives' выберите не менее двух вложений"
 
-#: compose/functions.c:1820
+#: compose/functions.c:1822
+#, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Для группировки 'multilingual' выберите не менее двух вложений"
 
-#: compose/functions.c:1834
+#: compose/functions.c:1836
 msgid "Not all parts have 'Content-Language' set, continue?"
 msgstr "Не для всех частей указано поле Content-Language, продолжить?"
 
-#: compose/functions.c:1838
+#: compose/functions.c:1840
 msgid "Not sending this message"
 msgstr "Не отправляю это сообщение"
 
-#: compose/functions.c:1860
+#: compose/functions.c:1862
+#, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Для группировки 'related' выберите не менее двух вложений"
 
-#: compose/functions.c:1907 compose/functions.c:1965
+#: compose/functions.c:1909 compose/functions.c:1967
+#, fuzzy
 msgid "Attachment can't be moved out of group"
-msgstr ""
+msgstr "Нельзя переместить вложение из группы"
 
-#: compose/functions.c:1994
+#: compose/functions.c:1996
 msgid "New file: "
 msgstr "Новый файл: "
 
-#: compose/functions.c:2014
+#: compose/functions.c:2016
 msgid "Content-Type is of the form base/sub"
 msgstr "Поле Content-Type должно иметь вид тип/подтип"
 
-#: compose/functions.c:2021
+#: compose/functions.c:2023
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "Неизвестное значение поля Content-Type: %s"
 
-#: compose/functions.c:2029
+#: compose/functions.c:2031
 #, c-format
 msgid "Can't create file %s"
 msgstr "Не удалось создать файл %s"
 
-#: compose/functions.c:2036
+#: compose/functions.c:2038
 #, fuzzy
 msgid "Error attaching file"
-msgstr "Не удалось создать вложение"
+msgstr "Ошибка добавления вложения"
 
-#: compose/functions.c:2086
+#: compose/functions.c:2088
 #, fuzzy
 msgid "Can't print multipart attachments"
-msgstr "Напечатать %d отмеченное вложение?"
+msgstr "Нельзя распечатать составные вложения"
 
-#: compose/functions.c:2117
+#: compose/functions.c:2119
 msgid "Send attachment with name: "
 msgstr "Отправить вложение с именем: "
 
-#: compose/functions.c:2150
+#: compose/functions.c:2152
 #, fuzzy
 msgid "Can't save multipart attachments"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Нельзя сохранить составные вложения"
 
-#: compose/functions.c:2227
+#: compose/functions.c:2229
 msgid "Recoding only affects text attachments"
 msgstr "Перекодирование применимо только для текстовых вложений"
 
-#: compose/functions.c:2236
+#: compose/functions.c:2238
 msgid "The current attachment won't be converted"
 msgstr "Текущее вложение не будет перекодировано"
 
-#: compose/functions.c:2238
+#: compose/functions.c:2240
 msgid "The current attachment will be converted"
 msgstr "Текущее вложение будет перекодировано"
 
-#: compose/functions.c:2296
+#: compose/functions.c:2298
 #, fuzzy
 msgid "Attachment is not 'multipart'"
-msgstr "Вложение уже в самом верху"
+msgstr "Вложение не имеет типа 'multipart'"
 
-#: compose/functions.c:2416 send/send.c:2673
+#: compose/functions.c:2418 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "Некорректный IDN в '%s': %s."
 
-#: compose/functions.c:2450
+#: compose/functions.c:2452
 #, fuzzy
 msgid "Can't edit multipart attachments"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Нельзя редактировать составные вложения"
 
-#: compose/functions.c:2572
+#: compose/functions.c:2574
 #, fuzzy
 msgid "Can't rename multipart attachments"
-msgstr "Для составных вложений поддерживается только удаление"
+msgstr "Нельзя переименовать составные вложения"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2581
 msgid "Rename to: "
 msgstr "Переименовать в: "
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2589 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "Не удалось получить информацию о %s: %s"
 
-#: compose/functions.c:2626
+#: compose/functions.c:2628
 msgid "Save a copy of this message?"
 msgstr "Сохранить копию этого сообщения?"
 
-#: compose/functions.c:2653
+#: compose/functions.c:2655
 msgid "Write message to mailbox"
 msgstr "Записать сообщение в почтовый ящик"
 
-#: compose/functions.c:2657
+#: compose/functions.c:2659
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "Сообщение записывается в %s..."
 
-#: compose/functions.c:2665
+#: compose/functions.c:2667
 msgid "Message written"
 msgstr "Сообщение записано"
 
-#: compose/functions.c:2743
+#: compose/functions.c:2745
 msgid "Save (postpone) draft message?"
 msgstr "Сохранить (отложить) сообщение в черновики?"
 
 #: compose/preview.c:150
+#, fuzzy
 msgid "Only inline attachments with content-type text/* can be previewed"
-msgstr ""
+msgstr "Предварительно просматривать можно только встроенные вложения с типом содержимого text/*"
 
 #: compose/preview.c:158
+#, fuzzy
 msgid "Email too large to preview"
-msgstr ""
+msgstr "Письмо слишком велико для предварительного просмотра"
 
 #: compose/preview.c:204
 #, fuzzy
 msgid "Failed to move cursor!"
-msgstr "Не удалось проверить отправителя"
+msgstr "Не удалось переместить курсор!"
 
 #: compose/preview.c:240
-#, c-format
+#, fuzzy, c-format
 msgid "-- Preview (%.0f%%)"
-msgstr ""
+msgstr "-- Предпросмотр (%.0f%%)"
 
 #: compose/preview.c:391 compose/preview.c:434 compose/preview.c:477
 #: compose/preview.c:519 pager/functions.c:233 pager/functions.c:315
@@ -1907,13 +1987,13 @@ msgstr "Последняя строка сообщения уже на экра�
 #: hcache/config.c:73 hcache/config.c:108
 #, fuzzy, c-format
 msgid "Invalid value for %s"
-msgstr "Неверное значение для опции %s: %s"
+msgstr "Недопустимое значение для %s"
 
 #: config/bool.c:78 config/enum.c:67 config/quad.c:89 config/sort.c:117
 #: hcache/config.c:86 hcache/config.c:121
 #, fuzzy, c-format
 msgid "Choose from: %s"
-msgstr "      с %s"
+msgstr "Выберите одно из значений: %s"
 
 #: config/bool.c:135
 #, c-format
@@ -1928,12 +2008,12 @@ msgstr "параметр «charset» должен содержать единс�
 #: hcache/config.c:148
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %s"
-msgstr "Неверное значение для опции %s: %s"
+msgstr "Недопустимое значение параметра %s: %s"
 
 #: config/enum.c:138
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid enum value: %ld"
-msgstr ""
+msgstr "Недопустимое значение перечисления: %ld"
 
 #: config/helpers.c:340 config/set.c:110 config/set.c:455 config/set.c:626
 #: config/set.c:702 config/set.c:822 main.c:682 parse/set.c:120 parse/set.c:184
@@ -1941,7 +2021,7 @@ msgstr ""
 #: parse/set.c:438
 #, fuzzy, c-format
 msgid "Unknown option %s"
-msgstr "Неизвестная переменная «%s»"
+msgstr "Неизвестный параметр %s"
 
 #: config/long.c:58 config/long.c:157 config/long.c:195
 #, c-format
@@ -1953,7 +2033,7 @@ msgstr "Недопустимое длинное целое: %s"
 #: config/number.c:250
 #, fuzzy, c-format
 msgid "Option %s may not be negative"
-msgstr "Опция %s не может быть отрицательна"
+msgstr "Значение параметра %s не может быть отрицательным"
 
 #: config/number.c:85 config/number.c:196 config/number.c:237
 #: expando/node_conddate.c:248 expando/node_expando.c:180
@@ -1973,14 +2053,14 @@ msgid "Invalid number: %ld"
 msgstr "Недопустимое число: %ld"
 
 #: config/quad.c:150
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid quad value: %ld"
-msgstr ""
+msgstr "Недопустимое четырёхпозиционное значение: %ld"
 
 #: config/set.c:262 config/set.c:902
 #, fuzzy, c-format
 msgid "Option %s has an invalid type %d"
-msgstr "Переменная «%s» имеет недопустимый тип %d"
+msgstr "У параметра %s недопустимый тип %d"
 
 #. L10N: e.g. Type 'boolean' doesn't support operation '+='
 #: config/set.c:954 config/set.c:1013
@@ -1994,19 +2074,19 @@ msgid "Invalid sort type: %ld"
 msgstr "Недопустимый тип сортировки: %ld"
 
 #: conn/accountcmd.c:88
-#, c-format
+#, fuzzy, c-format
 msgid "Line is malformed: expected <key: val>, got <%s>"
-msgstr ""
+msgstr "Неверный формат строки: ожидалось <ключ: значение>, получено <%s>"
 
 #: conn/accountcmd.c:128
-#, c-format
+#, fuzzy, c-format
 msgid "Unhandled key in line <%s: %s>"
-msgstr ""
+msgstr "Необработанный ключ в строке <%s: %s>"
 
 #: conn/accountcmd.c:149
 #, fuzzy
 msgid "Unable to run account command"
-msgstr "Не могу выполнить команду обновления"
+msgstr "Не удалось выполнить команду учётной записи"
 
 #. L10N: Example: Username at myhost.com
 #: conn/connaccount.c:79
@@ -2116,7 +2196,7 @@ msgstr "Ошибка обработки данных сертификата"
 #: conn/gnutls.c:492 conn/openssl.c:907
 #, fuzzy
 msgid "Untrusted server certificate"
-msgstr "Предупреждение: не удалось сохранить сертификат"
+msgstr "Сертификат сервера не заслуживает доверия"
 
 #: conn/gnutls.c:510 conn/openssl.c:914
 msgid "This certificate belongs to:"
@@ -2315,7 +2395,7 @@ msgstr "Ошибка при взаимодействии с %s (%s)"
 #: conn/raw.c:314
 #, fuzzy, c-format
 msgid "Connection to %s has been aborted"
-msgstr "Соединение с %s было прервано"
+msgstr "Соединение с %s прервано"
 
 #: conn/sasl.c:619
 msgid "Unknown SASL profile"
@@ -2405,50 +2485,59 @@ msgid "Can't append to folder: %s"
 msgstr "Не удалось дозаписать почтовый ящик: %s"
 
 #: editor/window.c:51
+#, fuzzy
 msgid "Complete"
-msgstr ""
+msgstr "Дополнить"
 
 #: editor/window.c:52
+#, fuzzy
 msgid "Hist Up"
-msgstr ""
+msgstr "Предыдущая запись истории"
 
 #: editor/window.c:53
+#, fuzzy
 msgid "Hist Down"
-msgstr ""
+msgstr "Следующая запись истории"
 
 #: editor/window.c:54
+#, fuzzy
 msgid "Hist Search"
-msgstr ""
+msgstr "Поиск в истории"
 
 #: editor/window.c:55
+#, fuzzy
 msgid "Begin Line"
-msgstr ""
+msgstr "Начало строки"
 
 #: editor/window.c:56
+#, fuzzy
 msgid "End Line"
-msgstr ""
+msgstr "Конец строки"
 
 #: editor/window.c:57
+#, fuzzy
 msgid "Kill Line"
-msgstr ""
+msgstr "Удалить строку"
 
 #: editor/window.c:58
+#, fuzzy
 msgid "Kill Word"
-msgstr ""
+msgstr "Удалить слово"
 
 #: email/commands.c:152
-#, c-format
+#, fuzzy, c-format
 msgid "tag format '%s' already registered as '%s'"
-msgstr ""
+msgstr "Формат тега '%s' уже зарегистрирован как '%s'"
 
 #: email/commands.c:205
-#, c-format
+#, fuzzy, c-format
 msgid "tag transform '%s' already registered as '%s'"
-msgstr ""
+msgstr "Преобразование тега '%s' уже зарегистрировано как '%s'"
 
 #: email/commands.c:224
+#, fuzzy
 msgid "Set preference order for multipart alternatives"
-msgstr ""
+msgstr "Задать предпочтительный порядок составных альтернатив"
 
 #: email/commands.c:225
 #, fuzzy
@@ -2456,8 +2545,9 @@ msgid "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:228
+#, fuzzy
 msgid "Automatically display specified MIME types inline"
-msgstr ""
+msgstr "Автоматически показывать указанные типы MIME встроенными"
 
 #: email/commands.c:229
 #, fuzzy
@@ -2465,8 +2555,9 @@ msgid "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:232
+#, fuzzy
 msgid "Define custom order of headers displayed"
-msgstr ""
+msgstr "Задать пользовательский порядок отображения заголовков"
 
 #: email/commands.c:233
 #, fuzzy
@@ -2474,8 +2565,9 @@ msgid "header-order <header> [ <header> ... ]"
 msgstr "header-order <header> [ <header> ... ]"
 
 #: email/commands.c:236
+#, fuzzy
 msgid "Hide specified headers when displaying messages"
-msgstr ""
+msgstr "Скрывать указанные заголовки при отображении сообщений"
 
 #: email/commands.c:237
 #, fuzzy
@@ -2483,8 +2575,9 @@ msgid "ignore <string> [ <string> ...]"
 msgstr "ignore <string> [ <string> ...]"
 
 #: email/commands.c:240
+#, fuzzy
 msgid "Permit specific header-fields in mailto URL processing"
-msgstr ""
+msgstr "Разрешить определённые поля заголовков при обработке URL mailto"
 
 #: email/commands.c:241
 #, fuzzy
@@ -2492,8 +2585,9 @@ msgid "mailto-allow { * | <header-field> ... }"
 msgstr "mailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:244
+#, fuzzy
 msgid "Remove a spam detection rule"
-msgstr ""
+msgstr "Удалить правило обнаружения спама"
 
 #: email/commands.c:245
 #, fuzzy
@@ -2501,8 +2595,9 @@ msgid "nospam { * | <regex> }"
 msgstr "nospam { * | <regex> }"
 
 #: email/commands.c:248
+#, fuzzy
 msgid "Set a score value on emails matching a pattern"
-msgstr ""
+msgstr "Задать оценку сообщениям, соответствующим шаблону"
 
 #: email/commands.c:249
 #, fuzzy
@@ -2510,8 +2605,9 @@ msgid "score <pattern> <value>"
 msgstr "score <pattern> <value>"
 
 #: email/commands.c:252
+#, fuzzy
 msgid "Define rules to parse spam detection headers"
-msgstr ""
+msgstr "Задать правила разбора заголовков обнаружения спама"
 
 #: email/commands.c:253
 #, fuzzy
@@ -2519,8 +2615,9 @@ msgid "spam <regex> [ <format> ]"
 msgstr "spam <regex> [ <format> ]"
 
 #: email/commands.c:256
+#, fuzzy
 msgid "Define expandos tags"
-msgstr ""
+msgstr "Задать метки Expando"
 
 #: email/commands.c:257
 #, fuzzy
@@ -2528,8 +2625,9 @@ msgid "tag-formats <tag> <format-string> [ ... ] }"
 msgstr "tag-formats <tag> <format-string> [ ... ] }"
 
 #: email/commands.c:260
+#, fuzzy
 msgid "Rules to transform tags into icons"
-msgstr ""
+msgstr "Правила преобразования меток в значки"
 
 #: email/commands.c:261
 #, fuzzy
@@ -2537,8 +2635,9 @@ msgid "tag-transforms <tag> <transformed-string> [ ... ]"
 msgstr "tag-transforms <tag> <transformed-string> [ ... ]"
 
 #: email/commands.c:264
+#, fuzzy
 msgid "Remove MIME types from preference order"
-msgstr ""
+msgstr "Удалить типы MIME из списка предпочтений"
 
 #: email/commands.c:265
 #, fuzzy
@@ -2546,8 +2645,9 @@ msgid "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:268
+#, fuzzy
 msgid "Remove MIME types from `auto-view` list"
-msgstr ""
+msgstr "Удалить типы MIME из списка `auto-view`"
 
 #: email/commands.c:269
 #, fuzzy
@@ -2555,8 +2655,9 @@ msgid "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:272
+#, fuzzy
 msgid "Remove header from `header-order` list"
-msgstr ""
+msgstr "Удалить заголовок из списка `header-order`"
 
 #: email/commands.c:273
 #, fuzzy
@@ -2564,8 +2665,9 @@ msgid "unheader-order { * | <header> ... }"
 msgstr "unheader-order { * | <header> ... }"
 
 #: email/commands.c:276
+#, fuzzy
 msgid "Remove a header from the `header-order` list"
-msgstr ""
+msgstr "Удалить заголовок из списка `header-order`"
 
 #: email/commands.c:277
 #, fuzzy
@@ -2573,8 +2675,9 @@ msgid "unignore { * | <string> ... }"
 msgstr "unignore { * | <string> ... }"
 
 #: email/commands.c:280
+#, fuzzy
 msgid "Disallow header-fields in mailto processing"
-msgstr ""
+msgstr "Запретить поля заголовков при обработке mailto"
 
 #: email/commands.c:281
 #, fuzzy
@@ -2582,8 +2685,9 @@ msgid "unmailto-allow { * | <header-field> ... }"
 msgstr "unmailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:284
+#, fuzzy
 msgid "Remove scoring rules for matching patterns"
-msgstr ""
+msgstr "Удалить правила оценки для соответствующих шаблонов"
 
 #: email/commands.c:285
 #, fuzzy
@@ -2610,16 +2714,17 @@ msgstr "unscore { * | <pattern> ... }"
 #. NeoMutt's threading behavior.  Note: the header cache can interfere with
 #. testing, so be sure to test with $header_cache unset.
 #: email/config.c:113
+#, fuzzy
 msgid "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
-msgstr ""
+msgstr "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
 
 #: email/copy_email.c:747
-#, c-format
+#, fuzzy, c-format
 msgid "The length calculation was wrong by %ld byte"
 msgid_plural "The length calculation was wrong by %ld bytes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Расчёт длины ошибся на %ld байт"
+msgstr[1] "Расчёт длины ошибся на %ld байта"
+msgstr[2] "Расчёт длины ошибся на %ld байт"
 
 #: email/copy_email.c:840
 msgid "No decryption engine available for message"
@@ -2683,14 +2788,14 @@ msgid_plural ""
 "[-- This %s/%s attachment (size %s bytes) has been deleted --]\n"
 "[-- on %s --]\n"
 msgstr[0] ""
-"[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
-"[-- %s --]\n"
+"[-- Это вложение %s/%s (размер %s байт) удалено --]\n"
+"[-- дата: %s --]\n"
 msgstr[1] ""
-"[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
-"[-- %s --]\n"
+"[-- Это вложение %s/%s (размер %s байта) удалено --]\n"
+"[-- дата: %s --]\n"
 msgstr[2] ""
-"[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
-"[-- %s --]\n"
+"[-- Это вложение %s/%s (размер %s байт) удалено --]\n"
+"[-- дата: %s --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2710,9 +2815,9 @@ msgstr[2] ""
 #, fuzzy, c-format
 msgid "[-- This %s/%s attachment (size %s byte) has been deleted --]\n"
 msgid_plural "[-- This %s/%s attachment (size %s bytes) has been deleted --]\n"
-msgstr[0] "[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
-msgstr[1] "[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
-msgstr[2] "[-- Это вложение типа %s/%s (размер %s байтов) было удалено --]\n"
+msgstr[0] "[-- Это вложение %s/%s (размер %s байт) удалено --]\n"
+msgstr[1] "[-- Это вложение %s/%s (размер %s байта) удалено --]\n"
+msgstr[2] "[-- Это вложение %s/%s (размер %s байт) удалено --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2727,8 +2832,8 @@ msgid ""
 "[-- This %s/%s attachment has been deleted --]\n"
 "[-- on %4$s --]\n"
 msgstr ""
-"[-- Это вложение типа %s/%s было удалено --]\n"
-"[-- %4$s --]\n"
+"[-- Это вложение %s/%s удалено --]\n"
+"[-- дата: %4$s --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2736,7 +2841,7 @@ msgstr ""
 #: email/handler.c:885
 #, fuzzy, c-format
 msgid "[-- This %s/%s attachment has been deleted --]\n"
-msgstr "[-- Это вложение типа %s/%s было удалено --]\n"
+msgstr "[-- Это вложение %s/%s удалено --]\n"
 
 #: email/handler.c:895
 #, c-format
@@ -2752,8 +2857,8 @@ msgid ""
 "[-- This %s/%s attachment is not included, --]\n"
 "[-- and the indicated external source has expired --]\n"
 msgstr ""
-"[-- Это вложение типа %s/%s не было включено --]\n"
-"[-- в сообщение, и более не содержится в указанном внешнем источнике. --]\n"
+"[-- Это вложение %s/%s не включено, --]\n"
+"[-- указанный внешний источник устарел --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2766,8 +2871,8 @@ msgid ""
 "[-- This %s/%s attachment is not included, --]\n"
 "[-- and the indicated access-type %s is unsupported --]\n"
 msgstr ""
-"[-- Это вложение типа %s/%s не было включено --]\n"
-"[-- в сообщение, и значение access-type %s не поддерживается --]\n"
+"[-- Это вложение %s/%s не включено, --]\n"
+"[-- указанный тип доступа %s не поддерживается --]\n"
 
 #: email/handler.c:1132
 msgid "[-- Error: Could not display any parts of Multipart/Alternative --]\n"
@@ -2777,12 +2882,12 @@ msgstr "[-- Ошибка: не удалось показать ни одну и�
 #: email/handler.c:1292
 #, fuzzy, c-format
 msgid "[-- Attachment #%d: %s --]\n"
-msgstr "[-- Вложение #%d: %s --]\n"
+msgstr "[-- Вложение №%d: %s --]\n"
 
 #: email/handler.c:1299
 #, fuzzy, c-format
 msgid "[-- Attachment #%d --]\n"
-msgstr "[-- Вложение #%d --]\n"
+msgstr "[-- Вложение №%d --]\n"
 
 #: email/handler.c:1317
 msgid "One or more parts of this message could not be displayed"
@@ -2791,20 +2896,21 @@ msgstr "Одна или несколько частей этого сообще�
 #: email/handler.c:1390
 #, fuzzy
 msgid "Unable to open 'memory stream'"
-msgstr "Не удалось открыть временный файл"
+msgstr "Не удалось открыть поток памяти"
 
 #: email/handler.c:1400
 msgid "Unable to open temporary file"
 msgstr "Не удалось открыть временный файл"
 
 #: email/handler.c:1447
+#, fuzzy
 msgid "failed to re-open 'memory stream'"
-msgstr ""
+msgstr "не удалось повторно открыть поток памяти"
 
 #: email/handler.c:1461
 #, fuzzy
 msgid "failed to re-open temporary file"
-msgstr "Не удалось открыть временный файл"
+msgstr "не удалось повторно открыть временный файл"
 
 #: email/handler.c:1759
 msgid "Error: multipart/signed has no protocol"
@@ -2819,31 +2925,31 @@ msgstr "[-- Это вложение --]\n"
 #: email/handler.c:1834
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported --]\n"
-msgstr "[-- тип %s/%s не поддерживается --]\n"
+msgstr "[-- %s/%s не поддерживается --]\n"
 
 #. L10N: %s expands to a keystroke/key binding, e.g. 'v'.
 #: email/handler.c:1846
 #, fuzzy, c-format
 msgid "[-- This is an attachment (use '%s' to view this part) --]\n"
-msgstr "[-- Это вложение (используйте \"%s\" для просмотра этой части) --]\n"
+msgstr "[-- Это вложение (для просмотра этой части используйте '%s') --]\n"
 
 #. L10N: %s/%s is a MIME type, e.g. "text/plain".
 #. The last %s expands to a keystroke/key binding, e.g. 'v'.
 #: email/handler.c:1853
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported (use '%s' to view this part) --]\n"
-msgstr "[-- тип %s/%s не поддерживается (используйте \"%s\" для просмотра этой части) --]\n"
+msgstr "[-- %s/%s не поддерживается (для просмотра этой части используйте '%s') --]\n"
 
 #: email/handler.c:1861
 #, fuzzy
 msgid "[-- This is an attachment (need 'view-attachments' bound to key) --]\n"
-msgstr "[-- Это вложение (функция view-attachments не назначена ни одной клавише) --]\n"
+msgstr "[-- Это вложение (необходимо назначить клавишу команде 'view-attachments') --]\n"
 
 #. L10N: %s/%s is a MIME type, e.g. "text/plain".
 #: email/handler.c:1866
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported (need 'view-attachments' bound to key) --]\n"
-msgstr "[-- тип %s/%s не поддерживается (функция view-attachments не назначена ни одной клавише) --]\n"
+msgstr "[-- %s/%s не поддерживается (необходимо назначить клавишу команде 'view-attachments') --]\n"
 
 #: email/header.c:352 main.c:1425
 #, c-format
@@ -2871,7 +2977,7 @@ msgstr "Некорректно отформатированная запись �
 #: email/mailcap.c:508
 #, fuzzy
 msgid "Neither mailcap_path nor MAILCAPS specified"
-msgstr "Путь к файлу mailcap не указан"
+msgstr "Не задан ни mailcap_path, ни MAILCAPS"
 
 #: email/mailcap.c:535
 #, c-format
@@ -2881,7 +2987,7 @@ msgstr "для типа %s не найдено записи в файле mailca
 #: email/mailcap.c:539
 #, fuzzy, c-format
 msgid "mailcap entry with field '%s' for type %s not found"
-msgstr "для типа %s не найдено записи в файле mailcap"
+msgstr "Не найдена запись mailcap с полем '%s' для типа %s"
 
 #: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
@@ -2986,22 +3092,26 @@ msgstr "Autocrypt: "
 
 #. L10N: Compose menu field.  May not want to translate.
 #: envelope/window.c:117
+#, fuzzy
 msgid "Newsgroups: "
-msgstr ""
+msgstr "Newsgroups: "
 
 #. L10N: Compose menu field.  May not want to translate.
 #: envelope/window.c:119
+#, fuzzy
 msgid "Followup-To: "
-msgstr ""
+msgstr "Followup-To: "
 
 #. L10N: Compose menu field.  May not want to translate.
 #: envelope/window.c:121
+#, fuzzy
 msgid "X-Comment-To: "
-msgstr ""
+msgstr "X-Comment-To: "
 
 #: envelope/window.c:122
+#, fuzzy
 msgid "Headers: "
-msgstr ""
+msgstr "Заголовки: "
 
 #. L10N: Autocrypt recommendation flag: off.
 #. This is displayed when Autocrypt is turned off.
@@ -3086,74 +3196,74 @@ msgid "Recommendation: "
 msgstr "Рекомендация: "
 
 #: envelope/window.c:560
-#, c-format
+#, fuzzy, c-format
 msgid "(+%d more)"
 msgid_plural "(+%d more)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "(+%d ещё)"
+msgstr[1] "(+%d ещё)"
+msgstr[2] "(+%d ещё)"
 
 #. L10N: e.g. "Option index_format:" plus an error message
 #: expando/config_type.c:84 expando/config_type.c:246
 #, fuzzy, c-format
 msgid "Option %s: "
-msgstr "опции:"
+msgstr "Параметр %s: "
 
 #. L10N: The 'ymwdHM' should not be translated
 #: expando/node_conddate.c:262
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid time period: '%c', must be one of 'ymwdHM'"
-msgstr ""
+msgstr "Недопустимый период времени '%c'; допустимы символы 'ymwdHM'"
 
 #: expando/node_condition.c:181 expando/node_condition.c:199
 #: expando/node_expando.c:410
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing closing '}'"
-msgstr ""
+msgstr "В Expando отсутствует закрывающая скобка '}'"
 
 #. L10N: e.g. "Unknown expando: %{bad}"
 #: expando/node_condition.c:202 expando/node_expando.c:416
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%.*s}"
-msgstr "Неизвестная переменная «%s»"
+msgstr "Неизвестный Expando: %%{%.*s}"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_condition.c:230 expando/node_condition.c:274
-#, c-format
+#, fuzzy, c-format
 msgid "Conditional expando is missing '%c'"
-msgstr ""
+msgstr "В условном Expando отсутствует '%c'"
 
 #. L10N: e.g. "Unknown expando: %Q"
 #: expando/node_expando.c:360
 #, fuzzy, c-format
 msgid "Unknown expando: %%%.1s"
-msgstr "Неизвестная переменная «%s»"
+msgstr "Неизвестный Expando: %%%.1s"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_expando.c:493
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing terminator: '%c'"
-msgstr ""
+msgstr "В Expando отсутствует завершающий символ '%c'"
 
 #. L10N: Padding expandos, %* %> %|, don't use formatting, e.g. %-30x
 #: expando/node_padding.c:242
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be formatted"
-msgstr ""
+msgstr "Заполнение нельзя форматировать"
 
 #. L10N: Conditional Expandos can only depend on other Expandos
 #. e.g. "%<X?apple>" displays "apple" if "%X" is true.
 #: expando/node_padding.c:252
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be used as a condition"
-msgstr ""
+msgstr "Заполнение нельзя использовать как условие"
 
 #: external.c:114
 #, fuzzy
 msgid "Bounce tagged messages to: "
-msgstr "Перенаправить сообщения: "
+msgstr "Перенаправить отмеченные сообщения адресату: "
 
 #: external.c:306 external.c:352 external.c:372
 msgid "Can't create filter process"
@@ -3212,115 +3322,116 @@ msgstr "Программа: "
 msgid "Copying tagged messages..."
 msgstr "Копирую отмеченные сообщения..."
 
-#: external.c:810
+#. L10N: Prompt to choose a mailbox for copying tagged messages
+#: external.c:811
 #, fuzzy
 msgid "Copy tagged to mailbox"
-msgstr "Копировать помеченное в почтовый ящик"
+msgstr "Копировать отмеченные сообщения в почтовый ящик"
 
-#: external.c:810
+#: external.c:811
 #, fuzzy
 msgid "Copy to mailbox"
 msgstr "Копировать в почтовый ящик"
 
-#: external.c:813
-#, fuzzy
-msgid "Decrypt-copy tagged to mailbox"
-msgstr "Расшифровать и копировать помеченное в почтовый ящик"
-
 #: external.c:814
 #, fuzzy
-msgid "Decrypt-copy to mailbox"
-msgstr "Расшифровать и копировать в почтовый ящик"
+msgid "Decrypt-copy tagged to mailbox"
+msgstr "Расшифровать и скопировать отмеченные сообщения в почтовый ящик"
 
-#: external.c:817
+#: external.c:815
 #, fuzzy
-msgid "Decode-copy tagged to mailbox"
-msgstr "Декодировать и копировать помеченное в почтовый ящик"
+msgid "Decrypt-copy to mailbox"
+msgstr "Расшифровать и скопировать в почтовый ящик"
 
 #: external.c:818
 #, fuzzy
+msgid "Decode-copy tagged to mailbox"
+msgstr "Декодировать и скопировать отмеченные сообщения в почтовый ящик"
+
+#: external.c:819
+#, fuzzy
 msgid "Decode-copy to mailbox"
-msgstr "Декодировать и копировать в почтовый ящик"
+msgstr "Декодировать и скопировать в почтовый ящик"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:825
+#: external.c:826
 msgid "Saving tagged messages..."
 msgstr "Сохраняю отмеченные сообщения..."
 
-#: external.c:829
+#: external.c:830
 #, fuzzy
 msgid "Save tagged to mailbox"
-msgstr "Сохранить помеченное в почтовый ящик"
+msgstr "Сохранить отмеченные сообщения в почтовый ящик"
 
-#: external.c:829
+#: external.c:830
 #, fuzzy
 msgid "Save to mailbox"
 msgstr "Сохранить в почтовый ящик"
 
-#: external.c:832
+#: external.c:833
 #, fuzzy
 msgid "Decrypt-save tagged to mailbox"
-msgstr "Расшифровать и сохранить помеченное в почтовый ящик"
+msgstr "Расшифровать и сохранить отмеченные сообщения в почтовый ящик"
 
-#: external.c:833
+#: external.c:834
 #, fuzzy
 msgid "Decrypt-save to mailbox"
 msgstr "Расшифровать и сохранить в почтовый ящик"
 
-#: external.c:836
+#: external.c:837
 #, fuzzy
 msgid "Decode-save tagged to mailbox"
-msgstr "Декодировать и сохранить помеченное в почтовый ящик"
+msgstr "Декодировать и сохранить отмеченные сообщения в почтовый ящик"
 
-#: external.c:837
+#: external.c:838
 #, fuzzy
 msgid "Decode-save to mailbox"
 msgstr "Декодировать и сохранить в почтовый ящик"
 
-#: external.c:880
+#: external.c:881
 #, c-format
 msgid "Copying to %s..."
 msgstr "Копируется в %s..."
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1034
+#: external.c:1035
 msgid "Error saving tagged messages"
 msgstr "Ошибка сохранения отмеченных сообщений"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1039
+#: external.c:1040
 msgid "Error saving message"
 msgstr "Ошибка сохранения сообщения"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1046
+#: external.c:1047
 msgid "Error copying tagged messages"
 msgstr "Ошибка копирования отмеченных сообщений"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1051
+#: external.c:1052
 msgid "Error copying message"
 msgstr "Ошибка копирования сообщения"
 
-#: external.c:1121
+#: external.c:1122
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "Перекодировать в %s при отправке?"
 
-#: external.c:1132
+#: external.c:1133
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "Значение Content-Type изменено на %s"
 
-#: external.c:1137
-#, fuzzy, c-format
-msgid "Character set changed to %s; not converting"
-msgstr "Установлена новая кодировка: %s; не перекодировать"
-
 #: external.c:1138
 #, fuzzy, c-format
+msgid "Character set changed to %s; not converting"
+msgstr "Кодировка изменена на %s; преобразование не выполняется"
+
+#: external.c:1139
+#, fuzzy, c-format
 msgid "Character set changed to %s; converting"
-msgstr "Установлена новая кодировка: %s; перекодировать"
+msgstr "Кодировка изменена на %s; выполняется преобразование"
 
 #: flags.c:390 gui/thread.c:1400 gui/thread.c:1467 gui/thread.c:1567
 #: index/functions.c:858 index/functions.c:1502 index/functions.c:1633
@@ -3339,7 +3450,7 @@ msgstr "Установить флаг"
 #: gui/curs_lib.c:141 index/functions.c:1200
 #, fuzzy
 msgid "Exit NeoMutt without saving?"
-msgstr "Выйти из NeoMutt без сохранения изменений?"
+msgstr "Выйти из NeoMutt без сохранения?"
 
 #: gui/curs_lib.c:194
 msgid "Press any key to continue..."
@@ -3352,7 +3463,7 @@ msgstr " (\"?\" -- список): "
 #: gui/curs_lib.c:531
 #, fuzzy, c-format
 msgid "Enter keys (%s to abort): "
-msgstr "Введите ключи (%s - прерывание ввода): "
+msgstr "Введите клавиши (%s — отмена): "
 
 #: gui/curs_lib.c:584
 #, c-format
@@ -3463,13 +3574,15 @@ msgstr "Передать вложение внешней программе"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
+#, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr ""
+msgstr "Сгруппировать отмеченные вложения в новую часть 'multipart/alternative'"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
+#, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr ""
+msgstr "Сгруппировать отмеченные вложения в новую часть 'multipart/multilingual'"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
@@ -3479,13 +3592,15 @@ msgstr "Вложение уже в самом верху"
 
 #. L10N: Help for Attach Function: <move-attachment-down>
 #: gui/opcodes.h:84
+#, fuzzy
 msgid "Move the current attachment down in the attachment list"
-msgstr ""
+msgstr "Переместить текущее вложение вниз по списку вложений"
 
 #. L10N: Help for Attach Function: <move-attachment-up>
 #: gui/opcodes.h:86
+#, fuzzy
 msgid "Move the current attachment up in the attachment list"
-msgstr ""
+msgstr "Переместить текущее вложение вверх по списку вложений"
 
 #. L10N: Help for Attach Function: <toggle-disposition>
 #: gui/opcodes.h:88
@@ -3513,8 +3628,9 @@ msgstr "Восстановить текущую запись"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
+#, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr ""
+msgstr "Разгруппировать дочерние части текущего вложения 'multipart'"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
@@ -3536,8 +3652,9 @@ msgstr "Форсировать использование базы mailcap дл�
 
 #. L10N: Help for Attach Function: <display-attachment-pager>
 #: gui/opcodes.h:107
+#, fuzzy
 msgid "Display the attachment in the pager using a 'copiousoutput' mailcap entry"
-msgstr ""
+msgstr "Показать вложение в просмотрщике с помощью записи mailcap 'copiousoutput'"
 
 #. L10N: Help for Attach Function: <display-attachment-text>
 #: gui/opcodes.h:109
@@ -3619,8 +3736,9 @@ msgstr "Изменить каталог"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
+#, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr ""
+msgstr "Перейти в каталог '$folder'"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
@@ -3648,18 +3766,21 @@ msgstr "Войти в каталог"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
+#, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr ""
+msgstr "Отметить все статьи в группе новостей как прочитанные"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
+#, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr ""
+msgstr "Отметить все статьи в группе новостей как непрочитанные"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
+#, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr ""
+msgstr "Загрузить список всех групп новостей с сервера NNTP"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
@@ -4505,23 +4626,27 @@ msgstr "Показать сообщение"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
+#, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr ""
+msgstr "Открыть исходное сообщение в редакторе только для чтения"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
+#, fuzzy
 msgid "Edit the raw message"
-msgstr ""
+msgstr "Редактировать исходное сообщение"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
+#, fuzzy
 msgid "Edit tags and then hide the message (IMAP and Notmuch only)"
-msgstr ""
+msgstr "Изменить метки, а затем скрыть сообщение (только IMAP и Notmuch)"
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
+#, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr ""
+msgstr "Изменить метки (только IMAP и Notmuch)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
@@ -4531,8 +4656,9 @@ msgstr "Добавить, изменить или удалить метку со
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
+#, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr ""
+msgstr "Пометить текущее сообщение для скрытия (действие выполнится при синхронизации почтового ящика)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
@@ -4548,8 +4674,9 @@ msgstr "Отключение от всех IMAP-серверов"
 
 #. L10N: Help for Index Function: <limit-thread>
 #: gui/opcodes.h:501
+#, fuzzy
 msgid "Show only messages belonging to the current thread"
-msgstr ""
+msgstr "Показывать только сообщения текущей дискуссии"
 
 #. L10N: Help for Index Function: <link-threads>
 #: gui/opcodes.h:503
@@ -4613,8 +4740,9 @@ msgstr "Отправить сообщение в группу новостей"
 
 #. L10N: Help for Index Function: <nntp-reconstruct-thread>
 #: gui/opcodes.h:523
+#, fuzzy
 msgid "Reconstruct thread containing current message"
-msgstr ""
+msgstr "Восстановить дискуссию, содержащую текущее сообщение"
 
 #. L10N: Help for Index Function: <pop-fetch-mail>
 #: gui/opcodes.h:525
@@ -4762,8 +4890,9 @@ msgstr "Установить/сбросить флаг \"новое\" для с�
 
 #. L10N: Help for Index Function: <toggle-read-messages>
 #: gui/opcodes.h:573
+#, fuzzy
 msgid "Show/hide read messages (adjusts the limit pattern)"
-msgstr ""
+msgstr "Показывать/скрывать прочитанные сообщения (изменяет шаблон ограничения)"
 
 #. L10N: Help for Index Function: <undelete-message>
 #: gui/opcodes.h:575
@@ -4857,8 +4986,9 @@ msgstr "Ответить в группу"
 
 #. L10N: Help for Index Mail Function: <nntp-forward-to-group>
 #: gui/opcodes.h:608
+#, fuzzy
 msgid "Forward to newsgroup"
-msgstr ""
+msgstr "Переслать в группу новостей"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
@@ -4904,33 +5034,39 @@ msgstr "Открыть другой почтовый ящик/файл"
 
 #. L10N: Help for Index Notmuch Function: <fetch-entire-thread>
 #: gui/opcodes.h:628
+#, fuzzy
 msgid "Read entire thread of the current message"
-msgstr ""
+msgstr "Прочитать всю дискуссию текущего сообщения"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
+#, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr ""
+msgstr "Создать виртуальный почтовый ящик только для чтения по запросу"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
+#, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr ""
+msgstr "Создать виртуальный почтовый ящик по запросу"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
+#, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr ""
+msgstr "Сбросить временной интервал виртуального почтового ящика на текущий"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
+#, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr ""
+msgstr "Сдвинуть временной интервал виртуального почтового ящика назад"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
+#, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr ""
+msgstr "Сдвинуть временной интервал виртуального почтового ящика вперёд"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
@@ -4946,18 +5082,21 @@ msgstr "Показать идентификатор владельца ключ�
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
+#, fuzzy
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "Открыть архив почтовой рассылки"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
+#, fuzzy
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Получить справку по почтовой рассылке"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
+#, fuzzy
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Связаться с владельцем почтовой рассылки"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
@@ -5063,8 +5202,9 @@ msgstr "Поместить запись в верх экрана"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
+#, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "Нечёткий поиск в боковой панели"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
@@ -5156,9 +5296,9 @@ msgid "Execute a macro"
 msgstr "Выполнить макрос"
 
 #: gui/thread.c:109
-#, c-format
+#, fuzzy, c-format
 msgid "Cannot use 'last-' prefix with 'threads' for %s"
-msgstr ""
+msgstr "Префикс 'last-' нельзя использовать с 'threads' для %s"
 
 #: gui/thread.c:1496
 msgid "Parent message is not available"
@@ -5175,7 +5315,7 @@ msgstr "Родительское сообщение не видимо при п�
 #: hcache/config.c:52 hcache/config.c:140
 #, fuzzy, c-format
 msgid "Set option %s before setting %s"
-msgstr "Установите опцию %s перед установкой %s"
+msgstr "Сначала задайте параметр %s, затем %s"
 
 #. L10N: This applies to the "$header_cache_compress_level" config variable.
 #. It shows the minimum and maximum values, e.g. 'between 1 and 22'
@@ -5184,104 +5324,127 @@ msgstr "Установите опцию %s перед установкой %s"
 #: hcache/config.c:157 mutt_config.c:66 send/config.c:69
 #, fuzzy, c-format
 msgid "Option %s must be between %d and %d inclusive"
-msgstr "Опция %s должна быть в интервале от %d до %d включительно"
+msgstr "Значение параметра %s должно быть от %d до %d включительно"
 
 #: help.c:51
+#, fuzzy
 msgid "message is tagged"
-msgstr ""
+msgstr "сообщение отмечено"
 
 #: help.c:52
+#, fuzzy
 msgid "message is flagged"
-msgstr ""
+msgstr "у сообщения установлен флаг"
 
 #: help.c:53
+#, fuzzy
 msgid "message is deleted"
-msgstr ""
+msgstr "сообщение помечено для удаления"
 
 #: help.c:54
+#, fuzzy
 msgid "attachment is deleted"
-msgstr ""
+msgstr "вложение удалено"
 
 #: help.c:55
+#, fuzzy
 msgid "message has been replied to"
-msgstr ""
+msgstr "на сообщение был дан ответ"
 
 #: help.c:56
+#, fuzzy
 msgid "message has been read"
-msgstr ""
+msgstr "сообщение прочитано"
 
 #: help.c:57
+#, fuzzy
 msgid "message is new"
-msgstr ""
+msgstr "сообщение новое"
 
 #: help.c:58
+#, fuzzy
 msgid "thread has been read"
-msgstr ""
+msgstr "дискуссия прочитана"
 
 #: help.c:59
+#, fuzzy
 msgid "thread has at least one new message"
-msgstr ""
+msgstr "в дискуссии есть хотя бы одно новое сообщение"
 
 #: help.c:60
-#, c-format
+#, fuzzy, c-format
 msgid "message has been read (%S expando)"
-msgstr ""
+msgstr "сообщение прочитано (%S Expando)"
 
 #: help.c:61
+#, fuzzy
 msgid "message has been read (%Z expando)"
-msgstr ""
+msgstr "сообщение прочитано (%Z Expando)"
 
 #: help.c:70
+#, fuzzy
 msgid "message signed with a verified key"
-msgstr ""
+msgstr "сообщение подписано проверенным ключом"
 
 #: help.c:71
+#, fuzzy
 msgid "message is PGP-encrypted"
-msgstr ""
+msgstr "сообщение зашифровано PGP"
 
 #: help.c:72
+#, fuzzy
 msgid "message is signed"
-msgstr ""
+msgstr "сообщение подписано"
 
 #: help.c:73
+#, fuzzy
 msgid "message contains a PGP key"
-msgstr ""
+msgstr "сообщение содержит ключ PGP"
 
 #: help.c:74
+#, fuzzy
 msgid "message has no cryptography information"
-msgstr ""
+msgstr "в сообщении нет сведений о криптографии"
 
 #: help.c:83
+#, fuzzy
 msgid "message is not To: you"
-msgstr ""
+msgstr "сообщение адресовано не вам (To:)"
 
 #: help.c:84
+#, fuzzy
 msgid "message is To: you and only you"
-msgstr ""
+msgstr "сообщение адресовано только вам (To:)"
 
 #: help.c:85
+#, fuzzy
 msgid "message is To: you"
-msgstr ""
+msgstr "сообщение адресовано вам (To:)"
 
 #: help.c:86
+#, fuzzy
 msgid "message is Cc: to you"
-msgstr ""
+msgstr "вы указаны в копии сообщения (Cc:)"
 
 #: help.c:87
+#, fuzzy
 msgid "message is From: you"
-msgstr ""
+msgstr "вы отправитель сообщения (From:)"
 
 #: help.c:88
+#, fuzzy
 msgid "message is sent to a subscribed mailing list"
-msgstr ""
+msgstr "сообщение отправлено в почтовую рассылку, на которую вы подписаны"
 
 #: help.c:89
+#, fuzzy
 msgid "you are in the Reply-To: list"
-msgstr ""
+msgstr "вы указаны в списке Reply-To:"
 
 #: help.c:111
+#, fuzzy
 msgid "Message flags:"
-msgstr ""
+msgstr "Флаги сообщения:"
 
 #: help.c:263
 #, c-format
@@ -5316,8 +5479,9 @@ msgid "Can't create temporary file"
 msgstr "Не удалось создать временный файл"
 
 #: hooks/commands.c:43
+#, fuzzy
 msgid "Run a command when switching to a matching account"
-msgstr ""
+msgstr "Выполнить команду при переключении на соответствующую учётную запись"
 
 #: hooks/commands.c:44
 #, fuzzy
@@ -5325,8 +5489,9 @@ msgid "account-hook <regex> <command>"
 msgstr "account-hook <regex> <command>"
 
 #: hooks/commands.c:47
+#, fuzzy
 msgid "Define charset alias for languages"
-msgstr ""
+msgstr "Задать псевдоним кодировки для языков"
 
 #: hooks/commands.c:48
 #, fuzzy
@@ -5334,8 +5499,9 @@ msgid "charset-hook <alias> <charset>"
 msgstr "charset-hook <alias> <charset>"
 
 #: hooks/commands.c:51
+#, fuzzy
 msgid "Specify which keyid to use for recipients matching regex"
-msgstr ""
+msgstr "Указать keyid для получателей, соответствующих регулярному выражению"
 
 #: hooks/commands.c:52
 #, fuzzy
@@ -5343,8 +5509,9 @@ msgid "crypt-hook <regex> <keyid>"
 msgstr "crypt-hook <regex> <keyid>"
 
 #: hooks/commands.c:55
+#, fuzzy
 msgid "Pattern rule to set the save location for outgoing mail"
-msgstr ""
+msgstr "Правило шаблона для задания места сохранения исходящей почты"
 
 #: hooks/commands.c:56
 #, fuzzy
@@ -5352,8 +5519,9 @@ msgid "fcc-hook <pattern> <mailbox>"
 msgstr "fcc-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:59
+#, fuzzy
 msgid "Equivalent to both `fcc-hook` and `save-hook`"
-msgstr ""
+msgstr "Эквивалент команд `fcc-hook` и `save-hook`"
 
 #: hooks/commands.c:60
 #, fuzzy
@@ -5361,8 +5529,9 @@ msgid "fcc-save-hook <pattern> <mailbox>"
 msgstr "fcc-save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:63
+#, fuzzy
 msgid "Run a command upon entering a folder matching regex"
-msgstr ""
+msgstr "Выполнить команду при входе в каталог, соответствующий регулярному выражению"
 
 #: hooks/commands.c:64
 #, fuzzy
@@ -5370,8 +5539,9 @@ msgid "folder-hook [ -noregex ] <regex> <command>"
 msgstr "folder-hook [ -noregex ] <regex> <command>"
 
 #: hooks/commands.c:67
+#, fuzzy
 msgid "Define a system-specific alias for a character set"
-msgstr ""
+msgstr "Задать системный псевдоним для набора символов"
 
 #: hooks/commands.c:68
 #, fuzzy
@@ -5379,8 +5549,9 @@ msgid "iconv-hook <charset> <local-charset>"
 msgstr "iconv-hook <charset> <local-charset>"
 
 #: hooks/commands.c:71
+#, fuzzy
 msgid "Create dynamic index format strings"
-msgstr ""
+msgstr "Создать динамические форматные строки индекса"
 
 #: hooks/commands.c:72
 #, fuzzy
@@ -5388,8 +5559,9 @@ msgid "index-format-hook <name> [!]<pattern> <format-string>"
 msgstr "index-format-hook <name> [!]<pattern> <format-string>"
 
 #: hooks/commands.c:75
+#, fuzzy
 msgid "On leaving a mailbox, move read messages matching a regex"
-msgstr ""
+msgstr "При выходе из почтового ящика переместить прочитанные сообщения, соответствующие регулярному выражению"
 
 #: hooks/commands.c:76
 #, fuzzy
@@ -5397,8 +5569,9 @@ msgid "mbox-hook [ -noregex ] <regex> <mailbox>"
 msgstr "mbox-hook [ -noregex ] <regex> <mailbox>"
 
 #: hooks/commands.c:79
+#, fuzzy
 msgid "Run a command when viewing a message matching patterns"
-msgstr ""
+msgstr "Выполнить команду при просмотре сообщения, соответствующего шаблонам"
 
 #: hooks/commands.c:80
 #, fuzzy
@@ -5406,8 +5579,9 @@ msgid "message-hook <pattern> <command>"
 msgstr "message-hook <pattern> <command>"
 
 #: hooks/commands.c:83
+#, fuzzy
 msgid "Run a command when replying to messages matching a pattern"
-msgstr ""
+msgstr "Выполнить команду при ответе на сообщения, соответствующие шаблону"
 
 #: hooks/commands.c:84
 #, fuzzy
@@ -5415,8 +5589,9 @@ msgid "reply-hook <pattern> <command>"
 msgstr "reply-hook <pattern> <command>"
 
 #: hooks/commands.c:87
+#, fuzzy
 msgid "Set default save folder for messages"
-msgstr ""
+msgstr "Задать почтовый ящик по умолчанию для сохранения сообщений"
 
 #: hooks/commands.c:88
 #, fuzzy
@@ -5424,8 +5599,9 @@ msgid "save-hook <pattern> <mailbox>"
 msgstr "save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:91
+#, fuzzy
 msgid "Run a command when sending a message, new or reply, matching a pattern"
-msgstr ""
+msgstr "Выполнить команду при отправке нового сообщения или ответа, соответствующего шаблону"
 
 #: hooks/commands.c:92
 #, fuzzy
@@ -5433,8 +5609,9 @@ msgid "send-hook <pattern> <command>"
 msgstr "send-hook <pattern> <command>"
 
 #: hooks/commands.c:95
+#, fuzzy
 msgid "Run command whenever a composed message is edited"
-msgstr ""
+msgstr "Выполнять команду при каждом редактировании составляемого сообщения"
 
 #: hooks/commands.c:96
 #, fuzzy
@@ -5442,8 +5619,9 @@ msgid "send2-hook <pattern> <command>"
 msgstr "send2-hook <pattern> <command>"
 
 #: hooks/commands.c:99
+#, fuzzy
 msgid "Run a command before NeoMutt exits"
-msgstr ""
+msgstr "Выполнить команду перед выходом из NeoMutt"
 
 #: hooks/commands.c:100
 #, fuzzy
@@ -5451,8 +5629,9 @@ msgid "shutdown-hook <command>"
 msgstr "shutdown-hook <command>"
 
 #: hooks/commands.c:103
+#, fuzzy
 msgid "Run a command when NeoMutt starts up"
-msgstr ""
+msgstr "Выполнить команду при запуске NeoMutt"
 
 #: hooks/commands.c:104
 #, fuzzy
@@ -5460,8 +5639,9 @@ msgid "startup-hook <command>"
 msgstr "startup-hook <command>"
 
 #: hooks/commands.c:107
+#, fuzzy
 msgid "Run a command after a specified timeout or idle period"
-msgstr ""
+msgstr "Выполнить команду после заданного периода ожидания или бездействия"
 
 #: hooks/commands.c:108
 #, fuzzy
@@ -5469,8 +5649,9 @@ msgid "timeout-hook <command>"
 msgstr "timeout-hook <command>"
 
 #: hooks/commands.c:111
+#, fuzzy
 msgid "Remove hooks of a given type"
-msgstr ""
+msgstr "Удалить перехватчики указанного типа"
 
 #: hooks/commands.c:112
 #, fuzzy
@@ -5478,8 +5659,9 @@ msgid "unhook { * | <hook-type> }"
 msgstr "unhook { * | <hook-type> }"
 
 #: hooks/commands.c:116
+#, fuzzy
 msgid "Show a list of all the hooks"
-msgstr ""
+msgstr "Показать список всех перехватчиков"
 
 #: hooks/commands.c:117
 #, fuzzy
@@ -5489,7 +5671,7 @@ msgstr "hooks"
 #: hooks/dump.c:244
 #, fuzzy, c-format
 msgid "%s: No Hooks are configured"
-msgstr "Поддержка PGP не настроена"
+msgstr "%s: перехватчики не настроены"
 
 #: hooks/parse.c:587 hooks/parse.c:825
 msgid "current mailbox shortcut '^' is unset"
@@ -5520,7 +5702,7 @@ msgstr "unhook: Невозможно удалить %s из команды %s"
 #: imap/auth.c:158
 #, fuzzy
 msgid "No authenticators available or wrong credentials"
-msgstr "Нет доступных методов аутентификации или указаны неверные данные"
+msgstr "Нет доступных средств аутентификации или неверные учётные данные"
 
 #. L10N: (%s) is the method name, e.g. Anonymous, CRAM-MD5, GSSAPI, SASL
 #: imap/auth_anon.c:56 imap/auth_cram.c:102 imap/auth_gsasl.c:65
@@ -5542,7 +5724,7 @@ msgstr "%s ошибка аутентификации"
 #: imap/auth_gsasl.c:147 pop/auth.c:148
 #, fuzzy
 msgid "SASL authentication failed"
-msgstr "Ошибка аутентификации"
+msgstr "Сбой аутентификации SASL"
 
 #: imap/auth_login.c:53
 msgid "LOGIN disabled on this server"
@@ -5604,32 +5786,32 @@ msgstr "Почтовый ящик переименован"
 #: imap/command.c:218
 #, fuzzy, c-format
 msgid "Connection lost. Retrying in %u seconds..."
-msgstr "Соединение с %s потеряно. Восстановить?"
+msgstr "Соединение потеряно. Повторная попытка через %u с..."
 
 #: imap/command.c:227
 #, fuzzy, c-format
 msgid "Reconnected to %s"
-msgstr "Соединение с %s. %s"
+msgstr "Повторно подключено к %s"
 
 #: imap/command.c:232
 #, fuzzy, c-format
 msgid "Reopened mailbox on %s"
-msgstr "Переименовать почтовый ящик %s в: "
+msgstr "Почтовый ящик на %s открыт повторно"
 
 #: imap/command.c:236
 #, fuzzy, c-format
 msgid "Reconnected to %s but failed to reopen mailbox"
-msgstr "Не удалось заново открыть почтовый ящик"
+msgstr "Повторное подключение к %s выполнено, но не удалось снова открыть почтовый ящик"
 
 #: imap/command.c:248
-#, c-format
+#, fuzzy, c-format
 msgid "Failed to reconnect to %s after %d attempts"
-msgstr ""
+msgstr "Не удалось подключиться к %s после %d попыток"
 
 #: imap/command.c:254
-#, c-format
+#, fuzzy, c-format
 msgid "Reconnection to %s failed. Will retry automatically."
-msgstr ""
+msgstr "Не удалось повторно подключиться к %s. Повторная попытка будет выполнена автоматически."
 
 #: imap/command.c:1344
 #, c-format
@@ -5639,17 +5821,17 @@ msgstr "Ошибка команды IMAP: %s"
 #: imap/command.c:1610
 #, fuzzy, c-format
 msgid "Connection to %s timed out waiting for IDLE response"
-msgstr "Превышено время ожидания соединение с %s"
+msgstr "Истекло время ожидания ответа IDLE от %s"
 
 #: imap/command.c:1634
 #, fuzzy, c-format
 msgid "IDLE command failed for %s"
-msgstr "Ошибка команды IMAP: %s"
+msgstr "Сбой команды IDLE для %s"
 
 #: imap/config.c:60 pop/config.c:60 send/config.c:92
 #, fuzzy, c-format
 msgid "Option %s: %s is not a valid authenticator"
-msgstr "Опция %s: %s не является действительным методом аутентикации"
+msgstr "Параметр %s: %s не является допустимым средством аутентификации"
 
 #: imap/imap.c:121
 #, c-format
@@ -5662,9 +5844,9 @@ msgid "Subscribed to %s"
 msgstr "Подключено к %s"
 
 #: imap/imap.c:170
-#, c-format
+#, fuzzy, c-format
 msgid "Could not unsubscribe from %s"
-msgstr ""
+msgstr "Не удалось отменить подписку на %s"
 
 #: imap/imap.c:175 imap/imap.c:1454
 #, c-format
@@ -5672,8 +5854,9 @@ msgid "Unsubscribed from %s"
 msgstr "Отключено от %s"
 
 #: imap/imap.c:189
+#, fuzzy
 msgid "Subscribe to an IMAP mailbox"
-msgstr ""
+msgstr "Подписаться на почтовый ящик IMAP"
 
 #: imap/imap.c:190
 #, fuzzy
@@ -5681,8 +5864,9 @@ msgid "subscribe-to <imap-folder-uri>"
 msgstr "subscribe-to <imap-folder-uri>"
 
 #: imap/imap.c:193
+#, fuzzy
 msgid "Unsubscribe from an IMAP mailbox"
-msgstr ""
+msgstr "Отменить подписку на почтовый ящик IMAP"
 
 #: imap/imap.c:194
 #, fuzzy
@@ -5693,7 +5877,7 @@ msgstr "unsubscribe-from <imap-folder-uri>"
 #: imap/imap.c:217
 #, fuzzy
 msgid "This IMAP server is ancient. NeoMutt does not work with it."
-msgstr "Этот IMAP-сервер использует устаревший протокол. NeoMutt не сможет работать с ним."
+msgstr "Этот сервер IMAP устарел. NeoMutt с ним не работает."
 
 #: imap/imap.c:552
 #, c-format
@@ -5708,12 +5892,12 @@ msgstr "Закрытие соединения с сервером %s..."
 #: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
-msgstr "Поиск прерван"
+msgstr "Загрузка прервана"
 
 #: imap/imap.c:751
-#, c-format
+#, fuzzy, c-format
 msgid "Download stalled - no data received for %d seconds"
-msgstr ""
+msgstr "Загрузка остановилась: данные не поступали %d с"
 
 #: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
@@ -5741,9 +5925,9 @@ msgstr "Отключение от %s..."
 #, fuzzy, c-format
 msgid "Copying %d message to %s..."
 msgid_plural "Copying %d messages to %s..."
-msgstr[0] "%d сообщений копируются в %s..."
-msgstr[1] "%d сообщений копируются в %s..."
-msgstr[2] "%d сообщений копируются в %s..."
+msgstr[0] "Копирование %d сообщения в %s..."
+msgstr[1] "Копирование %d сообщений в %s..."
+msgstr[2] "Копирование %d сообщений в %s..."
 
 #: imap/imap.c:1640 imap/imap.c:2422 imap/message.c:1845 muttlib.c:753
 #, c-format
@@ -5758,15 +5942,15 @@ msgstr "Не удалось очистить почтовый ящик"
 #, fuzzy, c-format
 msgid "Marking %d message deleted..."
 msgid_plural "Marking %d messages deleted..."
-msgstr[0] "%d сообщений помечаются как удаленные..."
-msgstr[1] "%d сообщений помечаются как удаленные..."
-msgstr[2] "%d сообщений помечаются как удаленные..."
+msgstr[0] "Пометка %d сообщения для удаления..."
+msgstr[1] "Пометка %d сообщений для удаления..."
+msgstr[2] "Пометка %d сообщений для удаления..."
 
 #: imap/imap.c:1791
 #, fuzzy, c-format
 msgid "Saving changed message... [%d/%d]"
 msgid_plural "Saving changed messages... [%d/%d]"
-msgstr[0] "Сохранение изменённых сообщений... [%d/%d]"
+msgstr[0] "Сохранение изменённого сообщения... [%d/%d]"
 msgstr[1] "Сохранение изменённых сообщений... [%d/%d]"
 msgstr[2] "Сохранение изменённых сообщений... [%d/%d]"
 
@@ -5826,7 +6010,7 @@ msgstr "Сбой QRESYNC.  Заново открываем почтовый ящ
 #: imap/message.c:1154
 #, fuzzy
 msgid "Unable to fetch headers from this IMAP server version"
-msgstr "Получение списка заголовков не поддерживается этим IMAP-сервером"
+msgstr "Не удалось получить заголовки с этой версией сервера IMAP"
 
 #: imap/message.c:1176 index/functions.c:3454 nntp/nntp.c:1291 pop/pop.c:391
 msgid "Fetching message headers..."
@@ -5842,11 +6026,11 @@ msgstr "Сообщение загружается на сервер..."
 msgid "Copying message %d to %s..."
 msgstr "Сообщение %d копируется в %s..."
 
-#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1071
 msgid "Fetching message..."
 msgstr "Получение сообщения..."
 
-#: imap/message.c:2084 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1048
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "Нумерация сообщений изменилась. Требуется повторно открыть почтовый ящик."
 
@@ -5856,17 +6040,18 @@ msgid "Header search without header name: %s"
 msgstr "Не указано имя заголовка при поиске заголовка: %s"
 
 #: imap/search.c:184
-#, c-format
+#, fuzzy, c-format
 msgid "Server-side custom search not supported: %s"
-msgstr ""
+msgstr "Пользовательский поиск на стороне сервера не поддерживается: %s"
 
 #: imap/util.c:660
 msgid "Continue?"
 msgstr "Продолжить?"
 
 #: index/commands.c:41
+#, fuzzy
 msgid "Apply regex-based rewriting to message subjects"
-msgstr ""
+msgstr "Применять преобразование тем сообщений на основе регулярного выражения"
 
 #: index/commands.c:42
 #, fuzzy
@@ -5874,8 +6059,9 @@ msgid "subject-regex <regex> <replacement>"
 msgstr "subject-regex <regex> <replacement>"
 
 #: index/commands.c:45
+#, fuzzy
 msgid "Remove subject-rewriting rules"
-msgstr ""
+msgstr "Удалить правила преобразования тем сообщений"
 
 #: index/commands.c:46
 #, fuzzy
@@ -5884,18 +6070,21 @@ msgstr "unsubject-regex { * | <regex> }"
 
 #. L10N: $status_format default format
 #: index/config.c:123
+#, fuzzy
 msgid "-%r-NeoMutt: %D [Msgs:%<M?%M/>%m%<n? New:%n>%<o? Old:%o>%<d? Del:%d>%<F? Flag:%F>%<t? Tag:%t>%<p? Post:%p>%<b? Inc:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
-msgstr ""
+msgstr "-%r-NeoMutt: %D [Сообщ:%<M?%M/>%m%<n? Нов:%n>%<o? Стар:%o>%<d? Удал:%d>%<F? Флаг:%F>%<t? Метки:%t>%<p? Отпр:%p>%<b? Вх:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
 
 #. L10N: $ts_icon_format default format
 #: index/config.c:136
+#, fuzzy
 msgid "M%<n?AIL&ail>"
-msgstr ""
+msgstr "П%<n?ОЧТА&очта>"
 
 #. L10N: $ts_status_format default format
 #: index/config.c:140
+#, fuzzy
 msgid "NeoMutt with %<m?%m messages&no messages>%<n? [%n NEW]>"
-msgstr ""
+msgstr "NeoMutt: %<m?%m сообщений&нет сообщений>%<n? [%n НОВЫХ]>"
 
 #: index/dlg_index.c:103 index/dlg_index.c:118
 msgid "Quit"
@@ -5911,12 +6100,14 @@ msgstr "Всем"
 
 #: index/dlg_index.c:122 mlist/dlg_mlist.c:49 mlist/functions.c:48
 #: pager/dlg_pager.c:107
+#, fuzzy
 msgid "Post"
-msgstr ""
+msgstr "Отправить"
 
 #: index/dlg_index.c:123 pager/dlg_pager.c:108
+#, fuzzy
 msgid "Followup"
-msgstr ""
+msgstr "Ответить в группу"
 
 #. L10N: %s is one of the CHECK_ACL entries below.
 #: index/dlg_index.c:145
@@ -5927,7 +6118,7 @@ msgstr "%s: Операция запрещена ACL"
 #: index/dlg_index.c:757
 #, fuzzy
 msgid "Failed to create query, aborting"
-msgstr "Не удалось создать запрос, отменено"
+msgstr "Не удалось создать запрос; операция отменена"
 
 #: index/dlg_index.c:803 muttlib.c:737 mx.c:202 mx.c:340
 #, c-format
@@ -5957,7 +6148,7 @@ msgstr "Нет отмеченных сообщений"
 #: index/dlg_index.c:1386 index/functions.c:1349
 #, fuzzy
 msgid "Nothing to do"
-msgstr "Нет отмеченных сообщений"
+msgstr "Нечего делать"
 
 #: index/expando_status.c:251
 msgid "(no mailbox)"
@@ -5966,14 +6157,16 @@ msgstr "(нет почтового ящика)"
 #. L10N: Status bar message: the end of the list emails is visible in the index
 #. L10N: Status bar message: the end of the email is visible in the pager
 #: index/expando_status.c:431 pager/pbar.c:121
+#, fuzzy
 msgid "end"
-msgstr ""
+msgstr "конец"
 
 #. L10N: Status bar message: all the emails are visible in the index
 #. L10N: Status bar message: the entire email is visible in the pager
 #: index/expando_status.c:433 pager/message.c:58 pager/pbar.c:119
+#, fuzzy
 msgid "all"
-msgstr ""
+msgstr "все"
 
 #. L10N: Status bar, percentage of way through index.
 #. `%d` is the number, `%%` is the percent symbol.
@@ -5991,7 +6184,7 @@ msgstr "Не удалось удалить сообщение"
 #: index/functions.c:916
 #, fuzzy
 msgid "Thread contains unread or flagged messages"
-msgstr "В дискуссии присутствуют непрочитанные сообщения"
+msgstr "Дискуссия содержит непрочитанные сообщения или сообщения с флагом"
 
 #. L10N: CHECK_ACL
 #. L10N: Due to the implementation details we do not know whether we
@@ -6000,7 +6193,7 @@ msgstr "В дискуссии присутствуют непрочитанны�
 #: index/functions.c:946 index/functions.c:1748
 #, fuzzy
 msgid "Can't delete messages"
-msgstr "Не удалось удалить сообщение"
+msgstr "Не удалось удалить сообщения"
 
 #. L10N: This is displayed when the x-label on one or more
 #. messages is edited.
@@ -6008,9 +6201,9 @@ msgstr "Не удалось удалить сообщение"
 #, fuzzy, c-format
 msgid "%d label changed"
 msgid_plural "%d labels changed"
-msgstr[0] "Метки были изменены: %d"
-msgstr[1] "Метки были изменены: %d"
-msgstr[2] "Метки были изменены: %d"
+msgstr[0] "%d метка изменена"
+msgstr[1] "Изменено %d метки"
+msgstr[2] "Изменено %d меток"
 
 #. L10N: This is displayed when editing an x-label, but no messages
 #. were updated.  Possibly due to canceling at the prompt or if the new
@@ -6045,7 +6238,7 @@ msgstr "Это сообщение невидимо"
 #: index/functions.c:1491
 #, fuzzy
 msgid "Can't break thread"
-msgstr "Не удалось разъединить дискуссии"
+msgstr "Не удалось разделить дискуссию"
 
 #: index/functions.c:1534
 msgid "Thread broken"
@@ -6093,21 +6286,24 @@ msgid "No thread linked"
 msgstr "Дискуссии не соединены"
 
 #: index/functions.c:1925 mx.c:1286 mx.c:1306
+#, fuzzy
 msgid "Folder doesn't support tagging, aborting"
-msgstr ""
+msgstr "Почтовый ящик не поддерживает отметки; операция отменена"
 
 #: index/functions.c:1948
 #, fuzzy
 msgid "No tag specified, aborting"
-msgstr "Нет темы письма, отказ"
+msgstr "Метка не задана; операция отменена"
 
 #: index/functions.c:1963
+#, fuzzy
 msgid "Update tags..."
-msgstr ""
+msgstr "Обновление меток..."
 
 #: index/functions.c:2004
+#, fuzzy
 msgid "Failed to modify tags, aborting"
-msgstr ""
+msgstr "Не удалось изменить метки; операция отменена"
 
 #: index/functions.c:2153
 msgid "No new messages in this limited view"
@@ -6166,7 +6362,7 @@ msgstr "Это первое сообщение"
 #: index/functions.c:2448
 #, fuzzy
 msgid "Can't mark messages as read"
-msgstr "Не удалось пометить сообщения как прочитанные"
+msgstr "Не удалось отметить сообщения как прочитанные"
 
 #: index/functions.c:2561
 msgid "No limit pattern is in effect"
@@ -6183,7 +6379,7 @@ msgstr "Пометить сообщения по образцу: "
 #: index/functions.c:2676 index/functions.c:3279
 #, fuzzy
 msgid "Can't undelete messages"
-msgstr "Не удалось восстановить сообщение"
+msgstr "Не удалось снять отметку удаления с сообщений"
 
 #: index/functions.c:2680
 msgid "Undelete messages matching: "
@@ -6245,7 +6441,7 @@ msgstr "Нет Message-ID. Не могу выполнить действие."
 #: index/functions.c:3521
 #, fuzzy
 msgid "No deleted messages found in the thread"
-msgstr "Не найдено удаленных сообщений в дискуссии"
+msgstr "В дискуссии не найдено удалённых сообщений"
 
 #: index/functions.c:3549
 #, fuzzy
@@ -6255,12 +6451,12 @@ msgstr "Введите Message-ID: "
 #: index/functions.c:3560
 #, fuzzy
 msgid "Article has no parent reference"
-msgstr "В сообщении нет ссылки на предыдущее в теме"
+msgstr "У статьи нет ссылки на родительскую статью"
 
 #: index/functions.c:3583
 #, fuzzy
 msgid "Message is not visible in limited view"
-msgstr "Сообщение не видимо при просмотре с ограничением"
+msgstr "Сообщение не отображается в ограниченном списке"
 
 #: index/functions.c:3588
 #, c-format
@@ -6281,33 +6477,39 @@ msgid "Open newsgroup"
 msgstr "Открыть группу"
 
 #: index/functions.c:3712
+#, fuzzy
 msgid "Posting to this group not allowed, may be moderated. Continue?"
-msgstr ""
+msgstr "Публикация в этой группе запрещена или требует модерации. Продолжить?"
 
 #: index/functions.c:3749
+#, fuzzy
 msgid "No virtual folder and no Message-ID, aborting"
-msgstr ""
+msgstr "Нет виртуального почтового ящика и Message-ID; операция отменена"
 
 #: index/functions.c:3781
+#, fuzzy
 msgid "failed to find message in notmuch database. try running 'notmuch new'."
-msgstr ""
+msgstr "не удалось найти сообщение в базе Notmuch. Попробуйте выполнить 'notmuch new'."
 
 #: index/functions.c:3793
+#, fuzzy
 msgid "Failed to read thread, aborting"
-msgstr ""
+msgstr "Не удалось прочитать дискуссию; операция отменена"
 
 #: index/functions.c:3834
 #, fuzzy
 msgid "No query, aborting"
-msgstr "Нет запроса, отказ"
+msgstr "Запрос не задан; операция отменена"
 
 #: index/functions.c:3880
+#, fuzzy
 msgid "Windowed queries disabled"
-msgstr ""
+msgstr "Запросы с временным окном отключены"
 
 #: index/functions.c:3886
+#, fuzzy
 msgid "No notmuch vfolder currently loaded"
-msgstr ""
+msgstr "Виртуальный почтовый ящик Notmuch не загружен"
 
 #: index/functions.c:3952
 msgid "There are no messages"
@@ -6318,8 +6520,9 @@ msgid "No visible messages"
 msgstr "Нет видимых сообщений"
 
 #: index/index.c:100
+#, fuzzy
 msgid "Changing threaded display should prefer $use_threads over $sort"
-msgstr ""
+msgstr "Для изменения группировки по дискуссиям предпочтительно использовать $use_threads, а не $sort"
 
 #. L10N: '%s' is the (misspelled) name of the menu, e.g. 'index' or 'pager'
 #: key/commands.c:90 key/commands.c:137 key/commands.c:187
@@ -6335,7 +6538,7 @@ msgstr "%s: последовательность клавиш пуста"
 #: key/commands.c:331
 #, fuzzy, c-format
 msgid "%s: no such function: %s"
-msgstr "%s: нет такой функции"
+msgstr "%s: нет такой функции: %s"
 
 #: key/commands.c:718
 msgid "macro: empty key sequence"
@@ -6372,8 +6575,9 @@ msgid "Macro loop detected"
 msgstr "Обнаружен цикл в определении макроса"
 
 #: key/init.c:52
+#, fuzzy
 msgid "Bind a key to a function"
-msgstr ""
+msgstr "Связать клавишу с функцией"
 
 #: key/init.c:53
 #, fuzzy
@@ -6381,8 +6585,9 @@ msgid "bind <map>[,<map> ... ] <key> <function>"
 msgstr "bind <map>[,<map> ... ] <key> <function>"
 
 #: key/init.c:56
+#, fuzzy
 msgid "Execute a function"
-msgstr ""
+msgstr "Выполнить функцию"
 
 #: key/init.c:57
 #, fuzzy
@@ -6390,8 +6595,9 @@ msgid "exec <function> [ <function> ... ]"
 msgstr "exec <function> [ <function> ... ]"
 
 #: key/init.c:60
+#, fuzzy
 msgid "Define a keyboard macro"
-msgstr ""
+msgstr "Задать клавиатурный макрос"
 
 #: key/init.c:61
 #, fuzzy
@@ -6399,8 +6605,9 @@ msgid "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 msgstr "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 
 #: key/init.c:64
+#, fuzzy
 msgid "Push a string into NeoMutt's input queue (simulate typing)"
-msgstr ""
+msgstr "Поместить строку во входную очередь NeoMutt (имитация ввода)"
 
 #: key/init.c:65
 #, fuzzy
@@ -6408,8 +6615,9 @@ msgid "push <string>"
 msgstr "push <string>"
 
 #: key/init.c:68
+#, fuzzy
 msgid "Remove a key binding"
-msgstr ""
+msgstr "Удалить назначение клавиши"
 
 #: key/init.c:69
 #, fuzzy
@@ -6417,8 +6625,9 @@ msgid "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:72
+#, fuzzy
 msgid "Remove a keyboard `macro`"
-msgstr ""
+msgstr "Удалить клавиатурный `macro`"
 
 #: key/init.c:73
 #, fuzzy
@@ -6426,22 +6635,24 @@ msgid "unmacro { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unmacro { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:242
+#, fuzzy
 msgid "Abort key is not set, defaulting to Ctrl-G"
-msgstr ""
+msgstr "Клавиша отмены не задана; используется Ctrl-G"
 
 #: key/init.c:249
-#, c-format
+#, fuzzy, c-format
 msgid "Specified abort key sequence (%s) will be truncated to first key"
-msgstr ""
+msgstr "Указанная последовательность клавиш отмены (%s) будет сокращена до первой клавиши"
 
 #: lua/commands.c:136
-#, c-format
+#, fuzzy, c-format
 msgid "Couldn't source lua source: %s"
-msgstr ""
+msgstr "Не удалось загрузить исходный файл Lua: %s"
 
 #: lua/commands.c:154
+#, fuzzy
 msgid "Run a Lua expression or call a Lua function"
-msgstr ""
+msgstr "Выполнить выражение Lua или вызвать функцию Lua"
 
 #: lua/commands.c:155
 #, fuzzy
@@ -6449,8 +6660,9 @@ msgid "lua <lua-command>"
 msgstr "lua <lua-command>"
 
 #: lua/commands.c:158
+#, fuzzy
 msgid "Execute a Lua script file"
-msgstr ""
+msgstr "Выполнить файл сценария Lua"
 
 #: lua/commands.c:159
 #, fuzzy
@@ -6458,18 +6670,21 @@ msgid "lua-source <filename>"
 msgstr "lua-source <filename>"
 
 #: lua/lua.c:455
+#, fuzzy
 msgid "Error: Couldn't load the lua interpreter"
-msgstr ""
+msgstr "Ошибка: не удалось загрузить интерпретатор Lua"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:51
+#, fuzzy
 msgid "maildir_field_delimiter must be exactly one character long"
-msgstr ""
+msgstr "maildir_field_delimiter должен состоять ровно из одного символа"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:58
+#, fuzzy
 msgid "maildir_field_delimiter cannot be alphanumeric or '-.\\/'"
-msgstr ""
+msgstr "maildir_field_delimiter не может быть буквенно-цифровым символом или одним из '-.\\/'"
 
 #: maildir/mailbox.c:500 mh/mh.c:683
 #, c-format
@@ -6513,9 +6728,9 @@ msgstr "не удалось определить имя узла с помощь
 
 #: main.c:689 parse/set.c:127 parse/set.c:191 parse/set.c:239 parse/set.c:273
 #: parse/set.c:336 parse/set.c:377 parse/set.c:444
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s is deprecated"
-msgstr ""
+msgstr "Параметр %s устарел"
 
 #: main.c:739
 msgid "Error initializing terminal"
@@ -6549,7 +6764,7 @@ msgstr "Невозможно использовать ключ -E с stdin"
 #: main.c:1354
 #, fuzzy, c-format
 msgid "Can't parse message template: %s"
-msgstr "Не удалось разобрать шаблон: %s"
+msgstr "Не удалось разобрать шаблон сообщения: %s"
 
 #: main.c:1516
 msgid "No mailbox with new mail"
@@ -6660,50 +6875,54 @@ msgid "No tagged entries"
 msgstr "Нет отмеченных записей"
 
 #: mlist/dlg_mlist.c:46
+#, fuzzy
 msgid "Archive"
-msgstr ""
+msgstr "Архив"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Владелец"
 
 #: mlist/dlg_mlist.c:138
 #, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "Ответить в указанный список рассылки"
+msgstr "Не удалось прочитать заголовки почтовой рассылки"
 
 #: mlist/dlg_mlist.c:152
 #, fuzzy
 msgid "No mailing list actions available"
-msgstr "Нет доступного механизма расшифровки для сообщения"
+msgstr "Нет доступных действий для почтовой рассылки"
 
 #: mlist/dlg_mlist.c:169
 #, fuzzy
 msgid "Available mailing list actions"
-msgstr "Списков рассылки не найдено"
+msgstr "Доступные действия для почтовой рассылки"
 
 #: mlist/functions.c:51
+#, fuzzy
 msgid "Archives"
-msgstr ""
+msgstr "Архивы"
 
 #: mlist/functions.c:130
 #, fuzzy
 msgid "No list action available"
-msgstr "Нет доступного механизма расшифровки для сообщения"
+msgstr "Нет доступных действий для списка"
 
 #: mlist/functions.c:144
 #, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "Не удалось заново открыть почтовый ящик"
+msgstr "Не удалось разобрать URI mailto:"
 
 #: mutt/buffer.c:359
+#, fuzzy
 msgid "Out of memory"
-msgstr ""
+msgstr "Недостаточно памяти"
 
 #: mutt/file.c:657
 #, fuzzy, c-format
 msgid "Failed to seek file: %s"
-msgstr "Не удалось переименовать файл"
+msgstr "Не удалось переместиться по файлу: %s"
 
 #: mutt/file.c:1118
 msgid "Timeout exceeded while attempting fcntl lock"
@@ -6726,7 +6945,7 @@ msgstr "Попытка flock-блокировки файла... %d"
 #: mutt/logging.c:109
 #, fuzzy, c-format
 msgid "Closed log file: %s"
-msgstr "Закрыт файл протокола: %s"
+msgstr "Файл журнала закрыт: %s"
 
 #: mutt/logging.c:140
 #, c-format
@@ -6736,27 +6955,27 @@ msgstr "Отладка на уровне %d в файл «%s»"
 #: mutt/logging.c:196
 #, fuzzy, c-format
 msgid "Logging at level %d to file '%s'"
-msgstr "Протоколирование на уровне %d в файл «%s»"
+msgstr "Ведение журнала уровня %d в файл '%s'"
 
 #: mutt/path.c:357
 #, fuzzy
 msgid "Error: converting path to absolute"
-msgstr "Ошибка: преобразование пути в абсолютный"
+msgstr "Ошибка преобразования пути в абсолютный"
 
 #: mutt/random.c:62
-#, c-format
+#, fuzzy, c-format
 msgid "mutt_randbuf buflen=%zu"
-msgstr ""
+msgstr "mutt_randbuf buflen=%zu"
 
 #: mutt/random.c:87
-#, c-format
+#, fuzzy, c-format
 msgid "open /dev/urandom: %s"
-msgstr ""
+msgstr "open /dev/urandom: %s"
 
 #: mutt/random.c:94
-#, c-format
+#, fuzzy, c-format
 msgid "read /dev/urandom: %s"
-msgstr ""
+msgstr "read /dev/urandom: %s"
 
 #: mutt/regex.c:282
 #, c-format
@@ -6766,22 +6985,22 @@ msgstr "Некорректное регулярное выражение: %s"
 #: mutt/regex.c:354
 #, fuzzy
 msgid "Not enough subexpressions for template"
-msgstr "Не достаточно подвыражений для шаблона"
+msgstr "Недостаточно подвыражений для шаблона"
 
 #: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
-msgstr "Неизвестная переменная «%s»"
+msgstr "Неизвестный Expando: %%{%s}"
 
 #: mutt_config.c:235
-#, c-format
+#, fuzzy, c-format
 msgid "index-hook cannot be used as a condition"
-msgstr ""
+msgstr "index-hook нельзя использовать как условие"
 
 #: mutt_logging.c:275
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %ld"
-msgstr "Неверное значение для параметра %s: %ld"
+msgstr "Недопустимое значение параметра %s: %ld"
 
 #: mutt_mailbox.c:254
 msgid "New mail in "
@@ -6852,7 +7071,7 @@ msgstr "Не удалось записать %s"
 #, fuzzy
 msgid "message not deleted"
 msgid_plural "messages not deleted"
-msgstr[0] "сообщения не удалены"
+msgstr[0] "сообщение не удалено"
 msgstr[1] "сообщения не удалены"
 msgstr[2] "сообщения не удалены"
 
@@ -6864,11 +7083,12 @@ msgstr "Не удалось открыть мусорную корзину"
 #: mx.c:565
 #, fuzzy
 msgid "Unable to append to trash folder"
-msgstr "Не удалось открыть временный файл"
+msgstr "Не удалось добавить сообщение в папку корзины"
 
 #: mx.c:623
+#, fuzzy
 msgid "Mark all articles read?"
-msgstr ""
+msgstr "Отметить все статьи как прочитанные?"
 
 #. L10N: The first argument is the number of read messages to be
 #. moved, the second argument is the target mailbox.
@@ -6884,9 +7104,9 @@ msgstr[2] "Переместить %d прочитанных сообщения �
 #, fuzzy, c-format
 msgid "Purge %d deleted message?"
 msgid_plural "Purge %d deleted messages?"
-msgstr[0] "Вычистить %d удаленное сообщение?"
-msgstr[1] "Вычистить %d удаленных сообщений?"
-msgstr[2] "Вычистить %d удаленных сообщений?"
+msgstr[0] "Безвозвратно удалить %d помеченное сообщение?"
+msgstr[1] "Безвозвратно удалить %d помеченных сообщения?"
+msgstr[2] "Безвозвратно удалить %d помеченных сообщений?"
 
 #: mx.c:708
 #, c-format
@@ -6928,7 +7148,7 @@ msgstr "Почтовый ящик обновлен"
 #: mx.c:1351
 #, fuzzy, c-format
 msgid "Can't open %s: it is a pipe"
-msgstr "Не удалось открыть %s: это pipe"
+msgstr "Не удалось открыть %s: это канал"
 
 #: mx.c:1835
 msgid "Can't toggle write on a readonly mailbox"
@@ -7065,8 +7285,9 @@ msgid "error rewinding data object: %s"
 msgstr "ошибка позиционирования в начало объекта данных: %s"
 
 #: ncrypt/crypt_gpgme.c:536
+#, fuzzy
 msgid "[tempfile]"
-msgstr ""
+msgstr "[tempfile]"
 
 #: ncrypt/crypt_gpgme.c:542 ncrypt/crypt_gpgme.c:601
 #, c-format
@@ -7081,7 +7302,7 @@ msgstr "секретный ключ \"%s\" не найден: %s"
 #: ncrypt/crypt_gpgme.c:686
 #, fuzzy, c-format
 msgid "ambiguous specification of secret key '%s'"
-msgstr "неоднозначное указание секретного ключа \"%s\""
+msgstr "Неоднозначное указание секретного ключа '%s'"
 
 #: ncrypt/crypt_gpgme.c:702
 #, c-format
@@ -7179,8 +7400,9 @@ msgstr "ID ключа "
 #. L10N: You will see this message in place of "KeyID "
 #. if the S/MIME key has no ID. This is quite an error.
 #: ncrypt/crypt_gpgme.c:1406
+#, fuzzy
 msgid "no signature fingerprint available"
-msgstr ""
+msgstr "Отпечаток подписи недоступен"
 
 #: ncrypt/crypt_gpgme.c:1415 ncrypt/crypt_gpgme.c:1420
 msgid "created: "
@@ -7189,14 +7411,14 @@ msgstr "создано: "
 #. L10N: Show the algorithm and key ID of the encryption recipients, e.g
 #. Recipient: RSA key, ID 1111111111111111
 #: ncrypt/crypt_gpgme.c:1439
-#, c-format
+#, fuzzy, c-format
 msgid "Recipient: %s key, ID %s\n"
-msgstr ""
+msgstr "Получатель: ключ %s, ID %s\n"
 
 #: ncrypt/crypt_gpgme.c:1452
 #, fuzzy
 msgid "[-- Begin encryption information --]\n"
-msgstr "[-- Начало информации о подписи --]\n"
+msgstr "[-- Начало сведений о шифровании --]\n"
 
 #: ncrypt/crypt_gpgme.c:1457
 #, fuzzy
@@ -7204,7 +7426,7 @@ msgid ""
 "[-- End encryption information --]\n"
 "\n"
 msgstr ""
-"[-- Конец информации о подписи --]\n"
+"[-- Конец сведений о шифровании --]\n"
 "\n"
 
 #: ncrypt/crypt_gpgme.c:1534
@@ -7385,9 +7607,9 @@ msgid "Looking for keys matching \"%s\"..."
 msgstr "Поиск ключей, соответствующих \"%s\"..."
 
 #: ncrypt/crypt_gpgme.c:3562 ncrypt/pgpkey.c:255 ncrypt/smime.c:568
-#, c-format
+#, fuzzy, c-format
 msgid "No matching keys found for \"%s\""
-msgstr ""
+msgstr "Для \"%s\" не найдено подходящих ключей"
 
 #: ncrypt/crypt_gpgme.c:3620 ncrypt/pgp.c:1526
 #, c-format
@@ -7455,7 +7677,7 @@ msgstr "samco"
 #: ncrypt/crypt_gpgme.c:3984
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, sign (a)s, (b)oth, (p)gp, (c)lear, or (o)ppenc mode?"
-msgstr "S/MIME (e)шифр, (s)подпись, (a)подпись как, (b)оба, (p)gp, (c)отказ, (o)ppenc?"
+msgstr "S/MIME: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, (p) PGP, (c) очистить или (o) режим оппортунистического шифрования?"
 
 #. L10N: S/MIME options (opportunistic encryption is off)
 #: ncrypt/crypt_gpgme.c:3986
@@ -7467,7 +7689,7 @@ msgstr "esabpco"
 #: ncrypt/crypt_gpgme.c:3992
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, s/(m)ime, (c)lear, or (o)ppenc mode?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, s/(m)ime, (c)отказ, (o)ppenc?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, s/(m)ime, (c) очистить или (o) режим оппортунистического шифрования?"
 
 #. L10N: PGP options (opportunistic encryption is off)
 #: ncrypt/crypt_gpgme.c:3994
@@ -7479,7 +7701,7 @@ msgstr "esabmco"
 #: ncrypt/crypt_gpgme.c:4004
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, sign (a)s, (b)oth, (p)gp or (c)lear?"
-msgstr "S/MIME (e)шифр, (s)подпись, (a)подпись как, (b)оба, (p)gp, (c)отказаться?"
+msgstr "S/MIME: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, (p) PGP или (c) очистить?"
 
 #. L10N: S/MIME options
 #: ncrypt/crypt_gpgme.c:4006
@@ -7491,7 +7713,7 @@ msgstr "esabpc"
 #: ncrypt/crypt_gpgme.c:4012
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, s/(m)ime or (c)lear?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, s/(m)ime, (c)отказаться?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, s/(m)ime или (c) очистить?"
 
 #. L10N: PGP options
 #: ncrypt/crypt_gpgme.c:4014
@@ -7754,23 +7976,23 @@ msgstr "Этот ключ не может быть использован: пр�
 #: ncrypt/functions_smime.c:74
 #, fuzzy
 msgid "ID is expired/disabled/revoked. Do you really want to use the key?"
-msgstr "ID просрочен, запрещен или отозван. Использовать этот ключ?"
+msgstr "Срок действия ключа истёк, ключ отключён или отозван. Действительно использовать этот ключ?"
 
 #: ncrypt/functions_gpgme.c:792 ncrypt/functions_pgp.c:103
 #, fuzzy
 msgid "ID is not valid. Do you really want to use the key?"
-msgstr "ID недействителен. Использовать этот ключ?"
+msgstr "Идентификатор ключа недействителен. Действительно использовать этот ключ?"
 
 #: ncrypt/functions_gpgme.c:795 ncrypt/functions_pgp.c:106
 #, fuzzy
 msgid "ID is only marginally valid. Do you really want to use the key?"
-msgstr "ID действителен только частично. Использовать этот ключ?"
+msgstr "Доверие к идентификатору ключа минимально. Действительно использовать этот ключ?"
 
 #: ncrypt/functions_gpgme.c:802 ncrypt/functions_pgp.c:100
 #: ncrypt/functions_smime.c:78
 #, fuzzy
 msgid "ID has undefined validity. Do you really want to use the key?"
-msgstr "Степень доверия для ID не определена. Использовать этот ключ?"
+msgstr "Степень доверия к идентификатору ключа не определена. Действительно использовать этот ключ?"
 
 #: ncrypt/functions_pgp.c:133 ncrypt/pgpkey.c:296
 msgid "Can't open /dev/null"
@@ -7779,7 +8001,7 @@ msgstr "Не удалось открыть /dev/null"
 #: ncrypt/functions_smime.c:81
 #, fuzzy
 msgid "ID is not trusted. Do you really want to use the key?"
-msgstr "ID недоверенный. Использовать этот ключ?"
+msgstr "Идентификатор ключа не заслуживает доверия. Действительно использовать этот ключ?"
 
 #: ncrypt/pgp.c:99
 msgid "Enter PGP passphrase:"
@@ -7841,13 +8063,13 @@ msgstr "PGP/M(i)ME"
 #: ncrypt/pgp.c:1966
 #, fuzzy
 msgid "(i)nline"
-msgstr "(i)PGP/текст"
+msgstr "(i) встроенный режим"
 
 #. L10N: PGP options (inline) (opportunistic encryption is on)
 #: ncrypt/pgp.c:1979
 #, fuzzy, c-format
 msgid "PGP (s)ign, sign (a)s, %s format, (c)lear, or (o)ppenc mode off?"
-msgstr "PGP (s)подпись, (a)подпись как, %s, (c)отказаться, отключить (o)ppenc?"
+msgstr "PGP: (s) подписать, подписать (a)как, формат %s, (c) очистить или отключить (o) режим оппортунистического шифрования?"
 
 #. L10N: PGP options (inline) (opportunistic encryption is on)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7870,7 +8092,7 @@ msgstr "saco"
 #: ncrypt/pgp.c:2006
 #, fuzzy, c-format
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, %s format, (c)lear, or (o)ppenc mode?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, %s, (c)отказ, (o)ppenc?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, формат %s, (c) очистить или (o) режим оппортунистического шифрования?"
 
 #. L10N: PGP options (inline) (opportunistic encryption is off)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7883,7 +8105,7 @@ msgstr "esabico"
 #: ncrypt/pgp.c:2017
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, (c)lear, or (o)ppenc mode?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, (c)отказ, (o)ppenc?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, (c) очистить или (o) режим оппортунистического шифрования?"
 
 #. L10N: PGP options (opportunistic encryption is off)
 #: ncrypt/pgp.c:2019
@@ -7895,7 +8117,7 @@ msgstr "esabco"
 #: ncrypt/pgp.c:2030
 #, fuzzy, c-format
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, %s format, or (c)lear?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, %s, (c)отказаться?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия, формат %s или (c) очистить?"
 
 #. L10N: PGP options (inline)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7908,7 +8130,7 @@ msgstr "esabic"
 #: ncrypt/pgp.c:2041
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, or (c)lear?"
-msgstr "PGP (e)шифр, (s)подпись, (a)подпись как, (b)оба, (c)отказаться?"
+msgstr "PGP: (e) шифровать, (s) подписать, подписать (a)как, (b) оба действия или (c) очистить?"
 
 #. L10N: PGP options
 #: ncrypt/pgp.c:2043
@@ -7928,7 +8150,7 @@ msgstr "PGP-ключ %s"
 #: ncrypt/pgpkey.c:613
 #, fuzzy
 msgid "A key can't be used: expired/disabled/revoked"
-msgstr "Этот ключ не может быть использован: просрочен, запрещен или отозван"
+msgstr "Нельзя использовать ключ: срок действия истёк, ключ отключён или отозван"
 
 #: ncrypt/smime.c:160
 msgid "Enter S/MIME passphrase:"
@@ -7994,7 +8216,7 @@ msgstr "swaco"
 #: ncrypt/smime.c:2093
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, encrypt (w)ith, sign (a)s, (b)oth, (c)lear, or (o)ppenc mode?"
-msgstr "S/MIME (e)шифр, (s)подпись, (w)шифр как, (a)подпись как, (b)оба, (c)отказ, (o)ppenc?"
+msgstr "S/MIME: (e) шифровать, (s) подписать, выбрать ключ шифрования (w), подписать (a)как, (b) оба действия, (c) очистить или (o) режим оппортунистического шифрования?"
 
 #. L10N: S/MIME options (opportunistic encryption is off)
 #: ncrypt/smime.c:2095
@@ -8006,7 +8228,7 @@ msgstr "eswabco"
 #: ncrypt/smime.c:2102
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, encrypt (w)ith, sign (a)s, (b)oth, or (c)lear?"
-msgstr "S/MIME (e)шифр, (s)подпись, (w)шифр как, (a)подпись как, (b)оба, (c)отказ?"
+msgstr "S/MIME: (e) шифровать, (s) подписать, выбрать ключ шифрования (w), подписать (a)как, (b) оба действия или (c) очистить?"
 
 #. L10N: S/MIME options
 #: ncrypt/smime.c:2104
@@ -8047,27 +8269,28 @@ msgid "(1) AES128, (2) AES192, (3) AES256?"
 msgstr "(1) AES128, (2) AES192, (3) AES256?"
 
 #: nntp/newsrc.c:636
+#, fuzzy
 msgid "Loading list of groups from cache..."
-msgstr ""
+msgstr "Загрузка списка групп из кэша..."
 
 #: nntp/newsrc.c:967
 #, fuzzy
 msgid "No news server defined"
-msgstr "Новостной сервер не определен"
+msgstr "Сервер новостей не задан"
 
 #: nntp/newsrc.c:985
 #, fuzzy, c-format
 msgid "%s is an invalid news server specification"
-msgstr "%s не является допустимым определением новостного сервера"
+msgstr "Недопустимое описание сервера новостей %s"
 
-#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:706
+#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:707
 msgid "Server closed connection"
 msgstr "Сервер закрыл соединение"
 
 #: nntp/nntp.c:245
 #, fuzzy
 msgid "Server doesn't support reader mode"
-msgstr "Сервер не поддерживает READER-режим"
+msgstr "Сервер не поддерживает режим чтения"
 
 #: nntp/nntp.c:502 pop/auth.c:661 send/smtp.c:1067
 msgid "No authenticators available"
@@ -8081,21 +8304,21 @@ msgstr "Соединение с %s потеряно. Восстановить?"
 #: nntp/nntp.c:1242
 #, fuzzy
 msgid "Fetching list of articles..."
-msgstr "Получение списка сообщений..."
+msgstr "Получение списка статей..."
 
-#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:859
+#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:860
 msgid "Checking for new messages..."
 msgstr "Проверка наличия новых сообщений..."
 
 #: nntp/nntp.c:1833 nntp/nntp.c:1928
 #, fuzzy
 msgid "Could not switch to reader mode"
-msgstr "Не удалось переключиться в READER-режим"
+msgstr "Не удалось переключиться в режим чтения"
 
 #: nntp/nntp.c:1846
 #, fuzzy, c-format
 msgid "Connected to %s. %s"
-msgstr "Соединение с %s. %s"
+msgstr "Подключено к %s. %s"
 
 #: nntp/nntp.c:1847
 msgid "Posting is NOT ok"
@@ -8124,13 +8347,14 @@ msgid "Checking for new newsgroups..."
 msgstr "Проверка наличия новых групп..."
 
 #: nntp/nntp.c:2330
+#, fuzzy
 msgid "Unable to find child articles because server does not support XPAT command"
-msgstr ""
+msgstr "Не удалось найти дочерние статьи: сервер не поддерживает команду XPAT"
 
 #: nntp/nntp.c:2410
 #, fuzzy, c-format
 msgid "%s is an invalid newsgroup specification"
-msgstr "%s не является допустимым определением группы новостей"
+msgstr "Недопустимое описание группы новостей %s"
 
 #: nntp/nntp.c:2451
 #, c-format
@@ -8143,71 +8367,73 @@ msgid "Newsgroup %s has been removed from the server"
 msgstr "Группа %s была удалена с сервера"
 
 #: notmuch/config.c:65
-#, c-format
+#, fuzzy, c-format
 msgid "nm_default_url must be: notmuch://<absolute path> . Current: %s"
-msgstr ""
+msgstr "nm_default_url должен иметь вид: notmuch://<absolute path> . Текущее значение: %s"
 
 #: notmuch/db.c:169
-#, c-format
+#, fuzzy, c-format
 msgid "Waiting for notmuch DB... (%d sec)"
-msgstr ""
+msgstr "Ожидание базы данных Notmuch... (%d с)"
 
 #: notmuch/db.c:189
-#, c-format
+#, fuzzy, c-format
 msgid "Can't open notmuch database: %s: %s"
-msgstr ""
+msgstr "Не удалось открыть базу данных Notmuch: %s: %s"
 
 #: notmuch/db.c:190
 #, fuzzy
 msgid "unknown reason"
-msgstr "неизвестная ошибка"
+msgstr "неизвестная причина"
 
 #: notmuch/mdata.c:83 notmuch/notmuch.c:1851
-#, c-format
+#, fuzzy, c-format
 msgid "failed to parse notmuch url: %s"
-msgstr ""
+msgstr "не удалось разобрать URL Notmuch: %s"
 
 #. L10N: The values 'hour', 'day', 'week', 'month', 'year' are literal.
 #. They should not be translated.
 #: notmuch/notmuch.c:321
+#, fuzzy
 msgid "Invalid nm_query_window_timebase value (valid values are: hour, day, week, month, year)"
-msgstr ""
+msgstr "Недопустимое значение nm_query_window_timebase (допустимы: hour, day, week, month, year)"
 
 #: notmuch/notmuch.c:368
-#, c-format
+#, fuzzy, c-format
 msgid "failed to parse notmuch limit: %s"
-msgstr ""
+msgstr "не удалось разобрать ограничение Notmuch: %s"
 
 #: notmuch/notmuch.c:716
 msgid "Reading messages..."
 msgstr "Чтение сообщений..."
 
 #: notmuch/notmuch.c:1598
+#, fuzzy
 msgid "No more messages in the thread"
-msgstr ""
+msgstr "В дискуссии больше нет сообщений"
 
 #: notmuch/notmuch.c:1866
-#, c-format
+#, fuzzy, c-format
 msgid "failed to parse limit: %s"
-msgstr ""
+msgstr "не удалось разобрать ограничение: %s"
 
 #: notmuch/notmuch.c:2346
-#, c-format
+#, fuzzy, c-format
 msgid "Unable to sync %d message due to external mailbox modification"
 msgid_plural "Unable to sync %d messages due to external mailbox modification"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Не удалось синхронизировать %d сообщение из-за внешнего изменения почтового ящика"
+msgstr[1] "Не удалось синхронизировать %d сообщения из-за внешнего изменения почтового ящика"
+msgstr[2] "Не удалось синхронизировать %d сообщений из-за внешнего изменения почтового ящика"
 
 #: notmuch/notmuch.c:2409
 #, fuzzy
 msgid "Can't write to virtual folder"
-msgstr "Не удалось записать в виртуальный ящик"
+msgstr "Не удалось записать в виртуальный почтовый ящик"
 
 #: notmuch/query.c:156
-#, c-format
+#, fuzzy, c-format
 msgid "failed to parse notmuch query type: %s"
-msgstr ""
+msgstr "не удалось разобрать тип запроса Notmuch: %s"
 
 #: pager/dlg_pager.c:68 pager/dlg_pager.c:79 pager/dlg_pager.c:90
 #: pager/dlg_pager.c:105
@@ -8236,17 +8462,18 @@ msgstr "В этом меню недоступно"
 #. (I don't think this is actually possible in Mutt's code, but
 #. display some kind of message in case it somehow occurs.)
 #: pager/functions.c:741
+#, fuzzy
 msgid "No text past headers"
-msgstr ""
+msgstr "После заголовков нет текста"
 
 #: pager/functions.c:905
 msgid "Help is currently being shown"
 msgstr "Подсказка уже перед вами"
 
 #: pager/functions.c:959
-#, c-format
+#, fuzzy, c-format
 msgid "Saved to: %s"
-msgstr ""
+msgstr "Сохранено в: %s"
 
 #. L10N: Used for the $crypt_verify_sig prompt
 #: pager/message.c:191
@@ -8303,9 +8530,9 @@ msgid "%s: unknown command"
 msgstr "%s: неизвестная команда"
 
 #: parse/set.c:395
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad variables"
-msgstr ""
+msgstr "Команда '%s' применима только к логическим/четырёхпозиционным переменным"
 
 #: parse/set.c:531
 #, c-format
@@ -8319,24 +8546,26 @@ msgstr "Недопустимо использовать префикс при и
 #: parse/set.c:589 parse/set.c:619
 #, fuzzy, c-format
 msgid "Can't set option with the '%s' command"
-msgstr "Недопустимо устанавливать переменную командой «%s»"
+msgstr "Невозможно задать параметр командой '%s'"
 
 #: parse/set.c:605
+#, fuzzy
 msgid "'+' and '-' must be followed by '='"
-msgstr ""
+msgstr "После '+' и '-' должен следовать '='"
 
 #: parse/set.c:613
 msgid "Can't use prefix when setting a variable"
 msgstr "Недопустимо использовать префикс при установке переменной"
 
 #: parse/set.c:631
+#, fuzzy
 msgid "Prefixes 'no' and 'inv' may only be used with bool/quad/number variables"
-msgstr ""
+msgstr "Префиксы 'no' и 'inv' допустимы только для логических, четырёхпозиционных или числовых переменных"
 
 #: parse/set.c:635
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad/number variables"
-msgstr ""
+msgstr "Команда '%s' применима только к логическим, четырёхпозиционным или числовым переменным"
 
 #: pattern/compile.c:81 pattern/compile.c:124 pattern/compile.c:156
 #: pattern/compile.c:221 pattern/compile.c:782
@@ -8352,12 +8581,12 @@ msgstr "Пустое выражение"
 #: pattern/compile.c:214
 #, fuzzy
 msgid "No search command defined"
-msgstr "Команда поиска не определена"
+msgstr "Команда поиска не задана"
 
 #: pattern/compile.c:248
 #, fuzzy, c-format
 msgid "Running search command: %s ..."
-msgstr "Выполняется команда поиска: %s"
+msgstr "Выполняется команда поиска: %s ..."
 
 #: pattern/compile.c:366 pattern/compile.c:381
 #, c-format
@@ -8412,91 +8641,103 @@ msgstr "пропущен параметр"
 #. Used by ~d, ~r.
 #.
 #: pattern/dlg_pattern.c:151
+#, fuzzy
 msgid "DATERANGE"
-msgstr ""
+msgstr "ДИАПАЗОН ДАТ"
 
 #. L10N:
 #. Pattern Completion Menu argument type: an address group
 #. Used by %c, %C, %e, %f, %L.
 #.
 #: pattern/dlg_pattern.c:158
+#, fuzzy
 msgid "GROUP"
-msgstr ""
+msgstr "ГРУППА"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a message range.
 #. Used by ~m.
 #.
 #: pattern/dlg_pattern.c:165
+#, fuzzy
 msgid "MSGRANGE"
-msgstr ""
+msgstr "ДИАПАЗОН СООБЩЕНИЙ"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a query
 #. Used by ~I.
 #.
 #: pattern/dlg_pattern.c:172
+#, fuzzy
 msgid "QUERY"
-msgstr ""
+msgstr "ЗАПРОС"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a numeric range.
 #. Used by ~n, ~X, ~z.
 #.
 #: pattern/dlg_pattern.c:179
+#, fuzzy
 msgid "RANGE"
-msgstr ""
+msgstr "ДИАПАЗОН"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a regular expression
 #.
 #: pattern/dlg_pattern.c:185
+#, fuzzy
 msgid "REGEX"
-msgstr ""
+msgstr "РЕГУЛЯРНОЕ ВЫРАЖЕНИЕ"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a string (for IMAP patterns)
 #. Used by =b, =B, =h, =/.
 #.
 #: pattern/dlg_pattern.c:192
+#, fuzzy
 msgid "STRING"
-msgstr ""
+msgstr "СТРОКА"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a nested pattern.
 #. Used by ~(), ~<(), ~>().
 #.
 #: pattern/dlg_pattern.c:211
+#, fuzzy
 msgid "PATTERN"
-msgstr ""
+msgstr "ШАБЛОН"
 
 #. L10N: Pattern Completion Menu description for ~()
 #: pattern/dlg_pattern.c:218
+#, fuzzy
 msgid "messages in threads containing messages matching PATTERN"
-msgstr ""
+msgstr "сообщения в дискуссиях, содержащих сообщения, соответствующие ШАБЛОНУ"
 
 #. L10N: Pattern Completion Menu description for ~<()
 #: pattern/dlg_pattern.c:226
+#, fuzzy
 msgid "messages whose immediate parent matches PATTERN"
-msgstr ""
+msgstr "сообщения, родитель которых непосредственно соответствует ШАБЛОНУ"
 
 #. L10N: Pattern Completion Menu description for ~>()
 #: pattern/dlg_pattern.c:234
+#, fuzzy
 msgid "messages having an immediate child matching PATTERN"
-msgstr ""
+msgstr "сообщения, у которых непосредственный дочерний элемент соответствует ШАБЛОНУ"
 
 #. L10N: Pattern completion menu title
 #: pattern/dlg_pattern.c:319
+#, fuzzy
 msgid "Patterns"
-msgstr ""
+msgstr "Шаблоны"
 
 #. L10N: One of the crypt pattern operators: ~g, ~G, ~k, ~V
 #. was invoked when NeoMutt was compiled without crypto support.
 #. %c%c is the pattern prefix and character, e.g. "~g".
 #: pattern/exec.c:93
-#, c-format
+#, fuzzy, c-format
 msgid "Pattern operator '%c%c' is disabled"
-msgstr ""
+msgstr "Оператор шаблона '%c%c' отключён"
 
 #. L10N: An unknown pattern operator was somehow invoked.
 #. This shouldn't be possible unless there is a bug.
@@ -8508,26 +8749,27 @@ msgstr "ошибка: неизвестная операция %d (сообщит
 #: pattern/exec.c:139
 #, fuzzy
 msgid "Error opening 'memory stream'"
-msgstr "Ошибка открытия «потока памяти»"
+msgstr "Ошибка открытия потока памяти"
 
 #: pattern/exec.c:193
 #, fuzzy
 msgid "Error re-opening 'memory stream'"
-msgstr "Ошибка повторного открытия «потока памяти»"
+msgstr "Ошибка повторного открытия потока памяти"
 
 #: pattern/exec.c:203
 #, fuzzy
 msgid "Error opening /dev/null"
-msgstr "Не удалось открыть /dev/null"
+msgstr "Ошибка открытия /dev/null"
 
 #: pattern/exec.c:213
 #, fuzzy
 msgid "Error checking length of temporary file"
-msgstr "Ошибка. Временный файл оставлен: %s"
+msgstr "Ошибка проверки длины временного файла"
 
 #: pattern/exec.c:921
+#, fuzzy
 msgid "error: server custom search only supported with IMAP"
-msgstr ""
+msgstr "ошибка: пользовательский поиск на сервере поддерживается только для IMAP"
 
 #. L10N: Pattern Completion Menu description for ~A
 #: pattern/flags.c:51
@@ -8536,48 +8778,57 @@ msgstr "все сообщения"
 
 #. L10N: Pattern Completion Menu description for ~b
 #: pattern/flags.c:54
+#, fuzzy
 msgid "messages whose body matches REGEX"
-msgstr ""
+msgstr "сообщения, в теле которых есть соответствие РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for =b
 #: pattern/flags.c:57
+#, fuzzy
 msgid "IMAP: messages whose body contains STRING"
-msgstr ""
+msgstr "IMAP: сообщения, в теле которых содержится СТРОКА"
 
 #. L10N: Pattern Completion Menu description for ~B
 #: pattern/flags.c:60
+#, fuzzy
 msgid "messages whose body or headers match REGEX"
-msgstr ""
+msgstr "сообщения, в теле или заголовках которых есть соответствие РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for =B
 #: pattern/flags.c:63
+#, fuzzy
 msgid "IMAP: messages whose body or headers contain STRING"
-msgstr ""
+msgstr "IMAP: сообщения, в теле или заголовках которых содержится СТРОКА"
 
 #. L10N: Pattern Completion Menu description for ~c
 #: pattern/flags.c:66
+#, fuzzy
 msgid "messages whose Cc: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок Cc: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for %c
 #: pattern/flags.c:69
+#, fuzzy
 msgid "messages whose Cc: is a member of GROUP"
-msgstr ""
+msgstr "сообщения, адрес которых в Cc: входит в ГРУППУ"
 
 #. L10N: Pattern Completion Menu description for ~C
 #: pattern/flags.c:72
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок To:, Cc: или Bcc: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for %C
 #: pattern/flags.c:75
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "сообщения, адрес которых в To:, Cc: или Bcc: входит в ГРУППУ"
 
 #. L10N: Pattern Completion Menu description for ~d
 #: pattern/flags.c:78
+#, fuzzy
 msgid "messages sent in DATERANGE"
-msgstr ""
+msgstr "сообщения, отправленные в ДИАПАЗОНЕ ДАТ"
 
 #. L10N: Pattern Completion Menu description for ~D
 #: pattern/flags.c:81
@@ -8586,33 +8837,39 @@ msgstr "удаленные сообщения"
 
 #. L10N: Pattern Completion Menu description for ~e
 #: pattern/flags.c:84
+#, fuzzy
 msgid "messages whose Sender: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок Sender: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for %e
 #: pattern/flags.c:87
+#, fuzzy
 msgid "messages whose Sender: is a member of GROUP"
-msgstr ""
+msgstr "сообщения, отправитель которых входит в ГРУППУ"
 
 #. L10N: Pattern Completion Menu description for ~E
 #: pattern/flags.c:90
+#, fuzzy
 msgid "expired messages"
-msgstr ""
+msgstr "сообщения с истёкшим сроком действия"
 
 #. L10N: Pattern Completion Menu description for ~f
 #: pattern/flags.c:93
+#, fuzzy
 msgid "messages whose From: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок From: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for %f
 #: pattern/flags.c:96
+#, fuzzy
 msgid "messages whose From: is a member of GROUP"
-msgstr ""
+msgstr "сообщения, отправитель которых входит в ГРУППУ"
 
 #. L10N: Pattern Completion Menu description for ~F
 #: pattern/flags.c:99
+#, fuzzy
 msgid "flagged messages"
-msgstr ""
+msgstr "сообщения с установленным флагом"
 
 #. L10N: Pattern Completion Menu description for ~g
 #: pattern/flags.c:102
@@ -8626,28 +8883,33 @@ msgstr "криптографически зашифрованные сообще
 
 #. L10N: Pattern Completion Menu description for ~h
 #: pattern/flags.c:108
+#, fuzzy
 msgid "messages whose header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for =h
 #: pattern/flags.c:111
+#, fuzzy
 msgid "IMAP: messages whose header contains STRING"
-msgstr ""
+msgstr "IMAP: сообщения, заголовок которых содержит СТРОКУ"
 
 #. L10N: Pattern Completion Menu description for ~H
 #: pattern/flags.c:114
+#, fuzzy
 msgid "messages whose spam header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок спама которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~i
 #: pattern/flags.c:117
+#, fuzzy
 msgid "messages whose Message-ID: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок Message-ID: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~I
 #: pattern/flags.c:120
+#, fuzzy
 msgid "messages whose Message-ID: is included in results from $external_search_command"
-msgstr ""
+msgstr "сообщения, Message-ID: которых есть в результатах $external_search_command"
 
 #. L10N: Pattern Completion Menu description for ~k
 #: pattern/flags.c:123
@@ -8656,38 +8918,45 @@ msgstr "сообщения содержащие PGP-ключ"
 
 #. L10N: Pattern Completion Menu description for ~K
 #: pattern/flags.c:126
+#, fuzzy
 msgid "messages whose Bcc: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок Bcc: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~l
 #: pattern/flags.c:129
+#, fuzzy
 msgid "messages addressed to known mailing lists"
-msgstr ""
+msgstr "сообщения, адресованные известным почтовым рассылкам"
 
 #. L10N: Pattern Completion Menu description for ~L
 #: pattern/flags.c:132
+#, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок From:, Sender:, To:, Cc: или Bcc: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for %L
 #: pattern/flags.c:135
+#, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "сообщения, адрес которых в From:, Sender:, To:, Cc: или Bcc: входит в ГРУППУ"
 
 #. L10N: Pattern Completion Menu description for ~m
 #: pattern/flags.c:138
+#, fuzzy
 msgid "messages whose number is in RANGE"
-msgstr ""
+msgstr "сообщения с номером в ДИАПАЗОНЕ"
 
 #. L10N: Pattern Completion Menu description for ~M
 #: pattern/flags.c:141
+#, fuzzy
 msgid "messages with a Content-Type matching REGEX"
-msgstr ""
+msgstr "сообщения с Content-Type, соответствующим РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~n
 #: pattern/flags.c:144
+#, fuzzy
 msgid "messages whose score is in RANGE"
-msgstr ""
+msgstr "сообщения с оценкой в ДИАПАЗОНЕ"
 
 #. L10N: Pattern Completion Menu description for ~N
 #: pattern/flags.c:147
@@ -8701,13 +8970,15 @@ msgstr "старые сообщения"
 
 #. L10N: Pattern Completion Menu description for ~p
 #: pattern/flags.c:153
+#, fuzzy
 msgid "messages addressed to you"
-msgstr ""
+msgstr "сообщения, адресованные вам"
 
 #. L10N: Pattern Completion Menu description for ~P
 #: pattern/flags.c:156
+#, fuzzy
 msgid "messages from you"
-msgstr ""
+msgstr "сообщения от вас"
 
 #. L10N: Pattern Completion Menu description for ~Q
 #: pattern/flags.c:159
@@ -8716,29 +8987,33 @@ msgstr "отвеченные сообщения"
 
 #. L10N: Pattern Completion Menu description for ~r
 #: pattern/flags.c:162
+#, fuzzy
 msgid "messages received in DATERANGE"
-msgstr ""
+msgstr "сообщения, полученные в ДИАПАЗОНЕ ДАТ"
 
 #. L10N: Pattern Completion Menu description for ~R
 #: pattern/flags.c:165
 #, fuzzy
 msgid "read messages"
-msgstr "уже прочитанные сообщения"
+msgstr "прочитанные сообщения"
 
 #. L10N: Pattern Completion Menu description for ~s
 #: pattern/flags.c:168
+#, fuzzy
 msgid "messages whose Subject: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок Subject: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~S
 #: pattern/flags.c:171
+#, fuzzy
 msgid "superseded messages"
-msgstr ""
+msgstr "замещённые сообщения"
 
 #. L10N: Pattern Completion Menu description for ~t
 #: pattern/flags.c:174
+#, fuzzy
 msgid "messages whose To: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок To: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~T
 #: pattern/flags.c:177
@@ -8747,8 +9022,9 @@ msgstr "отмеченные сообщения"
 
 #. L10N: Pattern Completion Menu description for ~u
 #: pattern/flags.c:180
+#, fuzzy
 msgid "messages addressed to subscribed mailing lists"
-msgstr ""
+msgstr "сообщения, адресованные рассылкам, на которые вы подписаны"
 
 #. L10N: Pattern Completion Menu description for ~U
 #: pattern/flags.c:183
@@ -8757,64 +9033,75 @@ msgstr "непрочитанные сообщения"
 
 #. L10N: Pattern Completion Menu description for ~v
 #: pattern/flags.c:186
+#, fuzzy
 msgid "messages in collapsed threads"
-msgstr ""
+msgstr "сообщения в свёрнутых дискуссиях"
 
 #. L10N: Pattern Completion Menu description for ~V
 #: pattern/flags.c:189
 #, fuzzy
 msgid "cryptographically verified messages"
-msgstr "криптографически проверенные сообщения"
+msgstr "сообщения с криптографически проверенной подписью"
 
 #. L10N: Pattern Completion Menu description for ~w
 #: pattern/flags.c:192
+#, fuzzy
 msgid "newsgroups matching REGEX"
-msgstr ""
+msgstr "группы новостей, соответствующие РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~x
 #: pattern/flags.c:195
+#, fuzzy
 msgid "messages whose References: or In-Reply-To: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок References: или In-Reply-To: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~X
 #: pattern/flags.c:198
+#, fuzzy
 msgid "messages with RANGE attachments"
-msgstr ""
+msgstr "сообщения с числом вложений в ДИАПАЗОНЕ"
 
 #. L10N: Pattern Completion Menu description for ~y
 #: pattern/flags.c:201
+#, fuzzy
 msgid "messages whose X-Label: header matches REGEX"
-msgstr ""
+msgstr "сообщения, заголовок X-Label: которых соответствует РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~Y
 #: pattern/flags.c:204
+#, fuzzy
 msgid "messages whose tags match REGEX"
-msgstr ""
+msgstr "сообщения с метками, соответствующими РЕГУЛЯРНОМУ ВЫРАЖЕНИЮ"
 
 #. L10N: Pattern Completion Menu description for ~z
 #: pattern/flags.c:207
+#, fuzzy
 msgid "messages whose size is in RANGE"
-msgstr ""
+msgstr "сообщения размером в ДИАПАЗОНЕ"
 
 #. L10N: Pattern Completion Menu description for ~#
 #: pattern/flags.c:210
+#, fuzzy
 msgid "broken threads"
-msgstr ""
+msgstr "разорванные дискуссии"
 
 #. L10N: Pattern Completion Menu description for ~$
 #: pattern/flags.c:213
+#, fuzzy
 msgid "unreferenced messages"
-msgstr ""
+msgstr "сообщения без ссылок на них"
 
 #. L10N: Pattern Completion Menu description for =/
 #: pattern/flags.c:216
+#, fuzzy
 msgid "GMail: custom server-side search for STRING"
-msgstr ""
+msgstr "GMail: пользовательский поиск на сервере по СТРОКЕ"
 
 #. L10N: Pattern Completion Menu description for ~=
 #: pattern/flags.c:219
+#, fuzzy
 msgid "duplicated messages"
-msgstr ""
+msgstr "дублированные сообщения"
 
 #: pattern/message.c:105 pattern/message.c:255
 msgid "No current message"
@@ -8903,15 +9190,15 @@ msgstr "Ошибка записи заголовка во временный ф�
 #, fuzzy, c-format
 msgid "%d message has been lost. Try reopening the mailbox."
 msgid_plural "%d messages have been lost. Try reopening the mailbox."
-msgstr[0] "%d сообщений было потеряно. Требуется повторно открыть почтовый ящик."
-msgstr[1] "%d сообщений было потеряно. Требуется повторно открыть почтовый ящик."
-msgstr[2] "%d сообщений было потеряно. Требуется повторно открыть почтовый ящик."
+msgstr[0] "%d сообщение потеряно. Попробуйте снова открыть почтовый ящик."
+msgstr[1] "%d сообщения потеряно. Попробуйте снова открыть почтовый ящик."
+msgstr[2] "%d сообщений потеряно. Попробуйте снова открыть почтовый ящик."
 
 #: pop/pop.c:538
 msgid "POP host is not defined"
 msgstr "POP-сервер не определен"
 
-#: pop/pop.c:561 pop/pop.c:740 pop/pop.c:773
+#: pop/pop.c:561 pop/pop.c:741 pop/pop.c:774
 #, c-format
 msgid "%s is an invalid POP path"
 msgstr "Неверно указано имя POP-ящика: %s"
@@ -8920,47 +9207,49 @@ msgstr "Неверно указано имя POP-ящика: %s"
 msgid "No new mail in POP mailbox"
 msgstr "Нет новой почты в POP-ящике"
 
-#: pop/pop.c:622
+#. L10N: Ask whether messages should be deleted from the remote POP server
+#: pop/pop.c:623
 msgid "Delete messages from server?"
 msgstr "Удалить сообщения с сервера?"
 
-#: pop/pop.c:626
+#: pop/pop.c:627
 #, fuzzy, c-format
 msgid "Reading new messages (%d byte)..."
 msgid_plural "Reading new messages (%d bytes)..."
-msgstr[0] "Читаются новые сообщения (байтов: %d)..."
-msgstr[1] "Читаются новые сообщения (байтов: %d)..."
-msgstr[2] "Читаются новые сообщения (байтов: %d)..."
+msgstr[0] "Чтение новых сообщений (%d байт)..."
+msgstr[1] "Чтение новых сообщений (%d байта)..."
+msgstr[2] "Чтение новых сообщений (%d байт)..."
 
-#: pop/pop.c:674
+#: pop/pop.c:675
 msgid "Error while writing mailbox"
 msgstr "Ошибка записи почтового ящика"
 
 #. L10N: The plural is picked by the second numerical argument, i.e.
 #. the %d right before 'messages', i.e. the total number of messages.
-#: pop/pop.c:680
+#: pop/pop.c:681
 #, fuzzy, c-format
 msgid "%s [%d of %d message read]"
 msgid_plural "%s [%d of %d messages read]"
-msgstr[0] "%s [сообщений прочитано: %d из %d]"
-msgstr[1] "%s [сообщений прочитано: %d из %d]"
-msgstr[2] "%s [сообщений прочитано: %d из %d]"
+msgstr[0] "%s [%d из %d сообщения прочитано]"
+msgstr[1] "%s [%d из %d сообщений прочитано]"
+msgstr[2] "%s [%d из %d сообщений прочитано]"
 
-#: pop/pop.c:824
+#: pop/pop.c:825
 msgid "Fetching list of messages..."
 msgstr "Получение списка сообщений..."
 
-#: pop/pop.c:914
+#: pop/pop.c:915
 msgid "Marking messages deleted..."
 msgstr "Пометка сообщений как удаленные..."
 
-#: pop/pop.c:1093
+#: pop/pop.c:1094
 msgid "Can't write message to temporary file"
 msgstr "Ошибка записи сообщения во временный файл"
 
 #: postpone/dlg_postpone.c:93
+#, fuzzy
 msgid "Tag"
-msgstr ""
+msgstr "Отметить"
 
 #: postpone/dlg_postpone.c:269
 msgid "Postponed Messages"
@@ -8981,7 +9270,7 @@ msgstr "Расшифровка сообщения..."
 #: postpone/postpone.c:548
 #, fuzzy
 msgid "Could not decrypt postponed message"
-msgstr "Не удалось расшифровать PGP-сообщение"
+msgstr "Не удалось расшифровать отложенное сообщение"
 
 #: postpone/postpone.c:683 postpone/postpone.c:694
 msgid "No postponed messages"
@@ -9049,8 +9338,9 @@ msgid "%s no longer exists"
 msgstr "%s больше не существует"
 
 #: send/commands.c:41
+#, fuzzy
 msgid "Add a custom header to outgoing messages"
-msgstr ""
+msgstr "Добавить пользовательский заголовок к исходящим сообщениям"
 
 #: send/commands.c:42
 #, fuzzy
@@ -9058,8 +9348,9 @@ msgid "my-header <string>"
 msgstr "my-header <string>"
 
 #: send/commands.c:45
+#, fuzzy
 msgid "Remove a header previously added with `my-header`"
-msgstr ""
+msgstr "Удалить заголовок, ранее добавленный командой `my-header`"
 
 #: send/commands.c:46
 #, fuzzy
@@ -9068,31 +9359,33 @@ msgstr "unmy-header { * | <field> ... }"
 
 #. L10N: This applies to the "$sendmail" and "$inews_command" config variables.
 #: send/config.c:115
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s must not contain shell metacharacters: %c"
-msgstr ""
+msgstr "Параметр %s не должен содержать метасимволы оболочки: %c"
 
 #. L10N: $abort_noattach_regex default format
 #: send/config.c:167
+#, fuzzy
 msgid "\\<(attach|attached|attachments?)\\>"
-msgstr ""
+msgstr "\\<(attach|attached|attachments?)\\>"
 
 #. L10N: $attribution_intro default format
 #: send/config.c:195
-#, c-format
+#, fuzzy, c-format
 msgid "On %d, %n wrote:"
-msgstr ""
+msgstr "%d, %n написал(а):"
 
 #. L10N: $forward_attribution_intro default format
 #: send/config.c:265
-#, c-format
+#, fuzzy, c-format
 msgid "----- Forwarded message from %f -----"
-msgstr ""
+msgstr "----- Пересланное сообщение от %f -----"
 
 #. L10N: $forward_attribution_trailer default format
 #: send/config.c:269
+#, fuzzy
 msgid "----- End forwarded message -----"
-msgstr ""
+msgstr "----- Конец пересланного сообщения -----"
 
 #: send/my_header.c:70
 msgid "invalid header field"
@@ -9153,9 +9446,9 @@ msgid "Save attachments in Fcc?"
 msgstr "Сохранить вложения в Fcc?"
 
 #: send/send.c:1773
-#, c-format
+#, fuzzy, c-format
 msgid "Warning: Fcc to %s failed"
-msgstr ""
+msgstr "Предупреждение: не удалось сохранить копию сообщения в %s"
 
 #. L10N: Called when saving to $record or Fcc failed after sending.
 #. (r)etry tries the same mailbox again.
@@ -9183,8 +9476,9 @@ msgid "Can't postpone.  $postponed is unset"
 msgstr "Не удалось отложить сообщение. Значение $postponed не определено."
 
 #: send/send.c:1904 send/send.c:1922
+#, fuzzy
 msgid "Error encrypting message. Check your crypt settings."
-msgstr ""
+msgstr "Ошибка шифрования сообщения. Проверьте настройки криптографии."
 
 #: send/send.c:2016
 msgid "Message contains text matching \"$abort_noattach_regex\". Not sending."
@@ -9215,8 +9509,9 @@ msgid "Aborted unmodified message"
 msgstr "Сообщение не изменилось, отказ"
 
 #: send/send.c:2599
+#, fuzzy
 msgid "No crypto backend configured.  Disabling message security setting."
-msgstr ""
+msgstr "Криптографическая подсистема не настроена. Защита сообщений отключена."
 
 #: send/send.c:2639
 msgid "Article not posted"
@@ -9241,19 +9536,21 @@ msgstr "Не указана группа новостей"
 #: send/send.c:2710
 #, fuzzy
 msgid "No recipients specified in To. Send anyway?"
-msgstr "Адресаты не указаны"
+msgstr "Не указаны получатели в To:. Всё равно отправить?"
 
 #: send/send.c:2751
+#, fuzzy
 msgid "Missing encryption key; mail not sent"
-msgstr ""
+msgstr "Отсутствует ключ шифрования; письмо не отправлено"
 
 #: send/send.c:2775 send/smtp.c:273
 msgid "Sending message..."
 msgstr "Сообщение отправляется..."
 
 #: send/send.c:2786
+#, fuzzy
 msgid "Fcc failed.  Aborting sending."
-msgstr ""
+msgstr "Не удалось сохранить копию сообщения. Отправка отменена."
 
 #: send/send.c:2829
 msgid "Could not send the message"
@@ -9274,17 +9571,17 @@ msgstr "Сообщение отправлено"
 #: send/send.c:2922
 #, fuzzy
 msgid "No recipient specified"
-msgstr "Адресаты не указаны"
+msgstr "Получатель не указан"
 
 #: send/send.c:2971
 #, fuzzy
 msgid "No List-Subscribe header found"
-msgstr "Скретный ключ не найден"
+msgstr "Заголовок List-Subscribe не найден"
 
 #: send/send.c:3000
 #, fuzzy
 msgid "No List-Unsubscribe header found"
-msgstr "Отписаться по шаблону: "
+msgstr "Заголовок List-Unsubscribe не найден"
 
 #: send/sendlib.c:179
 msgid "Could not find any mime.types file"
@@ -9321,7 +9618,7 @@ msgstr "Ошибка SMTP сессии: %s"
 #: send/smtp.c:235
 #, fuzzy, c-format
 msgid "SMTP session failed: cannot add recipient <%s>"
-msgstr "Ошибка SMTP сессии: не удалось открыть %s"
+msgstr "Сбой сеанса SMTP: не удалось добавить получателя <%s>"
 
 #: send/smtp.c:262
 #, c-format
@@ -9338,7 +9635,7 @@ msgstr "Неверный SMTP URL: %s"
 #: send/smtp.c:810
 #, fuzzy, c-format
 msgid "%s authentication failed: %s"
-msgstr "%s ошибка аутентификации"
+msgstr "Ошибка аутентификации %s: %s"
 
 #: send/smtp.c:1140
 msgid "SMTP server does not support authentication"
@@ -9363,11 +9660,12 @@ msgstr "Неверный ответ сервера"
 #: sidebar/functions_fuzzy.c:218
 #, fuzzy
 msgid "Sidebar search: "
-msgstr "Обратный поиск: "
+msgstr "Поиск в боковой панели: "
 
 #: sidebar/sidebar.c:50
+#, fuzzy
 msgid "Pin a mailbox in the sidebar (keep visible)"
-msgstr ""
+msgstr "Закрепить почтовый ящик в боковой панели (оставить видимым)"
 
 #: sidebar/sidebar.c:51
 #, fuzzy
@@ -9375,8 +9673,9 @@ msgid "sidebar-pin <mailbox> [ <mailbox> ... ]"
 msgstr "sidebar-pin <mailbox> [ <mailbox> ... ]"
 
 #: sidebar/sidebar.c:54
+#, fuzzy
 msgid "Unpin a previously pinned mailbox in the sidebar"
-msgstr ""
+msgstr "Открепить ранее закреплённый почтовый ящик в боковой панели"
 
 #: sidebar/sidebar.c:55
 #, fuzzy
@@ -9390,290 +9689,290 @@ msgstr "sidebar-unpin { * | <mailbox> ... }"
 #: usage.c:60
 #, fuzzy
 msgid "NeoMutt has four modes of operation:"
-msgstr "NeoMutt has four modes of operation:"
+msgstr "NeoMutt работает в четырёх режимах:"
 
 #: usage.c:66
 #, fuzzy
 msgid "The default mode, if no command line arguments are specified, is tui."
-msgstr "The default mode, if no command line arguments are specified, is tui."
+msgstr "Если аргументы командной строки не заданы, используется режим tui."
 
 #. L10N: Parameters in <>s may be translated
 #. L10N: Shared Help -- `neomutt --help shared`
 #: usage.c:70 usage.c:131
 #, fuzzy
 msgid "Options that apply to all modes"
-msgstr "Options that apply to all modes"
+msgstr "Параметры для всех режимов"
 
 #: usage.c:71
 #, fuzzy
 msgid "neomutt -n, --no-system-config       Don't read system config file"
-msgstr "neomutt -n, --no-system-config       Don't read system config file"
+msgstr "neomutt -n, --no-system-config       Не читать системный файл конфигурации"
 
 #: usage.c:72
 #, fuzzy
 msgid "        -F, --config <file>          Use this user config file"
-msgstr "        -F, --config <file>          Use this user config file"
+msgstr "        -F, --config <file>          Использовать этот пользовательский файл конфигурации"
 
 #: usage.c:73
 #, fuzzy
 msgid "        -e, --command <command>      Run extra commands"
-msgstr "        -e, --command <command>      Run extra commands"
+msgstr "        -e, --command <command>      Выполнить дополнительные команды"
 
 #: usage.c:74
 #, fuzzy
 msgid "        -m, --mbox-type <type>       Set default mailbox type"
-msgstr "        -m, --mbox-type <type>       Set default mailbox type"
+msgstr "        -m, --mbox-type <type>       Задать тип почтового ящика по умолчанию"
 
 #: usage.c:75
 #, fuzzy
 msgid "        -d, --debug-level <level>    Set logging level (0..5)"
-msgstr "        -d, --debug-level <level>    Set logging level (0..5)"
+msgstr "        -d, --debug-level <level>    Задать уровень журнала (0..5)"
 
 #: usage.c:76
 #, fuzzy
 msgid "        -l, --debug-file <file>      Set logging file"
-msgstr "        -l, --debug-file <file>      Set logging file"
+msgstr "        -l, --debug-file <file>      Задать файл журнала"
 
 #. L10N: Help Help -- `neomutt --help help`
 #: usage.c:79 usage.c:187
 #, fuzzy
 msgid "Get command line help for NeoMutt"
-msgstr "Get command line help for NeoMutt"
+msgstr "Получить справку по командной строке NeoMutt"
 
 #: usage.c:80
 #, fuzzy
 msgid "neomutt -h, --help <mode>            Detailed help for a mode"
-msgstr "neomutt -h, --help <mode>            Detailed help for a mode"
+msgstr "neomutt -h, --help <mode>            Подробная справка по режиму"
 
 #: usage.c:81
 #, fuzzy
 msgid "        -v, --version                Version"
-msgstr "        -v, --version                Version"
+msgstr "        -v, --version                Версия"
 
 #: usage.c:82
 #, fuzzy
 msgid "        -vv, --license               License"
-msgstr "        -vv, --license               License"
+msgstr "        -vv, --license               Лицензия"
 
 #. L10N: Info Help -- `neomutt --help info`
 #: usage.c:85 usage.c:214
 #, fuzzy
 msgid "Ask NeoMutt for config information"
-msgstr "Ask NeoMutt for config information"
+msgstr "Запросить сведения о конфигурации NeoMutt"
 
 #: usage.c:86
 #, fuzzy
 msgid "neomutt -A, --alias <alias> [...]             Lookup email aliases"
-msgstr "neomutt -A, --alias <alias> [...]             Lookup email aliases"
+msgstr "neomutt -A, --alias <alias> [...]             Найти псевдонимы адресов электронной почты"
 
 #: usage.c:87
 #, fuzzy
 msgid "        -D, --dump-config [-O] [-S]           Dump the config"
-msgstr "        -D, --dump-config [-O] [-S]           Dump the config"
+msgstr "        -D, --dump-config [-O] [-S]           Вывести конфигурацию"
 
 #: usage.c:88
 #, fuzzy
 msgid "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
-msgstr "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
+msgstr "        -DD, --dump-changed-config [-O] [-S]  Вывести изменённые параметры конфигурации"
 
 #: usage.c:89
 #, fuzzy
 msgid "        -Q, --query <option> [...] [-O] [-S]  Query config options"
-msgstr "        -Q, --query <option> [...] [-O] [-S]  Query config options"
+msgstr "        -Q, --query <option> [...] [-O] [-S]  Запросить параметры конфигурации"
 
 #: usage.c:90
 #, fuzzy
 msgid "        -O, --with-docs                       Add one-liner documentation"
-msgstr "        -O, --with-docs                       Add one-liner documentation"
+msgstr "        -O, --with-docs                       Добавить краткую документацию"
 
 #: usage.c:91
 #, fuzzy
 msgid "        -S, --hide-sensitive                  Hide sensitive option values"
-msgstr "        -S, --hide-sensitive                  Hide sensitive option values"
+msgstr "        -S, --hide-sensitive                  Скрыть значения конфиденциальных параметров"
 
 #. L10N: Sending Help -- `neomutt --help send`
 #: usage.c:94 usage.c:253
 #, fuzzy
 msgid "Send an email from the command line"
-msgstr "Send an email from the command line"
+msgstr "Отправить письмо из командной строки"
 
 #: usage.c:95
 #, fuzzy
 msgid "neomutt -a, --attach <file> [...]    Attach files"
-msgstr "neomutt -a, --attach <file> [...]    Attach files"
+msgstr "neomutt -a, --attach <file> [...]    Вложить файлы"
 
 #: usage.c:96
 #, fuzzy
 msgid "        -b, --bcc <address>          Add Bcc: address"
-msgstr "        -b, --bcc <address>          Add Bcc: address"
+msgstr "        -b, --bcc <address>          Добавить адрес в Bcc:"
 
 #: usage.c:97
 #, fuzzy
 msgid "        -C, --crypto                 Use crypto (signing/encryption)"
-msgstr "        -C, --crypto                 Use crypto (signing/encryption)"
+msgstr "        -C, --crypto                 Использовать криптографию (подпись/шифрование)"
 
 #: usage.c:98
 #, fuzzy
 msgid "        -c, --cc <address>           Add Cc: address"
-msgstr "        -c, --cc <address>           Add Cc: address"
+msgstr "        -c, --cc <address>           Добавить адрес в Cc:"
 
 #: usage.c:99
 #, fuzzy
 msgid "        -E, --edit-message           Edit message (draft/include)"
-msgstr "        -E, --edit-message           Edit message (draft/include)"
+msgstr "        -E, --edit-message           Редактировать сообщение (черновик/включение)"
 
 #: usage.c:100
 #, fuzzy
 msgid "        -H, --draft <file>           Use draft email file"
-msgstr "        -H, --draft <file>           Use draft email file"
+msgstr "        -H, --draft <file>           Использовать файл черновика письма"
 
 #: usage.c:101
 #, fuzzy
 msgid "        -i, --include <file>         Include body file"
-msgstr "        -i, --include <file>         Include body file"
+msgstr "        -i, --include <file>         Включить файл в текст письма"
 
 #: usage.c:102
 #, fuzzy
 msgid "        -s, --subject <subject>      Set Subject:"
-msgstr "        -s, --subject <subject>      Set Subject:"
+msgstr "        -s, --subject <subject>      Задать Subject:"
 
 #: usage.c:103
 #, fuzzy
 msgid "        -- <address> [...]           Add To: addresses"
-msgstr "        -- <address> [...]           Add To: addresses"
+msgstr "        -- <address> [...]           Добавить адреса в To:"
 
 #. L10N: TUI Help -- `neomutt --help tui`
 #: usage.c:106 usage.c:297
 #, fuzzy
 msgid "Start NeoMutt's TUI (Terminal User Interface)"
-msgstr "Start NeoMutt's TUI (Terminal User Interface)"
+msgstr "Запустить TUI NeoMutt (текстовый пользовательский интерфейс)"
 
 #: usage.c:107
 #, fuzzy
 msgid "neomutt                              Start NeoMutt's TUI"
-msgstr "neomutt                              Start NeoMutt's TUI"
+msgstr "neomutt                              Запустить TUI NeoMutt"
 
 #: usage.c:108
 #, fuzzy
 msgid "        -f, --folder <mailbox>       Open this mailbox"
-msgstr "        -f, --folder <mailbox>       Open this mailbox"
+msgstr "        -f, --folder <mailbox>       Открыть этот почтовый ящик"
 
 #: usage.c:109
 #, fuzzy
 msgid "        -G, --nntp-browser           Open NNTP browser"
-msgstr "        -G, --nntp-browser           Open NNTP browser"
+msgstr "        -G, --nntp-browser           Открыть обозреватель NNTP"
 
 #: usage.c:110
 #, fuzzy
 msgid "        -g, --nntp-server <server>   Use this NNTP server"
-msgstr "        -g, --nntp-server <server>   Use this NNTP server"
+msgstr "        -g, --nntp-server <server>   Использовать этот сервер NNTP"
 
 #: usage.c:111
 #, fuzzy
 msgid "        -p, --postponed              Resume postponed email"
-msgstr "        -p, --postponed              Resume postponed email"
+msgstr "        -p, --postponed              Продолжить работу с отложенным письмом"
 
 #: usage.c:112
 #, fuzzy
 msgid "        -R, --read-only              Open mailbox read-only"
-msgstr "        -R, --read-only              Open mailbox read-only"
+msgstr "        -R, --read-only              Открыть почтовый ящик только для чтения"
 
 #: usage.c:113
 #, fuzzy
 msgid "        -y, --browser                Open mailbox browser"
-msgstr "        -y, --browser                Open mailbox browser"
+msgstr "        -y, --browser                Открыть обозреватель почтовых ящиков"
 
 #: usage.c:114
 #, fuzzy
 msgid "        -Z, --check-new-mail         Check for new mail"
-msgstr "        -Z, --check-new-mail         Check for new mail"
+msgstr "        -Z, --check-new-mail         Проверить наличие новой почты"
 
 #: usage.c:115
 #, fuzzy
 msgid "        -z, --check-any-mail         Check for any mail"
-msgstr "        -z, --check-any-mail         Check for any mail"
+msgstr "        -z, --check-any-mail         Проверить наличие почты"
 
 #: usage.c:119 usage.c:121
 #, fuzzy
 msgid "For detailed help, run:"
-msgstr "For detailed help, run:"
+msgstr "Для получения подробной справки выполните:"
 
 #: usage.c:134
 #, fuzzy
 msgid "By default NeoMutt loads one system and one user config file,"
-msgstr "By default NeoMutt loads one system and one user config file,"
+msgstr "По умолчанию NeoMutt загружает один системный и один пользовательский файл конфигурации,"
 
 #: usage.c:135
 #, fuzzy
 msgid "e.g. /etc/neomuttrc and ~/.neomuttrc"
-msgstr "e.g. /etc/neomuttrc and ~/.neomuttrc"
+msgstr "например, /etc/neomuttrc и ~/.neomuttrc"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:138
 #, fuzzy
 msgid "  -n, --no-system-config      Don't read system config file"
-msgstr "  -n, --no-system-config      Don't read system config file"
+msgstr "  -n, --no-system-config      Не читать системный файл конфигурации"
 
 #: usage.c:139
 #, fuzzy
 msgid "  -F, --config <file>         Use this user config file"
-msgstr "  -F, --config <file>         Use this user config file"
+msgstr "  -F, --config <file>         Использовать этот пользовательский файл конфигурации"
 
 #: usage.c:140 usage.c:147
 #, fuzzy
 msgid "                              May be used multiple times"
-msgstr "                              May be used multiple times"
+msgstr "                              Можно указать несколько раз"
 
 #: usage.c:143
 #, fuzzy
 msgid "These options override the config:"
-msgstr "These options override the config:"
+msgstr "Эти параметры переопределяют конфигурацию:"
 
 #: usage.c:144
 #, fuzzy
 msgid "  -m, --mbox-type <type>      Set default mailbox type"
-msgstr "  -m, --mbox-type <type>      Set default mailbox type"
+msgstr "  -m, --mbox-type <type>      Задать тип почтового ящика по умолчанию"
 
 #: usage.c:145
 #, fuzzy
 msgid "                              May be: maildir, mbox, mh, mmdf"
-msgstr "                              May be: maildir, mbox, mh, mmdf"
+msgstr "                              Возможные значения: maildir, mbox, mh, mmdf"
 
 #: usage.c:146
 #, fuzzy
 msgid "  -e, --command <command>     Run extra commands"
-msgstr "  -e, --command <command>     Run extra commands"
+msgstr "  -e, --command <command>     Выполнить дополнительные команды"
 
 #: usage.c:150
 #, fuzzy
 msgid "These logging options override the config:"
-msgstr "These logging options override the config:"
+msgstr "Эти параметры ведения журнала переопределяют конфигурацию:"
 
 #: usage.c:151
 #, fuzzy
 msgid "  -d, --debug-level <level>   Set logging level"
-msgstr "  -d, --debug-level <level>   Set logging level"
+msgstr "  -d, --debug-level <level>   Задать уровень журнала"
 
 #: usage.c:152
 #, fuzzy
 msgid "                              0 (off), 1 (low) .. 5 (high)"
-msgstr "                              0 (off), 1 (low) .. 5 (high)"
+msgstr "                              0 (выкл.), 1 (низкий) .. 5 (высокий)"
 
 #: usage.c:153
 #, fuzzy
 msgid "  -l, --debug-file <file>     Set logging file"
-msgstr "  -l, --debug-file <file>     Set logging file"
+msgstr "  -l, --debug-file <file>     Задать файл журнала"
 
 #: usage.c:154
 #, fuzzy
 msgid "                              Default file '~/.neomuttdebug0'"
-msgstr "                              Default file '~/.neomuttdebug0'"
+msgstr "                              Файл по умолчанию '~/.neomuttdebug0'"
 
 #: usage.c:158 usage.c:160 usage.c:198 usage.c:200 usage.c:235 usage.c:237
 #: usage.c:279 usage.c:281 usage.c:321 usage.c:323
 #, fuzzy
 msgid "Examples:"
-msgstr "Examples:"
+msgstr "Примеры:"
 
 #. L10N: Examples: Filenames may be translated
 #: usage.c:163
@@ -9714,33 +10013,33 @@ msgstr "  neomutt --debug-level 5 --debug-file neolog"
 #: usage.c:176
 #, fuzzy
 msgid "See also:"
-msgstr "See also:"
+msgstr "См. также:"
 
 #: usage.c:177
 #, fuzzy
 msgid "- Config files: https://neomutt.org/guide/configuration"
-msgstr "- Config files: https://neomutt.org/guide/configuration"
+msgstr "- Файлы конфигурации: https://neomutt.org/guide/configuration"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:191
 #, fuzzy
 msgid "  -h, --help           Overview of command line options"
-msgstr "  -h, --help           Overview of command line options"
+msgstr "  -h, --help           Обзор параметров командной строки"
 
 #: usage.c:192
 #, fuzzy
 msgid "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
-msgstr "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
+msgstr "  -h, --help <mode>    Подробная справка: shared, help, info, send, tui, all"
 
 #: usage.c:193
 #, fuzzy
 msgid "  -v, --version        NeoMutt version and build parameters"
-msgstr "  -v, --version        NeoMutt version and build parameters"
+msgstr "  -v, --version        Версия NeoMutt и параметры сборки"
 
 #: usage.c:194
 #, fuzzy
 msgid "  -vv, --license       NeoMutt Copyright and license"
-msgstr "  -vv, --license       NeoMutt Copyright and license"
+msgstr "  -vv, --license       Авторские права и лицензия NeoMutt"
 
 #. L10N: Examples
 #: usage.c:203
@@ -9757,47 +10056,47 @@ msgstr "  neomutt --license"
 #: usage.c:218
 #, fuzzy
 msgid "  -A, --alias <alias> [...]   Lookup email aliases"
-msgstr "  -A, --alias <alias> [...]   Lookup email aliases"
+msgstr "  -A, --alias <alias> [...]   Найти псевдонимы адресов электронной почты"
 
 #: usage.c:219
 #, fuzzy
 msgid "                              Multiple aliases can be looked up (space-separated)"
-msgstr "                              Multiple aliases can be looked up (space-separated)"
+msgstr "                              Можно указать несколько псевдонимов (через пробел)"
 
 #: usage.c:222
 #, fuzzy
 msgid "  -D, --dump-config           Dump all the config options"
-msgstr "  -D, --dump-config           Dump all the config options"
+msgstr "  -D, --dump-config           Вывести все параметры конфигурации"
 
 #: usage.c:223
 #, fuzzy
 msgid "  -DD, --dump-changed-config  Dump the changed config options"
-msgstr "  -DD, --dump-changed-config  Dump the changed config options"
+msgstr "  -DD, --dump-changed-config  Вывести изменённые параметры конфигурации"
 
 #: usage.c:226
 #, fuzzy
 msgid "  -Q, --query <option> [...]  Query config options"
-msgstr "  -Q, --query <option> [...]  Query config options"
+msgstr "  -Q, --query <option> [...]  Запросить параметры конфигурации"
 
 #: usage.c:227
 #, fuzzy
 msgid "                              Multiple options can be looked up (space-separated)"
-msgstr "                              Multiple options can be looked up (space-separated)"
+msgstr "                              Можно запросить несколько параметров (через пробел)"
 
 #: usage.c:229
 #, fuzzy
 msgid "Modify the -D and -Q options:"
-msgstr "Modify the -D and -Q options:"
+msgstr "Изменение параметров -D и -Q:"
 
 #: usage.c:230
 #, fuzzy
 msgid "  -O, --with-docs             Add one-liner documentation"
-msgstr "  -O, --with-docs             Add one-liner documentation"
+msgstr "  -O, --with-docs             Добавить краткую документацию"
 
 #: usage.c:231
 #, fuzzy
 msgid "  -S, --hide-sensitive        Hide the value of sensitive options"
-msgstr "  -S, --hide-sensitive        Hide the value of sensitive options"
+msgstr "  -S, --hide-sensitive        Скрыть значения конфиденциальных параметров"
 
 #. L10N: Examples
 #: usage.c:240
@@ -9823,88 +10122,88 @@ msgstr "  neomutt --with-docs --query alias_format index_format"
 #: usage.c:256
 #, fuzzy
 msgid "These options can supply everything NeoMutt needs to send an email."
-msgstr "These options can supply everything NeoMutt needs to send an email."
+msgstr "Этих параметров достаточно, чтобы NeoMutt отправил письмо."
 
 #: usage.c:257
 #, fuzzy
 msgid "If any parts are missing, NeoMutt will start the TUI to ask for them."
-msgstr "If any parts are missing, NeoMutt will start the TUI to ask for them."
+msgstr "Если каких-либо данных не хватает, NeoMutt запустит TUI и запросит их."
 
 #: usage.c:258
 #, fuzzy
 msgid "Addresses may be used before the options, or after a -- marker."
-msgstr "Addresses may be used before the options, or after a -- marker."
+msgstr "Адреса можно указать до параметров или после разделителя --."
 
 #: usage.c:259
 #, fuzzy
 msgid "Aliases may be used in place of addresses."
-msgstr "Aliases may be used in place of addresses."
+msgstr "Вместо адресов можно использовать псевдонимы."
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:263
 #, fuzzy
 msgid "  -a, --attach <file> [...]   Attach files"
-msgstr "  -a, --attach <file> [...]   Attach files"
+msgstr "  -a, --attach <file> [...]   Вложить файлы"
 
 #: usage.c:264
 #, fuzzy
 msgid "                              Terminated by -- or another option"
-msgstr "                              Terminated by -- or another option"
+msgstr "                              Список завершается параметром -- или другим параметром"
 
 #: usage.c:265
 #, fuzzy
 msgid "  -b, --bcc <address>         Add Bcc: address"
-msgstr "  -b, --bcc <address>         Add Bcc: address"
+msgstr "  -b, --bcc <address>         Добавить адрес в Bcc:"
 
 #: usage.c:266
 #, fuzzy
 msgid "  -C, --crypto                Use crypto (signing/encryption)"
-msgstr "  -C, --crypto                Use crypto (signing/encryption)"
+msgstr "  -C, --crypto                Использовать криптографию (подпись/шифрование)"
 
 #: usage.c:267
 #, fuzzy
 msgid "                              Must be set up in the config file"
-msgstr "                              Must be set up in the config file"
+msgstr "                              Необходимо настроить в файле конфигурации"
 
 #: usage.c:268
 #, fuzzy
 msgid "  -c, --cc <address>          Add Cc: address"
-msgstr "  -c, --cc <address>          Add Cc: address"
+msgstr "  -c, --cc <address>          Добавить адрес в Cc:"
 
 #: usage.c:269
 #, fuzzy
 msgid "  -E, --edit-message          Edit message (draft/include)"
-msgstr "  -E, --edit-message          Edit message (draft/include)"
+msgstr "  -E, --edit-message          Редактировать сообщение (черновик/включение)"
 
 #: usage.c:270
 #, fuzzy
 msgid "                              (supplied by -H or -i)"
-msgstr "                              (supplied by -H or -i)"
+msgstr "                              (указанное параметрами -H или -i)"
 
 #: usage.c:271
 #, fuzzy
 msgid "  -H, --draft <file>          Use draft email file"
-msgstr "  -H, --draft <file>          Use draft email file"
+msgstr "  -H, --draft <file>          Использовать файл черновика письма"
 
 #: usage.c:272
 #, fuzzy
 msgid "                              Full email with headers and body"
-msgstr "                              Full email with headers and body"
+msgstr "                              Полное письмо с заголовками и текстом"
 
 #: usage.c:273
 #, fuzzy
 msgid "  -i, --include <file>        Include body file"
-msgstr "  -i, --include <file>        Include body file"
+msgstr "  -i, --include <file>        Включить файл в текст письма"
 
 #: usage.c:274
 #, fuzzy
 msgid "  -s, --subject <subject>     Set Subject:"
-msgstr "  -s, --subject <subject>     Set Subject:"
+msgstr "  -s, --subject <subject>     Задать Subject:"
 
 #: usage.c:275
 #, fuzzy
 msgid "  -- <address> [...]          Add To: addresses"
-msgstr "  -- <address> [...]          Add To: addresses"
+msgstr "  -- <address> [...]          Добавить адреса в To:"
 
 #. L10N: Examples: Filenames and email subjects may be translated
 #: usage.c:284
@@ -9930,68 +10229,68 @@ msgstr "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
 #: usage.c:300
 #, fuzzy
 msgid "Running NeoMutt with no options will read the config and start the TUI."
-msgstr "Running NeoMutt with no options will read the config and start the TUI."
+msgstr "Запуск NeoMutt без параметров загрузит конфигурацию и откроет TUI."
 
 #: usage.c:301
 #, fuzzy
 msgid "By default, it will open the Index Dialog with the $spool_file Mailbox."
-msgstr "By default, it will open the Index Dialog with the $spool_file Mailbox."
+msgstr "По умолчанию откроется окно индекса с почтовым ящиком $spool_file."
 
 #: usage.c:304
 #, fuzzy
 msgid "These options cause NeoMutt to check a mailbox for mail."
-msgstr "These options cause NeoMutt to check a mailbox for mail."
+msgstr "Эти параметры проверяют почтовый ящик на наличие почты."
 
 #: usage.c:305
 #, fuzzy
 msgid "If the condition isn't matched, NeoMutt exits."
-msgstr "If the condition isn't matched, NeoMutt exits."
+msgstr "Если условие не выполнено, NeoMutt завершает работу."
 
 #: usage.c:306
 #, fuzzy
 msgid "  -p, --postponed       Resume postponed email"
-msgstr "  -p, --postponed       Resume postponed email"
+msgstr "  -p, --postponed       Продолжить работу с отложенным письмом"
 
 #: usage.c:307
 #, fuzzy
 msgid "  -Z, --check-new-mail  Check for new mail"
-msgstr "проверить почтовые ящики на наличие новой почты"
+msgstr "  -Z, --check-new-mail  Проверить наличие новой почты"
 
 #: usage.c:308
 #, fuzzy
 msgid "  -z, --check-any-mail  Check for any mail"
-msgstr "проверить почтовые ящики на наличие новой почты"
+msgstr "  -z, --check-any-mail  Проверить наличие почты"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:312
 #, fuzzy
 msgid "These options change the starting behavior:"
-msgstr "These options change the starting behavior:"
+msgstr "Эти параметры изменяют поведение при запуске:"
 
 #: usage.c:313
 #, fuzzy
 msgid "  -f, --folder <mailbox>      Open this mailbox"
-msgstr "  -f, --folder <mailbox>      Open this mailbox"
+msgstr "  -f, --folder <mailbox>      Открыть этот почтовый ящик"
 
 #: usage.c:314
 #, fuzzy
 msgid "  -G, --nntp-browser          Open NNTP browser"
-msgstr "  -G, --nntp-browser          Open NNTP browser"
+msgstr "  -G, --nntp-browser          Открыть обозреватель NNTP"
 
 #: usage.c:315
 #, fuzzy
 msgid "  -g, --nntp-server <server>  Use this NNTP server"
-msgstr "  -g, --nntp-server <server>  Use this NNTP server"
+msgstr "  -g, --nntp-server <server>  Использовать этот сервер NNTP"
 
 #: usage.c:316
 #, fuzzy
 msgid "  -R, --read-only             Open mailbox read-only"
-msgstr "  -R, --read-only             Open mailbox read-only"
+msgstr "  -R, --read-only             Открыть почтовый ящик только для чтения"
 
 #: usage.c:317
 #, fuzzy
 msgid "  -y, --browser               Open mailbox browser"
-msgstr "  -y, --browser               Open mailbox browser"
+msgstr "  -y, --browser               Открыть обозреватель почтовых ящиков"
 
 #. L10N: Examples: Path may be translated
 #: usage.c:326
@@ -10012,9 +10311,7 @@ msgstr "  neomutt --browser"
 #: version.c:84
 #, fuzzy
 msgid "Many others not mentioned here contributed code, fixes and suggestions.\n"
-msgstr ""
-"Многие части кода, исправления и предложения были сделаны неупомянутыми\n"
-"здесь людьми.\n"
+msgstr "Многие другие, не упомянутые здесь, внесли вклад в виде кода, исправлений и предложений.\n"
 
 #: version.c:88
 #, fuzzy
@@ -10033,36 +10330,43 @@ msgid ""
 "along with this program; if not, write to the Free Software\n"
 "Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.\n"
 msgstr ""
-"Эта программа -- свободное программное обеспечение.  Вы можете\n"
-"распространять и/или изменять ее при соблюдении условий GNU General\n"
-"Piblic License, опубликованной Free Software Foundation, версии 2 или\n"
-"(на ваше усмотрение) любой более поздней версии.\n"
+"Эта программа является свободным программным обеспечением; вы можете распространять её и/или изменять\n"
+"в соответствии с условиями GNU General Public License, опубликованной\n"
+"Free Software Foundation; либо версии 2 Лицензии, либо\n"
+"(по вашему выбору) любой более поздней версии.\n"
 "\n"
-"Эта программа распространяется с надеждой, что она окажется полезной,\n"
-"но БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. Особо отметим, что отсутствует ГАРАНТИЯ\n"
-"ПРИГОДНОСТИ ДЛЯ ВЫПОЛНЕНИЯ ОПРЕДЕЛЕННЫХ ЗАДАЧ. Более подробную\n"
-"информацию вы можете найти в GNU General Public License.\n"
+"Эта программа распространяется в надежде, что она будет полезна,\n"
+"но БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ; даже без подразумеваемых гарантий\n"
+"ТОВАРНОЙ ПРИГОДНОСТИ или ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЁННОЙ ЦЕЛИ. См.\n"
+"GNU General Public License для получения дополнительных сведений.\n"
 "\n"
-"Вы должны были получить копию GNU General Public License вместе с\n"
-"этой программой. Если вы ее не получили, обратитесь во Free Software\n"
-"Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.\n"
+"Вы должны были получить копию GNU General Public License\n"
+"вместе с этой программой; если нет, напишите в\n"
+"Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,\n"
+"Boston, MA  02110-1301, USA.\n"
 
 #: version.c:103
+#, fuzzy
 msgid ""
 "To learn more about NeoMutt, visit: https://neomutt.org\n"
 "If you find a bug in NeoMutt, please raise an issue at:\n"
 "    https://github.com/neomutt/neomutt/issues\n"
 "or send an email to: <neomutt-devel@neomutt.org>\n"
 msgstr ""
+"Подробнее о NeoMutt: https://neomutt.org\n"
+"Если вы обнаружили ошибку, сообщите о ней по адресу:\n"
+"    https://github.com/neomutt/neomutt/issues\n"
+"или отправьте письмо на <neomutt-devel@neomutt.org>\n"
 
 #: version.c:110
 #, fuzzy
 msgid "Copyright (C) 2015-2026 Richard Russon and friends"
-msgstr "Copyright (C) 2015-2026 Richard Russon и другие"
+msgstr "Авторские права (C) 2015-2026 Richard Russon и соавторы"
 
 #: version.c:111
+#, fuzzy
 msgid "NeoMutt is free software, provided without warranty: `neomutt -vv` for details"
-msgstr ""
+msgstr "NeoMutt — свободное программное обеспечение, предоставляемое без гарантий: подробности — `neomutt -vv`"
 
 #: version.c:673
 msgid "Compile options:"
@@ -10071,4 +10375,4 @@ msgstr "Параметры компиляции:"
 #: version.c:679
 #, fuzzy
 msgid "Devel options:"
-msgstr "Параметры по умолчанию:"
+msgstr "Параметры для разработчиков:"
