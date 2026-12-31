@@ -619,6 +619,7 @@ void pop_fetch_mail(void)
   bool old_append = m_spool->append;
   m_spool->append = true;
 
+  // L10N: Ask whether messages should be deleted from the remote POP server
   enum QuadOption delanswer = query_quadoption(_("Delete messages from server?"),
                                                NeoMutt->sub, "pop_delete");
 

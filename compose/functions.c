@@ -1150,6 +1150,7 @@ static int op_attach_message(struct ComposeFunctionData *fdata, const struct Key
 {
   struct NntpModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_NNTP);
   struct ComposeSharedData *shared = fdata->shared;
+  // L10N: Prompt for the mailbox containing the message to attach
   char *prompt = _("Open mailbox to attach message from");
 
   OptNews = false;
@@ -1161,6 +1162,7 @@ static int op_attach_message(struct ComposeFunctionData *fdata, const struct Key
     if (!mod_data->current_news_srv)
       return FR_NO_ACTION;
 
+    // L10N: Prompt for the newsgroup containing the message to attach
     prompt = _("Open newsgroup to attach message from");
     OptNews = true;
   }

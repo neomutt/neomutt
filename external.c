@@ -807,6 +807,7 @@ int mutt_save_message(struct Mailbox *m, struct EmailArray *ea,
       switch (transform_opt)
       {
         case TRANSFORM_NONE:
+          // L10N: Prompt to choose a mailbox for copying tagged messages
           prompt = (msg_count > 1) ? _("Copy tagged to mailbox") : _("Copy to mailbox");
           break;
         case TRANSFORM_DECRYPT:
