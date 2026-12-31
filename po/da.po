@@ -6,11 +6,26 @@
 # Byrial Jensen <byrial@image.dk>, 2000-2005
 # Morten Bo Johansen <mjb@mbjnet.dk>, 2000-2019
 #
+# AI-assisted proposals; human review required:
+# - Mailbox (storage): "brevbakke", supported by "Mailbox is read-only" ->
+#   "Brevbakken er skrivebeskyttet". Keep Notmuch virtual folders distinct;
+#   the draft uses "virtuel mappe".
+# - Mail message: "brev", supported by "Invalid message number" ->
+#   "Ugyldigt brevnummer" and "Save a copy of this message?" ->
+#   "Gem en kopi af dette brev?". Some new drafts use "meddelelse"; review
+#   consistency and context before approval.
+# - Tag as batch selection: "udvælg"/"udvalgt", supported by "Tag the messages
+#   you want to attach" -> "Udvælg de breve som du vil vedlægge". A status
+#   flag is "statusindikator", supported by "Set flag" -> "Sæt statusindikator".
+#   Backend tags (e.g. IMAP/Notmuch) remain "tags" in drafts; please review.
+# - Label: "etiket", supported by "No labels changed" ->
+#   "Ingen etiketter ændret".
+# - NNTP "article" is distinct from mail messages; drafts use "artikel".
 msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-30 14:59+0000\n"
+"POT-Creation-Date: 2026-12-31 01:53+0000\n"
 "PO-Revision-Date: 2019-05-10 21:15+0200\n"
 "Last-Translator: Morten Bo Johansen <mbj@mbjnet.dk>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -18,15 +33,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Jed w/po-mode: http://mbjnet.dk/po_mode/\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Jed w/po-mode: http://mbjnet.dk/po_mode/\n"
 
 #: address/config_type.c:87 config/long.c:51 config/path.c:98 config/path.c:173
 #: config/sort.c:60 config/string.c:69 config/string.c:144
 #: expando/config_type.c:69 expando/config_type.c:167
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s may not be empty"
-msgstr ""
+msgstr "Indstillingen %s må ikke være tom"
 
 #. L10N: prompt to add a new alias
 #: alias/alias.c:398
@@ -58,11 +73,12 @@ msgstr "Navn: "
 #: alias/alias.c:470
 #, fuzzy
 msgid "Comment: "
-msgstr "ret Reply-To-feltet"
+msgstr "Kommentar: "
 
 #: alias/alias.c:476
+#, fuzzy
 msgid "Tags (comma-separated): "
-msgstr ""
+msgstr "Mærker (kommasepareret): "
 
 #: alias/alias.c:505
 msgid "Accept?"
@@ -81,7 +97,7 @@ msgstr "Fejl ved læsning af alias-fil"
 #: alias/alias.c:584
 #, fuzzy
 msgid "Trouble adding alias"
-msgstr "Fejl ved læsning af alias-fil"
+msgstr "Problem med at tilføje alias"
 
 #: alias/alias.c:586
 msgid "Alias added"
@@ -118,7 +134,7 @@ msgstr "%s: for få parametre"
 #: alias/commands.c:213
 #, fuzzy, c-format
 msgid "Warning: Bad address '%s' in alias '%s'"
-msgstr "Advarsel: Forkert IDN '%s' i alias '%s'"
+msgstr "Advarsel: Ugyldig adresse '%s' i aliaset '%s'"
 
 #: alias/commands.c:222
 #, c-format
@@ -126,8 +142,9 @@ msgid "Warning: Bad IDN '%s' in alias '%s'"
 msgstr "Advarsel: Forkert IDN '%s' i alias '%s'"
 
 #: alias/commands.c:364
+#, fuzzy
 msgid "Define an alias (name to email address)"
-msgstr ""
+msgstr "Definér et alias (navn til e-mailadresse)"
 
 #: alias/commands.c:365
 #, fuzzy
@@ -135,8 +152,9 @@ msgid "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 msgstr "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 
 #: alias/commands.c:368
+#, fuzzy
 msgid "Define a list of alternate email addresses for the user"
-msgstr ""
+msgstr "Definér en liste over brugerens alternative e-mailadresser"
 
 #: alias/commands.c:369
 #, fuzzy
@@ -144,8 +162,9 @@ msgid "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 msgstr "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 
 #: alias/commands.c:372
+#, fuzzy
 msgid "Add addresses to an address group"
-msgstr ""
+msgstr "Føj adresser til en adressegruppe"
 
 #: alias/commands.c:373
 #, fuzzy
@@ -153,8 +172,9 @@ msgid "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 msgstr "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:376
+#, fuzzy
 msgid "Add address to the list of mailing lists"
-msgstr ""
+msgstr "Føj adresser til listen over mailinglister"
 
 #: alias/commands.c:377
 #, fuzzy
@@ -162,8 +182,9 @@ msgid "lists [ -group <name> ... ] <regex> [ ... ]"
 msgstr "lists [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:380
+#, fuzzy
 msgid "Add address to the list of subscribed mailing lists"
-msgstr ""
+msgstr "Føj adresser til listen over abonnerede mailinglister"
 
 #: alias/commands.c:381
 #, fuzzy
@@ -171,8 +192,9 @@ msgid "subscribe [ -group <name> ... ] <regex> [ ... ]"
 msgstr "subscribe [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:384
+#, fuzzy
 msgid "Remove an alias definition"
-msgstr ""
+msgstr "Fjern en aliasdefinition"
 
 #: alias/commands.c:385
 #, fuzzy
@@ -180,8 +202,9 @@ msgid "unalias { * | <key> ... }"
 msgstr "unalias { * | <key> ... }"
 
 #: alias/commands.c:388
+#, fuzzy
 msgid "Remove addresses from `alternates` list"
-msgstr ""
+msgstr "Fjern adresser fra listen `alternates`"
 
 #: alias/commands.c:389
 #, fuzzy
@@ -189,8 +212,9 @@ msgid "unalternates { * | <regex> ... }"
 msgstr "unalternates { * | <regex> ... }"
 
 #: alias/commands.c:392
+#, fuzzy
 msgid "Remove addresses from an address `group`"
-msgstr ""
+msgstr "Fjern adresser fra en adresse-`group`"
 
 #: alias/commands.c:393
 #, fuzzy
@@ -198,8 +222,9 @@ msgid "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ...
 msgstr "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:396
+#, fuzzy
 msgid "Remove address from the list of mailing lists"
-msgstr ""
+msgstr "Fjern adresse fra listen over mailinglister"
 
 #: alias/commands.c:397
 #, fuzzy
@@ -207,8 +232,9 @@ msgid "unlists { * | <regex> ... }"
 msgstr "unlists { * | <regex> ... }"
 
 #: alias/commands.c:400
+#, fuzzy
 msgid "Remove address from the list of subscribed mailing lists"
-msgstr ""
+msgstr "Fjern adresse fra listen over abonnerede mailinglister"
 
 #: alias/commands.c:401
 #, fuzzy
@@ -236,12 +262,14 @@ msgid "Undel"
 msgstr "Behold"
 
 #: alias/dlg_alias.c:105 alias/dlg_query.c:105
+#, fuzzy
 msgid "Sort"
-msgstr ""
+msgstr "Sortér"
 
 #: alias/dlg_alias.c:106 alias/dlg_query.c:106
+#, fuzzy
 msgid "Rev-Sort"
-msgstr ""
+msgstr "Omvendt sortering"
 
 #: alias/dlg_alias.c:107 history/dlg_history.c:83 ncrypt/dlg_gpgme.c:95
 #: ncrypt/dlg_pgp.c:94 ncrypt/dlg_smime.c:76 pattern/dlg_pattern.c:91
@@ -291,13 +319,13 @@ msgstr "Venter på svar ..."
 #: alias/dlg_query.c:321
 #, fuzzy
 msgid "Query"
-msgstr "Forespørgsel: "
+msgstr "Forespørgsel"
 
 #: alias/dlg_query.c:423 alias/dlg_query.c:496
 msgid "Query command not defined"
 msgstr "Ingen forespørgsels-kommando defineret"
 
-#: alias/dlg_query.c:506 alias/functions.c:483 alias/functions.c:502
+#: alias/dlg_query.c:506 alias/functions.c:486 alias/functions.c:505
 msgid "Query: "
 msgstr "Forespørgsel: "
 
@@ -305,35 +333,41 @@ msgstr "Forespørgsel: "
 msgid "Invalid message number"
 msgstr "Ugyldigt brevnummer"
 
-#: alias/functions.c:425
+#. L10N: Prompt for an alias pattern used to filter the Alias menu
+#: alias/functions.c:426
 #, fuzzy
 msgid "Limit to addresses matching: "
-msgstr "Afgræns til breve efter mønster: "
+msgstr "Begræns til adresser, der matcher: "
 
-#: alias/functions.c:445
+#. L10N: Prompt for an alias pattern used to tag matching addresses
+#: alias/functions.c:447
 #, fuzzy
 msgid "Tag addresses matching: "
-msgstr "Udvælg breve efter mønster: "
+msgstr "Tag adresser, der matcher: "
 
-#: alias/functions.c:462
+#. L10N: Prompt for an alias pattern used to untag matching addresses
+#: alias/functions.c:465
 #, fuzzy
 msgid "Untag addresses matching: "
-msgstr "Fjern valg efter mønster: "
+msgstr "Fjern tag fra adresser, der matcher: "
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: alias/functions.c:583
+#: alias/functions.c:586
+#, fuzzy
 msgid "Rev-Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr ""
+msgstr "Omvendt sortering efter (a)lias, (n)avn, (e)-mail eller (u)sorteret?"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: alias/functions.c:585
+#: alias/functions.c:588
+#, fuzzy
 msgid "Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr ""
+msgstr "Sortér efter (a)lias, (n)avn, (e)-mail eller (u)sorteret?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: alias/functions.c:587
+#: alias/functions.c:590
+#, fuzzy
 msgid "aneu"
-msgstr ""
+msgstr "aneu"
 
 #: alias/group.c:63
 msgid "-group: no group name"
@@ -353,8 +387,9 @@ msgstr "%s: mangler -rx eller -addr"
 msgid "%s: warning: bad IDN '%s'"
 msgstr "%s: advarsel: forkert IDN \"%s\""
 
+#. L10N: %s is the current Alias menu filter pattern
 #. L10N: ask for a limit to apply
-#: alias/gui.c:88 index/functions.c:2555
+#: alias/gui.c:89 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
 msgstr "Afgrænsning: %s"
@@ -362,7 +397,7 @@ msgstr "Afgrænsning: %s"
 #: attach/commands.c:500
 #, fuzzy
 msgid "Current attachments settings:"
-msgstr "ret brevdelens beskrivelse"
+msgstr "Aktuelle indstillinger for vedhæftninger:"
 
 #: attach/commands.c:534
 msgid "attachments: invalid disposition"
@@ -373,8 +408,9 @@ msgid "unattachments: invalid disposition"
 msgstr "fjern bilag: ugyldig beskrivelse"
 
 #: attach/commands.c:685
+#, fuzzy
 msgid "Set attachment counting rules"
-msgstr ""
+msgstr "Angiv regler for optælling af vedhæftninger"
 
 #: attach/commands.c:686
 #, fuzzy
@@ -382,8 +418,9 @@ msgid "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 msgstr "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 
 #: attach/commands.c:689
+#, fuzzy
 msgid "Map specified MIME types/subtypes to display handlers"
-msgstr ""
+msgstr "Knyt angivne MIME-typer/-undertyper til visningsprogrammer"
 
 #: attach/commands.c:690
 #, fuzzy
@@ -391,8 +428,9 @@ msgid "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: attach/commands.c:693
+#, fuzzy
 msgid "Remove attachment counting rules"
-msgstr ""
+msgstr "Fjern regler for optælling af vedhæftninger"
 
 #: attach/commands.c:694
 #, fuzzy
@@ -400,8 +438,9 @@ msgid "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 msgstr "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 
 #: attach/commands.c:697
+#, fuzzy
 msgid "Remove custom MIME-type handlers"
-msgstr ""
+msgstr "Fjern brugerdefinerede håndteringer af MIME-typer"
 
 #: attach/commands.c:698
 #, fuzzy
@@ -443,7 +482,7 @@ msgstr "Kan ikke slette bilag fra POP-server"
 #: attach/functions.c:345
 #, fuzzy
 msgid "Can't delete attachment from news server"
-msgstr "Kan ikke slette bilag fra POP-server"
+msgstr "Kan ikke slette vedhæftning fra nyhedsserveren"
 
 #: attach/functions.c:351
 msgid "Deletion of attachments from encrypted messages is unsupported"
@@ -460,11 +499,12 @@ msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
 #: attach/functions.c:768
 #, fuzzy
 msgid "You may only followup to message/rfc822 parts"
-msgstr "Du kan kun gensende message/rfc822-brevdele"
+msgstr "Du kan kun følge op på dele af typen message/rfc822"
 
 #: attach/functions.c:773 index/functions.c:3707
+#, fuzzy
 msgid "Reply by mail as poster prefers?"
-msgstr ""
+msgstr "Svar via e-mail, som afsenderen foretrækker?"
 
 #: attach/mutt_attach.c:142 attach/mutt_attach.c:282
 msgid "Can't match 'nametemplate', continue?"
@@ -476,7 +516,7 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "Brug af \"compose\" i mailcap-fil kræver %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: compose/functions.c:2534 gui/curs_lib.c:125 index/dlg_index.c:1252
 #: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
@@ -547,7 +587,7 @@ msgstr "---Bilag: %s"
 #: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke gemme en vedhæftning oven i sig selv"
 
 #: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
@@ -565,8 +605,8 @@ msgstr "Gemmer ..."
 #, fuzzy, c-format
 msgid "Attachment saved"
 msgid_plural "%d attachments saved"
-msgstr[0] "Bilag gemt"
-msgstr[1] "Bilag gemt"
+msgstr[0] "Vedhæftning gemt"
+msgstr[1] "%d vedhæftninger gemt"
 
 #: attach/recvattach.c:561
 #, c-format
@@ -596,8 +636,8 @@ msgstr "Jeg ved ikke hvordan man udskriver %s-brevdele"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "Udskriv brevdel?"
-msgstr[1] "Udskriv brevdel?"
+msgstr[0] "Udskriv vedhæftningen?"
+msgstr[1] "Udskriv %d vedhæftninger?"
 
 #: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
@@ -618,12 +658,12 @@ msgstr "Advarsel: brevet har ingen From:-header"
 #: attach/recvcmd.c:186 external.c:112
 #, fuzzy
 msgid "Bounce message to: "
-msgstr "Gensend brev til: "
+msgstr "Videresend meddelelsen uændret til: "
 
 #: attach/recvcmd.c:188
 #, fuzzy
 msgid "Bounce messages to: "
-msgstr "Gensend brev til: "
+msgstr "Videresend meddelelserne uændret til: "
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -633,29 +673,29 @@ msgstr "Ugyldig adresse"
 #, fuzzy, c-format
 msgid "Bounce message to %s?"
 msgid_plural "Bounce messages to %s?"
-msgstr[0] "Gensend brev til %s?"
-msgstr[1] "Gensend breve til %s?"
+msgstr[0] "Videresend meddelelsen uændret til %s?"
+msgstr[1] "Videresend meddelelserne uændret til %s?"
 
 #: attach/recvcmd.c:224 external.c:146
 #, fuzzy
 msgid "Message not bounced"
 msgid_plural "Messages not bounced"
-msgstr[0] "Brevet er ikke gensendt"
-msgstr[1] "Brevene er ikke gensendt"
+msgstr[0] "Meddelelsen blev ikke videresendt uændret"
+msgstr[1] "Meddelelserne blev ikke videresendt uændret"
 
 #: attach/recvcmd.c:240 external.c:172
 #, fuzzy
 msgid "Message bounced"
 msgid_plural "Messages bounced"
-msgstr[0] "Brevet er gensendt"
-msgstr[1] "Brevene er gensendt"
+msgstr[0] "Meddelelsen blev videresendt uændret"
+msgstr[1] "Meddelelserne blev videresendt uændret"
 
 #: attach/recvcmd.c:242
 #, fuzzy
 msgid "Error bouncing message"
 msgid_plural "Error bouncing messages"
-msgstr[0] "Fejl ved gensending af brev"
-msgstr[1] "Fejl ved gensending af breve"
+msgstr[0] "Fejl ved videresendelse af meddelelse uændret"
+msgstr[1] "Fejl ved videresendelse af meddelelser uændret"
 
 #: attach/recvcmd.c:474
 #, c-format
@@ -669,7 +709,7 @@ msgstr "Videresend som bilag?"
 #: attach/recvcmd.c:523
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "Kan ikke afkode alle udvalgte brevdele. MIME-videresend de øvrige?"
+msgstr "Kan ikke afkode alle valgte vedhæftninger. Videresend de øvrige som MIME?"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -683,7 +723,7 @@ msgstr "Kan ikke oprette %s"
 #: attach/recvcmd.c:793
 #, fuzzy
 msgid "Can't find any selected messages"
-msgstr "Kan ikke finde nogen udvalgte breve"
+msgstr "Kan ikke finde nogen valgte meddelelser"
 
 #: attach/recvcmd.c:826 send/send.c:1130
 msgid "No mailing lists found"
@@ -692,14 +732,14 @@ msgstr "Ingen postlister fundet"
 #: attach/recvcmd.c:933
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
-msgstr "Kan ikke afkode alle udvalgte brevdele. MIME-indkapsl de øvrige?"
+msgstr "Kan ikke afkode alle valgte vedhæftninger. Indkapsl de øvrige i MIME?"
 
 #. L10N: You will see this error message if you invoke <compose-to-sender>
 #. when you are on a normal attachment.
 #: attach/recvcmd.c:1080
 #, fuzzy
 msgid "You may only compose to sender with message/rfc822 parts"
-msgstr "Du kan kun gensende message/rfc822-brevdele"
+msgstr "Du kan kun skrive til afsenderen for dele af typen message/rfc822"
 
 #. L10N: s is a directory.  NeoMutt is looking for a directory it needs
 #. for some reason (e.g. autocrypt, header cache, bcache), but it
@@ -772,16 +812,16 @@ msgstr "Oprettelse af autocrypt-konto afbrudt"
 #: autocrypt/autocrypt.c:612
 #, fuzzy
 msgid "Autocrypt is not available"
-msgstr "Forrige brev i tråden er ikke tilgængeligt"
+msgstr "Autocrypt er ikke tilgængelig"
 
 #. L10N: Error displayed if the user tries to force sending an Autocrypt
 #. email when the account does not exist or is not enabled.
 #. %s is the From email address used to look up the Autocrypt account.
 #.
 #: autocrypt/autocrypt.c:624
-#, c-format
+#, fuzzy, c-format
 msgid "Autocrypt is not enabled for %s"
-msgstr ""
+msgstr "Autocrypt er ikke aktiveret for %s"
 
 #. L10N: s is an email address.  Autocrypt is scanning for the keyids
 #. to use to encrypt, but it can't find a valid keyid for this address.
@@ -838,8 +878,9 @@ msgstr "Slet"
 #. It currently has the content:
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
+#, fuzzy
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "Slået til/fra"
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -858,15 +899,16 @@ msgstr "Autocrypt-konti"
 #. L10N: Autocrypt Account menu.
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
+#, fuzzy
 msgid "enabled"
-msgstr ""
+msgstr "aktiveret"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account is disabled
 #: autocrypt/expando.c:67
 #, fuzzy
 msgid "disabled"
-msgstr "[Deaktiveret]"
+msgstr "deaktiveret"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account has prefer-encrypt set
@@ -950,43 +992,46 @@ msgstr "Version af autocrypt-database er for ny"
 #: bcache/bcache.c:70
 #, fuzzy, c-format
 msgid "Cache disabled, $message_cache_dir isn't a directory: %s"
-msgstr "%s er ikke et filkatalog"
+msgstr "Mellemlager deaktiveret, $message_cache_dir er ikke en mappe: %s"
 
 #: bcache/bcache.c:241
 #, fuzzy, c-format
 msgid "Message cache isn't a directory: %s"
-msgstr "%s er ikke et filkatalog"
+msgstr "Meddelelsesmellemlageret er ikke en mappe: %s"
 
 #: browser/dlg_browser.c:113
 msgid "Chdir"
 msgstr "Skift filkatalog"
 
 #: browser/dlg_browser.c:114
+#, fuzzy
 msgid "Goto"
-msgstr ""
+msgstr "Gå til"
 
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
 #, fuzzy
 msgid "Limit"
-msgstr "Afgrænsning: %s"
+msgstr "Begræns"
 
 #: browser/dlg_browser.c:125
+#, fuzzy
 msgid "List"
-msgstr ""
+msgstr "Liste"
 
 #: browser/dlg_browser.c:126 mlist/dlg_mlist.c:50 mlist/functions.c:49
 #, fuzzy
 msgid "Subscribe"
-msgstr "Abonnerer på %s"
+msgstr "Abonnér"
 
 #: browser/dlg_browser.c:127 mlist/dlg_mlist.c:51 mlist/functions.c:50
 #, fuzzy
 msgid "Unsubscribe"
-msgstr "Afmeldt fra %s"
+msgstr "Afmeld abonnement"
 
 #: browser/dlg_browser.c:128 index/dlg_index.c:124
+#, fuzzy
 msgid "Catchup"
-msgstr ""
+msgstr "Indhent"
 
 #: browser/dlg_browser.c:291 browser/functions.c:678 browser/functions.c:1122
 #, c-format
@@ -996,12 +1041,12 @@ msgstr "%s er ikke et filkatalog"
 #: browser/dlg_browser.c:581
 #, fuzzy, c-format
 msgid "Subscribed newsgroups"
-msgstr "Abonnerer på %s"
+msgstr "Abonnerede nyhedsgrupper"
 
 #: browser/dlg_browser.c:585
-#, c-format
+#, fuzzy, c-format
 msgid "Newsgroups on server [%s]"
-msgstr ""
+msgstr "Nyhedsgrupper på serveren [%s]"
 
 #: browser/dlg_browser.c:593
 #, c-format
@@ -1011,12 +1056,12 @@ msgstr "Indbakker [%d]"
 #: browser/dlg_browser.c:605
 #, fuzzy, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "Abonnementer [%s], filmaske: %s"
+msgstr "Abonnerede [%s], begrænsning: %s"
 
 #: browser/dlg_browser.c:610
 #, fuzzy, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "Filkatalog [%s], filmaske: %s"
+msgstr "Mappe [%s], begrænsning: %s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1029,18 +1074,18 @@ msgstr "Nyt filnavn: "
 #: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "Ingen filer passer til filmasken"
+msgstr "Ingen nyhedsgrupper matcher browserens afgrænsning"
 
 #: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
 #, fuzzy
 msgid "There are no mailboxes"
-msgstr "Der er ingen breve"
+msgstr "Der er ingen brevbakker"
 
 #: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
-msgstr "Ingen filer passer til filmasken"
+msgstr "Ingen filer matcher browserens afgrænsning"
 
 #: browser/functions.c:447
 msgid "Can't view a directory"
@@ -1069,12 +1114,12 @@ msgstr "Sletning er kun understøttet for IMAP-brevbakker"
 #: browser/functions.c:799
 #, fuzzy
 msgid "Can't delete currently selected mailbox"
-msgstr "vis navnet på den aktuelt valgte fil"
+msgstr "Kan ikke slette den aktuelt valgte brevbakke"
 
 #: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
-msgstr "Virkelig slette brevbakke \"%s\"?"
+msgstr "Vil du virkelig slette de %d udvalgte brevbakker?"
 
 #: browser/functions.c:814
 #, c-format
@@ -1088,12 +1133,12 @@ msgstr "Brevbakke ikke slettet"
 #: browser/functions.c:829
 #, fuzzy
 msgid "Mailbox deletion failed"
-msgstr "Sletning af brevbakke mislykkedes"
+msgstr "Kunne ikke slette brevbakken"
 
 #: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
-msgstr "Brevbakke slettet"
+msgstr "%d brevbakker slettet"
 
 #: browser/functions.c:833
 msgid "Mailbox deleted"
@@ -1102,7 +1147,7 @@ msgstr "Brevbakke slettet"
 #: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
-msgstr "Afgrænsning: %s"
+msgstr "Begrænsning: "
 
 #: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1112,64 +1157,65 @@ msgstr "Omdøbning er kun understøttet for IMAP-brevbakker"
 #: browser/functions.c:1237
 #, fuzzy
 msgid "Reverse sort by (d)ate, (a)lpha, si(z)e, d(e)scription, (c)ount, ne(w) count, or do(n)'t sort?"
-msgstr "Omvendt sortering efter (d)ato, (a)lfabetisk, (s)tr. eller (i)ngen?"
+msgstr "Sortér omvendt efter (d)ato, (a)lfabetisk, (z) størrelse, (e)beskrivelse, (c) antal, (w) nye antal eller (n) ingen sortering?"
 
 #. L10N: The highlighted letters must match the "Reverse Sort" options
 #: browser/functions.c:1239
 #, fuzzy
 msgid "Sort by (d)ate, (a)lpha, si(z)e, d(e)scription, (c)ount, ne(w) count, or do(n)'t sort?"
-msgstr "Sortering efter (d)ato, (a)lfabetisk, (s)tr. eller (i)ngen?"
+msgstr "Sortér efter (d)ato, (a)lfabetisk, (z) størrelse, (e)beskrivelse, (c) antal, (w) nye antal eller (n) ingen sortering?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Reverse Sort"
 #: browser/functions.c:1241
+#, fuzzy
 msgid "dazecwn"
-msgstr ""
+msgstr "dazecwn"
 
 #: browser/functions.c:1313
 #, fuzzy, c-format
 msgid "Subscribe pattern: "
-msgstr "Abonnerer på %s"
+msgstr "Abonnementsmønster: "
 
 #: browser/functions.c:1315
 #, fuzzy, c-format
 msgid "Unsubscribe pattern: "
-msgstr "Afmeldt fra %s"
+msgstr "Afmeldingsmønster: "
 
 #: browser/functions.c:1421
-#, c-format
+#, fuzzy, c-format
 msgid "$folder directory does not exist: %s"
-msgstr ""
+msgstr "$folder-mappen findes ikke: %s"
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
 #: cli/parse.c:163
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid option syntax: %s (use space instead of '=')"
-msgstr ""
+msgstr "Ugyldig syntaks for tilvalg: %s (brug mellemrum i stedet for '=')"
 
 #. L10N: e.g. `neomutt -X`
 #: cli/parse.c:438
 #, fuzzy, c-format
 msgid "Invalid option: -%c"
-msgstr "Ugyldig måned: %s"
+msgstr "Ugyldigt tilvalg: -%c"
 
 #. L10N: e.g. `neomutt --foobar`
 #: cli/parse.c:443
 #, fuzzy, c-format
 msgid "Invalid option: %s"
-msgstr "Ugyldig måned: %s"
+msgstr "Ugyldigt tilvalg: %s"
 
 #. L10N: e.g. `neomutt -F`
 #: cli/parse.c:451
-#, c-format
+#, fuzzy, c-format
 msgid "Option -%c requires an argument"
-msgstr ""
+msgstr "Tilvalget -%c kræver et argument"
 
 #. L10N: e.g. `neomutt --config`
 #: cli/parse.c:456
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s requires an argument"
-msgstr ""
+msgstr "Tilvalget %s kræver et argument"
 
 #: color/commands.c:180
 #, c-format
@@ -1177,14 +1223,14 @@ msgid "%s: no such object"
 msgstr "%s: ukendt objekt"
 
 #: color/commands.c:337
-#, c-format
+#, fuzzy, c-format
 msgid "Direct colors support not compiled in: %s"
-msgstr ""
+msgstr "Understøttelse af direkte farver er ikke indbygget: %s"
 
 #: color/commands.c:344
 #, fuzzy, c-format
 msgid "Direct colors support disabled: %s"
-msgstr "standard-farver er ikke understøttet"
+msgstr "Understøttelse af direkte farver er deaktiveret: %s"
 
 #: color/commands.c:351 color/parse_color.c:189 color/parse_color.c:228
 #, c-format
@@ -1205,11 +1251,12 @@ msgstr "%s: for mange parametre"
 #: color/commands.c:400
 #, fuzzy, c-format
 msgid "%s: invalid number: %s"
-msgstr "Fejl: score: ugyldigt tal"
+msgstr "%s: ugyldigt tal: %s"
 
 #: color/commands.c:574
+#, fuzzy
 msgid "Define colors for the user interface"
-msgstr ""
+msgstr "Definér farver for brugerfladen"
 
 #: color/commands.c:575
 #, fuzzy
@@ -1217,8 +1264,9 @@ msgid "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 msgstr "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 
 #: color/commands.c:578
+#, fuzzy
 msgid "Deprecated: Use `color` instead"
-msgstr ""
+msgstr "Forældet: Brug `color` i stedet"
 
 #: color/commands.c:579
 #, fuzzy
@@ -1226,8 +1274,9 @@ msgid "mono <object> <attribute> [ <pattern> | <regex> ]"
 msgstr "mono <object> <attribute> [ <pattern> | <regex> ]"
 
 #: color/commands.c:582
+#, fuzzy
 msgid "Remove a `color` definition"
-msgstr ""
+msgstr "Fjern en `color`-definition"
 
 #: color/commands.c:583
 #, fuzzy
@@ -1235,8 +1284,9 @@ msgid "uncolor <object> { * | <pattern> ... }"
 msgstr "uncolor <object> { * | <pattern> ... }"
 
 #: color/commands.c:586
+#, fuzzy
 msgid "Deprecated: Use `uncolor` instead"
-msgstr ""
+msgstr "Forældet: Brug `uncolor` i stedet"
 
 #: color/commands.c:587
 #, fuzzy
@@ -1244,30 +1294,34 @@ msgid "unmono <object> { * | <pattern> ... }"
 msgstr "unmono <object> { * | <pattern> ... }"
 
 #: color/curses.c:101
-#, c-format
+#, fuzzy, c-format
 msgid "Too many colors: %d / %d"
-msgstr ""
+msgstr "For mange farver: %d / %d"
 
 #: color/dump.c:231
+#, fuzzy
 msgid "# Quoted Colors\n"
-msgstr ""
+msgstr "# Citerede farver\n"
 
 #: color/dump.c:277
-#, c-format
+#, fuzzy, c-format
 msgid "# Regex Color %s\n"
-msgstr ""
+msgstr "# Regexfarve %s\n"
 
 #: color/dump.c:323
+#, fuzzy
 msgid "# Simple Colors\n"
-msgstr ""
+msgstr "# Enkle farver\n"
 
 #: color/dump.c:357
+#, fuzzy
 msgid "# Compose Colors\n"
-msgstr ""
+msgstr "# Skrivefarver\n"
 
 #: color/dump.c:406
+#, fuzzy
 msgid "# Status Colors\n"
-msgstr ""
+msgstr "# Statusfarver\n"
 
 #. L10N: '%s' is the file name of the temporary file
 #: color/dump.c:460 commands/parse.c:149 commands/setenv.c:97 hooks/dump.c:254
@@ -1287,8 +1341,9 @@ msgid "%s: no such attribute"
 msgstr "%s: ukendt attribut"
 
 #: commands/commands.c:46
+#, fuzzy
 msgid "Change NeoMutt's current working directory"
-msgstr ""
+msgstr "Skift NeoMutts aktuelle arbejdsmappe"
 
 #: commands/commands.c:47
 #, fuzzy
@@ -1296,8 +1351,9 @@ msgid "cd [ <directory> ]"
 msgstr "cd [ <directory> ]"
 
 #: commands/commands.c:50
+#, fuzzy
 msgid "Print a message to the status line"
-msgstr ""
+msgstr "Vis en meddelelse på statuslinjen"
 
 #: commands/commands.c:51
 #, fuzzy
@@ -1305,8 +1361,9 @@ msgid "echo <message>"
 msgstr "echo <message>"
 
 #: commands/commands.c:54
+#, fuzzy
 msgid "Stop reading current config file"
-msgstr ""
+msgstr "Stop læsning af den aktuelle konfigurationsfil"
 
 #: commands/commands.c:55
 #, fuzzy
@@ -1314,148 +1371,165 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
+#, fuzzy
 msgid "List Expando format strings"
-msgstr ""
+msgstr "Vis Expando-formatstrenge"
 
-#: commands/commands.c:59
+#. L10N: This is the literal command name and must not be translated.
+#: commands/commands.c:60
+#, fuzzy
 msgid "formats"
-msgstr ""
-
-#: commands/commands.c:62
-msgid "Conditionally include config commands if symbol defined"
-msgstr ""
+msgstr "formats"
 
 #: commands/commands.c:63
+#, fuzzy
+msgid "Conditionally include config commands if symbol defined"
+msgstr "Medtag kun konfigurationskommandoer, hvis symbolet er defineret"
+
+#: commands/commands.c:64
 #, fuzzy
 msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:66
-msgid "Conditionally include if symbol is not defined"
-msgstr ""
-
 #: commands/commands.c:67
+#, fuzzy
+msgid "Conditionally include if symbol is not defined"
+msgstr "Medtag kun, hvis symbolet ikke er defineret"
+
+#: commands/commands.c:68
 #, fuzzy
 msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:70
-msgid "Define a list of mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:71
+#, fuzzy
+msgid "Define a list of mailboxes to watch"
+msgstr "Definér en liste over brevbakker, der skal overvåges"
+
+#: commands/commands.c:72
 #, fuzzy
 msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
-#: commands/commands.c:74
-msgid "Define a list of labelled mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:75
+#, fuzzy
+msgid "Define a list of labelled mailboxes to watch"
+msgstr "Definér en liste over navngivne brevbakker, der skal overvåges"
+
+#: commands/commands.c:76
 #, fuzzy
 msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
-#: commands/commands.c:78
-msgid "Reset a config option to its initial value"
-msgstr ""
-
 #: commands/commands.c:79
+#, fuzzy
+msgid "Reset a config option to its initial value"
+msgstr "Nulstil en konfigurationsindstilling til dens oprindelige værdi"
+
+#: commands/commands.c:80
 #, fuzzy
 msgid "reset <variable> [ <variable> ... ]"
 msgstr "reset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:82
-msgid "Set a config variable"
-msgstr ""
-
 #: commands/commands.c:83
+#, fuzzy
+msgid "Set a config variable"
+msgstr "Angiv en konfigurationsvariabel"
+
+#: commands/commands.c:84
 #, fuzzy
 msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
-#: commands/commands.c:86
-msgid "Set an environment variable"
-msgstr ""
-
 #: commands/commands.c:87
+#, fuzzy
+msgid "Set an environment variable"
+msgstr "Angiv en miljøvariabel"
+
+#: commands/commands.c:88
 #, fuzzy
 msgid "setenv { <variable>? | <variable>=<value> }"
 msgstr "setenv { <variable>? | <variable>=<value> }"
 
-#: commands/commands.c:90
-msgid "Read and execute commands from a config file"
-msgstr ""
-
 #: commands/commands.c:91
+#, fuzzy
+msgid "Read and execute commands from a config file"
+msgstr "Læs og udfør kommandoer fra en konfigurationsfil"
+
+#: commands/commands.c:92
 #, fuzzy
 msgid "source <filename> [ <filename> ... ]"
 msgstr "source <filename> [ <filename> ... ]"
 
-#: commands/commands.c:94
-msgid "Toggle the value of a boolean/quad config option"
-msgstr ""
-
 #: commands/commands.c:95
+#, fuzzy
+msgid "Toggle the value of a boolean/quad config option"
+msgstr "Skift værdien af en boolesk/quad-konfigurationsindstilling"
+
+#: commands/commands.c:96
 #, fuzzy
 msgid "toggle <variable> [ ... ]"
 msgstr "toggle <variable> [ ... ]"
 
-#: commands/commands.c:98
-msgid "Remove mailboxes from the watch list"
-msgstr ""
-
 #: commands/commands.c:99
+#, fuzzy
+msgid "Remove mailboxes from the watch list"
+msgstr "Fjern brevbakker fra overvågningslisten"
+
+#: commands/commands.c:100
 #, fuzzy
 msgid "unmailboxes { * | <mailbox> ... }"
 msgstr "unmailboxes { * | <mailbox> ... }"
 
-#: commands/commands.c:102
-msgid "Reset a config option to false/empty"
-msgstr ""
-
 #: commands/commands.c:103
+#, fuzzy
+msgid "Reset a config option to false/empty"
+msgstr "Nulstil en konfigurationsindstilling til falsk/tom"
+
+#: commands/commands.c:104
 #, fuzzy
 msgid "unset <variable> [ <variable> ... ]"
 msgstr "unset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:106
-msgid "Unset an environment variable"
-msgstr ""
-
 #: commands/commands.c:107
+#, fuzzy
+msgid "Unset an environment variable"
+msgstr "Nulstil en miljøvariabel"
+
+#: commands/commands.c:108
 #, fuzzy
 msgid "unsetenv <variable>"
 msgstr "unsetenv <variable>"
 
-#: commands/commands.c:110
-msgid "Show NeoMutt version and build information"
-msgstr ""
-
 #: commands/commands.c:111
+#, fuzzy
+msgid "Show NeoMutt version and build information"
+msgstr "Vis versions- og byggeoplysninger for NeoMutt"
+
+#: commands/commands.c:112
 #, fuzzy
 msgid "version"
 msgstr "version"
 
 #: commands/ifdef.c:130
-#, c-format
+#, fuzzy, c-format
 msgid "Error: %s"
-msgstr ""
+msgstr "Fejl: %s"
 
 #: commands/setenv.c:135 commands/setenv.c:170 parse/set.c:572
-#, c-format
+#, fuzzy, c-format
 msgid "Can't query option with the '%s' command"
-msgstr ""
+msgstr "Kan ikke forespørge på en indstilling med kommandoen '%s'"
 
 #: commands/setenv.c:152 commands/setenv.c:160
 #, fuzzy, c-format
 msgid "%s: invalid variable name '%s'"
-msgstr "Fejl: score: ugyldigt tal"
+msgstr "%s: ugyldigt variabelnavn '%s'"
 
 #: commands/setenv.c:176 parse/set.c:566
+#, fuzzy
 msgid "Can't use a prefix when querying a variable"
-msgstr ""
+msgstr "Kan ikke bruge et præfiks, når der forespørges på en variabel"
 
 #: commands/setenv.c:209
 #, c-format
@@ -1463,19 +1537,19 @@ msgid "%s is unset"
 msgstr "%s er ikke sat"
 
 #: commands/source.c:96
-#, c-format
+#, fuzzy, c-format
 msgid "Error: Can't build path of '%s'"
-msgstr ""
+msgstr "Fejl: Kan ikke opbygge stien til '%s'"
 
 #: commands/source.c:109
-#, c-format
+#, fuzzy, c-format
 msgid "Error: Cyclic sourcing of configuration file '%s'"
-msgstr ""
+msgstr "Fejl: Cirkulær indlæsning af konfigurationsfilen '%s'"
 
 #: commands/source.c:186
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' exited with status %d"
-msgstr ""
+msgstr "Kommandoen '%s' afsluttede med status %d"
 
 #: commands/source.c:196
 #, c-format
@@ -1491,8 +1565,8 @@ msgstr "source: læsning afbrudt pga. for mange fejl i %s"
 #, fuzzy, c-format
 msgid "source: %d warning in %s"
 msgid_plural "source: %d warnings in %s"
-msgstr[0] "source: Fejl i %s"
-msgstr[1] "source: Fejl i %s"
+msgstr[0] "source: %d advarsel i %s"
+msgstr[1] "source: %d advarsler i %s"
 
 #: commands/source.c:248 lua/commands.c:122
 #, c-format
@@ -1502,11 +1576,12 @@ msgstr "source: Fejl ved %s"
 #: commands/source.c:257
 #, fuzzy, c-format
 msgid "source: file %s could not be sourced"
-msgstr "Brevene kunne ikke udskrives"
+msgstr "source: filen %s kunne ikke indlæses"
 
 #: compmbox/compress.c:65
+#, fuzzy
 msgid "Define command to append to a compressed mailbox"
-msgstr ""
+msgstr "Definér kommandoen, der føjer til en komprimeret brevbakke"
 
 #: compmbox/compress.c:66
 #, fuzzy
@@ -1514,8 +1589,9 @@ msgid "append-hook <regex> <shell-command>"
 msgstr "append-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:69
+#, fuzzy
 msgid "Define command to close a compressed mailbox"
-msgstr ""
+msgstr "Definér kommandoen, der lukker en komprimeret brevbakke"
 
 #: compmbox/compress.c:70
 #, fuzzy
@@ -1523,8 +1599,9 @@ msgid "close-hook <regex> <shell-command>"
 msgstr "close-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:73
+#, fuzzy
 msgid "Define command to open a compressed mailbox"
-msgstr ""
+msgstr "Definér kommandoen, der åbner en komprimeret brevbakke"
 
 #: compmbox/compress.c:74
 #, fuzzy
@@ -1585,8 +1662,9 @@ msgstr "Fejl. Bevarer midlertidig fil: %s"
 
 #. L10N: $compose_format default format
 #: compose/config.c:80
+#, fuzzy
 msgid "-- NeoMutt: Compose  [Approx. msg size: %l   Atts: %a]%>-"
-msgstr ""
+msgstr "-- NeoMutt: Skriv  [Ca. meddelelsesstørrelse: %l   Vedh.: %a]%>-"
 
 #: compose/dlg_compose.c:96 compose/dlg_compose.c:114
 msgid "Send"
@@ -1622,15 +1700,16 @@ msgstr "Beskr."
 #: compose/dlg_compose.c:116
 #, fuzzy
 msgid "Newsgroups"
-msgstr "Intet emne er angivet."
+msgstr "Nyhedsgrupper"
 
 #: compose/dlg_compose.c:344
 msgid "-- Attachments"
 msgstr "-- MIME-dele"
 
 #: compose/dlg_compose.c:346 compose/preview.c:145
+#, fuzzy
 msgid "-- Preview"
-msgstr ""
+msgstr "-- Forhåndsvisning"
 
 #: compose/functions.c:269
 msgid "There are no attachments"
@@ -1665,236 +1744,248 @@ msgstr "Brevets eneste del kan ikke slettes"
 #: compose/functions.c:432
 #, fuzzy
 msgid "Really delete the main message?"
-msgstr "Virkelig slette brevbakke \"%s\"?"
+msgstr "Vil du virkelig slette hovedmeddelelsen?"
 
 #: compose/functions.c:448 compose/functions.c:885
 #, fuzzy
 msgid "Can't leave group with only one attachment"
-msgstr "Brevets eneste del kan ikke slettes"
+msgstr "Kan ikke forlade gruppen med kun én vedhæftning"
 
 #: compose/functions.c:764
 #, fuzzy
 msgid "Selected attachments must be siblings"
-msgstr "ret brevdelens beskrivelse"
+msgstr "De valgte vedhæftninger skal være søskende"
 
-#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
+#: compose/functions.c:805 compose/functions.c:1903 compose/functions.c:1922
 #, fuzzy
 msgid "Attachment is already at bottom"
-msgstr "Brevdel filtreret"
+msgstr "Vedhæftningen er allerede nederst"
 
-#: compose/functions.c:805 compose/functions.c:1960
+#: compose/functions.c:805 compose/functions.c:1962
 #, fuzzy
 msgid "Attachment is already at top"
-msgstr "Bilag gemt"
+msgstr "Vedhæftningen er allerede øverst"
 
 #: compose/functions.c:853 compose/functions.c:867
+#, fuzzy
 msgid "Attachments to be grouped must have the same parent"
-msgstr ""
+msgstr "Vedhæftninger, der grupperes, skal have samme overordnede element"
 
 #: compose/functions.c:1078
 #, fuzzy
 msgid "Attaching selected file..."
 msgid_plural "Attaching selected files..."
-msgstr[0] "Vedlægger valgte filer ..."
-msgstr[1] "Vedlægger valgte filer ..."
+msgstr[0] "Vedhæfter valgt fil..."
+msgstr[1] "Vedhæfter valgte filer..."
 
 #: compose/functions.c:1098
 #, c-format
 msgid "Unable to attach %s"
 msgstr "Kan ikke vedlægge %s"
 
-#: compose/functions.c:1153
+#. L10N: Prompt for the mailbox containing the message to attach
+#: compose/functions.c:1154
 msgid "Open mailbox to attach message from"
 msgstr "Åbn brevbakken med brevet som skal vedlægges"
 
-#: compose/functions.c:1164
+#. L10N: Prompt for the newsgroup containing the message to attach
+#: compose/functions.c:1166
 #, fuzzy
 msgid "Open newsgroup to attach message from"
-msgstr "Åbn brevbakken med brevet som skal vedlægges"
+msgstr "Åbn nyhedsgruppe, hvorfra meddelelsen skal vedhæftes"
 
-#: compose/functions.c:1218 main.c:1620
+#: compose/functions.c:1220 main.c:1620
 #, c-format
 msgid "Unable to open mailbox %s"
 msgstr "Kan ikke åbne brevbakke %s"
 
-#: compose/functions.c:1229
+#: compose/functions.c:1231
 msgid "No messages in that folder"
 msgstr "Ingen breve i den brevbakke"
 
-#: compose/functions.c:1238
+#: compose/functions.c:1240
 msgid "Tag the messages you want to attach"
 msgstr "Udvælg de breve som du vil vedlægge"
 
-#: compose/functions.c:1275
+#: compose/functions.c:1277
 msgid "Unable to attach"
 msgstr "Kan ikke vedlægge"
 
-#: compose/functions.c:1452
+#: compose/functions.c:1454
+#, fuzzy
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
-msgstr ""
+msgstr "Content-ID må kun indeholde tegnene: -.0-9@A-Z_a-z"
 
-#: compose/functions.c:1571
+#: compose/functions.c:1573
 msgid "Invalid encoding"
 msgstr "Ugyldig indkodning"
 
-#: compose/functions.c:1628
+#: compose/functions.c:1630
+#, fuzzy
 msgid "Empty 'Content-Language'"
-msgstr ""
+msgstr "'Content-Language' er tom"
 
-#: compose/functions.c:1724
+#: compose/functions.c:1726
 #, fuzzy
 msgid "Can't filter multipart attachments"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke filtrere multipart-vedhæftninger"
 
-#: compose/functions.c:1767
+#: compose/functions.c:1769
 #, fuzzy
 msgid "Can't get multipart attachments"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke hente multipart-vedhæftninger"
 
-#: compose/functions.c:1799
+#: compose/functions.c:1801
+#, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Gruppering af 'alternatives' kræver mindst 2 valgte vedhæftninger"
 
-#: compose/functions.c:1820
+#: compose/functions.c:1822
+#, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Gruppering af 'multilingual' kræver mindst 2 valgte vedhæftninger"
 
-#: compose/functions.c:1834
+#: compose/functions.c:1836
+#, fuzzy
 msgid "Not all parts have 'Content-Language' set, continue?"
-msgstr ""
+msgstr "Ikke alle dele har 'Content-Language' angivet. Vil du fortsætte?"
 
-#: compose/functions.c:1838
+#: compose/functions.c:1840
 #, fuzzy
 msgid "Not sending this message"
-msgstr "Fejl ved afsendelse af brev"
+msgstr "Meddelelsen sendes ikke"
 
-#: compose/functions.c:1860
+#: compose/functions.c:1862
+#, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr ""
+msgstr "Gruppering af 'related' kræver mindst 2 valgte vedhæftninger"
 
-#: compose/functions.c:1907 compose/functions.c:1965
+#: compose/functions.c:1909 compose/functions.c:1967
+#, fuzzy
 msgid "Attachment can't be moved out of group"
-msgstr ""
+msgstr "Vedhæftningen kan ikke flyttes ud af gruppen"
 
-#: compose/functions.c:1994
+#: compose/functions.c:1996
 msgid "New file: "
 msgstr "Ny fil: "
 
-#: compose/functions.c:2014
+#: compose/functions.c:2016
 msgid "Content-Type is of the form base/sub"
 msgstr "\"Content-Type\" er på formen grundtype/undertype"
 
-#: compose/functions.c:2021
+#: compose/functions.c:2023
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "Ukendt \"Content-Type\" %s"
 
-#: compose/functions.c:2029
+#: compose/functions.c:2031
 #, c-format
 msgid "Can't create file %s"
 msgstr "Kan ikke oprette filen %s"
 
-#: compose/functions.c:2036
+#: compose/functions.c:2038
 #, fuzzy
 msgid "Error attaching file"
-msgstr "Det er ikke muligt at lave et bilag"
+msgstr "Fejl ved vedhæftning af fil"
 
-#: compose/functions.c:2086
+#: compose/functions.c:2088
 #, fuzzy
 msgid "Can't print multipart attachments"
-msgstr "Udskriv udvalgte brevdel(e)?"
+msgstr "Kan ikke udskrive multipart-vedhæftninger"
 
-#: compose/functions.c:2117
+#: compose/functions.c:2119
 msgid "Send attachment with name: "
 msgstr "Send bilag med navn: "
 
-#: compose/functions.c:2150
+#: compose/functions.c:2152
 #, fuzzy
 msgid "Can't save multipart attachments"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke gemme multipart-vedhæftninger"
 
-#: compose/functions.c:2227
+#: compose/functions.c:2229
 msgid "Recoding only affects text attachments"
 msgstr "Omkodning berører kun tekstdele"
 
-#: compose/functions.c:2236
+#: compose/functions.c:2238
 msgid "The current attachment won't be converted"
 msgstr "Den aktuelle del vil ikke blive konverteret"
 
-#: compose/functions.c:2238
+#: compose/functions.c:2240
 msgid "The current attachment will be converted"
 msgstr "Den aktuelle del vil blive konverteret"
 
-#: compose/functions.c:2296
+#: compose/functions.c:2298
 #, fuzzy
 msgid "Attachment is not 'multipart'"
-msgstr "Bilag gemt"
+msgstr "Vedhæftningen er ikke 'multipart'"
 
-#: compose/functions.c:2416 send/send.c:2673
+#: compose/functions.c:2418 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "Forkert IDN i '%s': '%s'"
 
-#: compose/functions.c:2450
+#: compose/functions.c:2452
 #, fuzzy
 msgid "Can't edit multipart attachments"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke redigere multipart-vedhæftninger"
 
-#: compose/functions.c:2572
+#: compose/functions.c:2574
 #, fuzzy
 msgid "Can't rename multipart attachments"
-msgstr "Sletning af brevdele fra udelte breve er ikke understøttet"
+msgstr "Kan ikke omdøbe multipart-vedhæftninger"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2581
 msgid "Rename to: "
 msgstr "Omdøb til: "
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2589 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "Kan ikke finde filen %s: %s"
 
-#: compose/functions.c:2626
+#: compose/functions.c:2628
 msgid "Save a copy of this message?"
 msgstr "Gem en kopi af dette brev?"
 
-#: compose/functions.c:2653
+#: compose/functions.c:2655
 msgid "Write message to mailbox"
 msgstr "Skriv brevet til brevbakke"
 
-#: compose/functions.c:2657
+#: compose/functions.c:2659
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "Skriver brevet til %s ..."
 
-#: compose/functions.c:2665
+#: compose/functions.c:2667
 msgid "Message written"
 msgstr "Brevet skrevet"
 
-#: compose/functions.c:2743
+#: compose/functions.c:2745
 #, fuzzy
 msgid "Save (postpone) draft message?"
-msgstr "Genindlæs tilbageholdt brev?"
+msgstr "Gem kladden til senere?"
 
 #: compose/preview.c:150
+#, fuzzy
 msgid "Only inline attachments with content-type text/* can be previewed"
-msgstr ""
+msgstr "Kun indlejrede vedhæftninger med indholdstypen text/* kan forhåndsvises"
 
 #: compose/preview.c:158
+#, fuzzy
 msgid "Email too large to preview"
-msgstr ""
+msgstr "Meddelelsen er for stor til forhåndsvisning"
 
 #: compose/preview.c:204
 #, fuzzy
 msgid "Failed to move cursor!"
-msgstr "Kunne ikke verificere afsender"
+msgstr "Kunne ikke flytte markøren!"
 
 #: compose/preview.c:240
-#, c-format
+#, fuzzy, c-format
 msgid "-- Preview (%.0f%%)"
-msgstr ""
+msgstr "-- Forhåndsvisning (%.0f%%)"
 
 #: compose/preview.c:391 compose/preview.c:434 compose/preview.c:477
 #: compose/preview.c:519 pager/functions.c:233 pager/functions.c:315
@@ -1912,33 +2003,34 @@ msgstr "Bunden af brevet vises"
 #: hcache/config.c:73 hcache/config.c:108
 #, fuzzy, c-format
 msgid "Invalid value for %s"
-msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
+msgstr "Ugyldig værdi for %s"
 
 #: config/bool.c:78 config/enum.c:67 config/quad.c:89 config/sort.c:117
 #: hcache/config.c:86 hcache/config.c:121
 #, fuzzy, c-format
 msgid "Choose from: %s"
-msgstr "   fra %s"
+msgstr "Vælg blandt: %s"
 
 #: config/bool.c:135
 #, fuzzy, c-format
 msgid "Invalid boolean value: %ld"
-msgstr "Ugyldig relativ dato: %s"
+msgstr "Ugyldig boolesk værdi: %ld"
 
 #: config/charset.c:54
+#, fuzzy
 msgid "'charset' must contain exactly one character set name"
-msgstr ""
+msgstr "'charset' skal indeholde præcis ét tegnsætnavn"
 
 #: config/charset.c:70 config/charset.c:101 email/config.c:49
 #: hcache/config.c:148
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %s"
-msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
+msgstr "Ugyldig værdi for indstillingen %s: %s"
 
 #: config/enum.c:138
 #, fuzzy, c-format
 msgid "Invalid enum value: %ld"
-msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
+msgstr "Ugyldig enum-værdi: %ld"
 
 #: config/helpers.c:340 config/set.c:110 config/set.c:455 config/set.c:626
 #: config/set.c:702 config/set.c:822 main.c:682 parse/set.c:120 parse/set.c:184
@@ -1946,71 +2038,72 @@ msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
 #: parse/set.c:438
 #, fuzzy, c-format
 msgid "Unknown option %s"
-msgstr "%s: ukendt variabel"
+msgstr "Ukendt tilvalg %s"
 
 #: config/long.c:58 config/long.c:157 config/long.c:195
 #, fuzzy, c-format
 msgid "Invalid long: %s"
-msgstr "Ugyldig måned: %s"
+msgstr "Ugyldigt heltal: %s"
 
 #: config/long.c:64 config/long.c:118 config/long.c:164 config/long.c:202
 #: config/number.c:97 config/number.c:157 config/number.c:209
 #: config/number.c:250
 #, fuzzy, c-format
 msgid "Option %s may not be negative"
-msgstr "Funktionen er ikke tilladt ved vedlægning af bilag."
+msgstr "Indstillingen %s må ikke være negativ"
 
 #: config/number.c:85 config/number.c:196 config/number.c:237
 #: expando/node_conddate.c:248 expando/node_expando.c:180
 #: expando/node_expando.c:203
 #, fuzzy, c-format
 msgid "Invalid number: %s"
-msgstr "Fejl: score: ugyldigt tal"
+msgstr "Ugyldigt tal: %s"
 
 #: config/number.c:91 config/number.c:203 config/number.c:244
-#, c-format
+#, fuzzy, c-format
 msgid "Number is too big: %s"
-msgstr ""
+msgstr "Tallet er for stort: %s"
 
 #: config/number.c:151
 #, fuzzy, c-format
 msgid "Invalid number: %ld"
-msgstr "Fejl: score: ugyldigt tal"
+msgstr "Ugyldigt tal: %ld"
 
 #: config/quad.c:150
 #, fuzzy, c-format
 msgid "Invalid quad value: %ld"
-msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
+msgstr "Ugyldig quad-værdi: %ld"
 
 #: config/set.c:262 config/set.c:902
 #, fuzzy, c-format
 msgid "Option %s has an invalid type %d"
-msgstr "Fejl: 'værdien \"%s\" er ugyldig til -d"
+msgstr "Indstillingen %s har en ugyldig type %d"
 
 #. L10N: e.g. Type 'boolean' doesn't support operation '+='
 #: config/set.c:954 config/set.c:1013
-#, c-format
+#, fuzzy, c-format
 msgid "Type '%s' doesn't support operation '%s'"
-msgstr ""
+msgstr "Typen '%s' understøtter ikke handlingen '%s'"
 
 #: config/sort.c:196
 #, fuzzy, c-format
 msgid "Invalid sort type: %ld"
-msgstr "Ugyldig relativ dato: %s"
+msgstr "Ugyldig sorteringstype: %ld"
 
 #: conn/accountcmd.c:88
-#, c-format
+#, fuzzy, c-format
 msgid "Line is malformed: expected <key: val>, got <%s>"
-msgstr ""
+msgstr "Linjen er ugyldig: forventede <key: val>, fik <%s>"
 
 #: conn/accountcmd.c:128
-#, c-format
+#, fuzzy, c-format
 msgid "Unhandled key in line <%s: %s>"
-msgstr ""
+msgstr "Uhåndteret nøgle i linjen <%s: %s>"
 
 #: conn/accountcmd.c:149
+#, fuzzy
 msgid "Unable to run account command"
-msgstr ""
+msgstr "Kan ikke køre kontokommandoen"
 
 #. L10N: Example: Username at myhost.com
 #: conn/connaccount.c:79
@@ -2030,20 +2123,22 @@ msgstr "Adgangskode for %s@%s: "
 #: conn/connaccount.c:211
 #, fuzzy
 msgid "No OAUTH refresh command defined"
-msgstr "Ingen forespørgsels-kommando defineret"
+msgstr "Ingen OAUTH-opdateringskommando er defineret"
 
 #: conn/connaccount.c:219
+#, fuzzy
 msgid "Unable to run refresh command"
-msgstr ""
+msgstr "Kan ikke køre opdateringskommandoen"
 
 #: conn/connaccount.c:234
+#, fuzzy
 msgid "Command returned empty string"
-msgstr ""
+msgstr "Kommandoen returnerede en tom streng"
 
 #: conn/connaccount.c:241
-#, c-format
+#, fuzzy, c-format
 msgid "OAUTH token is too big: %ld"
-msgstr ""
+msgstr "OAUTH-tokenet er for stort: %ld"
 
 #: conn/dlg_verifycert.c:188
 msgid "(r)eject, accept (o)nce, (a)ccept always, (s)kip"
@@ -2121,7 +2216,7 @@ msgstr "Fejl under behandling af certifikatdata"
 #: conn/gnutls.c:492 conn/openssl.c:907
 #, fuzzy
 msgid "Untrusted server certificate"
-msgstr "Advarsel: Kunne ikke gemme certifikat"
+msgstr "Servercertifikatet er ikke betroet"
 
 #: conn/gnutls.c:510 conn/openssl.c:914
 msgid "This certificate belongs to:"
@@ -2153,7 +2248,7 @@ msgstr "SHA1-fingeraftryk: %s"
 #: conn/gnutls.c:537 conn/gnutls.c:539 conn/openssl.c:934 conn/openssl.c:936
 #, fuzzy
 msgid "SHA256 Fingerprint: "
-msgstr "SHA1-fingeraftryk: %s"
+msgstr "SHA256-fingeraftryk: "
 
 #: conn/gnutls.c:548
 msgid "WARNING: Server certificate is not yet valid"
@@ -2321,7 +2416,7 @@ msgstr "Kommunikationsfejl med server %s (%s)"
 #: conn/raw.c:314
 #, fuzzy, c-format
 msgid "Connection to %s has been aborted"
-msgstr "Forbindelse til %s er lukket"
+msgstr "Forbindelsen til %s er blevet afbrudt"
 
 #: conn/sasl.c:619
 msgid "Unknown SASL profile"
@@ -2396,8 +2491,9 @@ msgid "Message not modified"
 msgstr "Brevet er uændret"
 
 #: editmsg.c:174
+#, fuzzy
 msgid "Message of read-only mailbox modified! Ignoring changes."
-msgstr ""
+msgstr "Brev i skrivebeskyttet brevbakke ændret! Ændringerne ignoreres."
 
 #: editmsg.c:190
 #, c-format
@@ -2411,51 +2507,59 @@ msgid "Can't append to folder: %s"
 msgstr "Kan ikke føje til brevbakke: %s"
 
 #: editor/window.c:51
+#, fuzzy
 msgid "Complete"
-msgstr ""
+msgstr "Fuldfør"
 
 #: editor/window.c:52
+#, fuzzy
 msgid "Hist Up"
-msgstr ""
+msgstr "Historik op"
 
 #: editor/window.c:53
+#, fuzzy
 msgid "Hist Down"
-msgstr ""
+msgstr "Historik ned"
 
 #: editor/window.c:54
 #, fuzzy
 msgid "Hist Search"
-msgstr "Søg"
+msgstr "Søg i historik"
 
 #: editor/window.c:55
+#, fuzzy
 msgid "Begin Line"
-msgstr ""
+msgstr "Begyndelse af linje"
 
 #: editor/window.c:56
+#, fuzzy
 msgid "End Line"
-msgstr ""
+msgstr "Slutning af linje"
 
 #: editor/window.c:57
+#, fuzzy
 msgid "Kill Line"
-msgstr ""
+msgstr "Slet linje"
 
 #: editor/window.c:58
+#, fuzzy
 msgid "Kill Word"
-msgstr ""
+msgstr "Slet ord"
 
 #: email/commands.c:152
-#, c-format
+#, fuzzy, c-format
 msgid "tag format '%s' already registered as '%s'"
-msgstr ""
+msgstr "tagformatet '%s' er allerede registreret som '%s'"
 
 #: email/commands.c:205
-#, c-format
+#, fuzzy, c-format
 msgid "tag transform '%s' already registered as '%s'"
-msgstr ""
+msgstr "tag-omdannelsen '%s' er allerede registreret som '%s'"
 
 #: email/commands.c:224
+#, fuzzy
 msgid "Set preference order for multipart alternatives"
-msgstr ""
+msgstr "Angiv foretrukken rækkefølge for multipart-alternativer"
 
 #: email/commands.c:225
 #, fuzzy
@@ -2463,8 +2567,9 @@ msgid "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:228
+#, fuzzy
 msgid "Automatically display specified MIME types inline"
-msgstr ""
+msgstr "Vis automatisk angivne MIME-typer indlejret"
 
 #: email/commands.c:229
 #, fuzzy
@@ -2472,8 +2577,9 @@ msgid "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:232
+#, fuzzy
 msgid "Define custom order of headers displayed"
-msgstr ""
+msgstr "Definér en brugerdefineret rækkefølge for viste headere"
 
 #: email/commands.c:233
 #, fuzzy
@@ -2481,8 +2587,9 @@ msgid "header-order <header> [ <header> ... ]"
 msgstr "header-order <header> [ <header> ... ]"
 
 #: email/commands.c:236
+#, fuzzy
 msgid "Hide specified headers when displaying messages"
-msgstr ""
+msgstr "Skjul angivne headere, når meddelelser vises"
 
 #: email/commands.c:237
 #, fuzzy
@@ -2490,8 +2597,9 @@ msgid "ignore <string> [ <string> ...]"
 msgstr "ignore <string> [ <string> ...]"
 
 #: email/commands.c:240
+#, fuzzy
 msgid "Permit specific header-fields in mailto URL processing"
-msgstr ""
+msgstr "Tillad bestemte headerfelter ved behandling af mailto-URL'er"
 
 #: email/commands.c:241
 #, fuzzy
@@ -2499,8 +2607,9 @@ msgid "mailto-allow { * | <header-field> ... }"
 msgstr "mailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:244
+#, fuzzy
 msgid "Remove a spam detection rule"
-msgstr ""
+msgstr "Fjern en regel til registrering af spam"
 
 #: email/commands.c:245
 #, fuzzy
@@ -2508,8 +2617,9 @@ msgid "nospam { * | <regex> }"
 msgstr "nospam { * | <regex> }"
 
 #: email/commands.c:248
+#, fuzzy
 msgid "Set a score value on emails matching a pattern"
-msgstr ""
+msgstr "Angiv en scoreværdi for e-mails, der matcher et mønster"
 
 #: email/commands.c:249
 #, fuzzy
@@ -2517,8 +2627,9 @@ msgid "score <pattern> <value>"
 msgstr "score <pattern> <value>"
 
 #: email/commands.c:252
+#, fuzzy
 msgid "Define rules to parse spam detection headers"
-msgstr ""
+msgstr "Definér regler for at fortolke headere til spamregistrering"
 
 #: email/commands.c:253
 #, fuzzy
@@ -2526,8 +2637,9 @@ msgid "spam <regex> [ <format> ]"
 msgstr "spam <regex> [ <format> ]"
 
 #: email/commands.c:256
+#, fuzzy
 msgid "Define expandos tags"
-msgstr ""
+msgstr "Definér expando-tags"
 
 #: email/commands.c:257
 #, fuzzy
@@ -2535,8 +2647,9 @@ msgid "tag-formats <tag> <format-string> [ ... ] }"
 msgstr "tag-formats <tag> <format-string> [ ... ] }"
 
 #: email/commands.c:260
+#, fuzzy
 msgid "Rules to transform tags into icons"
-msgstr ""
+msgstr "Regler for at omdanne tags til ikoner"
 
 #: email/commands.c:261
 #, fuzzy
@@ -2544,8 +2657,9 @@ msgid "tag-transforms <tag> <transformed-string> [ ... ]"
 msgstr "tag-transforms <tag> <transformed-string> [ ... ]"
 
 #: email/commands.c:264
+#, fuzzy
 msgid "Remove MIME types from preference order"
-msgstr ""
+msgstr "Fjern MIME-typer fra den foretrukne rækkefølge"
 
 #: email/commands.c:265
 #, fuzzy
@@ -2553,8 +2667,9 @@ msgid "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:268
+#, fuzzy
 msgid "Remove MIME types from `auto-view` list"
-msgstr ""
+msgstr "Fjern MIME-typer fra listen `auto-view`"
 
 #: email/commands.c:269
 #, fuzzy
@@ -2562,8 +2677,9 @@ msgid "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:272
+#, fuzzy
 msgid "Remove header from `header-order` list"
-msgstr ""
+msgstr "Fjern header fra listen `header-order`"
 
 #: email/commands.c:273
 #, fuzzy
@@ -2571,8 +2687,9 @@ msgid "unheader-order { * | <header> ... }"
 msgstr "unheader-order { * | <header> ... }"
 
 #: email/commands.c:276
+#, fuzzy
 msgid "Remove a header from the `header-order` list"
-msgstr ""
+msgstr "Fjern en header fra listen `header-order`"
 
 #: email/commands.c:277
 #, fuzzy
@@ -2580,8 +2697,9 @@ msgid "unignore { * | <string> ... }"
 msgstr "unignore { * | <string> ... }"
 
 #: email/commands.c:280
+#, fuzzy
 msgid "Disallow header-fields in mailto processing"
-msgstr ""
+msgstr "Afvis headerfelter ved behandling af mailto"
 
 #: email/commands.c:281
 #, fuzzy
@@ -2589,8 +2707,9 @@ msgid "unmailto-allow { * | <header-field> ... }"
 msgstr "unmailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:284
+#, fuzzy
 msgid "Remove scoring rules for matching patterns"
-msgstr ""
+msgstr "Fjern scoringsregler for matchende mønstre"
 
 #: email/commands.c:285
 #, fuzzy
@@ -2617,15 +2736,16 @@ msgstr "unscore { * | <pattern> ... }"
 #. NeoMutt's threading behavior.  Note: the header cache can interfere with
 #. testing, so be sure to test with $header_cache unset.
 #: email/config.c:113
+#, fuzzy
 msgid "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
-msgstr ""
+msgstr "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
 
 #: email/copy_email.c:747
-#, c-format
+#, fuzzy, c-format
 msgid "The length calculation was wrong by %ld byte"
 msgid_plural "The length calculation was wrong by %ld bytes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Længdeberegningen var forkert med %ld byte"
+msgstr[1] "Længdeberegningen var forkert med %ld byte"
 
 #: email/copy_email.c:840
 msgid "No decryption engine available for message"
@@ -2634,12 +2754,12 @@ msgstr "Intet tilgængeligt dekrypteringsprogram til brev"
 #: email/handler.c:105
 #, fuzzy, c-format
 msgid "[-- Type: %s/%s%s%s, Encoding: %s, Size: %s --]\n"
-msgstr "[-- Type: %s/%s, indkodning: %s, størrelse: %s --]\n"
+msgstr "[-- Type: %s/%s%s%s, kodning: %s, størrelse: %s --]\n"
 
 #: email/handler.c:111
 #, fuzzy, c-format
 msgid "[-- Alternative Type #%d: %s/%s%s%s, Encoding: %s, Size: %s --]\n"
-msgstr "[-- Type: %s/%s, indkodning: %s, størrelse: %s --]\n"
+msgstr "[-- Alternativ type #%d: %s/%s%s%s, kodning: %s, størrelse: %s --]\n"
 
 #: email/handler.c:577
 #, c-format
@@ -2689,10 +2809,10 @@ msgid_plural ""
 "[-- This %s/%s attachment (size %s bytes) has been deleted --]\n"
 "[-- on %s --]\n"
 msgstr[0] ""
-"[-- Denne %s/%s-del (på %s bytes) er blevet slettet --]\n"
+"[-- Denne %s/%s-vedhæftning (størrelse %s byte) er blevet slettet --]\n"
 "[-- den %s --]\n"
 msgstr[1] ""
-"[-- Denne %s/%s-del (på %s bytes) er blevet slettet --]\n"
+"[-- Denne %s/%s-vedhæftning (størrelse %s byte) er blevet slettet --]\n"
 "[-- den %s --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
@@ -2713,8 +2833,8 @@ msgstr[1] ""
 #, fuzzy, c-format
 msgid "[-- This %s/%s attachment (size %s byte) has been deleted --]\n"
 msgid_plural "[-- This %s/%s attachment (size %s bytes) has been deleted --]\n"
-msgstr[0] "[-- Denne %s/%s-del (på %s bytes) er blevet slettet --]\n"
-msgstr[1] "[-- Denne %s/%s-del (på %s bytes) er blevet slettet --]\n"
+msgstr[0] "[-- Denne %s/%s-vedhæftning (størrelse %s byte) er blevet slettet --]\n"
+msgstr[1] "[-- Denne %s/%s-vedhæftning (størrelse %s byte) er blevet slettet --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2729,7 +2849,7 @@ msgid ""
 "[-- This %s/%s attachment has been deleted --]\n"
 "[-- on %4$s --]\n"
 msgstr ""
-"[-- Denne %s/%s-del er blevet slettet --]\n"
+"[-- Denne %s/%s-vedhæftning er blevet slettet --]\n"
 "[-- den %4$s --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
@@ -2738,7 +2858,7 @@ msgstr ""
 #: email/handler.c:885
 #, fuzzy, c-format
 msgid "[-- This %s/%s attachment has been deleted --]\n"
-msgstr "[-- Denne %s/%s-del er blevet slettet --]\n"
+msgstr "[-- Denne %s/%s-vedhæftning er blevet slettet --]\n"
 
 #: email/handler.c:895
 #, c-format
@@ -2754,8 +2874,8 @@ msgid ""
 "[-- This %s/%s attachment is not included, --]\n"
 "[-- and the indicated external source has expired --]\n"
 msgstr ""
-"[-- Denne %s/%s-del er ikke medtaget, --]\n"
-"[-- og den angivne eksterne kilde findes ikke mere. --]\n"
+"[-- Denne %s/%s-vedhæftning er ikke inkluderet, --]\n"
+"[-- og den angivne eksterne kilde er udløbet --]\n"
 
 #. L10N: If the translation of this string is a multi line string, then
 #. each line should start with "[-- " and end with " --]".
@@ -2768,8 +2888,8 @@ msgid ""
 "[-- This %s/%s attachment is not included, --]\n"
 "[-- and the indicated access-type %s is unsupported --]\n"
 msgstr ""
-"[-- Denne %s/%s-del er ikke medtaget, --]\n"
-"[-- og den angivne \"access-type\" %s er ikke understøttet --]\n"
+"[-- Denne %s/%s-vedhæftning er ikke inkluderet, --]\n"
+"[-- og den angivne adgangstype %s understøttes ikke --]\n"
 
 #: email/handler.c:1132
 msgid "[-- Error: Could not display any parts of Multipart/Alternative --]\n"
@@ -2779,12 +2899,12 @@ msgstr "[-- Fejl: Kunne ikke vise nogen del af \"Multipart/Alternative\" --]\n"
 #: email/handler.c:1292
 #, fuzzy, c-format
 msgid "[-- Attachment #%d: %s --]\n"
-msgstr "[-- Brevdel #%d: %s --]\n"
+msgstr "[-- Vedhæftning #%d: %s --]\n"
 
 #: email/handler.c:1299
 #, fuzzy, c-format
 msgid "[-- Attachment #%d --]\n"
-msgstr "[-- Brevdel #%d --]\n"
+msgstr "[-- Vedhæftning #%d --]\n"
 
 #: email/handler.c:1317
 msgid "One or more parts of this message could not be displayed"
@@ -2793,20 +2913,21 @@ msgstr "En eller flere dele af dette brev kunne ikke vises"
 #: email/handler.c:1390
 #, fuzzy
 msgid "Unable to open 'memory stream'"
-msgstr "Kan ikke åbne midlertidig fil"
+msgstr "Kan ikke åbne 'memory stream'"
 
 #: email/handler.c:1400
 msgid "Unable to open temporary file"
 msgstr "Kan ikke åbne midlertidig fil"
 
 #: email/handler.c:1447
+#, fuzzy
 msgid "failed to re-open 'memory stream'"
-msgstr ""
+msgstr "kunne ikke genåbne 'memory stream'"
 
 #: email/handler.c:1461
 #, fuzzy
 msgid "failed to re-open temporary file"
-msgstr "Kan ikke åbne midlertidig fil"
+msgstr "kunne ikke genåbne midlertidig fil"
 
 #: email/handler.c:1759
 msgid "Error: multipart/signed has no protocol"
@@ -2815,37 +2936,37 @@ msgstr "Fejl: \"multipart/signed\" har ingen \"protocol\"-parameter"
 #: email/handler.c:1829
 #, fuzzy
 msgid "[-- This is an attachment --]\n"
-msgstr "[-- Dette er et bilag --]\n"
+msgstr "[-- Dette er en vedhæftning --]\n"
 
 #. L10N: %s/%s is a MIME type, e.g. "text/plain".
 #: email/handler.c:1834
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported --]\n"
-msgstr "[-- %s/%s er ikke understøttet --]\n"
+msgstr "[-- %s/%s understøttes ikke --]\n"
 
 #. L10N: %s expands to a keystroke/key binding, e.g. 'v'.
 #: email/handler.c:1846
 #, fuzzy, c-format
 msgid "[-- This is an attachment (use '%s' to view this part) --]\n"
-msgstr "[-- Dette er et bilag (brug '%s' for vise denne brevdel) --]\n"
+msgstr "[-- Dette er en vedhæftning (brug '%s' til at vise denne del) --]\n"
 
 #. L10N: %s/%s is a MIME type, e.g. "text/plain".
 #. The last %s expands to a keystroke/key binding, e.g. 'v'.
 #: email/handler.c:1853
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported (use '%s' to view this part) --]\n"
-msgstr "[-- %s/%s er ikke understøttet (brug '%s' for vise denne brevdel) --]\n"
+msgstr "[-- %s/%s understøttes ikke (brug '%s' til at vise denne del) --]\n"
 
 #: email/handler.c:1861
 #, fuzzy
 msgid "[-- This is an attachment (need 'view-attachments' bound to key) --]\n"
-msgstr "[-- Dette er et bilag ('view-attachments' må tildeles en tast) --]\n"
+msgstr "[-- Dette er en vedhæftning ('view-attachments' skal være bundet til en tast) --]\n"
 
 #. L10N: %s/%s is a MIME type, e.g. "text/plain".
 #: email/handler.c:1866
 #, fuzzy, c-format
 msgid "[-- %s/%s is unsupported (need 'view-attachments' bound to key) --]\n"
-msgstr "[-- %s/%s er ikke understøttet ('view-attachments' må tildeles en tast) --]\n"
+msgstr "[-- %s/%s understøttes ikke ('view-attachments' skal være bundet til en tast) --]\n"
 
 #: email/header.c:352 main.c:1425
 #, c-format
@@ -2873,7 +2994,7 @@ msgstr "Ugyldig angivelse for type %s i \"%s\" linje %d"
 #: email/mailcap.c:508
 #, fuzzy
 msgid "Neither mailcap_path nor MAILCAPS specified"
-msgstr "Ingen mailcap-sti er defineret"
+msgstr "Hverken mailcap_path eller MAILCAPS er angivet"
 
 #: email/mailcap.c:535
 #, c-format
@@ -2883,7 +3004,7 @@ msgstr "ingen mailcap-angivelse for type %s"
 #: email/mailcap.c:539
 #, fuzzy, c-format
 msgid "mailcap entry with field '%s' for type %s not found"
-msgstr "ingen mailcap-angivelse for type %s"
+msgstr "mailcap-element med feltet '%s' for typen %s blev ikke fundet"
 
 #: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
@@ -2990,23 +3111,24 @@ msgstr "Autocrypt: "
 #: envelope/window.c:117
 #, fuzzy
 msgid "Newsgroups: "
-msgstr "Intet emne er angivet."
+msgstr "Nyhedsgrupper: "
 
 #. L10N: Compose menu field.  May not want to translate.
 #: envelope/window.c:119
 #, fuzzy
 msgid "Followup-To: "
-msgstr "Opfølg til %s%s?"
+msgstr "Followup-To: "
 
 #. L10N: Compose menu field.  May not want to translate.
 #: envelope/window.c:121
 #, fuzzy
 msgid "X-Comment-To: "
-msgstr "ret Reply-To-feltet"
+msgstr "X-Comment-To: "
 
 #: envelope/window.c:122
+#, fuzzy
 msgid "Headers: "
-msgstr ""
+msgstr "Headere: "
 
 #. L10N: Autocrypt recommendation flag: off.
 #. This is displayed when Autocrypt is turned off.
@@ -3091,73 +3213,73 @@ msgid "Recommendation: "
 msgstr "Anbefaling: "
 
 #: envelope/window.c:560
-#, c-format
+#, fuzzy, c-format
 msgid "(+%d more)"
 msgid_plural "(+%d more)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "(+%d mere)"
+msgstr[1] "(+%d mere)"
 
 #. L10N: e.g. "Option index_format:" plus an error message
 #: expando/config_type.c:84 expando/config_type.c:246
 #, fuzzy, c-format
 msgid "Option %s: "
-msgstr "Tilvalg ved oversættelsen:"
+msgstr "Indstilling %s: "
 
 #. L10N: The 'ymwdHM' should not be translated
 #: expando/node_conddate.c:262
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid time period: '%c', must be one of 'ymwdHM'"
-msgstr ""
+msgstr "Ugyldig tidsperiode: '%c', skal være en af 'ymwdHM'"
 
 #: expando/node_condition.c:181 expando/node_condition.c:199
 #: expando/node_expando.c:410
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing closing '}'"
-msgstr ""
+msgstr "Expando mangler afsluttende '}'"
 
 #. L10N: e.g. "Unknown expando: %{bad}"
 #: expando/node_condition.c:202 expando/node_expando.c:416
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%.*s}"
-msgstr "%s: ukendt variabel"
+msgstr "Ukendt expando: %%{%.*s}"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_condition.c:230 expando/node_condition.c:274
-#, c-format
+#, fuzzy, c-format
 msgid "Conditional expando is missing '%c'"
-msgstr ""
+msgstr "Betinget expando mangler '%c'"
 
 #. L10N: e.g. "Unknown expando: %Q"
 #: expando/node_expando.c:360
 #, fuzzy, c-format
 msgid "Unknown expando: %%%.1s"
-msgstr "%s: ukendt variabel"
+msgstr "Ukendt expando: %%%.1s"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_expando.c:493
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing terminator: '%c'"
-msgstr ""
+msgstr "Expando mangler afsluttende tegn: '%c'"
 
 #. L10N: Padding expandos, %* %> %|, don't use formatting, e.g. %-30x
 #: expando/node_padding.c:242
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be formatted"
-msgstr ""
+msgstr "Udfyldning kan ikke formateres"
 
 #. L10N: Conditional Expandos can only depend on other Expandos
 #. e.g. "%<X?apple>" displays "apple" if "%X" is true.
 #: expando/node_padding.c:252
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be used as a condition"
-msgstr ""
+msgstr "Udfyldning kan ikke bruges som betingelse"
 
 #: external.c:114
 #, fuzzy
 msgid "Bounce tagged messages to: "
-msgstr "Gensend udvalgte breve til: "
+msgstr "Videresend mærkede meddelelser uændret til: "
 
 #: external.c:306 external.c:352 external.c:372
 msgid "Can't create filter process"
@@ -3175,22 +3297,22 @@ msgstr "Ingen udskrivningskommando er defineret"
 #, fuzzy
 msgid "Print message?"
 msgid_plural "Print tagged messages?"
-msgstr[0] "Udskriv brev?"
-msgstr[1] "Udskriv brev?"
+msgstr[0] "Udskriv meddelelsen?"
+msgstr[1] "Udskriv de udvalgte meddelelser?"
 
 #: external.c:459
 #, fuzzy
 msgid "Message printed"
 msgid_plural "Messages printed"
-msgstr[0] "Brevet er udskrevet"
-msgstr[1] "Brevene er udskrevet"
+msgstr[0] "Meddelelse udskrevet"
+msgstr[1] "Meddelelser udskrevet"
 
 #: external.c:463
 #, fuzzy
 msgid "Message could not be printed"
 msgid_plural "Messages could not be printed"
-msgstr[0] "Brevet kunne ikke udskrives"
-msgstr[1] "Brevene kunne ikke udskrives"
+msgstr[0] "Meddelelsen kunne ikke udskrives"
+msgstr[1] "Meddelelserne kunne ikke udskrives"
 
 #. L10N: The highlighted letters must match the "Sort" options
 #: external.c:479
@@ -3215,122 +3337,123 @@ msgstr "Skalkommando: "
 #: external.c:806
 #, fuzzy
 msgid "Copying tagged messages..."
-msgstr "Kopierer %d breve til %s ..."
+msgstr "Kopierer udvalgte meddelelser..."
 
-#: external.c:810
+#. L10N: Prompt to choose a mailbox for copying tagged messages
+#: external.c:811
 #, fuzzy
 msgid "Copy tagged to mailbox"
 msgstr "Kopiér udvalgte til brevbakke"
 
-#: external.c:810
+#: external.c:811
 #, fuzzy
 msgid "Copy to mailbox"
 msgstr "Kopiér til brevbakke"
 
-#: external.c:813
-#, fuzzy
-msgid "Decrypt-copy tagged to mailbox"
-msgstr "Dekryptér-kopiér udvalgte til brevbakke"
-
 #: external.c:814
 #, fuzzy
-msgid "Decrypt-copy to mailbox"
-msgstr "Dekryptér-kopiér til brevbakke"
+msgid "Decrypt-copy tagged to mailbox"
+msgstr "Dekryptér og kopiér udvalgte til brevbakke"
 
-#: external.c:817
+#: external.c:815
 #, fuzzy
-msgid "Decode-copy tagged to mailbox"
-msgstr "Afkod-kopiér udvalgte til brevbakke"
+msgid "Decrypt-copy to mailbox"
+msgstr "Dekryptér og kopiér til brevbakke"
 
 #: external.c:818
 #, fuzzy
+msgid "Decode-copy tagged to mailbox"
+msgstr "Afkod og kopiér udvalgte til brevbakke"
+
+#: external.c:819
+#, fuzzy
 msgid "Decode-copy to mailbox"
-msgstr "Afkod-kopiér til brevbakke"
+msgstr "Afkod og kopiér til brevbakke"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:825
+#: external.c:826
 #, fuzzy
 msgid "Saving tagged messages..."
-msgstr "Udskriv udvalgte breve?"
+msgstr "Gemmer udvalgte meddelelser..."
 
-#: external.c:829
+#: external.c:830
 #, fuzzy
 msgid "Save tagged to mailbox"
 msgstr "Gem udvalgte i brevbakke"
 
-#: external.c:829
+#: external.c:830
 #, fuzzy
 msgid "Save to mailbox"
 msgstr "Gem i brevbakke"
 
-#: external.c:832
-#, fuzzy
-msgid "Decrypt-save tagged to mailbox"
-msgstr "Dekryptér-gem udvalgte i brevbakke"
-
 #: external.c:833
 #, fuzzy
-msgid "Decrypt-save to mailbox"
-msgstr "Dekryptér-gem i brevbakke"
+msgid "Decrypt-save tagged to mailbox"
+msgstr "Dekryptér og gem udvalgte i brevbakke"
 
-#: external.c:836
+#: external.c:834
 #, fuzzy
-msgid "Decode-save tagged to mailbox"
-msgstr "Afkod-gem udvalgte i brevbakke"
+msgid "Decrypt-save to mailbox"
+msgstr "Dekryptér og gem i brevbakke"
 
 #: external.c:837
 #, fuzzy
-msgid "Decode-save to mailbox"
-msgstr "Afkod-gem i brevbakke"
+msgid "Decode-save tagged to mailbox"
+msgstr "Afkod og gem udvalgte i brevbakke"
 
-#: external.c:880
+#: external.c:838
+#, fuzzy
+msgid "Decode-save to mailbox"
+msgstr "Afkod og gem i brevbakke"
+
+#: external.c:881
 #, c-format
 msgid "Copying to %s..."
 msgstr "Kopierer til %s ..."
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1034
+#: external.c:1035
 #, fuzzy
 msgid "Error saving tagged messages"
-msgstr "Udskriv udvalgte breve?"
+msgstr "Fejl ved lagring af udvalgte meddelelser"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1039
+#: external.c:1040
 #, fuzzy
 msgid "Error saving message"
-msgstr "Fejl ved afsendelse af brev"
+msgstr "Fejl ved lagring af meddelelse"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1046
+#: external.c:1047
 #, fuzzy
 msgid "Error copying tagged messages"
-msgstr "Kopierer %d breve til %s ..."
+msgstr "Fejl ved kopiering af udvalgte meddelelser"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1051
+#: external.c:1052
 #, fuzzy
 msgid "Error copying message"
-msgstr "Fejl ved gensending af brev"
+msgstr "Fejl ved kopiering af meddelelse"
 
-#: external.c:1121
+#: external.c:1122
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "Omdan til %s ved afsendelse?"
 
-#: external.c:1132
+#: external.c:1133
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "\"Content-Type\" ændret til %s"
 
-#: external.c:1137
-#, fuzzy, c-format
-msgid "Character set changed to %s; not converting"
-msgstr "Tegnsæt ændret til %s; omdanner ikke"
-
 #: external.c:1138
 #, fuzzy, c-format
+msgid "Character set changed to %s; not converting"
+msgstr "Tegnsættet er ændret til %s; konverterer ikke"
+
+#: external.c:1139
+#, fuzzy, c-format
 msgid "Character set changed to %s; converting"
-msgstr "Tegnsæt ændret til %s; omdanner"
+msgstr "Tegnsættet er ændret til %s; konverterer"
 
 #: flags.c:390 gui/thread.c:1400 gui/thread.c:1467 gui/thread.c:1567
 #: index/functions.c:858 index/functions.c:1502 index/functions.c:1633
@@ -3362,7 +3485,7 @@ msgstr " ('?' for en liste): "
 #: gui/curs_lib.c:531
 #, fuzzy, c-format
 msgid "Enter keys (%s to abort): "
-msgstr "Anfør nøgler (^G afbryder): "
+msgstr "Indtast taster (%s for at afbryde): "
 
 #: gui/curs_lib.c:584
 #, c-format
@@ -3473,13 +3596,15 @@ msgstr "Filtrér brevdel gennem en skalkommando"
 
 #. L10N: Help for Attach Function: <group-alternatives>
 #: gui/opcodes.h:78
+#, fuzzy
 msgid "Group tagged attachments into a new 'multipart/alternative'"
-msgstr ""
+msgstr "Gruppér udvalgte vedhæftninger i en ny 'multipart/alternative'"
 
 #. L10N: Help for Attach Function: <group-multilingual>
 #: gui/opcodes.h:80
+#, fuzzy
 msgid "Group tagged attachments into a new 'multipart/multilingual'"
-msgstr ""
+msgstr "Gruppér udvalgte vedhæftninger i en ny 'multipart/multilingual'"
 
 #. L10N: Help for Attach Function: <group-related>
 #: gui/opcodes.h:82
@@ -3525,8 +3650,9 @@ msgstr "Fjern slet-markering fra den aktuelle listning"
 
 #. L10N: Help for Attach Function: <ungroup-attachments>
 #: gui/opcodes.h:96
+#, fuzzy
 msgid "Ungroup the children of the current 'multipart' attachment"
-msgstr ""
+msgstr "Ophæv grupperingen af den aktuelle 'multipart'-vedhæftnings underdele"
 
 #. L10N: Help for Attach Function: <update-encoding>
 #: gui/opcodes.h:98
@@ -3632,8 +3758,9 @@ msgstr "Skift filkatalog"
 
 #. L10N: Help for Browser Function: <goto-folder>
 #: gui/opcodes.h:145
+#, fuzzy
 msgid "Change the directory to '$folder'"
-msgstr ""
+msgstr "Skift mappe til '$folder'"
 
 #. L10N: Help for Browser Function: <goto-home>
 #: gui/opcodes.h:147
@@ -3661,18 +3788,21 @@ msgstr "Gå ned i et katalog"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-read>
 #: gui/opcodes.h:155
+#, fuzzy
 msgid "Mark all articles in newsgroup as read"
-msgstr ""
+msgstr "Markér alle artikler i nyhedsgruppen som læst"
 
 #. L10N: Help for Browser Function: <nntp-mark-newsgroup-unread>
 #: gui/opcodes.h:157
+#, fuzzy
 msgid "Mark all articles in newsgroup as unread"
-msgstr ""
+msgstr "Markér alle artikler i nyhedsgruppen som ulæst"
 
 #. L10N: Help for Browser Function: <reload-active>
 #: gui/opcodes.h:159
+#, fuzzy
 msgid "Load list of all newsgroups from NNTP server"
-msgstr ""
+msgstr "Indlæs listen over alle nyhedsgrupper fra NNTP-serveren"
 
 #. L10N: Help for Browser Function: <rename-mailbox>
 #: gui/opcodes.h:161
@@ -4518,13 +4648,15 @@ msgstr "Fremvis et brev"
 
 #. L10N: Help for Index Function: <edit-raw-message-readonly>
 #: gui/opcodes.h:485
+#, fuzzy
 msgid "Open the raw message read-only in an editor"
-msgstr ""
+msgstr "Åbn den rå meddelelse skrivebeskyttet i et redigeringsprogram"
 
 #. L10N: Help for Index Function: <edit-raw-message>
 #: gui/opcodes.h:487
+#, fuzzy
 msgid "Edit the raw message"
-msgstr ""
+msgstr "Redigér den rå meddelelse"
 
 #. L10N: Help for Index Function: <edit-tags-then-hide>
 #: gui/opcodes.h:489
@@ -4534,8 +4666,9 @@ msgstr "Du er ved første brev."
 
 #. L10N: Help for Index Function: <edit-tags>
 #: gui/opcodes.h:491
+#, fuzzy
 msgid "Edit tags (IMAP and Notmuch only)"
-msgstr ""
+msgstr "Redigér tags (kun IMAP og Notmuch)"
 
 #. L10N: Help for Index Function: <edit-x-label>
 #: gui/opcodes.h:493
@@ -4545,8 +4678,9 @@ msgstr "Tilføj, ændr eller slet en beskeds etiket"
 
 #. L10N: Help for Index Function: <hide-message>
 #: gui/opcodes.h:495
+#, fuzzy
 msgid "Mark the current message for hiding (executed on mailbox sync)"
-msgstr ""
+msgstr "Markér det aktuelle brev til skjulning (udføres ved synkronisering af brevbakken)"
 
 #. L10N: Help for Index Function: <imap-fetch-mail>
 #: gui/opcodes.h:497
@@ -4874,8 +5008,9 @@ msgstr "Opfølg til %s%s?"
 
 #. L10N: Help for Index Mail Function: <nntp-forward-to-group>
 #: gui/opcodes.h:608
+#, fuzzy
 msgid "Forward to newsgroup"
-msgstr ""
+msgstr "Videresend til nyhedsgruppe"
 
 #. L10N: Help for Index Mail Function: <reply-to-all>
 #: gui/opcodes.h:610
@@ -4927,28 +5062,33 @@ msgstr "Lav en genvejstast-makro for det aktuelle brev"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query-readonly>
 #: gui/opcodes.h:630
+#, fuzzy
 msgid "Generate a read-only virtual folder from a query"
-msgstr ""
+msgstr "Opret en skrivebeskyttet virtuel mappe fra en forespørgsel"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-create-from-query>
 #: gui/opcodes.h:632
+#, fuzzy
 msgid "Generate a virtual folder from a query"
-msgstr ""
+msgstr "Opret en virtuel mappe fra en forespørgsel"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-reset-window>
 #: gui/opcodes.h:634
+#, fuzzy
 msgid "Reset the time window of the virtual folder to the present"
-msgstr ""
+msgstr "Nulstil den virtuelle mappes tidsvindue til nu"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-back>
 #: gui/opcodes.h:636
+#, fuzzy
 msgid "Shift the time window of the virtual folder backwards"
-msgstr ""
+msgstr "Flyt den virtuelle mappes tidsvindue bagud"
 
 #. L10N: Help for Index Notmuch Function: <vfolder-shift-window-forward>
 #: gui/opcodes.h:638
+#, fuzzy
 msgid "Shift the time window of the virtual folder forwards"
-msgstr ""
+msgstr "Flyt den virtuelle mappes tidsvindue frem"
 
 #. L10N: Help for Pgp, Smime Function: <display-details>
 #: gui/opcodes.h:646
@@ -4964,18 +5104,21 @@ msgstr "Vis nøglens bruger-id"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
+#, fuzzy
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "Åbn mailinglistens arkiv"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
+#, fuzzy
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Få hjælp til mailinglisten"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
+#, fuzzy
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Kontakt mailinglistens ejer"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
@@ -5081,8 +5224,9 @@ msgstr "Flyt element til bunden af skærmen"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
+#, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "Udfør omtrentlig søgning i sidepanelet"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
@@ -5174,9 +5318,9 @@ msgid "Execute a macro"
 msgstr "Udfør makro"
 
 #: gui/thread.c:109
-#, c-format
+#, fuzzy, c-format
 msgid "Cannot use 'last-' prefix with 'threads' for %s"
-msgstr ""
+msgstr "Præfikset 'last-' kan ikke bruges sammen med 'threads' for %s"
 
 #: gui/thread.c:1496
 msgid "Parent message is not available"
@@ -5191,115 +5335,138 @@ msgid "Parent message is not visible in this limited view"
 msgstr "Forrige brev i tråden er ikke synligt i afgrænset oversigt"
 
 #: hcache/config.c:52 hcache/config.c:140
-#, c-format
+#, fuzzy, c-format
 msgid "Set option %s before setting %s"
-msgstr ""
+msgstr "Angiv indstillingen %s, før du angiver %s"
 
 #. L10N: This applies to the "$header_cache_compress_level" config variable.
 #. It shows the minimum and maximum values, e.g. 'between 1 and 22'
 #. L10N: This applies to the "$wrap_headers" config variable.
 #. L10N: This applies to the "$key_timeout_idle" and "$key_timeout_partial" config variables.
 #: hcache/config.c:157 mutt_config.c:66 send/config.c:69
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s must be between %d and %d inclusive"
-msgstr ""
+msgstr "Indstillingen %s skal være mellem %d og %d inklusive"
 
 #: help.c:51
+#, fuzzy
 msgid "message is tagged"
-msgstr ""
+msgstr "meddelelsen er udvalgt"
 
 #: help.c:52
+#, fuzzy
 msgid "message is flagged"
-msgstr ""
+msgstr "meddelelsen har en statusindikator"
 
 #: help.c:53
+#, fuzzy
 msgid "message is deleted"
-msgstr ""
+msgstr "meddelelsen er markeret til sletning"
 
 #: help.c:54
+#, fuzzy
 msgid "attachment is deleted"
-msgstr ""
+msgstr "vedhæftningen er markeret til sletning"
 
 #: help.c:55
+#, fuzzy
 msgid "message has been replied to"
-msgstr ""
+msgstr "der er svaret på meddelelsen"
 
 #: help.c:56
+#, fuzzy
 msgid "message has been read"
-msgstr ""
+msgstr "meddelelsen er læst"
 
 #: help.c:57
+#, fuzzy
 msgid "message is new"
-msgstr ""
+msgstr "meddelelsen er ny"
 
 #: help.c:58
+#, fuzzy
 msgid "thread has been read"
-msgstr ""
+msgstr "tråden er læst"
 
 #: help.c:59
+#, fuzzy
 msgid "thread has at least one new message"
-msgstr ""
+msgstr "tråden har mindst én ny meddelelse"
 
 #: help.c:60
-#, c-format
+#, fuzzy, c-format
 msgid "message has been read (%S expando)"
-msgstr ""
+msgstr "meddelelsen er læst (%S-expando)"
 
 #: help.c:61
+#, fuzzy
 msgid "message has been read (%Z expando)"
-msgstr ""
+msgstr "meddelelsen er læst (%Z-expando)"
 
 #: help.c:70
+#, fuzzy
 msgid "message signed with a verified key"
-msgstr ""
+msgstr "meddelelsen er underskrevet med en verificeret nøgle"
 
 #: help.c:71
+#, fuzzy
 msgid "message is PGP-encrypted"
-msgstr ""
+msgstr "meddelelsen er PGP-krypteret"
 
 #: help.c:72
+#, fuzzy
 msgid "message is signed"
-msgstr ""
+msgstr "meddelelsen er underskrevet"
 
 #: help.c:73
+#, fuzzy
 msgid "message contains a PGP key"
-msgstr ""
+msgstr "meddelelsen indeholder en PGP-nøgle"
 
 #: help.c:74
+#, fuzzy
 msgid "message has no cryptography information"
-msgstr ""
+msgstr "meddelelsen indeholder ingen kryptografiske oplysninger"
 
 #: help.c:83
+#, fuzzy
 msgid "message is not To: you"
-msgstr ""
+msgstr "meddelelsen er ikke adresseret til dig"
 
 #: help.c:84
+#, fuzzy
 msgid "message is To: you and only you"
-msgstr ""
+msgstr "meddelelsen er adresseret til dig og kun dig"
 
 #: help.c:85
+#, fuzzy
 msgid "message is To: you"
-msgstr ""
+msgstr "meddelelsen er adresseret til dig"
 
 #: help.c:86
+#, fuzzy
 msgid "message is Cc: to you"
-msgstr ""
+msgstr "meddelelsen har dig på Cc"
 
 #: help.c:87
+#, fuzzy
 msgid "message is From: you"
-msgstr ""
+msgstr "meddelelsen er fra dig"
 
 #: help.c:88
+#, fuzzy
 msgid "message is sent to a subscribed mailing list"
-msgstr ""
+msgstr "meddelelsen er sendt til en mailingliste, du abonnerer på"
 
 #: help.c:89
+#, fuzzy
 msgid "you are in the Reply-To: list"
-msgstr ""
+msgstr "du er på listen i Reply-To:"
 
 #: help.c:111
+#, fuzzy
 msgid "Message flags:"
-msgstr ""
+msgstr "Meddelelsesflag:"
 
 #: help.c:263
 #, c-format
@@ -5309,7 +5476,7 @@ msgstr "Hjælp for %s"
 #: history/dlg_history.c:156
 #, fuzzy, c-format
 msgid "History '%s'"
-msgstr "Forespørgsel: '%s'"
+msgstr "Historik '%s'"
 
 #: history/history.c:221 history/history.c:607
 #, c-format
@@ -5334,8 +5501,9 @@ msgid "Can't create temporary file"
 msgstr "Kan ikke oprette midlertidig fil"
 
 #: hooks/commands.c:43
+#, fuzzy
 msgid "Run a command when switching to a matching account"
-msgstr ""
+msgstr "Kør en kommando, når der skiftes til en matchende konto"
 
 #: hooks/commands.c:44
 #, fuzzy
@@ -5343,8 +5511,9 @@ msgid "account-hook <regex> <command>"
 msgstr "account-hook <regex> <command>"
 
 #: hooks/commands.c:47
+#, fuzzy
 msgid "Define charset alias for languages"
-msgstr ""
+msgstr "Definér et tegnsætalias for sprog"
 
 #: hooks/commands.c:48
 #, fuzzy
@@ -5352,8 +5521,9 @@ msgid "charset-hook <alias> <charset>"
 msgstr "charset-hook <alias> <charset>"
 
 #: hooks/commands.c:51
+#, fuzzy
 msgid "Specify which keyid to use for recipients matching regex"
-msgstr ""
+msgstr "Angiv, hvilket keyid der skal bruges til modtagere, som matcher regex"
 
 #: hooks/commands.c:52
 #, fuzzy
@@ -5361,8 +5531,9 @@ msgid "crypt-hook <regex> <keyid>"
 msgstr "crypt-hook <regex> <keyid>"
 
 #: hooks/commands.c:55
+#, fuzzy
 msgid "Pattern rule to set the save location for outgoing mail"
-msgstr ""
+msgstr "Mønsterregel til angivelse af lagringssted for udgående e-mail"
 
 #: hooks/commands.c:56
 #, fuzzy
@@ -5370,8 +5541,9 @@ msgid "fcc-hook <pattern> <mailbox>"
 msgstr "fcc-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:59
+#, fuzzy
 msgid "Equivalent to both `fcc-hook` and `save-hook`"
-msgstr ""
+msgstr "Svarende til både `fcc-hook` og `save-hook`"
 
 #: hooks/commands.c:60
 #, fuzzy
@@ -5379,8 +5551,9 @@ msgid "fcc-save-hook <pattern> <mailbox>"
 msgstr "fcc-save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:63
+#, fuzzy
 msgid "Run a command upon entering a folder matching regex"
-msgstr ""
+msgstr "Kør en kommando, når der åbnes en mappe, der matcher regex"
 
 #: hooks/commands.c:64
 #, fuzzy
@@ -5388,8 +5561,9 @@ msgid "folder-hook [ -noregex ] <regex> <command>"
 msgstr "folder-hook [ -noregex ] <regex> <command>"
 
 #: hooks/commands.c:67
+#, fuzzy
 msgid "Define a system-specific alias for a character set"
-msgstr ""
+msgstr "Definér et systemspecifikt alias for et tegnsæt"
 
 #: hooks/commands.c:68
 #, fuzzy
@@ -5397,8 +5571,9 @@ msgid "iconv-hook <charset> <local-charset>"
 msgstr "iconv-hook <charset> <local-charset>"
 
 #: hooks/commands.c:71
+#, fuzzy
 msgid "Create dynamic index format strings"
-msgstr ""
+msgstr "Opret dynamiske indeksformatstrenge"
 
 #: hooks/commands.c:72
 #, fuzzy
@@ -5406,8 +5581,9 @@ msgid "index-format-hook <name> [!]<pattern> <format-string>"
 msgstr "index-format-hook <name> [!]<pattern> <format-string>"
 
 #: hooks/commands.c:75
+#, fuzzy
 msgid "On leaving a mailbox, move read messages matching a regex"
-msgstr ""
+msgstr "Flyt læste breve, der matcher regex, når en brevbakke forlades"
 
 #: hooks/commands.c:76
 #, fuzzy
@@ -5415,8 +5591,9 @@ msgid "mbox-hook [ -noregex ] <regex> <mailbox>"
 msgstr "mbox-hook [ -noregex ] <regex> <mailbox>"
 
 #: hooks/commands.c:79
+#, fuzzy
 msgid "Run a command when viewing a message matching patterns"
-msgstr ""
+msgstr "Kør en kommando, når der vises en meddelelse, der matcher mønstre"
 
 #: hooks/commands.c:80
 #, fuzzy
@@ -5424,8 +5601,9 @@ msgid "message-hook <pattern> <command>"
 msgstr "message-hook <pattern> <command>"
 
 #: hooks/commands.c:83
+#, fuzzy
 msgid "Run a command when replying to messages matching a pattern"
-msgstr ""
+msgstr "Kør en kommando, når der svares på meddelelser, der matcher et mønster"
 
 #: hooks/commands.c:84
 #, fuzzy
@@ -5433,8 +5611,9 @@ msgid "reply-hook <pattern> <command>"
 msgstr "reply-hook <pattern> <command>"
 
 #: hooks/commands.c:87
+#, fuzzy
 msgid "Set default save folder for messages"
-msgstr ""
+msgstr "Angiv standardmappe til lagring af meddelelser"
 
 #: hooks/commands.c:88
 #, fuzzy
@@ -5442,8 +5621,9 @@ msgid "save-hook <pattern> <mailbox>"
 msgstr "save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:91
+#, fuzzy
 msgid "Run a command when sending a message, new or reply, matching a pattern"
-msgstr ""
+msgstr "Kør en kommando ved afsendelse af en ny meddelelse eller et svar, der matcher et mønster"
 
 #: hooks/commands.c:92
 #, fuzzy
@@ -5451,8 +5631,9 @@ msgid "send-hook <pattern> <command>"
 msgstr "send-hook <pattern> <command>"
 
 #: hooks/commands.c:95
+#, fuzzy
 msgid "Run command whenever a composed message is edited"
-msgstr ""
+msgstr "Kør en kommando, hver gang en skrevet meddelelse redigeres"
 
 #: hooks/commands.c:96
 #, fuzzy
@@ -5460,8 +5641,9 @@ msgid "send2-hook <pattern> <command>"
 msgstr "send2-hook <pattern> <command>"
 
 #: hooks/commands.c:99
+#, fuzzy
 msgid "Run a command before NeoMutt exits"
-msgstr ""
+msgstr "Kør en kommando, før NeoMutt afsluttes"
 
 #: hooks/commands.c:100
 #, fuzzy
@@ -5469,8 +5651,9 @@ msgid "shutdown-hook <command>"
 msgstr "shutdown-hook <command>"
 
 #: hooks/commands.c:103
+#, fuzzy
 msgid "Run a command when NeoMutt starts up"
-msgstr ""
+msgstr "Kør en kommando, når NeoMutt starter"
 
 #: hooks/commands.c:104
 #, fuzzy
@@ -5478,8 +5661,9 @@ msgid "startup-hook <command>"
 msgstr "startup-hook <command>"
 
 #: hooks/commands.c:107
+#, fuzzy
 msgid "Run a command after a specified timeout or idle period"
-msgstr ""
+msgstr "Kør en kommando efter en angivet timeout- eller inaktivitetsperiode"
 
 #: hooks/commands.c:108
 #, fuzzy
@@ -5487,8 +5671,9 @@ msgid "timeout-hook <command>"
 msgstr "timeout-hook <command>"
 
 #: hooks/commands.c:111
+#, fuzzy
 msgid "Remove hooks of a given type"
-msgstr ""
+msgstr "Fjern hooks af en bestemt type"
 
 #: hooks/commands.c:112
 #, fuzzy
@@ -5496,8 +5681,9 @@ msgid "unhook { * | <hook-type> }"
 msgstr "unhook { * | <hook-type> }"
 
 #: hooks/commands.c:116
+#, fuzzy
 msgid "Show a list of all the hooks"
-msgstr ""
+msgstr "Vis en liste over alle hooks"
 
 #: hooks/commands.c:117
 #, fuzzy
@@ -5507,7 +5693,7 @@ msgstr "hooks"
 #: hooks/dump.c:244
 #, fuzzy, c-format
 msgid "%s: No Hooks are configured"
-msgstr "Ingen PGP-ressource er konfigureret"
+msgstr "%s: Ingen hooks er konfigureret"
 
 #: hooks/parse.c:587 hooks/parse.c:825
 msgid "current mailbox shortcut '^' is unset"
@@ -5538,7 +5724,7 @@ msgstr "unhook: Kan ikke slette en %s inde fra en %s"
 #: imap/auth.c:158
 #, fuzzy
 msgid "No authenticators available or wrong credentials"
-msgstr "Ingen godkendelsesmetode kan bruges"
+msgstr "Ingen autentificeringsmetoder tilgængelige eller forkerte loginoplysninger"
 
 #. L10N: (%s) is the method name, e.g. Anonymous, CRAM-MD5, GSSAPI, SASL
 #: imap/auth_anon.c:56 imap/auth_cram.c:102 imap/auth_gsasl.c:65
@@ -5555,12 +5741,12 @@ msgstr "Godkender (%s) ..."
 #: pop/auth.c:386 send/smtp.c:883 send/smtp.c:959 send/smtp.c:1063
 #, fuzzy, c-format
 msgid "%s authentication failed"
-msgstr "SASL-godkendelse slog fejl"
+msgstr "%s-godkendelse mislykkedes"
 
 #: imap/auth_gsasl.c:147 pop/auth.c:148
 #, fuzzy
 msgid "SASL authentication failed"
-msgstr "SASL-godkendelse fejlede"
+msgstr "SASL-godkendelse mislykkedes"
 
 #: imap/auth_login.c:53
 msgid "LOGIN disabled on this server"
@@ -5622,57 +5808,57 @@ msgstr "Brevbakke omdøbt"
 #: imap/command.c:218
 #, fuzzy, c-format
 msgid "Connection lost. Retrying in %u seconds..."
-msgstr "Forbindelse til %s er lukket"
+msgstr "Forbindelsen blev afbrudt. Prøver igen om %u sekunder..."
 
 #: imap/command.c:227
 #, fuzzy, c-format
 msgid "Reconnected to %s"
-msgstr "Forbinder til %s ..."
+msgstr "Forbindelsen til %s blev genetableret"
 
 #: imap/command.c:232
 #, fuzzy, c-format
 msgid "Reopened mailbox on %s"
-msgstr "Omdøb brevbakke %s to: "
+msgstr "Brevbakken på %s blev genåbnet"
 
 #: imap/command.c:236
 #, fuzzy, c-format
 msgid "Reconnected to %s but failed to reopen mailbox"
-msgstr "Kunne ikke genåbne brevbakke"
+msgstr "Forbindelsen til %s blev genetableret, men brevbakken kunne ikke genåbnes"
 
 #: imap/command.c:248
-#, c-format
+#, fuzzy, c-format
 msgid "Failed to reconnect to %s after %d attempts"
-msgstr ""
+msgstr "Kunne ikke genetablere forbindelsen til %s efter %d forsøg"
 
 #: imap/command.c:254
-#, c-format
+#, fuzzy, c-format
 msgid "Reconnection to %s failed. Will retry automatically."
-msgstr ""
+msgstr "Kunne ikke genetablere forbindelsen til %s. Prøver automatisk igen."
 
 #: imap/command.c:1344
 #, fuzzy, c-format
 msgid "IMAP command failed: %s"
-msgstr "Komprimeringskommando fejlede: %s"
+msgstr "IMAP-kommando mislykkedes: %s"
 
 #: imap/command.c:1610
 #, fuzzy, c-format
 msgid "Connection to %s timed out waiting for IDLE response"
-msgstr "Forbindelse til %s fik timeout"
+msgstr "Timeout ved ventning på IDLE-svar fra %s"
 
 #: imap/command.c:1634
 #, fuzzy, c-format
 msgid "IDLE command failed for %s"
-msgstr "Komprimeringskommando fejlede: %s"
+msgstr "IDLE-kommando mislykkedes for %s"
 
 #: imap/config.c:60 pop/config.c:60 send/config.c:92
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s: %s is not a valid authenticator"
-msgstr ""
+msgstr "Indstilling %s: %s er ikke en gyldig autentificeringsmetode"
 
 #: imap/imap.c:121
 #, fuzzy, c-format
 msgid "Could not subscribe to %s"
-msgstr "Abonnerer på %s"
+msgstr "Kunne ikke abonnere på %s"
 
 #: imap/imap.c:126 imap/imap.c:1452
 #, c-format
@@ -5682,7 +5868,7 @@ msgstr "Abonnerer på %s"
 #: imap/imap.c:170
 #, fuzzy, c-format
 msgid "Could not unsubscribe from %s"
-msgstr "Afmeldt fra %s"
+msgstr "Kunne ikke afmelde abonnementet på %s"
 
 #: imap/imap.c:175 imap/imap.c:1454
 #, c-format
@@ -5690,8 +5876,9 @@ msgid "Unsubscribed from %s"
 msgstr "Afmeldt fra %s"
 
 #: imap/imap.c:189
+#, fuzzy
 msgid "Subscribe to an IMAP mailbox"
-msgstr ""
+msgstr "Abonnér på en IMAP-brevbakke"
 
 #: imap/imap.c:190
 #, fuzzy
@@ -5699,8 +5886,9 @@ msgid "subscribe-to <imap-folder-uri>"
 msgstr "subscribe-to <imap-folder-uri>"
 
 #: imap/imap.c:193
+#, fuzzy
 msgid "Unsubscribe from an IMAP mailbox"
-msgstr ""
+msgstr "Afmeld abonnementet på en IMAP-brevbakke"
 
 #: imap/imap.c:194
 #, fuzzy
@@ -5710,7 +5898,7 @@ msgstr "unsubscribe-from <imap-folder-uri>"
 #: imap/imap.c:217
 #, fuzzy
 msgid "This IMAP server is ancient. NeoMutt does not work with it."
-msgstr "Forældet IMAP-server. NeoMutt kan ikke bruge den."
+msgstr "Denne IMAP-server er forældet. NeoMutt fungerer ikke med den."
 
 #: imap/imap.c:552
 #, c-format
@@ -5725,12 +5913,12 @@ msgstr "Lukker forbindelsen til %s ..."
 #: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
-msgstr "Søgning afbrudt"
+msgstr "Overførsel afbrudt"
 
 #: imap/imap.c:751
-#, c-format
+#, fuzzy, c-format
 msgid "Download stalled - no data received for %d seconds"
-msgstr ""
+msgstr "Overførslen er gået i stå – ingen data modtaget i %d sekunder"
 
 #: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
@@ -5758,8 +5946,8 @@ msgstr "Afmelder %s ..."
 #, fuzzy, c-format
 msgid "Copying %d message to %s..."
 msgid_plural "Copying %d messages to %s..."
-msgstr[0] "Kopierer %d breve til %s ..."
-msgstr[1] "Kopierer %d breve til %s ..."
+msgstr[0] "Kopierer %d meddelelse til %s..."
+msgstr[1] "Kopierer %d meddelelser til %s..."
 
 #: imap/imap.c:1640 imap/imap.c:2422 imap/message.c:1845 muttlib.c:753
 #, c-format
@@ -5774,15 +5962,15 @@ msgstr "Sletning slog fejl"
 #, fuzzy, c-format
 msgid "Marking %d message deleted..."
 msgid_plural "Marking %d messages deleted..."
-msgstr[0] "Markerer %d breve slettet ..."
-msgstr[1] "Markerer %d breve slettet ..."
+msgstr[0] "Markerer %d meddelelse til sletning..."
+msgstr[1] "Markerer %d meddelelser til sletning..."
 
 #: imap/imap.c:1791
 #, fuzzy, c-format
 msgid "Saving changed message... [%d/%d]"
 msgid_plural "Saving changed messages... [%d/%d]"
-msgstr[0] "Gemmer ændrede breve ... [%d/%d]"
-msgstr[1] "Gemmer ændrede breve ... [%d/%d]"
+msgstr[0] "Gemmer ændret meddelelse... [%d/%d]"
+msgstr[1] "Gemmer ændrede meddelelser... [%d/%d]"
 
 #: imap/imap.c:1834
 msgid "Error saving flags. Close anyway?"
@@ -5812,17 +6000,18 @@ msgstr "Fejl ved åbning af brevbakke"
 #: imap/imap.c:2534
 #, fuzzy
 msgid "IMAP server doesn't support custom flags"
-msgstr "SMTP-server understøtter ikke godkendelse"
+msgstr "IMAP-serveren understøtter ikke brugerdefinerede flag"
 
 #: imap/imap.c:2578
 #, fuzzy
 msgid "Invalid IMAP flags"
-msgstr "Ugyldigt   "
+msgstr "Ugyldige IMAP-flag"
 
 #. L10N: This prompt is made if the user hits Ctrl-C when opening an IMAP mailbox
 #: imap/message.c:515
+#, fuzzy
 msgid "Abort download and close mailbox?"
-msgstr ""
+msgstr "Afbryd overførslen, og luk brevbakken?"
 
 #: imap/message.c:716 imap/message.c:859
 msgid "Evaluating cache..."
@@ -5831,7 +6020,7 @@ msgstr "Evaluerer cache ..."
 #: imap/message.c:952
 #, fuzzy
 msgid "Fetching flag updates..."
-msgstr "Henter brevhoveder ..."
+msgstr "Henter opdateringer af flag..."
 
 #. L10N: After opening an IMAP mailbox using QRESYNC, Mutt performs a quick
 #. sanity check.  If that fails, Mutt reopens the mailbox using a normal
@@ -5839,12 +6028,12 @@ msgstr "Henter brevhoveder ..."
 #: imap/message.c:1085
 #, fuzzy
 msgid "QRESYNC failed.  Reopening mailbox."
-msgstr "Kunne ikke genåbne brevbakke"
+msgstr "QRESYNC mislykkedes. Genåbner brevbakken."
 
 #: imap/message.c:1154
 #, fuzzy
 msgid "Unable to fetch headers from this IMAP server version"
-msgstr "Kan ikke hente brevhoveder fra denne version IMAP-server"
+msgstr "Kan ikke hente headere fra denne version af IMAP-serveren"
 
 #: imap/message.c:1176 index/functions.c:3454 nntp/nntp.c:1291 pop/pop.c:391
 msgid "Fetching message headers..."
@@ -5859,11 +6048,11 @@ msgstr "Uploader brev ..."
 msgid "Copying message %d to %s..."
 msgstr "Kopierer brev %d til %s ..."
 
-#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1071
 msgid "Fetching message..."
 msgstr "Henter brev ..."
 
-#: imap/message.c:2084 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1048
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "Brevindekset er forkert. Prøv at genåbne brevbakken."
 
@@ -5873,17 +6062,18 @@ msgid "Header search without header name: %s"
 msgstr "Headersøgning uden et headernavn: %s"
 
 #: imap/search.c:184
-#, c-format
+#, fuzzy, c-format
 msgid "Server-side custom search not supported: %s"
-msgstr ""
+msgstr "Brugerdefineret søgning på serveren understøttes ikke: %s"
 
 #: imap/util.c:660
 msgid "Continue?"
 msgstr "Fortsæt?"
 
 #: index/commands.c:41
+#, fuzzy
 msgid "Apply regex-based rewriting to message subjects"
-msgstr ""
+msgstr "Anvend regex-baseret omskrivning af meddelelsesemner"
 
 #: index/commands.c:42
 #, fuzzy
@@ -5891,8 +6081,9 @@ msgid "subject-regex <regex> <replacement>"
 msgstr "subject-regex <regex> <replacement>"
 
 #: index/commands.c:45
+#, fuzzy
 msgid "Remove subject-rewriting rules"
-msgstr ""
+msgstr "Fjern regler for omskrivning af emner"
 
 #: index/commands.c:46
 #, fuzzy
@@ -5901,18 +6092,21 @@ msgstr "unsubject-regex { * | <regex> }"
 
 #. L10N: $status_format default format
 #: index/config.c:123
+#, fuzzy
 msgid "-%r-NeoMutt: %D [Msgs:%<M?%M/>%m%<n? New:%n>%<o? Old:%o>%<d? Del:%d>%<F? Flag:%F>%<t? Tag:%t>%<p? Post:%p>%<b? Inc:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
-msgstr ""
+msgstr "-%r-NeoMutt: %D [Brev:%<M?%M/>%m%<n? Nye:%n>%<o? Gamle:%o>%<d? Slet.: %d>%<F? Flag:%F>%<t? Udvalgt:%t>%<p? Kladder:%p>%<b? Ind:%b>%<l? Afgrænsning: %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
 
 #. L10N: $ts_icon_format default format
 #: index/config.c:136
+#, fuzzy
 msgid "M%<n?AIL&ail>"
-msgstr ""
+msgstr "B%<n?REV&rev>"
 
 #. L10N: $ts_status_format default format
 #: index/config.c:140
+#, fuzzy
 msgid "NeoMutt with %<m?%m messages&no messages>%<n? [%n NEW]>"
-msgstr ""
+msgstr "NeoMutt med %<m?%m meddelelser&ingen meddelelser>%<n? [%n NYE]>"
 
 #: index/dlg_index.c:103 index/dlg_index.c:118
 msgid "Quit"
@@ -5928,13 +6122,14 @@ msgstr "Gruppe"
 
 #: index/dlg_index.c:122 mlist/dlg_mlist.c:49 mlist/functions.c:48
 #: pager/dlg_pager.c:107
+#, fuzzy
 msgid "Post"
-msgstr ""
+msgstr "Opslå"
 
 #: index/dlg_index.c:123 pager/dlg_pager.c:108
 #, fuzzy
 msgid "Followup"
-msgstr "Opfølg til %s%s?"
+msgstr "Opfølgning"
 
 #. L10N: %s is one of the CHECK_ACL entries below.
 #: index/dlg_index.c:145
@@ -5943,8 +6138,9 @@ msgid "%s: Operation not permitted by ACL"
 msgstr "%s: Operationen er ikke tilladt af ACL"
 
 #: index/dlg_index.c:757
+#, fuzzy
 msgid "Failed to create query, aborting"
-msgstr ""
+msgstr "Kunne ikke oprette forespørgsel, afbryder"
 
 #: index/dlg_index.c:803 muttlib.c:737 mx.c:202 mx.c:340
 #, c-format
@@ -5982,14 +6178,16 @@ msgstr "(ingen brevbakke)"
 #. L10N: Status bar message: the end of the list emails is visible in the index
 #. L10N: Status bar message: the end of the email is visible in the pager
 #: index/expando_status.c:431 pager/pbar.c:121
+#, fuzzy
 msgid "end"
-msgstr ""
+msgstr "slut"
 
 #. L10N: Status bar message: all the emails are visible in the index
 #. L10N: Status bar message: the entire email is visible in the pager
 #: index/expando_status.c:433 pager/message.c:58 pager/pbar.c:119
+#, fuzzy
 msgid "all"
-msgstr ""
+msgstr "alle"
 
 #. L10N: Status bar, percentage of way through index.
 #. `%d` is the number, `%%` is the percent symbol.
@@ -6007,7 +6205,7 @@ msgstr "Kan ikke slette brev"
 #: index/functions.c:916
 #, fuzzy
 msgid "Thread contains unread or flagged messages"
-msgstr "Tråden indeholder ulæste breve"
+msgstr "Tråden indeholder ulæste eller flagmarkerede meddelelser"
 
 #. L10N: CHECK_ACL
 #. L10N: Due to the implementation details we do not know whether we
@@ -6016,7 +6214,7 @@ msgstr "Tråden indeholder ulæste breve"
 #: index/functions.c:946 index/functions.c:1748
 #, fuzzy
 msgid "Can't delete messages"
-msgstr "Kan ikke slette brev"
+msgstr "Kan ikke slette meddelelser"
 
 #. L10N: This is displayed when the x-label on one or more
 #. messages is edited.
@@ -6024,7 +6222,7 @@ msgstr "Kan ikke slette brev"
 #, fuzzy, c-format
 msgid "%d label changed"
 msgid_plural "%d labels changed"
-msgstr[0] "%d etiketter ændret"
+msgstr[0] "%d etiket ændret"
 msgstr[1] "%d etiketter ændret"
 
 #. L10N: This is displayed when editing an x-label, but no messages
@@ -6060,7 +6258,7 @@ msgstr "Brevet er ikke synligt"
 #: index/functions.c:1491
 #, fuzzy
 msgid "Can't break thread"
-msgstr "Kan ikke sammenkæde tråde"
+msgstr "Kan ikke opdele tråden"
 
 #: index/functions.c:1534
 msgid "Thread broken"
@@ -6110,20 +6308,22 @@ msgstr "Ingen tråd sammenkædet"
 #: index/functions.c:1925 mx.c:1286 mx.c:1306
 #, fuzzy
 msgid "Folder doesn't support tagging, aborting"
-msgstr "SMTP-server understøtter ikke godkendelse"
+msgstr "Mappen understøtter ikke tags, afbryder"
 
 #: index/functions.c:1948
 #, fuzzy
 msgid "No tag specified, aborting"
-msgstr "Intet emne, afbryder"
+msgstr "Intet tag angivet, afbryder"
 
 #: index/functions.c:1963
+#, fuzzy
 msgid "Update tags..."
-msgstr ""
+msgstr "Opdaterer tags..."
 
 #: index/functions.c:2004
+#, fuzzy
 msgid "Failed to modify tags, aborting"
-msgstr ""
+msgstr "Kunne ikke ændre tags, afbryder"
 
 #: index/functions.c:2153
 msgid "No new messages in this limited view"
@@ -6198,7 +6398,7 @@ msgstr "Udvælg breve efter mønster: "
 #: index/functions.c:2676 index/functions.c:3279
 #, fuzzy
 msgid "Can't undelete messages"
-msgstr "Kan ikke fortryde sletning af brev"
+msgstr "Kan ikke fortryde sletning af meddelelser"
 
 #: index/functions.c:2680
 msgid "Undelete messages matching: "
@@ -6254,76 +6454,84 @@ msgid "Logged out of IMAP servers"
 msgstr "Logget ud fra IMAP-servere"
 
 #: index/functions.c:3450
+#, fuzzy
 msgid "No Message-ID. Unable to perform operation."
-msgstr ""
+msgstr "Intet Message-ID. Kan ikke udføre handlingen."
 
 #: index/functions.c:3521
 #, fuzzy
 msgid "No deleted messages found in the thread"
-msgstr "slet alle breve i tråd"
+msgstr "Fandt ingen slettede meddelelser i tråden"
 
 #: index/functions.c:3549
 #, fuzzy
 msgid "Enter Message-ID: "
-msgstr "Anfør nøgle-ID: "
+msgstr "Indtast Message-ID: "
 
 #: index/functions.c:3560
+#, fuzzy
 msgid "Article has no parent reference"
-msgstr ""
+msgstr "Artiklen har ingen reference til en overordnet artikel"
 
 #: index/functions.c:3583
 #, fuzzy
 msgid "Message is not visible in limited view"
-msgstr "Første brev i tråden er ikke synligt i denne afgrænsede oversigt"
+msgstr "Meddelelsen er ikke synlig i den begrænsede visning"
 
 #: index/functions.c:3588
 #, fuzzy, c-format
 msgid "Fetching %s from server..."
-msgstr "Sletter breve på server ..."
+msgstr "Henter %s fra serveren..."
 
 #: index/functions.c:3601 nntp/nntp.c:2729
-#, c-format
+#, fuzzy, c-format
 msgid "Article %s not found on the server"
-msgstr ""
+msgstr "Artiklen %s blev ikke fundet på serveren"
 
 #: index/functions.c:3632
 #, fuzzy
 msgid "Open newsgroup in read-only mode"
-msgstr "Åbn brevbakke i skrivebeskyttet tilstand"
+msgstr "Åbn nyhedsgruppen i skrivebeskyttet tilstand"
 
 #: index/functions.c:3637
+#, fuzzy
 msgid "Open newsgroup"
-msgstr ""
+msgstr "Åbn nyhedsgruppe"
 
 #: index/functions.c:3712
+#, fuzzy
 msgid "Posting to this group not allowed, may be moderated. Continue?"
-msgstr ""
+msgstr "Det er ikke tilladt at sende til denne gruppe; den kan være modereret. Fortsæt?"
 
 #: index/functions.c:3749
 #, fuzzy
 msgid "No virtual folder and no Message-ID, aborting"
-msgstr "Intet emne, afbryder"
+msgstr "Ingen virtuel mappe og intet Message-ID, afbryder"
 
 #: index/functions.c:3781
+#, fuzzy
 msgid "failed to find message in notmuch database. try running 'notmuch new'."
-msgstr ""
+msgstr "fandt ikke meddelelsen i notmuch-databasen. Prøv at køre 'notmuch new'."
 
 #: index/functions.c:3793
+#, fuzzy
 msgid "Failed to read thread, aborting"
-msgstr ""
+msgstr "Kunne ikke læse tråden, afbryder"
 
 #: index/functions.c:3834
 #, fuzzy
 msgid "No query, aborting"
-msgstr "Intet emne, afbryder"
+msgstr "Ingen forespørgsel, afbryder"
 
 #: index/functions.c:3880
+#, fuzzy
 msgid "Windowed queries disabled"
-msgstr ""
+msgstr "Tidsafgrænsede forespørgsler er deaktiveret"
 
 #: index/functions.c:3886
+#, fuzzy
 msgid "No notmuch vfolder currently loaded"
-msgstr ""
+msgstr "Ingen notmuch-virtuel mappe er indlæst"
 
 #: index/functions.c:3952
 msgid "There are no messages"
@@ -6334,8 +6542,9 @@ msgid "No visible messages"
 msgstr "Ingen synlige breve"
 
 #: index/index.c:100
+#, fuzzy
 msgid "Changing threaded display should prefer $use_threads over $sort"
-msgstr ""
+msgstr "Ved ændring af trådvisning bør $use_threads foretrækkes frem for $sort"
 
 #. L10N: '%s' is the (misspelled) name of the menu, e.g. 'index' or 'pager'
 #: key/commands.c:90 key/commands.c:137 key/commands.c:187
@@ -6351,7 +6560,7 @@ msgstr "%s: tom tastesekvens"
 #: key/commands.c:331
 #, fuzzy, c-format
 msgid "%s: no such function: %s"
-msgstr "%s: ukendt funktion"
+msgstr "%s: ingen funktion med navnet %s"
 
 #: key/commands.c:718
 msgid "macro: empty key sequence"
@@ -6367,12 +6576,12 @@ msgstr "%s: ukendt funktion"
 #: key/dump.c:413
 #, fuzzy, c-format
 msgid "%s: no binds for this menu"
-msgstr "%s: ukendt menu"
+msgstr "%s: ingen tastbindinger for denne menu"
 
 #: key/dump.c:413
 #, fuzzy, c-format
 msgid "%s: no macros for this menu"
-msgstr "%s: ukendt menu"
+msgstr "%s: ingen makroer for denne menu"
 
 #: key/get.c:336
 msgid "Key is not bound"
@@ -6388,8 +6597,9 @@ msgid "Macro loop detected"
 msgstr "Makro-sløjfe opdaget"
 
 #: key/init.c:52
+#, fuzzy
 msgid "Bind a key to a function"
-msgstr ""
+msgstr "Bind en tast til en funktion"
 
 #: key/init.c:53
 #, fuzzy
@@ -6397,8 +6607,9 @@ msgid "bind <map>[,<map> ... ] <key> <function>"
 msgstr "bind <map>[,<map> ... ] <key> <function>"
 
 #: key/init.c:56
+#, fuzzy
 msgid "Execute a function"
-msgstr ""
+msgstr "Udfør en funktion"
 
 #: key/init.c:57
 #, fuzzy
@@ -6406,8 +6617,9 @@ msgid "exec <function> [ <function> ... ]"
 msgstr "exec <function> [ <function> ... ]"
 
 #: key/init.c:60
+#, fuzzy
 msgid "Define a keyboard macro"
-msgstr ""
+msgstr "Definér en tastaturmakro"
 
 #: key/init.c:61
 #, fuzzy
@@ -6415,8 +6627,9 @@ msgid "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 msgstr "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 
 #: key/init.c:64
+#, fuzzy
 msgid "Push a string into NeoMutt's input queue (simulate typing)"
-msgstr ""
+msgstr "Læg en streng i NeoMutts inputkø (simulér tastning)"
 
 #: key/init.c:65
 #, fuzzy
@@ -6424,8 +6637,9 @@ msgid "push <string>"
 msgstr "push <string>"
 
 #: key/init.c:68
+#, fuzzy
 msgid "Remove a key binding"
-msgstr ""
+msgstr "Fjern en tastbinding"
 
 #: key/init.c:69
 #, fuzzy
@@ -6433,8 +6647,9 @@ msgid "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:72
+#, fuzzy
 msgid "Remove a keyboard `macro`"
-msgstr ""
+msgstr "Fjern en tastatur-`macro`"
 
 #: key/init.c:73
 #, fuzzy
@@ -6442,22 +6657,24 @@ msgid "unmacro { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unmacro { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:242
+#, fuzzy
 msgid "Abort key is not set, defaulting to Ctrl-G"
-msgstr ""
+msgstr "Afbrydelsestasten er ikke angivet; bruger Ctrl-G som standard"
 
 #: key/init.c:249
-#, c-format
+#, fuzzy, c-format
 msgid "Specified abort key sequence (%s) will be truncated to first key"
-msgstr ""
+msgstr "Den angivne afbrydelsestastsekvens (%s) afkortes til den første tast"
 
 #: lua/commands.c:136
 #, fuzzy, c-format
 msgid "Couldn't source lua source: %s"
-msgstr "Kunne ikke låse %s.\n"
+msgstr "Kunne ikke indlæse Lua-kildefilen: %s"
 
 #: lua/commands.c:154
+#, fuzzy
 msgid "Run a Lua expression or call a Lua function"
-msgstr ""
+msgstr "Kør et Lua-udtryk, eller kald en Lua-funktion"
 
 #: lua/commands.c:155
 #, fuzzy
@@ -6465,8 +6682,9 @@ msgid "lua <lua-command>"
 msgstr "lua <lua-command>"
 
 #: lua/commands.c:158
+#, fuzzy
 msgid "Execute a Lua script file"
-msgstr ""
+msgstr "Kør en Lua-scriptfil"
 
 #: lua/commands.c:159
 #, fuzzy
@@ -6474,18 +6692,21 @@ msgid "lua-source <filename>"
 msgstr "lua-source <filename>"
 
 #: lua/lua.c:455
+#, fuzzy
 msgid "Error: Couldn't load the lua interpreter"
-msgstr ""
+msgstr "Fejl: Kunne ikke indlæse Lua-fortolkeren"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:51
+#, fuzzy
 msgid "maildir_field_delimiter must be exactly one character long"
-msgstr ""
+msgstr "maildir_field_delimiter skal være præcis ét tegn langt"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:58
+#, fuzzy
 msgid "maildir_field_delimiter cannot be alphanumeric or '-.\\/'"
-msgstr ""
+msgstr "maildir_field_delimiter må ikke være alfanumerisk eller et af tegnene '-.\\/'"
 
 #: maildir/mailbox.c:500 mh/mh.c:683
 #, c-format
@@ -6511,7 +6732,7 @@ msgstr "Kunne ikke gemme brev på disken"
 #: maildir/message.c:425
 #, fuzzy
 msgid "maildir_commit_message(): unable to set time on file"
-msgstr "maildir_commit_message(): kan ikke sætte tidsstempel på fil"
+msgstr "maildir_commit_message(): kan ikke indstille filens tidsstempel"
 
 #: main.c:228
 #, c-format
@@ -6521,7 +6742,7 @@ msgstr "Fejl i kommandolinje: %s"
 #: main.c:230
 #, fuzzy, c-format
 msgid "Warning in command line: %s"
-msgstr "Fejl i kommandolinje: %s"
+msgstr "Advarsel på kommandolinjen: %s"
 
 #: main.c:351
 msgid "unable to determine nodename via uname()"
@@ -6529,9 +6750,9 @@ msgstr "kan ikke bestemme nodenavn via uname()"
 
 #: main.c:689 parse/set.c:127 parse/set.c:191 parse/set.c:239 parse/set.c:273
 #: parse/set.c:336 parse/set.c:377 parse/set.c:444
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s is deprecated"
-msgstr ""
+msgstr "Indstillingen %s er forældet"
 
 #: main.c:739
 msgid "Error initializing terminal"
@@ -6565,7 +6786,7 @@ msgstr "Kan ikke bruge tilvalget -E sammen med standardinddata"
 #: main.c:1354
 #, fuzzy, c-format
 msgid "Can't parse message template: %s"
-msgstr "Kan ikke åbne brev: %s"
+msgstr "Kan ikke fortolke meddelelsesskabelonen: %s"
 
 #: main.c:1516
 msgid "No mailbox with new mail"
@@ -6676,50 +6897,54 @@ msgid "No tagged entries"
 msgstr "Der er ingen udvalgte listninger"
 
 #: mlist/dlg_mlist.c:46
+#, fuzzy
 msgid "Archive"
-msgstr ""
+msgstr "Arkiv"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Ejer"
 
 #: mlist/dlg_mlist.c:138
 #, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "Svar til en angivet postliste"
+msgstr "Kan ikke læse mailinglistens headere"
 
 #: mlist/dlg_mlist.c:152
 #, fuzzy
 msgid "No mailing list actions available"
-msgstr "Intet tilgængeligt dekrypteringsprogram til brev"
+msgstr "Ingen mailinglistehandlinger er tilgængelige"
 
 #: mlist/dlg_mlist.c:169
 #, fuzzy
 msgid "Available mailing list actions"
-msgstr "Ingen postlister fundet"
+msgstr "Tilgængelige mailinglistehandlinger"
 
 #: mlist/functions.c:51
+#, fuzzy
 msgid "Archives"
-msgstr ""
+msgstr "Arkiver"
 
 #: mlist/functions.c:130
 #, fuzzy
 msgid "No list action available"
-msgstr "Intet tilgængeligt dekrypteringsprogram til brev"
+msgstr "Ingen listehandling er tilgængelig"
 
 #: mlist/functions.c:144
 #, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "Kunne ikke genåbne brevbakke"
+msgstr "Kunne ikke fortolke mailto-URI'en"
 
 #: mutt/buffer.c:359
+#, fuzzy
 msgid "Out of memory"
-msgstr ""
+msgstr "Ikke nok hukommelse"
 
 #: mutt/file.c:657
 #, fuzzy, c-format
 msgid "Failed to seek file: %s"
-msgstr "Omdøbning af fil slog fejl"
+msgstr "Kunne ikke søge i filen: %s"
 
 #: mutt/file.c:1118
 msgid "Timeout exceeded while attempting fcntl lock"
@@ -6742,37 +6967,37 @@ msgstr "Venter på flock-lås ... %d"
 #: mutt/logging.c:109
 #, fuzzy, c-format
 msgid "Closed log file: %s"
-msgstr "Kan ikke åbne brev: %s"
+msgstr "Lukkede logfilen: %s"
 
 #: mutt/logging.c:140
 #, fuzzy, c-format
 msgid "Debugging at level %d to file '%s'"
-msgstr "Fejlfinder på niveau %d.\n"
+msgstr "Fejlsøgning på niveau %d til filen '%s'"
 
 #: mutt/logging.c:196
 #, fuzzy, c-format
 msgid "Logging at level %d to file '%s'"
-msgstr "Fejlfinder på niveau %d.\n"
+msgstr "Logning på niveau %d til filen '%s'"
 
 #: mutt/path.c:357
 #, fuzzy
 msgid "Error: converting path to absolute"
-msgstr "Fejl under forbindelse til server: %s"
+msgstr "Fejl: kunne ikke konvertere stien til en absolut sti"
 
 #: mutt/random.c:62
-#, c-format
+#, fuzzy, c-format
 msgid "mutt_randbuf buflen=%zu"
-msgstr ""
+msgstr "mutt_randbuf buflen=%zu"
 
 #: mutt/random.c:87
-#, c-format
+#, fuzzy, c-format
 msgid "open /dev/urandom: %s"
-msgstr ""
+msgstr "åbn /dev/urandom: %s"
 
 #: mutt/random.c:94
-#, c-format
+#, fuzzy, c-format
 msgid "read /dev/urandom: %s"
-msgstr ""
+msgstr "læs /dev/urandom: %s"
 
 #: mutt/regex.c:282
 #, c-format
@@ -6786,17 +7011,17 @@ msgstr "Ikke nok deludtryk til skabelon"
 #: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
-msgstr "%s: ukendt variabel"
+msgstr "Ukendt expando: %%{%s}"
 
 #: mutt_config.c:235
-#, c-format
+#, fuzzy, c-format
 msgid "index-hook cannot be used as a condition"
-msgstr ""
+msgstr "index-hook kan ikke bruges som betingelse"
 
 #: mutt_logging.c:275
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %ld"
-msgstr "Ugyldig værdi for tilvalget %s: \"%s\""
+msgstr "Ugyldig værdi for indstillingen %s: %ld"
 
 #: mutt_mailbox.c:254
 msgid "New mail in "
@@ -6805,7 +7030,7 @@ msgstr "Ny post i "
 #: mutt_socket.c:70
 #, fuzzy, c-format
 msgid "SSL is unavailable, can't connect to %s"
-msgstr "SSL er ikke tilgængelig."
+msgstr "SSL er ikke tilgængelig; kan ikke oprette forbindelse til %s"
 
 #. L10N: Means "The path you specified as the destination file is a directory."
 #. See the msgid "Save to file: " (alias.c, recvattach.c)
@@ -6849,18 +7074,18 @@ msgstr "Føj breve til %s?"
 #: muttlib.c:729
 #, fuzzy
 msgid "Can't save message to news server"
-msgstr "Kunne ikke efterlade breve på server"
+msgstr "Kan ikke gemme meddelelsen på nyhedsserveren"
 
 #: mx.c:376
 #, fuzzy, c-format
 msgid "Reading from %s interrupted..."
-msgstr "Søgning afbrudt."
+msgstr "Læsning fra %s afbrudt..."
 
 #. L10N: Displayed if a mailbox sync fails
 #: mx.c:470
 #, fuzzy, c-format
 msgid "Unable to write %s"
-msgstr "Kan ikke vedlægge %s"
+msgstr "Kan ikke skrive til %s"
 
 #. L10N: Although we know the precise number of messages, we do not show it to the user.
 #. So feel free to use a "generic plural" as plural translation if your language has one.
@@ -6868,8 +7093,8 @@ msgstr "Kan ikke vedlægge %s"
 #, fuzzy
 msgid "message not deleted"
 msgid_plural "messages not deleted"
-msgstr[0] "brev(e) som ikke blev slettet"
-msgstr[1] "brev(e) som ikke blev slettet"
+msgstr[0] "meddelelsen blev ikke slettet"
+msgstr[1] "meddelelserne blev ikke slettet"
 
 #: mx.c:547
 msgid "Can't open trash folder"
@@ -6879,11 +7104,12 @@ msgstr "Kan ikke åbne papirkurv"
 #: mx.c:565
 #, fuzzy
 msgid "Unable to append to trash folder"
-msgstr "Kan ikke åbne midlertidig fil"
+msgstr "Kan ikke føje til papirkurven"
 
 #: mx.c:623
+#, fuzzy
 msgid "Mark all articles read?"
-msgstr ""
+msgstr "Markér alle artikler som læst?"
 
 #. L10N: The first argument is the number of read messages to be
 #. moved, the second argument is the target mailbox.
@@ -6891,15 +7117,15 @@ msgstr ""
 #, fuzzy, c-format
 msgid "Move %d read message to %s?"
 msgid_plural "Move %d read messages to %s?"
-msgstr[0] "Flyt %d læste breve til %s?"
-msgstr[1] "Flyt %d læste breve til %s?"
+msgstr[0] "Flyt %d læst meddelelse til %s?"
+msgstr[1] "Flyt %d læste meddelelser til %s?"
 
 #: mx.c:685 mx.c:948
 #, fuzzy, c-format
 msgid "Purge %d deleted message?"
 msgid_plural "Purge %d deleted messages?"
-msgstr[0] "Fjern %d slettet brev?"
-msgstr[1] "Fjern %d slettede breve?"
+msgstr[0] "Fjern %d slettet meddelelse permanent?"
+msgstr[1] "Fjern %d slettede meddelelser permanent?"
 
 #: mx.c:708
 #, c-format
@@ -6941,7 +7167,7 @@ msgstr "Brevbakke opdateret"
 #: mx.c:1351
 #, fuzzy, c-format
 msgid "Can't open %s: it is a pipe"
-msgstr "Kan ikke åbne brev: %s"
+msgstr "Kan ikke åbne %s: den er en pipe"
 
 #: mx.c:1835
 msgid "Can't toggle write on a readonly mailbox"
@@ -7074,8 +7300,9 @@ msgid "error rewinding data object: %s"
 msgstr "fejl ved tilbagespoling af dataobjekt: %s"
 
 #: ncrypt/crypt_gpgme.c:536
+#, fuzzy
 msgid "[tempfile]"
-msgstr ""
+msgstr "[tempfile]"
 
 #: ncrypt/crypt_gpgme.c:542 ncrypt/crypt_gpgme.c:601
 #, c-format
@@ -7090,7 +7317,7 @@ msgstr "hemmelig nøgle \"%s\" ikke fundet: %s"
 #: ncrypt/crypt_gpgme.c:686
 #, fuzzy, c-format
 msgid "ambiguous specification of secret key '%s'"
-msgstr "tvetydig specifikation af hemmelig nøgle \"%s\""
+msgstr "tvetydig angivelse af hemmelig nøgle '%s'"
 
 #: ncrypt/crypt_gpgme.c:702
 #, c-format
@@ -7188,8 +7415,9 @@ msgstr "KeyID "
 #. L10N: You will see this message in place of "KeyID "
 #. if the S/MIME key has no ID. This is quite an error.
 #: ncrypt/crypt_gpgme.c:1406
+#, fuzzy
 msgid "no signature fingerprint available"
-msgstr ""
+msgstr "intet fingeraftryk for underskriften tilgængeligt"
 
 #: ncrypt/crypt_gpgme.c:1415 ncrypt/crypt_gpgme.c:1420
 msgid "created: "
@@ -7198,21 +7426,23 @@ msgstr "oprettet: "
 #. L10N: Show the algorithm and key ID of the encryption recipients, e.g
 #. Recipient: RSA key, ID 1111111111111111
 #: ncrypt/crypt_gpgme.c:1439
-#, c-format
+#, fuzzy, c-format
 msgid "Recipient: %s key, ID %s\n"
-msgstr ""
+msgstr "Modtager: %s-nøgle, ID %s\n"
 
 #: ncrypt/crypt_gpgme.c:1452
 #, fuzzy
 msgid "[-- Begin encryption information --]\n"
-msgstr "[-- Begyndelse på underskriftsinformation --]\n"
+msgstr "[-- Start på krypteringsoplysninger --]\n"
 
 #: ncrypt/crypt_gpgme.c:1457
 #, fuzzy
 msgid ""
 "[-- End encryption information --]\n"
 "\n"
-msgstr "[-- Slut på underskriftsinformation --]\n"
+msgstr ""
+"[-- Slut på krypteringsoplysninger --]\n"
+"\n"
 
 #: ncrypt/crypt_gpgme.c:1534
 #, c-format
@@ -7273,7 +7503,7 @@ msgstr "[-- Fejl: dekryptering fejlede: %s --]\n"
 #: ncrypt/crypt_gpgme.c:2367
 #, fuzzy, c-format
 msgid "Error importing key: %s"
-msgstr "Fejl ved eksportering af nøgle: %s"
+msgstr "Fejl ved import af nøgle: %s"
 
 #: ncrypt/crypt_gpgme.c:2671
 #, c-format
@@ -7388,9 +7618,9 @@ msgid "Looking for keys matching \"%s\"..."
 msgstr "Leder efter nøgler, der matcher \"%s\"..."
 
 #: ncrypt/crypt_gpgme.c:3562 ncrypt/pgpkey.c:255 ncrypt/smime.c:568
-#, c-format
+#, fuzzy, c-format
 msgid "No matching keys found for \"%s\""
-msgstr ""
+msgstr "Fandt ingen matchende nøgler for \"%s\""
 
 #: ncrypt/crypt_gpgme.c:3620 ncrypt/pgp.c:1526
 #, c-format
@@ -7748,23 +7978,23 @@ msgstr "Denne nøgle kan ikke bruges: udløbet/sat ud af kraft/tilbagekaldt"
 #: ncrypt/functions_smime.c:74
 #, fuzzy
 msgid "ID is expired/disabled/revoked. Do you really want to use the key?"
-msgstr "Id er udløbet/ugyldig/ophævet. Vil du virkelig anvende nøglen?"
+msgstr "Nøgle-ID'et er udløbet/deaktiveret/tilbagekaldt. Vil du virkelig bruge nøglen?"
 
 #: ncrypt/functions_gpgme.c:792 ncrypt/functions_pgp.c:103
 #, fuzzy
 msgid "ID is not valid. Do you really want to use the key?"
-msgstr "Id er ikke bevist ægte. Vil du virkelig anvende nøglen?"
+msgstr "Nøgle-ID'et er ugyldigt. Vil du virkelig bruge nøglen?"
 
 #: ncrypt/functions_gpgme.c:795 ncrypt/functions_pgp.c:106
 #, fuzzy
 msgid "ID is only marginally valid. Do you really want to use the key?"
-msgstr "Id er kun bevist marginalt ægte. Vil du virkelig anvende nøglen?"
+msgstr "Nøgle-ID'et er kun lige akkurat gyldigt. Vil du virkelig bruge nøglen?"
 
 #: ncrypt/functions_gpgme.c:802 ncrypt/functions_pgp.c:100
 #: ncrypt/functions_smime.c:78
 #, fuzzy
 msgid "ID has undefined validity. Do you really want to use the key?"
-msgstr "Ægthed af id er ubestemt. Vil du virkelig anvende nøglen?"
+msgstr "Nøgle-ID'ets gyldighed er ikke fastlagt. Vil du virkelig bruge nøglen?"
 
 #: ncrypt/functions_pgp.c:133 ncrypt/pgpkey.c:296
 msgid "Can't open /dev/null"
@@ -7773,7 +8003,7 @@ msgstr "Kan ikke åbne /dev/null"
 #: ncrypt/functions_smime.c:81
 #, fuzzy
 msgid "ID is not trusted. Do you really want to use the key?"
-msgstr "Id er ikke betroet. Vil du virkelig anvende nøglen?"
+msgstr "Nøgle-ID'et er ikke betroet. Vil du virkelig bruge nøglen?"
 
 #: ncrypt/pgp.c:99
 msgid "Enter PGP passphrase:"
@@ -7835,13 +8065,13 @@ msgstr "PGP/M(i)ME"
 #: ncrypt/pgp.c:1966
 #, fuzzy
 msgid "(i)nline"
-msgstr "(i)ntegreret"
+msgstr "(i)nline"
 
 #. L10N: PGP options (inline) (opportunistic encryption is on)
 #: ncrypt/pgp.c:1979
 #, fuzzy, c-format
 msgid "PGP (s)ign, sign (a)s, %s format, (c)lear, or (o)ppenc mode off?"
-msgstr "PGP (u)nderskriv, underskriv (s)om, %s-format, r(y)d eller (o)ppenc-tilstand fra?"
+msgstr "PGP (u)nderskriv, underskriv (s)om, format %s, r(y)d eller (o)ppenc-tilstand fra?"
 
 #. L10N: PGP options (inline) (opportunistic encryption is on)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7864,7 +8094,7 @@ msgstr "usyo"
 #: ncrypt/pgp.c:2006
 #, fuzzy, c-format
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, %s format, (c)lear, or (o)ppenc mode?"
-msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, %s-format, r(y)d eller (o)ppenc-tilstand?"
+msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, format %s, r(y)d eller slå (o)ppenc-tilstand til?"
 
 #. L10N: PGP options (inline) (opportunistic encryption is off)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7877,7 +8107,7 @@ msgstr "kusbiyo"
 #: ncrypt/pgp.c:2017
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, (c)lear, or (o)ppenc mode?"
-msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, r(y)d eller (o)ppenc-tilstand?"
+msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, ryd (y) eller slå (o)ppenc-tilstand til?"
 
 #. L10N: PGP options (opportunistic encryption is off)
 #: ncrypt/pgp.c:2019
@@ -7889,7 +8119,7 @@ msgstr "kusbyo"
 #: ncrypt/pgp.c:2030
 #, fuzzy, c-format
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, %s format, or (c)lear?"
-msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, %s-format, r(y)d "
+msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge, format %s, eller ryd (y)?"
 
 #. L10N: PGP options (inline)
 #. The 'i' is from the "PGP/M(i)ME" or "(i)nline", above.
@@ -7902,7 +8132,7 @@ msgstr "kusbiy"
 #: ncrypt/pgp.c:2041
 #, fuzzy
 msgid "PGP (e)ncrypt, (s)ign, sign (a)s, (b)oth, or (c)lear?"
-msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge eller r(y)d?"
+msgstr "PGP (k)ryptér, (u)nderskriv, underskriv (s)om, (b)egge eller ryd (y)?"
 
 #. L10N: PGP options
 #: ncrypt/pgp.c:2043
@@ -7922,7 +8152,7 @@ msgstr "PGP-nøgle %s"
 #: ncrypt/pgpkey.c:613
 #, fuzzy
 msgid "A key can't be used: expired/disabled/revoked"
-msgstr "Denne nøgle kan ikke bruges: udløbet/sat ud af kraft/tilbagekaldt"
+msgstr "En nøgle kan ikke bruges: udløbet/deaktiveret/tilbagekaldt"
 
 #: ncrypt/smime.c:160
 msgid "Enter S/MIME passphrase:"
@@ -7988,7 +8218,7 @@ msgstr "umsyo"
 #: ncrypt/smime.c:2093
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, encrypt (w)ith, sign (a)s, (b)oth, (c)lear, or (o)ppenc mode?"
-msgstr "S/MIME (k)ryptér, (u).skriv, kryptér (m)ed, u.skriv (s)om, (b)egge, r(y)d eller (o)ppenc-tilstand?"
+msgstr "S/MIME (k)ryptér, (u)nderskriv, kryptér (m)ed certifikat, underskriv (s)om, (b)egge, ryd (y) eller aktivér (o)ppenc-tilstand?"
 
 #. L10N: S/MIME options (opportunistic encryption is off)
 #: ncrypt/smime.c:2095
@@ -8000,7 +8230,7 @@ msgstr "kumsbyo"
 #: ncrypt/smime.c:2102
 #, fuzzy
 msgid "S/MIME (e)ncrypt, (s)ign, encrypt (w)ith, sign (a)s, (b)oth, or (c)lear?"
-msgstr "S/MIME (k)ryptér, (u).skriv, kryptér (m)ed, u.skriv (s)om, (b)egge, r(y)d?"
+msgstr "S/MIME (k)ryptér, (u)nderskriv, kryptér (m)ed certifikat, underskriv (s)om, (b)egge eller ryd (y)?"
 
 #. L10N: S/MIME options
 #: ncrypt/smime.c:2104
@@ -8041,26 +8271,28 @@ msgid "(1) AES128, (2) AES192, (3) AES256?"
 msgstr "(1) AES128, (2) AES192, (3) AES256?"
 
 #: nntp/newsrc.c:636
+#, fuzzy
 msgid "Loading list of groups from cache..."
-msgstr ""
+msgstr "Indlæser gruppelisten fra mellemlageret..."
 
 #: nntp/newsrc.c:967
+#, fuzzy
 msgid "No news server defined"
-msgstr ""
+msgstr "Ingen nyhedsserver er defineret"
 
 #: nntp/newsrc.c:985
 #, fuzzy, c-format
 msgid "%s is an invalid news server specification"
-msgstr "%s er en ugyldig POP-sti"
+msgstr "%s er en ugyldig nyhedsserverangivelse"
 
-#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:706
+#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:707
 msgid "Server closed connection"
 msgstr "Serveren afbrød forbindelsen"
 
 #: nntp/nntp.c:245
 #, fuzzy
 msgid "Server doesn't support reader mode"
-msgstr "SMTP-server understøtter ikke godkendelse"
+msgstr "Serveren understøtter ikke læsertilstand"
 
 #: nntp/nntp.c:502 pop/auth.c:661 send/smtp.c:1067
 msgid "No authenticators available"
@@ -8069,142 +8301,145 @@ msgstr "Ingen godkendelsesmetode kan bruges"
 #: nntp/nntp.c:770
 #, fuzzy, c-format
 msgid "Connection to %s lost. Reconnect?"
-msgstr "Forbindelse til %s er lukket"
+msgstr "Forbindelsen til %s blev afbrudt. Genopret forbindelse?"
 
 #: nntp/nntp.c:1242
 #, fuzzy
 msgid "Fetching list of articles..."
-msgstr "Henter liste over breve ..."
+msgstr "Henter artikelliste..."
 
-#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:859
+#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:860
 msgid "Checking for new messages..."
 msgstr "Kigger efter nye breve ..."
 
 #: nntp/nntp.c:1833 nntp/nntp.c:1928
 #, fuzzy
 msgid "Could not switch to reader mode"
-msgstr "kunne ikke skrive til midlertidig brevbakke: %s"
+msgstr "Kunne ikke skifte til læsertilstand"
 
 #: nntp/nntp.c:1846
 #, fuzzy, c-format
 msgid "Connected to %s. %s"
-msgstr "Forbinder til %s ..."
+msgstr "Forbundet til %s. %s"
 
 #: nntp/nntp.c:1847
+#, fuzzy
 msgid "Posting is NOT ok"
-msgstr ""
+msgstr "Det er IKKE tilladt at sende"
 
 #: nntp/nntp.c:1847
 #, fuzzy
 msgid "Posting is ok"
-msgstr "Intet at gøre"
+msgstr "Det er tilladt at sende"
 
 #: nntp/nntp.c:1990 nntp/nntp.c:2027
 #, fuzzy, c-format
 msgid "Can't post article: %s"
-msgstr "Kan ikke finde filen %s: %s"
+msgstr "Kan ikke sende artiklen: %s"
 
 #: nntp/nntp.c:2051
 #, fuzzy, c-format
 msgid "Loading list of groups from server %s..."
-msgstr "Sletter breve på server ..."
+msgstr "Indlæser gruppelisten fra serveren %s..."
 
 #: nntp/nntp.c:2094 nntp/nntp.c:2190
 #, fuzzy
 msgid "Loading descriptions..."
-msgstr "Logger ind ..."
+msgstr "Indlæser beskrivelser..."
 
 #: nntp/nntp.c:2116
 #, fuzzy
 msgid "Checking for new newsgroups..."
-msgstr "Kigger efter nye breve ..."
+msgstr "Søger efter nye nyhedsgrupper..."
 
 #: nntp/nntp.c:2330
+#, fuzzy
 msgid "Unable to find child articles because server does not support XPAT command"
-msgstr ""
+msgstr "Kan ikke finde underartikler, fordi serveren ikke understøtter kommandoen XPAT"
 
 #: nntp/nntp.c:2410
 #, fuzzy, c-format
 msgid "%s is an invalid newsgroup specification"
-msgstr "%s er en ugyldig POP-sti"
+msgstr "%s er en ugyldig nyhedsgruppeangivelse"
 
 #: nntp/nntp.c:2451
-#, c-format
+#, fuzzy, c-format
 msgid "Newsgroup %s not found on the server"
-msgstr ""
+msgstr "Nyhedsgruppen %s blev ikke fundet på serveren"
 
 #: nntp/nntp.c:2474
-#, c-format
+#, fuzzy, c-format
 msgid "Newsgroup %s has been removed from the server"
-msgstr ""
+msgstr "Nyhedsgruppen %s er blevet fjernet fra serveren"
 
 #: notmuch/config.c:65
-#, c-format
+#, fuzzy, c-format
 msgid "nm_default_url must be: notmuch://<absolute path> . Current: %s"
-msgstr ""
+msgstr "nm_default_url skal være: notmuch://<absolute path> . Aktuel værdi: %s"
 
 #: notmuch/db.c:169
 #, fuzzy, c-format
 msgid "Waiting for notmuch DB... (%d sec)"
-msgstr "Venter på fcntl-lås ... %d"
+msgstr "Venter på notmuch-databasen... (%d sek.)"
 
 #: notmuch/db.c:189
-#, c-format
+#, fuzzy, c-format
 msgid "Can't open notmuch database: %s: %s"
-msgstr ""
+msgstr "Kan ikke åbne notmuch-databasen: %s: %s"
 
 #: notmuch/db.c:190
 #, fuzzy
 msgid "unknown reason"
-msgstr "ukendt fejl"
+msgstr "ukendt årsag"
 
 #: notmuch/mdata.c:83 notmuch/notmuch.c:1851
 #, fuzzy, c-format
 msgid "failed to parse notmuch url: %s"
-msgstr "Kunne ikke fortolke mailto:-link\n"
+msgstr "kunne ikke fortolke notmuch-URL'en: %s"
 
 #. L10N: The values 'hour', 'day', 'week', 'month', 'year' are literal.
 #. They should not be translated.
 #: notmuch/notmuch.c:321
+#, fuzzy
 msgid "Invalid nm_query_window_timebase value (valid values are: hour, day, week, month, year)"
-msgstr ""
+msgstr "Ugyldig værdi for nm_query_window_timebase (gyldige værdier er: hour, day, week, month, year)"
 
 #: notmuch/notmuch.c:368
 #, fuzzy, c-format
 msgid "failed to parse notmuch limit: %s"
-msgstr "Kunne ikke fortolke mailto:-link\n"
+msgstr "kunne ikke fortolke notmuch-afgrænsningen: %s"
 
 #: notmuch/notmuch.c:716
 #, fuzzy
 msgid "Reading messages..."
-msgstr "Sender brev ..."
+msgstr "Læser meddelelser..."
 
 #: notmuch/notmuch.c:1598
 #, fuzzy
 msgid "No more messages in the thread"
-msgstr "Ingen nye breve i denne afgrænsede oversigt"
+msgstr "Ingen flere meddelelser i tråden"
 
 #: notmuch/notmuch.c:1866
 #, fuzzy, c-format
 msgid "failed to parse limit: %s"
-msgstr "Kunne ikke fortolke mailto:-link\n"
+msgstr "kunne ikke fortolke afgrænsningen: %s"
 
 #: notmuch/notmuch.c:2346
-#, c-format
+#, fuzzy, c-format
 msgid "Unable to sync %d message due to external mailbox modification"
 msgid_plural "Unable to sync %d messages due to external mailbox modification"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Kan ikke synkronisere %d brev på grund af en ekstern ændring af brevbakken"
+msgstr[1] "Kan ikke synkronisere %d breve på grund af en ekstern ændring af brevbakken"
 
 #: notmuch/notmuch.c:2409
 #, fuzzy
 msgid "Can't write to virtual folder"
-msgstr "Kan ikke åbne papirkurv"
+msgstr "Kan ikke skrive til den virtuelle mappe"
 
 #: notmuch/query.c:156
-#, c-format
+#, fuzzy, c-format
 msgid "failed to parse notmuch query type: %s"
-msgstr ""
+msgstr "kunne ikke fortolke notmuch-forespørgselstypen: %s"
 
 #: pager/dlg_pager.c:68 pager/dlg_pager.c:79 pager/dlg_pager.c:90
 #: pager/dlg_pager.c:105
@@ -8233,17 +8468,18 @@ msgstr "Funktion er ikke tilgængelig i denne menu"
 #. (I don't think this is actually possible in Mutt's code, but
 #. display some kind of message in case it somehow occurs.)
 #: pager/functions.c:741
+#, fuzzy
 msgid "No text past headers"
-msgstr ""
+msgstr "Ingen tekst efter headerne"
 
 #: pager/functions.c:905
 msgid "Help is currently being shown"
 msgstr "Hjælpeskærm vises nu"
 
 #: pager/functions.c:959
-#, c-format
+#, fuzzy, c-format
 msgid "Saved to: %s"
-msgstr ""
+msgstr "Gemt i: %s"
 
 #. L10N: Used for the $crypt_verify_sig prompt
 #: pager/message.c:191
@@ -8300,40 +8536,44 @@ msgid "%s: unknown command"
 msgstr "%s: Ukendt kommando"
 
 #: parse/set.c:395
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad variables"
-msgstr ""
+msgstr "Kommandoen '%s' kan kun bruges med bool/quad-variabler"
 
 #: parse/set.c:531
-#, c-format
+#, fuzzy, c-format
 msgid "Can't use 'inv', 'no', '&' or '?' with the '%s' command"
-msgstr ""
+msgstr "Kan ikke bruge 'inv', 'no', '&' eller '?' med kommandoen '%s'"
 
 #: parse/set.c:583
+#, fuzzy
 msgid "Can't use prefix when incrementing or decrementing a variable"
-msgstr ""
+msgstr "Kan ikke bruge et præfiks ved forøgelse eller formindskelse af en variabel"
 
 #: parse/set.c:589 parse/set.c:619
-#, c-format
+#, fuzzy, c-format
 msgid "Can't set option with the '%s' command"
-msgstr ""
+msgstr "Kan ikke angive en indstilling med kommandoen '%s'"
 
 #: parse/set.c:605
+#, fuzzy
 msgid "'+' and '-' must be followed by '='"
-msgstr ""
+msgstr "'+' og '-' skal efterfølges af '='"
 
 #: parse/set.c:613
+#, fuzzy
 msgid "Can't use prefix when setting a variable"
-msgstr ""
+msgstr "Kan ikke bruge et præfiks, når en variabel angives"
 
 #: parse/set.c:631
+#, fuzzy
 msgid "Prefixes 'no' and 'inv' may only be used with bool/quad/number variables"
-msgstr ""
+msgstr "Præfikserne 'no' og 'inv' kan kun bruges med bool/quad/number-variabler"
 
 #: parse/set.c:635
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad/number variables"
-msgstr ""
+msgstr "Kommandoen '%s' kan kun bruges med bool/quad/number-variabler"
 
 #: pattern/compile.c:81 pattern/compile.c:124 pattern/compile.c:156
 #: pattern/compile.c:221 pattern/compile.c:782
@@ -8349,12 +8589,12 @@ msgstr "Tomt udtryk"
 #: pattern/compile.c:214
 #, fuzzy
 msgid "No search command defined"
-msgstr "Ingen forespørgsels-kommando defineret"
+msgstr "Ingen søgekommando er defineret"
 
 #: pattern/compile.c:248
 #, fuzzy, c-format
 msgid "Running search command: %s ..."
-msgstr "Starter autovisning kommando: %s"
+msgstr "Kører søgekommando: %s ..."
 
 #: pattern/compile.c:366 pattern/compile.c:381
 #, c-format
@@ -8409,91 +8649,103 @@ msgstr "manglende parameter"
 #. Used by ~d, ~r.
 #.
 #: pattern/dlg_pattern.c:151
+#, fuzzy
 msgid "DATERANGE"
-msgstr ""
+msgstr "DATERANGE"
 
 #. L10N:
 #. Pattern Completion Menu argument type: an address group
 #. Used by %c, %C, %e, %f, %L.
 #.
 #: pattern/dlg_pattern.c:158
+#, fuzzy
 msgid "GROUP"
-msgstr ""
+msgstr "GROUP"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a message range.
 #. Used by ~m.
 #.
 #: pattern/dlg_pattern.c:165
+#, fuzzy
 msgid "MSGRANGE"
-msgstr ""
+msgstr "MSGRANGE"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a query
 #. Used by ~I.
 #.
 #: pattern/dlg_pattern.c:172
+#, fuzzy
 msgid "QUERY"
-msgstr ""
+msgstr "QUERY"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a numeric range.
 #. Used by ~n, ~X, ~z.
 #.
 #: pattern/dlg_pattern.c:179
+#, fuzzy
 msgid "RANGE"
-msgstr ""
+msgstr "RANGE"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a regular expression
 #.
 #: pattern/dlg_pattern.c:185
+#, fuzzy
 msgid "REGEX"
-msgstr ""
+msgstr "REGEX"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a string (for IMAP patterns)
 #. Used by =b, =B, =h, =/.
 #.
 #: pattern/dlg_pattern.c:192
+#, fuzzy
 msgid "STRING"
-msgstr ""
+msgstr "STRING"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a nested pattern.
 #. Used by ~(), ~<(), ~>().
 #.
 #: pattern/dlg_pattern.c:211
+#, fuzzy
 msgid "PATTERN"
-msgstr ""
+msgstr "PATTERN"
 
 #. L10N: Pattern Completion Menu description for ~()
 #: pattern/dlg_pattern.c:218
+#, fuzzy
 msgid "messages in threads containing messages matching PATTERN"
-msgstr ""
+msgstr "meddelelser i tråde, der indeholder meddelelser, som matcher PATTERN"
 
 #. L10N: Pattern Completion Menu description for ~<()
 #: pattern/dlg_pattern.c:226
+#, fuzzy
 msgid "messages whose immediate parent matches PATTERN"
-msgstr ""
+msgstr "meddelelser, hvis nærmeste overordnede meddelelse matcher PATTERN"
 
 #. L10N: Pattern Completion Menu description for ~>()
 #: pattern/dlg_pattern.c:234
+#, fuzzy
 msgid "messages having an immediate child matching PATTERN"
-msgstr ""
+msgstr "meddelelser med en nærmeste underordnet meddelelse, der matcher PATTERN"
 
 #. L10N: Pattern completion menu title
 #: pattern/dlg_pattern.c:319
+#, fuzzy
 msgid "Patterns"
-msgstr ""
+msgstr "Mønstre"
 
 #. L10N: One of the crypt pattern operators: ~g, ~G, ~k, ~V
 #. was invoked when NeoMutt was compiled without crypto support.
 #. %c%c is the pattern prefix and character, e.g. "~g".
 #: pattern/exec.c:93
-#, c-format
+#, fuzzy, c-format
 msgid "Pattern operator '%c%c' is disabled"
-msgstr ""
+msgstr "Mønsteroperatoren '%c%c' er deaktiveret"
 
 #. L10N: An unknown pattern operator was somehow invoked.
 #. This shouldn't be possible unless there is a bug.
@@ -8505,341 +8757,374 @@ msgstr "fejl: ukendt op %d (rapportér denne fejl)"
 #: pattern/exec.c:139
 #, fuzzy
 msgid "Error opening 'memory stream'"
-msgstr "Fejl ved åbning af brevbakke"
+msgstr "Fejl ved åbning af 'memory stream'"
 
 #: pattern/exec.c:193
 #, fuzzy
 msgid "Error re-opening 'memory stream'"
-msgstr "Fejl ved åbning af brevbakke"
+msgstr "Fejl ved genåbning af 'memory stream'"
 
 #: pattern/exec.c:203
 #, fuzzy
 msgid "Error opening /dev/null"
-msgstr "Kan ikke åbne /dev/null"
+msgstr "Fejl ved åbning af /dev/null"
 
 #: pattern/exec.c:213
 #, fuzzy
 msgid "Error checking length of temporary file"
-msgstr "Fejl. Bevarer midlertidig fil: %s"
+msgstr "Fejl ved kontrol af den midlertidige fils længde"
 
 #: pattern/exec.c:921
+#, fuzzy
 msgid "error: server custom search only supported with IMAP"
-msgstr ""
+msgstr "fejl: brugerdefineret søgning på serveren understøttes kun med IMAP"
 
 #. L10N: Pattern Completion Menu description for ~A
 #: pattern/flags.c:51
 #, fuzzy
 msgid "all messages"
-msgstr "sortér breve"
+msgstr "alle meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~b
 #: pattern/flags.c:54
+#, fuzzy
 msgid "messages whose body matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis brødtekst matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for =b
 #: pattern/flags.c:57
+#, fuzzy
 msgid "IMAP: messages whose body contains STRING"
-msgstr ""
+msgstr "IMAP: meddelelser, hvis brødtekst indeholder STRING"
 
 #. L10N: Pattern Completion Menu description for ~B
 #: pattern/flags.c:60
+#, fuzzy
 msgid "messages whose body or headers match REGEX"
-msgstr ""
+msgstr "meddelelser, hvis brødtekst eller headere matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for =B
 #: pattern/flags.c:63
+#, fuzzy
 msgid "IMAP: messages whose body or headers contain STRING"
-msgstr ""
+msgstr "IMAP: meddelelser, hvis brødtekst eller headere indeholder STRING"
 
 #. L10N: Pattern Completion Menu description for ~c
 #: pattern/flags.c:66
+#, fuzzy
 msgid "messages whose Cc: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis Cc:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for %c
 #: pattern/flags.c:69
+#, fuzzy
 msgid "messages whose Cc: is a member of GROUP"
-msgstr ""
+msgstr "meddelelser, hvis Cc:-adresse er medlem af GROUP"
 
 #. L10N: Pattern Completion Menu description for ~C
 #: pattern/flags.c:72
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis To:-, Cc:- eller Bcc:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for %C
 #: pattern/flags.c:75
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "meddelelser, hvis To:-, Cc:- eller Bcc:-adresse er medlem af GROUP"
 
 #. L10N: Pattern Completion Menu description for ~d
 #: pattern/flags.c:78
+#, fuzzy
 msgid "messages sent in DATERANGE"
-msgstr ""
+msgstr "meddelelser sendt i DATERANGE"
 
 #. L10N: Pattern Completion Menu description for ~D
 #: pattern/flags.c:81
 #, fuzzy
 msgid "deleted messages"
-msgstr "Alle breve har slette-markering"
+msgstr "slettede meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~e
 #: pattern/flags.c:84
+#, fuzzy
 msgid "messages whose Sender: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis Sender:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for %e
 #: pattern/flags.c:87
+#, fuzzy
 msgid "messages whose Sender: is a member of GROUP"
-msgstr ""
+msgstr "meddelelser, hvis Sender:-adresse er medlem af GROUP"
 
 #. L10N: Pattern Completion Menu description for ~E
 #: pattern/flags.c:90
 #, fuzzy
 msgid "expired messages"
-msgstr "Ingen ulæste breve"
+msgstr "udløbne meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~f
 #: pattern/flags.c:93
+#, fuzzy
 msgid "messages whose From: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis From:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for %f
 #: pattern/flags.c:96
+#, fuzzy
 msgid "messages whose From: is a member of GROUP"
-msgstr ""
+msgstr "meddelelser, hvis From:-adresse er medlem af GROUP"
 
 #. L10N: Pattern Completion Menu description for ~F
 #: pattern/flags.c:99
 #, fuzzy
 msgid "flagged messages"
-msgstr "Ingen breve er udvalgt"
+msgstr "meddelelser med statusflag"
 
 #. L10N: Pattern Completion Menu description for ~g
 #: pattern/flags.c:102
 #, fuzzy
 msgid "cryptographically signed messages"
-msgstr "genindlæs et tilbageholdt brev"
+msgstr "kryptografisk underskrevne meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~G
 #: pattern/flags.c:105
 #, fuzzy
 msgid "cryptographically encrypted messages"
-msgstr "Kan ikke dekryptere krypteret brev"
+msgstr "kryptografisk krypterede meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~h
 #: pattern/flags.c:108
+#, fuzzy
 msgid "messages whose header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for =h
 #: pattern/flags.c:111
+#, fuzzy
 msgid "IMAP: messages whose header contains STRING"
-msgstr ""
+msgstr "IMAP: meddelelser, hvis header indeholder STRING"
 
 #. L10N: Pattern Completion Menu description for ~H
 #: pattern/flags.c:114
+#, fuzzy
 msgid "messages whose spam header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis spam-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~i
 #: pattern/flags.c:117
 #, fuzzy
 msgid "messages whose Message-ID: header matches REGEX"
-msgstr "redigér brevet med brevhoved"
+msgstr "meddelelser, hvis Message-ID:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~I
 #: pattern/flags.c:120
+#, fuzzy
 msgid "messages whose Message-ID: is included in results from $external_search_command"
-msgstr ""
+msgstr "meddelelser, hvis Message-ID: findes blandt resultaterne fra $external_search_command"
 
 #. L10N: Pattern Completion Menu description for ~k
 #: pattern/flags.c:123
 #, fuzzy
 msgid "messages which contain a PGP key"
-msgstr "brevets genvejstast"
+msgstr "meddelelser, der indeholder en PGP-nøgle"
 
 #. L10N: Pattern Completion Menu description for ~K
 #: pattern/flags.c:126
 #, fuzzy
 msgid "messages whose Bcc: header matches REGEX"
-msgstr "redigér brevet med brevhoved"
+msgstr "meddelelser, hvis Bcc:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~l
 #: pattern/flags.c:129
+#, fuzzy
 msgid "messages addressed to known mailing lists"
-msgstr ""
+msgstr "meddelelser adresseret til kendte mailinglister"
 
 #. L10N: Pattern Completion Menu description for ~L
 #: pattern/flags.c:132
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: header matches REGEX"
-msgstr "redigér brevet med brevhoved"
+msgstr "meddelelser, hvis From:-, Sender:-, To:-, Cc:- eller Bcc:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for %L
 #: pattern/flags.c:135
+#, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "meddelelser, hvis From:-, Sender:-, To:-, Cc:- eller Bcc:-adresse er medlem af GROUP"
 
 #. L10N: Pattern Completion Menu description for ~m
 #: pattern/flags.c:138
+#, fuzzy
 msgid "messages whose number is in RANGE"
-msgstr ""
+msgstr "meddelelser, hvis nummer ligger i RANGE"
 
 #. L10N: Pattern Completion Menu description for ~M
 #: pattern/flags.c:141
+#, fuzzy
 msgid "messages with a Content-Type matching REGEX"
-msgstr ""
+msgstr "meddelelser med en Content-Type, der matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~n
 #: pattern/flags.c:144
+#, fuzzy
 msgid "messages whose score is in RANGE"
-msgstr ""
+msgstr "meddelelser, hvis score ligger i RANGE"
 
 #. L10N: Pattern Completion Menu description for ~N
 #: pattern/flags.c:147
 #, fuzzy
 msgid "new messages"
-msgstr "Ingen nye breve"
+msgstr "nye meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~O
 #: pattern/flags.c:150
 #, fuzzy
 msgid "old messages"
-msgstr "sortér breve"
+msgstr "gamle meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~p
 #: pattern/flags.c:153
+#, fuzzy
 msgid "messages addressed to you"
-msgstr ""
+msgstr "meddelelser adresseret til dig"
 
 #. L10N: Pattern Completion Menu description for ~P
 #: pattern/flags.c:156
 #, fuzzy
 msgid "messages from you"
-msgstr "brevets genvejstast"
+msgstr "meddelelser fra dig"
 
 #. L10N: Pattern Completion Menu description for ~Q
 #: pattern/flags.c:159
+#, fuzzy
 msgid "messages which have been replied to"
-msgstr ""
+msgstr "meddelelser, der er blevet besvaret"
 
 #. L10N: Pattern Completion Menu description for ~r
 #: pattern/flags.c:162
+#, fuzzy
 msgid "messages received in DATERANGE"
-msgstr ""
+msgstr "meddelelser modtaget i DATERANGE"
 
 #. L10N: Pattern Completion Menu description for ~R
 #: pattern/flags.c:165
 #, fuzzy
 msgid "read messages"
-msgstr "Ingen ulæste breve"
+msgstr "læste meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~s
 #: pattern/flags.c:168
+#, fuzzy
 msgid "messages whose Subject: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis Subject:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~S
 #: pattern/flags.c:171
 #, fuzzy
 msgid "superseded messages"
-msgstr "Ingen ulæste breve"
+msgstr "erstattede meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~t
 #: pattern/flags.c:174
+#, fuzzy
 msgid "messages whose To: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis To:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~T
 #: pattern/flags.c:177
 #, fuzzy
 msgid "tagged messages"
-msgstr "Ingen breve er udvalgt"
+msgstr "udvalgte meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~u
 #: pattern/flags.c:180
 #, fuzzy
 msgid "messages addressed to subscribed mailing lists"
-msgstr "svar til en angivet postliste"
+msgstr "meddelelser adresseret til mailinglister, du abonnerer på"
 
 #. L10N: Pattern Completion Menu description for ~U
 #: pattern/flags.c:183
 #, fuzzy
 msgid "unread messages"
-msgstr "Ingen ulæste breve"
+msgstr "ulæste meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~v
 #: pattern/flags.c:186
 #, fuzzy
 msgid "messages in collapsed threads"
-msgstr "Ingen nye breve i denne afgrænsede oversigt"
+msgstr "meddelelser i sammenfoldede tråde"
 
 #. L10N: Pattern Completion Menu description for ~V
 #: pattern/flags.c:189
 #, fuzzy
 msgid "cryptographically verified messages"
-msgstr "hop til forrige nye eller ulæste brev"
+msgstr "kryptografisk verificerede meddelelser"
 
 #. L10N: Pattern Completion Menu description for ~w
 #: pattern/flags.c:192
 #, fuzzy
 msgid "newsgroups matching REGEX"
-msgstr "Ingen filer passer til filmasken"
+msgstr "nyhedsgrupper, der matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~x
 #: pattern/flags.c:195
+#, fuzzy
 msgid "messages whose References: or In-Reply-To: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis References:- eller In-Reply-To:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~X
 #: pattern/flags.c:198
 #, fuzzy
 msgid "messages with RANGE attachments"
-msgstr "vis MIME-dele"
+msgstr "meddelelser med et antal vedhæftninger i RANGE"
 
 #. L10N: Pattern Completion Menu description for ~y
 #: pattern/flags.c:201
+#, fuzzy
 msgid "messages whose X-Label: header matches REGEX"
-msgstr ""
+msgstr "meddelelser, hvis X-Label:-header matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~Y
 #: pattern/flags.c:204
+#, fuzzy
 msgid "messages whose tags match REGEX"
-msgstr ""
+msgstr "meddelelser, hvis tags matcher REGEX"
 
 #. L10N: Pattern Completion Menu description for ~z
 #: pattern/flags.c:207
+#, fuzzy
 msgid "messages whose size is in RANGE"
-msgstr ""
+msgstr "meddelelser, hvis størrelse ligger i RANGE"
 
 #. L10N: Pattern Completion Menu description for ~#
 #: pattern/flags.c:210
 #, fuzzy
 msgid "broken threads"
-msgstr "Ikke flere tråde"
+msgstr "brudte tråde"
 
 #. L10N: Pattern Completion Menu description for ~$
 #: pattern/flags.c:213
 #, fuzzy
 msgid "unreferenced messages"
-msgstr "Ingen ulæste breve"
+msgstr "meddelelser uden referencer"
 
 #. L10N: Pattern Completion Menu description for =/
 #: pattern/flags.c:216
+#, fuzzy
 msgid "GMail: custom server-side search for STRING"
-msgstr ""
+msgstr "GMail: brugerdefineret søgning på serveren efter STRING"
 
 #. L10N: Pattern Completion Menu description for ~=
 #: pattern/flags.c:219
 #, fuzzy
 msgid "duplicated messages"
-msgstr "Alle breve har slette-markering"
+msgstr "duplikerede meddelelser"
 
 #: pattern/message.c:105 pattern/message.c:255
 #, fuzzy
 msgid "No current message"
-msgstr "Ingen ulæste breve."
+msgstr "Ingen aktuel meddelelse"
 
 #: pattern/pattern.c:188 pattern/pattern.c:319 pattern/pattern.c:501
 #: pattern/pattern.c:656
@@ -8881,7 +9166,7 @@ msgstr "Kommandoen USER er ikke understøttet af server"
 #: pop/auth.c:503
 #, fuzzy
 msgid "Authentication failed"
-msgstr "SASL-godkendelse fejlede"
+msgstr "Godkendelse mislykkedes"
 
 #: pop/lib.c:97
 #, c-format
@@ -8925,14 +9210,14 @@ msgstr "Kan ikke skrive brevhoved til midlertidig fil"
 #, fuzzy, c-format
 msgid "%d message has been lost. Try reopening the mailbox."
 msgid_plural "%d messages have been lost. Try reopening the mailbox."
-msgstr[0] "%d breve er gået tabt. Prøv at genåbne brevbakken."
+msgstr[0] "%d brev er gået tabt. Prøv at genåbne brevbakken."
 msgstr[1] "%d breve er gået tabt. Prøv at genåbne brevbakken."
 
 #: pop/pop.c:538
 msgid "POP host is not defined"
 msgstr "Ingen POP-server er defineret"
 
-#: pop/pop.c:561 pop/pop.c:740 pop/pop.c:773
+#: pop/pop.c:561 pop/pop.c:741 pop/pop.c:774
 #, c-format
 msgid "%s is an invalid POP path"
 msgstr "%s er en ugyldig POP-sti"
@@ -8941,45 +9226,47 @@ msgstr "%s er en ugyldig POP-sti"
 msgid "No new mail in POP mailbox"
 msgstr "Ingen nye breve på POP-serveren"
 
-#: pop/pop.c:622
+#. L10N: Ask whether messages should be deleted from the remote POP server
+#: pop/pop.c:623
 msgid "Delete messages from server?"
 msgstr "Slet breve på server?"
 
-#: pop/pop.c:626
+#: pop/pop.c:627
 #, fuzzy, c-format
 msgid "Reading new messages (%d byte)..."
 msgid_plural "Reading new messages (%d bytes)..."
-msgstr[0] "Indlæser nye breve (%d bytes) ..."
-msgstr[1] "Indlæser nye breve (%d bytes) ..."
+msgstr[0] "Læser nye meddelelser (%d byte)..."
+msgstr[1] "Læser nye meddelelser (%d byte)..."
 
-#: pop/pop.c:674
+#: pop/pop.c:675
 msgid "Error while writing mailbox"
 msgstr "Fejl ved skrivning til brevbakke"
 
 #. L10N: The plural is picked by the second numerical argument, i.e.
 #. the %d right before 'messages', i.e. the total number of messages.
-#: pop/pop.c:680
+#: pop/pop.c:681
 #, fuzzy, c-format
 msgid "%s [%d of %d message read]"
 msgid_plural "%s [%d of %d messages read]"
-msgstr[0] "%s [%d af %d breve læst]"
-msgstr[1] "%s [%d af %d breve læst]"
+msgstr[0] "%s [%d af %d meddelelse læst]"
+msgstr[1] "%s [%d af %d meddelelser læst]"
 
-#: pop/pop.c:824
+#: pop/pop.c:825
 msgid "Fetching list of messages..."
 msgstr "Henter liste over breve ..."
 
-#: pop/pop.c:914
+#: pop/pop.c:915
 msgid "Marking messages deleted..."
 msgstr "Giver breve slettemarkering ..."
 
-#: pop/pop.c:1093
+#: pop/pop.c:1094
 msgid "Can't write message to temporary file"
 msgstr "Kan ikke skrive brev til midlertidig fil"
 
 #: postpone/dlg_postpone.c:93
+#, fuzzy
 msgid "Tag"
-msgstr ""
+msgstr "Udvælg"
 
 #: postpone/dlg_postpone.c:269
 msgid "Postponed Messages"
@@ -9000,7 +9287,7 @@ msgstr "Dekrypterer brev ..."
 #: postpone/postpone.c:548
 #, fuzzy
 msgid "Could not decrypt postponed message"
-msgstr "Kunne ikke dekryptere PGP-brev"
+msgstr "Kunne ikke dekryptere den udsatte meddelelse"
 
 #: postpone/postpone.c:683 postpone/postpone.c:694
 msgid "No postponed messages"
@@ -9068,8 +9355,9 @@ msgid "%s no longer exists"
 msgstr "%s eksisterer ikke mere"
 
 #: send/commands.c:41
+#, fuzzy
 msgid "Add a custom header to outgoing messages"
-msgstr ""
+msgstr "Føj en brugerdefineret header til udgående meddelelser"
 
 #: send/commands.c:42
 #, fuzzy
@@ -9077,8 +9365,9 @@ msgid "my-header <string>"
 msgstr "my-header <string>"
 
 #: send/commands.c:45
+#, fuzzy
 msgid "Remove a header previously added with `my-header`"
-msgstr ""
+msgstr "Fjern en header, der tidligere er tilføjet med `my-header`"
 
 #: send/commands.c:46
 #, fuzzy
@@ -9087,31 +9376,33 @@ msgstr "unmy-header { * | <field> ... }"
 
 #. L10N: This applies to the "$sendmail" and "$inews_command" config variables.
 #: send/config.c:115
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s must not contain shell metacharacters: %c"
-msgstr ""
+msgstr "Indstillingen %s må ikke indeholde shell-metategnet: %c"
 
 #. L10N: $abort_noattach_regex default format
 #: send/config.c:167
+#, fuzzy
 msgid "\\<(attach|attached|attachments?)\\>"
-msgstr ""
+msgstr "\\<(attach|attached|attachments?)\\>"
 
 #. L10N: $attribution_intro default format
 #: send/config.c:195
-#, c-format
+#, fuzzy, c-format
 msgid "On %d, %n wrote:"
-msgstr ""
+msgstr "Den %d skrev %n:"
 
 #. L10N: $forward_attribution_intro default format
 #: send/config.c:265
-#, c-format
+#, fuzzy, c-format
 msgid "----- Forwarded message from %f -----"
-msgstr ""
+msgstr "----- Videresendt meddelelse fra %f -----"
 
 #. L10N: $forward_attribution_trailer default format
 #: send/config.c:269
+#, fuzzy
 msgid "----- End forwarded message -----"
-msgstr ""
+msgstr "----- Slut på videresendt meddelelse -----"
 
 #: send/my_header.c:70
 msgid "invalid header field"
@@ -9172,9 +9463,9 @@ msgid "Save attachments in Fcc?"
 msgstr "Gem bilag i Fcc?"
 
 #: send/send.c:1773
-#, c-format
+#, fuzzy, c-format
 msgid "Warning: Fcc to %s failed"
-msgstr ""
+msgstr "Advarsel: Fcc til %s mislykkedes"
 
 #. L10N: Called when saving to $record or Fcc failed after sending.
 #. (r)etry tries the same mailbox again.
@@ -9202,17 +9493,19 @@ msgid "Can't postpone.  $postponed is unset"
 msgstr "Kan ikke udsætte. Variablen $postponed er ikke sat"
 
 #: send/send.c:1904 send/send.c:1922
+#, fuzzy
 msgid "Error encrypting message. Check your crypt settings."
-msgstr ""
+msgstr "Fejl ved kryptering af meddelelse. Kontrollér dine kryptografiindstillinger."
 
 #: send/send.c:2016
+#, fuzzy
 msgid "Message contains text matching \"$abort_noattach_regex\". Not sending."
-msgstr ""
+msgstr "Meddelelsen indeholder tekst, der matcher \"$abort_noattach_regex\". Sender ikke."
 
 #: send/send.c:2020
 #, fuzzy
 msgid "No attachments, cancel sending?"
-msgstr "ret brevdelens indkodning"
+msgstr "Ingen vedhæftninger. Annullér afsendelsen?"
 
 #: send/send.c:2070
 msgid "Recall postponed message?"
@@ -9241,7 +9534,7 @@ msgstr "Ingen krypteringsressource er konfigureret. Deaktiverer brevets sikkerhe
 #: send/send.c:2639
 #, fuzzy
 msgid "Article not posted"
-msgstr "Brev ikke sendt"
+msgstr "Artiklen blev ikke sendt"
 
 #: send/send.c:2648
 msgid "Message postponed"
@@ -9258,24 +9551,26 @@ msgstr "Intet emne er angivet"
 #: send/send.c:2699
 #, fuzzy
 msgid "No newsgroup specified"
-msgstr "Intet emne er angivet"
+msgstr "Ingen nyhedsgruppe er angivet"
 
 #: send/send.c:2710
 #, fuzzy
 msgid "No recipients specified in To. Send anyway?"
-msgstr "Ingen angivelse af modtagere"
+msgstr "Ingen modtagere angivet i To. Vil du sende alligevel?"
 
 #: send/send.c:2751
+#, fuzzy
 msgid "Missing encryption key; mail not sent"
-msgstr ""
+msgstr "Krypteringsnøgle mangler; meddelelsen blev ikke sendt"
 
 #: send/send.c:2775 send/smtp.c:273
 msgid "Sending message..."
 msgstr "Sender brev ..."
 
 #: send/send.c:2786
+#, fuzzy
 msgid "Fcc failed.  Aborting sending."
-msgstr ""
+msgstr "Fcc mislykkedes. Afbryder afsendelsen."
 
 #: send/send.c:2829
 msgid "Could not send the message"
@@ -9286,8 +9581,9 @@ msgid "Sending in background"
 msgstr "Sender i baggrunden"
 
 #: send/send.c:2840
+#, fuzzy
 msgid "Article posted"
-msgstr ""
+msgstr "Artiklen blev sendt"
 
 #: send/send.c:2841
 msgid "Mail sent"
@@ -9296,22 +9592,22 @@ msgstr "Brev sendt"
 #: send/send.c:2922
 #, fuzzy
 msgid "No recipient specified"
-msgstr "Ingen angivelse af modtagere"
+msgstr "Ingen modtager er angivet"
 
 #: send/send.c:2971
 #, fuzzy
 msgid "No List-Subscribe header found"
-msgstr "Ingen hemmelige nøgler fundet"
+msgstr "Fandt ingen List-Subscribe-header"
 
 #: send/send.c:3000
 #, fuzzy
 msgid "No List-Unsubscribe header found"
-msgstr "Afmeldt fra %s"
+msgstr "Fandt ingen List-Unsubscribe-header"
 
 #: send/sendlib.c:179
 #, fuzzy
 msgid "Could not find any mime.types file"
-msgstr "Kunne ikke sende brevet"
+msgstr "Fandt ingen mime.types-fil"
 
 #: send/sendlib.c:274
 #, c-format
@@ -9344,7 +9640,7 @@ msgstr "SMTP-session fejlede: %s"
 #: send/smtp.c:235
 #, fuzzy, c-format
 msgid "SMTP session failed: cannot add recipient <%s>"
-msgstr "SMTP-session fejlede: kunne ikke åbne %s"
+msgstr "SMTP-session mislykkedes: kan ikke tilføje modtageren <%s>"
 
 #: send/smtp.c:262
 #, c-format
@@ -9361,7 +9657,7 @@ msgstr "Ugyldig SMTP-URL: %s"
 #: send/smtp.c:810
 #, fuzzy, c-format
 msgid "%s authentication failed: %s"
-msgstr "SASL-godkendelse slog fejl"
+msgstr "%s-godkendelse mislykkedes: %s"
 
 #: send/smtp.c:1140
 msgid "SMTP server does not support authentication"
@@ -9386,11 +9682,12 @@ msgstr "Ugyldigt svar fra server"
 #: sidebar/functions_fuzzy.c:218
 #, fuzzy
 msgid "Sidebar search: "
-msgstr "Søg baglæns efter: "
+msgstr "Søgning i sidepanel: "
 
 #: sidebar/sidebar.c:50
+#, fuzzy
 msgid "Pin a mailbox in the sidebar (keep visible)"
-msgstr ""
+msgstr "Fastgør en postkasse i sidepanelet (hold den synlig)"
 
 #: sidebar/sidebar.c:51
 #, fuzzy
@@ -9398,8 +9695,9 @@ msgid "sidebar-pin <mailbox> [ <mailbox> ... ]"
 msgstr "sidebar-pin <mailbox> [ <mailbox> ... ]"
 
 #: sidebar/sidebar.c:54
+#, fuzzy
 msgid "Unpin a previously pinned mailbox in the sidebar"
-msgstr ""
+msgstr "Frigør en postkasse, der tidligere er fastgjort i sidepanelet"
 
 #: sidebar/sidebar.c:55
 #, fuzzy
@@ -9413,60 +9711,60 @@ msgstr "sidebar-unpin { * | <mailbox> ... }"
 #: usage.c:60
 #, fuzzy
 msgid "NeoMutt has four modes of operation:"
-msgstr "NeoMutt has four modes of operation:"
+msgstr "NeoMutt har fire driftstilstande:"
 
 #: usage.c:66
 #, fuzzy
 msgid "The default mode, if no command line arguments are specified, is tui."
-msgstr "The default mode, if no command line arguments are specified, is tui."
+msgstr "Standardtilstanden, hvis der ikke angives nogen kommandolinjeargumenter, er tui."
 
 #. L10N: Parameters in <>s may be translated
 #. L10N: Shared Help -- `neomutt --help shared`
 #: usage.c:70 usage.c:131
 #, fuzzy
 msgid "Options that apply to all modes"
-msgstr "Options that apply to all modes"
+msgstr "Tilvalg, der gælder for alle tilstande"
 
 #: usage.c:71
 #, fuzzy
 msgid "neomutt -n, --no-system-config       Don't read system config file"
-msgstr "neomutt -n, --no-system-config       Don't read system config file"
+msgstr "neomutt -n, --no-system-config       Læs ikke systemets konfigurationsfil"
 
 #: usage.c:72
 #, fuzzy
 msgid "        -F, --config <file>          Use this user config file"
-msgstr "        -F, --config <file>          Use this user config file"
+msgstr "        -F, --config <file>          Brug denne brugerkonfigurationsfil"
 
 #: usage.c:73
 #, fuzzy
 msgid "        -e, --command <command>      Run extra commands"
-msgstr "        -e, --command <command>      Run extra commands"
+msgstr "        -e, --command <command>      Kør ekstra kommandoer"
 
 #: usage.c:74
 #, fuzzy
 msgid "        -m, --mbox-type <type>       Set default mailbox type"
-msgstr "        -m, --mbox-type <type>       Set default mailbox type"
+msgstr "        -m, --mbox-type <type>       Angiv standardtypen for brevbakker"
 
 #: usage.c:75
 #, fuzzy
 msgid "        -d, --debug-level <level>    Set logging level (0..5)"
-msgstr "        -d, --debug-level <level>    Set logging level (0..5)"
+msgstr "        -d, --debug-level <level>    Angiv logningsniveau (0..5)"
 
 #: usage.c:76
 #, fuzzy
 msgid "        -l, --debug-file <file>      Set logging file"
-msgstr "        -l, --debug-file <file>      Set logging file"
+msgstr "        -l, --debug-file <file>      Angiv logfil"
 
 #. L10N: Help Help -- `neomutt --help help`
 #: usage.c:79 usage.c:187
 #, fuzzy
 msgid "Get command line help for NeoMutt"
-msgstr "Get command line help for NeoMutt"
+msgstr "Vis kommandolinjehjælp til NeoMutt"
 
 #: usage.c:80
 #, fuzzy
 msgid "neomutt -h, --help <mode>            Detailed help for a mode"
-msgstr "neomutt -h, --help <mode>            Detailed help for a mode"
+msgstr "neomutt -h, --help <mode>            Detaljeret hjælp til en tilstand"
 
 #: usage.c:81
 #, fuzzy
@@ -9476,227 +9774,227 @@ msgstr "        -v, --version                Version"
 #: usage.c:82
 #, fuzzy
 msgid "        -vv, --license               License"
-msgstr "        -vv, --license               License"
+msgstr "        -vv, --license               Licens"
 
 #. L10N: Info Help -- `neomutt --help info`
 #: usage.c:85 usage.c:214
 #, fuzzy
 msgid "Ask NeoMutt for config information"
-msgstr "Ask NeoMutt for config information"
+msgstr "Hent konfigurationsoplysninger fra NeoMutt"
 
 #: usage.c:86
 #, fuzzy
 msgid "neomutt -A, --alias <alias> [...]             Lookup email aliases"
-msgstr "neomutt -A, --alias <alias> [...]             Lookup email aliases"
+msgstr "neomutt -A, --alias <alias> [...]             Slå e-mailaliaser op"
 
 #: usage.c:87
 #, fuzzy
 msgid "        -D, --dump-config [-O] [-S]           Dump the config"
-msgstr "        -D, --dump-config [-O] [-S]           Dump the config"
+msgstr "        -D, --dump-config [-O] [-S]           Vis konfigurationen"
 
 #: usage.c:88
 #, fuzzy
 msgid "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
-msgstr "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
+msgstr "        -DD, --dump-changed-config [-O] [-S]  Vis ændrede konfigurationsindstillinger"
 
 #: usage.c:89
 #, fuzzy
 msgid "        -Q, --query <option> [...] [-O] [-S]  Query config options"
-msgstr "        -Q, --query <option> [...] [-O] [-S]  Query config options"
+msgstr "        -Q, --query <option> [...] [-O] [-S]  Forespørg på konfigurationsindstillinger"
 
 #: usage.c:90
 #, fuzzy
 msgid "        -O, --with-docs                       Add one-liner documentation"
-msgstr "        -O, --with-docs                       Add one-liner documentation"
+msgstr "        -O, --with-docs                       Tilføj dokumentation på én linje"
 
 #: usage.c:91
 #, fuzzy
 msgid "        -S, --hide-sensitive                  Hide sensitive option values"
-msgstr "        -S, --hide-sensitive                  Hide sensitive option values"
+msgstr "        -S, --hide-sensitive                  Skjul følsomme indstillingsværdier"
 
 #. L10N: Sending Help -- `neomutt --help send`
 #: usage.c:94 usage.c:253
 #, fuzzy
 msgid "Send an email from the command line"
-msgstr "Send an email from the command line"
+msgstr "Send en e-mail fra kommandolinjen"
 
 #: usage.c:95
 #, fuzzy
 msgid "neomutt -a, --attach <file> [...]    Attach files"
-msgstr "neomutt -a, --attach <file> [...]    Attach files"
+msgstr "neomutt -a, --attach <file> [...]    Vedhæft filer"
 
 #: usage.c:96
 #, fuzzy
 msgid "        -b, --bcc <address>          Add Bcc: address"
-msgstr "        -b, --bcc <address>          Add Bcc: address"
+msgstr "        -b, --bcc <address>          Tilføj Bcc:-adresse"
 
 #: usage.c:97
 #, fuzzy
 msgid "        -C, --crypto                 Use crypto (signing/encryption)"
-msgstr "        -C, --crypto                 Use crypto (signing/encryption)"
+msgstr "        -C, --crypto                 Brug kryptografi (underskrift/kryptering)"
 
 #: usage.c:98
 #, fuzzy
 msgid "        -c, --cc <address>           Add Cc: address"
-msgstr "        -c, --cc <address>           Add Cc: address"
+msgstr "        -c, --cc <address>           Tilføj Cc:-adresse"
 
 #: usage.c:99
 #, fuzzy
 msgid "        -E, --edit-message           Edit message (draft/include)"
-msgstr "        -E, --edit-message           Edit message (draft/include)"
+msgstr "        -E, --edit-message           Redigér meddelelsen (kladde/inkludér)"
 
 #: usage.c:100
 #, fuzzy
 msgid "        -H, --draft <file>           Use draft email file"
-msgstr "        -H, --draft <file>           Use draft email file"
+msgstr "        -H, --draft <file>           Brug e-mailkladdefil"
 
 #: usage.c:101
 #, fuzzy
 msgid "        -i, --include <file>         Include body file"
-msgstr "        -i, --include <file>         Include body file"
+msgstr "        -i, --include <file>         Inkludér brødtekstfil"
 
 #: usage.c:102
 #, fuzzy
 msgid "        -s, --subject <subject>      Set Subject:"
-msgstr "        -s, --subject <subject>      Set Subject:"
+msgstr "        -s, --subject <subject>      Angiv Subject:"
 
 #: usage.c:103
 #, fuzzy
 msgid "        -- <address> [...]           Add To: addresses"
-msgstr "        -- <address> [...]           Add To: addresses"
+msgstr "        -- <address> [...]           Tilføj To:-adresser"
 
 #. L10N: TUI Help -- `neomutt --help tui`
 #: usage.c:106 usage.c:297
 #, fuzzy
 msgid "Start NeoMutt's TUI (Terminal User Interface)"
-msgstr "Start NeoMutt's TUI (Terminal User Interface)"
+msgstr "Start NeoMutts TUI (terminalbrugerflade)"
 
 #: usage.c:107
 #, fuzzy
 msgid "neomutt                              Start NeoMutt's TUI"
-msgstr "neomutt                              Start NeoMutt's TUI"
+msgstr "neomutt                              Start NeoMutts TUI"
 
 #: usage.c:108
 #, fuzzy
 msgid "        -f, --folder <mailbox>       Open this mailbox"
-msgstr "        -f, --folder <mailbox>       Open this mailbox"
+msgstr "        -f, --folder <mailbox>       Åbn denne brevbakke"
 
 #: usage.c:109
 #, fuzzy
 msgid "        -G, --nntp-browser           Open NNTP browser"
-msgstr "        -G, --nntp-browser           Open NNTP browser"
+msgstr "        -G, --nntp-browser           Åbn NNTP-browseren"
 
 #: usage.c:110
 #, fuzzy
 msgid "        -g, --nntp-server <server>   Use this NNTP server"
-msgstr "        -g, --nntp-server <server>   Use this NNTP server"
+msgstr "        -g, --nntp-server <server>   Brug denne NNTP-server"
 
 #: usage.c:111
 #, fuzzy
 msgid "        -p, --postponed              Resume postponed email"
-msgstr "        -p, --postponed              Resume postponed email"
+msgstr "        -p, --postponed              Genoptag udsat e-mail"
 
 #: usage.c:112
 #, fuzzy
 msgid "        -R, --read-only              Open mailbox read-only"
-msgstr "        -R, --read-only              Open mailbox read-only"
+msgstr "        -R, --read-only              Åbn brevbakken skrivebeskyttet"
 
 #: usage.c:113
 #, fuzzy
 msgid "        -y, --browser                Open mailbox browser"
-msgstr "        -y, --browser                Open mailbox browser"
+msgstr "        -y, --browser                Åbn brevbakkeviseren"
 
 #: usage.c:114
 #, fuzzy
 msgid "        -Z, --check-new-mail         Check for new mail"
-msgstr "        -Z, --check-new-mail         Check for new mail"
+msgstr "        -Z, --check-new-mail         Kontrollér, om der er ny post"
 
 #: usage.c:115
 #, fuzzy
 msgid "        -z, --check-any-mail         Check for any mail"
-msgstr "        -z, --check-any-mail         Check for any mail"
+msgstr "        -z, --check-any-mail         Kontrollér, om der er post"
 
 #: usage.c:119 usage.c:121
 #, fuzzy
 msgid "For detailed help, run:"
-msgstr "For detailed help, run:"
+msgstr "Kør følgende for detaljeret hjælp:"
 
 #: usage.c:134
 #, fuzzy
 msgid "By default NeoMutt loads one system and one user config file,"
-msgstr "By default NeoMutt loads one system and one user config file,"
+msgstr "Som standard indlæser NeoMutt én system- og én brugerkonfigurationsfil,"
 
 #: usage.c:135
 #, fuzzy
 msgid "e.g. /etc/neomuttrc and ~/.neomuttrc"
-msgstr "e.g. /etc/neomuttrc and ~/.neomuttrc"
+msgstr "f.eks. /etc/neomuttrc og ~/.neomuttrc"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:138
 #, fuzzy
 msgid "  -n, --no-system-config      Don't read system config file"
-msgstr "  -n, --no-system-config      Don't read system config file"
+msgstr "  -n, --no-system-config      Læs ikke systemets konfigurationsfil"
 
 #: usage.c:139
 #, fuzzy
 msgid "  -F, --config <file>         Use this user config file"
-msgstr "  -F, --config <file>         Use this user config file"
+msgstr "  -F, --config <file>         Brug denne brugerkonfigurationsfil"
 
 #: usage.c:140 usage.c:147
 #, fuzzy
 msgid "                              May be used multiple times"
-msgstr "                              May be used multiple times"
+msgstr "                              Kan bruges flere gange"
 
 #: usage.c:143
 #, fuzzy
 msgid "These options override the config:"
-msgstr "These options override the config:"
+msgstr "Disse tilvalg tilsidesætter konfigurationen:"
 
 #: usage.c:144
 #, fuzzy
 msgid "  -m, --mbox-type <type>      Set default mailbox type"
-msgstr "  -m, --mbox-type <type>      Set default mailbox type"
+msgstr "  -m, --mbox-type <type>      Angiv standardtypen for brevbakker"
 
 #: usage.c:145
 #, fuzzy
 msgid "                              May be: maildir, mbox, mh, mmdf"
-msgstr "                              May be: maildir, mbox, mh, mmdf"
+msgstr "                              Kan være: maildir, mbox, mh, mmdf"
 
 #: usage.c:146
 #, fuzzy
 msgid "  -e, --command <command>     Run extra commands"
-msgstr "  -e, --command <command>     Run extra commands"
+msgstr "  -e, --command <command>     Kør ekstra kommandoer"
 
 #: usage.c:150
 #, fuzzy
 msgid "These logging options override the config:"
-msgstr "These logging options override the config:"
+msgstr "Disse logningstilvalg tilsidesætter konfigurationen:"
 
 #: usage.c:151
 #, fuzzy
 msgid "  -d, --debug-level <level>   Set logging level"
-msgstr "  -d, --debug-level <level>   Set logging level"
+msgstr "  -d, --debug-level <level>   Angiv logningsniveau"
 
 #: usage.c:152
 #, fuzzy
 msgid "                              0 (off), 1 (low) .. 5 (high)"
-msgstr "                              0 (off), 1 (low) .. 5 (high)"
+msgstr "                              0 (fra), 1 (lavt) .. 5 (højt)"
 
 #: usage.c:153
 #, fuzzy
 msgid "  -l, --debug-file <file>     Set logging file"
-msgstr "  -l, --debug-file <file>     Set logging file"
+msgstr "  -l, --debug-file <file>     Angiv logfil"
 
 #: usage.c:154
 #, fuzzy
 msgid "                              Default file '~/.neomuttdebug0'"
-msgstr "                              Default file '~/.neomuttdebug0'"
+msgstr "                              Standardfil '~/.neomuttdebug0'"
 
 #: usage.c:158 usage.c:160 usage.c:198 usage.c:200 usage.c:235 usage.c:237
 #: usage.c:279 usage.c:281 usage.c:321 usage.c:323
 #, fuzzy
 msgid "Examples:"
-msgstr "Examples:"
+msgstr "Eksempler:"
 
 #. L10N: Examples: Filenames may be translated
 #: usage.c:163
@@ -9737,33 +10035,33 @@ msgstr "  neomutt --debug-level 5 --debug-file neolog"
 #: usage.c:176
 #, fuzzy
 msgid "See also:"
-msgstr "See also:"
+msgstr "Se også:"
 
 #: usage.c:177
 #, fuzzy
 msgid "- Config files: https://neomutt.org/guide/configuration"
-msgstr "- Config files: https://neomutt.org/guide/configuration"
+msgstr "- Konfigurationsfiler: https://neomutt.org/guide/configuration"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:191
 #, fuzzy
 msgid "  -h, --help           Overview of command line options"
-msgstr "  -h, --help           Overview of command line options"
+msgstr "  -h, --help           Oversigt over kommandolinjetilvalg"
 
 #: usage.c:192
 #, fuzzy
 msgid "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
-msgstr "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
+msgstr "  -h, --help <mode>    Detaljeret hjælp til: shared, help, info, send, tui, all"
 
 #: usage.c:193
 #, fuzzy
 msgid "  -v, --version        NeoMutt version and build parameters"
-msgstr "  -v, --version        NeoMutt version and build parameters"
+msgstr "  -v, --version        NeoMutts version og byggeparametre"
 
 #: usage.c:194
 #, fuzzy
 msgid "  -vv, --license       NeoMutt Copyright and license"
-msgstr "  -vv, --license       NeoMutt Copyright and license"
+msgstr "  -vv, --license       NeoMutts ophavsret og licens"
 
 #. L10N: Examples
 #: usage.c:203
@@ -9780,47 +10078,47 @@ msgstr "  neomutt --license"
 #: usage.c:218
 #, fuzzy
 msgid "  -A, --alias <alias> [...]   Lookup email aliases"
-msgstr "  -A, --alias <alias> [...]   Lookup email aliases"
+msgstr "  -A, --alias <alias> [...]   Slå e-mailaliaser op"
 
 #: usage.c:219
 #, fuzzy
 msgid "                              Multiple aliases can be looked up (space-separated)"
-msgstr "                              Multiple aliases can be looked up (space-separated)"
+msgstr "                              Flere aliaser kan slås op (adskilt med mellemrum)"
 
 #: usage.c:222
 #, fuzzy
 msgid "  -D, --dump-config           Dump all the config options"
-msgstr "  -D, --dump-config           Dump all the config options"
+msgstr "  -D, --dump-config           Vis alle konfigurationsindstillinger"
 
 #: usage.c:223
 #, fuzzy
 msgid "  -DD, --dump-changed-config  Dump the changed config options"
-msgstr "  -DD, --dump-changed-config  Dump the changed config options"
+msgstr "  -DD, --dump-changed-config  Vis ændrede konfigurationsindstillinger"
 
 #: usage.c:226
 #, fuzzy
 msgid "  -Q, --query <option> [...]  Query config options"
-msgstr "  -Q, --query <option> [...]  Query config options"
+msgstr "  -Q, --query <option> [...]  Forespørg på konfigurationsindstillinger"
 
 #: usage.c:227
 #, fuzzy
 msgid "                              Multiple options can be looked up (space-separated)"
-msgstr "                              Multiple options can be looked up (space-separated)"
+msgstr "                              Flere indstillinger kan slås op (adskilt med mellemrum)"
 
 #: usage.c:229
 #, fuzzy
 msgid "Modify the -D and -Q options:"
-msgstr "Modify the -D and -Q options:"
+msgstr "Ændr tilvalgene -D og -Q:"
 
 #: usage.c:230
 #, fuzzy
 msgid "  -O, --with-docs             Add one-liner documentation"
-msgstr "  -O, --with-docs             Add one-liner documentation"
+msgstr "  -O, --with-docs             Tilføj dokumentation på én linje"
 
 #: usage.c:231
 #, fuzzy
 msgid "  -S, --hide-sensitive        Hide the value of sensitive options"
-msgstr "  -S, --hide-sensitive        Hide the value of sensitive options"
+msgstr "  -S, --hide-sensitive        Skjul værdien af følsomme indstillinger"
 
 #. L10N: Examples
 #: usage.c:240
@@ -9846,88 +10144,88 @@ msgstr "  neomutt --with-docs --query alias_format index_format"
 #: usage.c:256
 #, fuzzy
 msgid "These options can supply everything NeoMutt needs to send an email."
-msgstr "These options can supply everything NeoMutt needs to send an email."
+msgstr "Disse tilvalg kan angive alt, hvad NeoMutt skal bruge for at sende en e-mail."
 
 #: usage.c:257
 #, fuzzy
 msgid "If any parts are missing, NeoMutt will start the TUI to ask for them."
-msgstr "If any parts are missing, NeoMutt will start the TUI to ask for them."
+msgstr "Hvis noget mangler, starter NeoMutt TUI'en for at spørge efter det."
 
 #: usage.c:258
 #, fuzzy
 msgid "Addresses may be used before the options, or after a -- marker."
-msgstr "Addresses may be used before the options, or after a -- marker."
+msgstr "Adresser kan angives før tilvalgene eller efter markøren --."
 
 #: usage.c:259
 #, fuzzy
 msgid "Aliases may be used in place of addresses."
-msgstr "Aliases may be used in place of addresses."
+msgstr "Alias kan bruges i stedet for adresser."
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:263
 #, fuzzy
 msgid "  -a, --attach <file> [...]   Attach files"
-msgstr "  -a, --attach <file> [...]   Attach files"
+msgstr "  -a, --attach <file> [...]   Vedhæft filer"
 
 #: usage.c:264
 #, fuzzy
 msgid "                              Terminated by -- or another option"
-msgstr "                              Terminated by -- or another option"
+msgstr "                              Afsluttes af -- eller et andet tilvalg"
 
 #: usage.c:265
 #, fuzzy
 msgid "  -b, --bcc <address>         Add Bcc: address"
-msgstr "  -b, --bcc <address>         Add Bcc: address"
+msgstr "  -b, --bcc <address>         Tilføj Bcc:-adresse"
 
 #: usage.c:266
 #, fuzzy
 msgid "  -C, --crypto                Use crypto (signing/encryption)"
-msgstr "  -C, --crypto                Use crypto (signing/encryption)"
+msgstr "  -C, --crypto                Brug kryptografi (underskrift/kryptering)"
 
 #: usage.c:267
 #, fuzzy
 msgid "                              Must be set up in the config file"
-msgstr "                              Must be set up in the config file"
+msgstr "                              Skal konfigureres i konfigurationsfilen"
 
 #: usage.c:268
 #, fuzzy
 msgid "  -c, --cc <address>          Add Cc: address"
-msgstr "  -c, --cc <address>          Add Cc: address"
+msgstr "  -c, --cc <address>          Tilføj Cc:-adresse"
 
 #: usage.c:269
 #, fuzzy
 msgid "  -E, --edit-message          Edit message (draft/include)"
-msgstr "  -E, --edit-message          Edit message (draft/include)"
+msgstr "  -E, --edit-message          Redigér meddelelsen (kladde/inkludér)"
 
 #: usage.c:270
 #, fuzzy
 msgid "                              (supplied by -H or -i)"
-msgstr "                              (supplied by -H or -i)"
+msgstr "                              (angivet med -H eller -i)"
 
 #: usage.c:271
 #, fuzzy
 msgid "  -H, --draft <file>          Use draft email file"
-msgstr "  -H, --draft <file>          Use draft email file"
+msgstr "  -H, --draft <file>          Brug e-mailkladdefil"
 
 #: usage.c:272
 #, fuzzy
 msgid "                              Full email with headers and body"
-msgstr "                              Full email with headers and body"
+msgstr "                              Fuld e-mail med headere og brødtekst"
 
 #: usage.c:273
 #, fuzzy
 msgid "  -i, --include <file>        Include body file"
-msgstr "  -i, --include <file>        Include body file"
+msgstr "  -i, --include <file>        Inkludér brødtekstfil"
 
 #: usage.c:274
 #, fuzzy
 msgid "  -s, --subject <subject>     Set Subject:"
-msgstr "  -s, --subject <subject>     Set Subject:"
+msgstr "  -s, --subject <subject>     Angiv Subject:"
 
 #: usage.c:275
 #, fuzzy
 msgid "  -- <address> [...]          Add To: addresses"
-msgstr "  -- <address> [...]          Add To: addresses"
+msgstr "  -- <address> [...]          Tilføj To:-adresser"
 
 #. L10N: Examples: Filenames and email subjects may be translated
 #: usage.c:284
@@ -9953,68 +10251,68 @@ msgstr "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
 #: usage.c:300
 #, fuzzy
 msgid "Running NeoMutt with no options will read the config and start the TUI."
-msgstr "Running NeoMutt with no options will read the config and start the TUI."
+msgstr "Hvis NeoMutt startes uden tilvalg, læser programmet konfigurationen og starter TUI'en."
 
 #: usage.c:301
 #, fuzzy
 msgid "By default, it will open the Index Dialog with the $spool_file Mailbox."
-msgstr "By default, it will open the Index Dialog with the $spool_file Mailbox."
+msgstr "Som standard åbner det indeksdialogen med brevbakken $spool_file."
 
 #: usage.c:304
 #, fuzzy
 msgid "These options cause NeoMutt to check a mailbox for mail."
-msgstr "These options cause NeoMutt to check a mailbox for mail."
+msgstr "Disse tilvalg får NeoMutt til at kontrollere, om der er post i en brevbakke."
 
 #: usage.c:305
 #, fuzzy
 msgid "If the condition isn't matched, NeoMutt exits."
-msgstr "If the condition isn't matched, NeoMutt exits."
+msgstr "Hvis betingelsen ikke er opfyldt, afsluttes NeoMutt."
 
 #: usage.c:306
 #, fuzzy
 msgid "  -p, --postponed       Resume postponed email"
-msgstr "  -p, --postponed       Resume postponed email"
+msgstr "  -p, --postponed       Genoptag udsat e-mail"
 
 #: usage.c:307
 #, fuzzy
 msgid "  -Z, --check-new-mail  Check for new mail"
-msgstr "undersøg brevbakker for nye breve"
+msgstr "  -Z, --check-new-mail  Kontrollér, om der er ny post"
 
 #: usage.c:308
 #, fuzzy
 msgid "  -z, --check-any-mail  Check for any mail"
-msgstr "undersøg brevbakker for nye breve"
+msgstr "  -z, --check-any-mail  Kontrollér, om der er post"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:312
 #, fuzzy
 msgid "These options change the starting behavior:"
-msgstr "These options change the starting behavior:"
+msgstr "Disse tilvalg ændrer opstartsadfærden:"
 
 #: usage.c:313
 #, fuzzy
 msgid "  -f, --folder <mailbox>      Open this mailbox"
-msgstr "  -f, --folder <mailbox>      Open this mailbox"
+msgstr "  -f, --folder <mailbox>      Åbn denne brevbakke"
 
 #: usage.c:314
 #, fuzzy
 msgid "  -G, --nntp-browser          Open NNTP browser"
-msgstr "  -G, --nntp-browser          Open NNTP browser"
+msgstr "  -G, --nntp-browser          Åbn NNTP-browseren"
 
 #: usage.c:315
 #, fuzzy
 msgid "  -g, --nntp-server <server>  Use this NNTP server"
-msgstr "  -g, --nntp-server <server>  Use this NNTP server"
+msgstr "  -g, --nntp-server <server>  Brug denne NNTP-server"
 
 #: usage.c:316
 #, fuzzy
 msgid "  -R, --read-only             Open mailbox read-only"
-msgstr "  -R, --read-only             Open mailbox read-only"
+msgstr "  -R, --read-only             Åbn brevbakken skrivebeskyttet"
 
 #: usage.c:317
 #, fuzzy
 msgid "  -y, --browser               Open mailbox browser"
-msgstr "  -y, --browser               Open mailbox browser"
+msgstr "  -y, --browser               Åbn brevbakkeviseren"
 
 #. L10N: Examples: Path may be translated
 #: usage.c:326
@@ -10035,9 +10333,7 @@ msgstr "  neomutt --browser"
 #: version.c:84
 #, fuzzy
 msgid "Many others not mentioned here contributed code, fixes and suggestions.\n"
-msgstr ""
-"Mange andre, som ikke er nævnt her, har bidraget med kode, rettelser\n"
-"og forslag.\n"
+msgstr "Mange andre, som ikke er nævnt her, har bidraget med kode, rettelser og forslag.\n"
 
 #: version.c:88
 #, fuzzy
@@ -10056,36 +10352,42 @@ msgid ""
 "along with this program; if not, write to the Free Software\n"
 "Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.\n"
 msgstr ""
-"This program is free software; you can redistribute it and/or modify\n"
-"it under the terms of the GNU General Public License as published by\n"
-"the Free Software Foundation; either version 2 of the License, or\n"
-"(at your option) any later version.\n"
+"Dette program er fri software; du må redistribuere det og/eller ændre det\n"
+"i henhold til vilkårene i GNU General Public License, som udgivet af\n"
+"Free Software Foundation; enten version 2 af licensen eller\n"
+"(efter eget valg) enhver senere version.\n"
 "\n"
-"This program is distributed in the hope that it will be useful,\n"
-"but WITHOUT ANY WARRANTY; without even the implied warranty of\n"
-"MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
-"GNU General Public License for more details.\n"
+"Dette program distribueres i håb om, at det vil være nyttigt,\n"
+"men UDEN NOGEN GARANTI; heller ikke underforstået garanti for\n"
+"SALGBARHED eller EGNETHED TIL ET BESTEMT FORMÅL.  Se GNU General Public License\n"
+"for flere oplysninger.\n"
 "\n"
-"You should have received a copy of the GNU General Public License\n"
-"along with this program; if not, write to the Free Software\n"
+"Du burde have modtaget en kopi af GNU General Public License\n"
+"sammen med dette program; hvis ikke, skriv til Free Software\n"
 "Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.\n"
 
 #: version.c:103
+#, fuzzy
 msgid ""
 "To learn more about NeoMutt, visit: https://neomutt.org\n"
 "If you find a bug in NeoMutt, please raise an issue at:\n"
 "    https://github.com/neomutt/neomutt/issues\n"
 "or send an email to: <neomutt-devel@neomutt.org>\n"
 msgstr ""
+"Læs mere om NeoMutt på: https://neomutt.org\n"
+"Hvis du finder en fejl i NeoMutt, bedes du oprette en sag på:\n"
+"    https://github.com/neomutt/neomutt/issues\n"
+"eller sende en e-mail til: <neomutt-devel@neomutt.org>\n"
 
 #: version.c:110
 #, fuzzy
 msgid "Copyright (C) 2015-2026 Richard Russon and friends"
-msgstr "Copyright (C) 2015-2026 Richard Russon m.fl."
+msgstr "Ophavsret (C) 2015-2026 Richard Russon og venner"
 
 #: version.c:111
+#, fuzzy
 msgid "NeoMutt is free software, provided without warranty: `neomutt -vv` for details"
-msgstr ""
+msgstr "NeoMutt er fri software, leveret uden garanti: se `neomutt -vv` for detaljer"
 
 #: version.c:673
 msgid "Compile options:"
@@ -10094,4 +10396,4 @@ msgstr "Tilvalg ved oversættelsen:"
 #: version.c:679
 #, fuzzy
 msgid "Devel options:"
-msgstr "Tilvalg ved oversættelsen:"
+msgstr "Udviklertilvalg:"
