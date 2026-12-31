@@ -81,7 +81,7 @@ static int menu_dialog_dokey(struct Menu *menu, int *id)
 {
   struct KeyEvent event = mutt_getch(GETCH_IGNORE_MACRO);
 
-  if ((event.op == OP_TIMEOUT) || (event.op == OP_ABORT))
+  if ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_ABORT))
   {
     *id = event.op;
     return 0;
@@ -239,7 +239,7 @@ int dlg_certificate(const char *title, struct StringArray *carr, bool allow_alwa
       op = event.op;
     }
 
-    if (op == OP_TIMEOUT)
+    if (op == OP_SYS_TIMEOUT)
       continue;
 
     // Convert menubar movement to scrolling
@@ -252,9 +252,9 @@ int dlg_certificate(const char *title, struct StringArray *carr, bool allow_alwa
 
     switch (op)
     {
-      case OP_ABORT:    // Abort: Ctrl-G
-      case OP_GDL_QUIT: // Q)uit
-      case OP_MAX + 1:  // R)eject
+      case OP_SYS_ABORT: // Abort: Ctrl-G
+      case OP_GDL_QUIT:  // Q)uit
+      case OP_MAX + 1:   // R)eject
         choice = 1;
         break;
       case OP_MAX + 2: // O)nce

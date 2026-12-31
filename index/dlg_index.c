@@ -1185,7 +1185,7 @@ struct Mailbox *dlg_index(struct MuttWindow *dlg, struct Mailbox *m_init)
     /* Clear the tag prefix unless we just started it.
      * Don't clear the prefix on a timeout, but do clear on an abort */
     if (priv->tag_prefix && (op != OP_GTG_APPLY_TO_TAGGED) &&
-        (op != OP_GTG_APPLY_TO_TAGGED_BEGIN) && (op != OP_TIMEOUT))
+        (op != OP_GTG_APPLY_TO_TAGGED_BEGIN) && (op != OP_SYS_TIMEOUT))
     {
       priv->tag_prefix = false;
     }
@@ -1337,7 +1337,7 @@ struct Mailbox *dlg_index(struct MuttWindow *dlg, struct Mailbox *m_init)
     struct KeyEvent event = km_dokey(mod_data->md_index, GETCH_NONE);
     op = event.op;
 
-    if (op == OP_REPAINT)
+    if (op == OP_SYS_REPAINT)
     {
       /* force a real complete redraw.  clrtobot() doesn't seem to be able
        * to handle every case without this.  */

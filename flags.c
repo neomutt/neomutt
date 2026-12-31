@@ -477,13 +477,13 @@ int mw_change_flag(struct Mailbox *m, struct EmailArray *ea, bool bf)
   {
     window_redraw(NULL);
     event = mutt_getch(GETCH_NONE);
-  } while ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT));
+  } while ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_REPAINT));
 
   win = msgcont_pop_window();
   window_set_focus(old_focus);
   mutt_window_free(&win);
 
-  if (event.op == OP_ABORT)
+  if (event.op == OP_SYS_ABORT)
     return -1;
 
   enum MessageType flag = MUTT_NONE;

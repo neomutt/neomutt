@@ -370,12 +370,12 @@ int mw_get_field_notify(const char *prompt, struct Buffer *buf, CompletionFlags 
       window_redraw(NULL);
       mutt_curses_set_cursor(MUTT_CURSOR_VISIBLE);
       struct KeyEvent event = km_dokey(md, flags);
-      if ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT))
+      if ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_REPAINT))
       {
         continue;
       }
 
-      if (event.op == OP_ABORT)
+      if (event.op == OP_SYS_ABORT)
       {
         rc = -1;
         goto bye;

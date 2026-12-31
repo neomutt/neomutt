@@ -47,15 +47,15 @@ static const char *OpStrings[][2] = {
  */
 const char *opcodes_get_name(int op)
 {
-  if ((op < OP_REPAINT) || (op >= OP_MAX))
+  if ((op < OP_SYS_REPAINT) || (op >= OP_MAX))
     return "[UNKNOWN]";
 
-  if (op == OP_ABORT)
-    return "OP_ABORT";
-  if (op == OP_TIMEOUT)
-    return "OP_TIMEOUT";
-  if (op == OP_REPAINT)
-    return "OP_REPAINT";
+  if (op == OP_SYS_ABORT)
+    return "OP_SYS_ABORT";
+  if (op == OP_SYS_TIMEOUT)
+    return "OP_SYS_TIMEOUT";
+  if (op == OP_SYS_REPAINT)
+    return "OP_SYS_REPAINT";
 
   return OpStrings[op][0];
 }
@@ -67,14 +67,14 @@ const char *opcodes_get_name(int op)
  */
 const char *opcodes_get_description(int op)
 {
-  if ((op < OP_REPAINT) || (op >= OP_MAX))
+  if ((op < OP_SYS_REPAINT) || (op >= OP_MAX))
     return "[UNKNOWN]";
 
-  if (op == OP_ABORT)
+  if (op == OP_SYS_ABORT)
     return "Abort the current action";
-  if (op == OP_TIMEOUT)
+  if (op == OP_SYS_TIMEOUT)
     return "Timeout occurred";
-  if (op == OP_REPAINT)
+  if (op == OP_SYS_REPAINT)
     return "Repaint required";
 
   return OpStrings[op][1];

@@ -221,9 +221,9 @@ static int mutt_monitor_getch_timeout(int timeout_ms)
  */
 static struct KeyEvent mutt_getch_timeout(GetChFlags flags, int timeout_ms)
 {
-  static const struct KeyEvent event_abort = { 0, OP_ABORT, 0 };
-  static const struct KeyEvent event_repaint = { 0, OP_REPAINT, 0 };
-  static const struct KeyEvent event_timeout = { 0, OP_TIMEOUT, 0 };
+  static const struct KeyEvent event_abort = { 0, OP_SYS_ABORT, 0 };
+  static const struct KeyEvent event_repaint = { 0, OP_SYS_REPAINT, 0 };
+  static const struct KeyEvent event_timeout = { 0, OP_SYS_TIMEOUT, 0 };
 
   if (!OptGui)
     return event_abort;
@@ -312,9 +312,9 @@ static struct KeyEvent mutt_getch_timeout(GetChFlags flags, int timeout_ms)
  * 3. Keyboard
  *
  * This function can return:
- * - Abort   `{ 0, OP_ABORT,   0 }`
- * - Repaint `{ 0, OP_REPAINT, 0 }`
- * - Timeout `{ 0, OP_TIMEOUT, 0 }`
+ * - Abort   `{ 0, OP_SYS_ABORT,   0 }`
+ * - Repaint `{ 0, OP_SYS_REPAINT, 0 }`
+ * - Timeout `{ 0, OP_SYS_TIMEOUT, 0 }`
  */
 struct KeyEvent mutt_getch(GetChFlags flags)
 {
@@ -541,7 +541,7 @@ struct KeyEvent km_dokey(const struct MenuDefinition *md, GetChFlags flags)
     // abort, timeout, repaint
     if (event.op < OP_NULL)
     {
-      if (event.op == OP_TIMEOUT)
+      if (event.op == OP_SYS_TIMEOUT)
       {
         if ((state == DKS_NEED_MORE) && pending_exact)
         {
@@ -745,5 +745,5 @@ struct KeyEvent km_dokey(const struct MenuDefinition *md, GetChFlags flags)
   key_progress_notify(md, 0, NULL, 0, flags);
   mutt_flushinp();
   mutt_error(_("Macro loop detected"));
-  return (struct KeyEvent) { '\0', OP_ABORT, 0 };
+  return (struct KeyEvent) { '\0', OP_SYS_ABORT, 0 };
 }

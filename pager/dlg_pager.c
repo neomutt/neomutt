@@ -543,7 +543,7 @@ int dlg_pager(struct PagerView *pview)
   window_set_focus(old_focus);
 
   //-------------------------------------------------------------------------
-  // END OF ACT 3: Read user input loop - while (op != OP_ABORT)
+  // END OF ACT 3: Read user input loop - while (op != OP_SYS_ABORT)
   //-------------------------------------------------------------------------
 
   if (pview->mode == PAGER_MODE_EMAIL)

@@ -31,9 +31,9 @@
 const char *opcodes_get_description(int op);
 const char *opcodes_get_name       (int op);
 
-#define OP_REPAINT     (-3) ///< Repaint is needed
-#define OP_TIMEOUT     (-2) ///< 1 second with no events
-#define OP_ABORT       (-1) ///< $abort_key pressed (Ctrl-G)
+#define OP_SYS_REPAINT     (-3) ///< Repaint is needed
+#define OP_SYS_TIMEOUT     (-2) ///< 1 second with no events
+#define OP_SYS_ABORT       (-1) ///< $abort_key pressed (Ctrl-G)
 
 // Alias Functions - Handled by alias_function_dispatcher()
 #define OPS_ALIAS(_fmt) \

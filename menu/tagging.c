@@ -262,10 +262,10 @@ int menu_tagging_dispatcher(struct MuttWindow *win, const struct KeyEvent *event
     case OP_GTG_APPLY_TO_TAGGED_BEGIN:
       rc = op_tag_prefix_cond(menu, op);
       break;
-    case OP_ABORT:
+    case OP_SYS_ABORT:
       rc = menu_abort(menu);
       break;
-    case OP_TIMEOUT:
+    case OP_SYS_TIMEOUT:
       rc = menu_timeout(menu);
       break;
     default:

@@ -495,9 +495,9 @@ static int op_editor_quote_next_char(struct EnterFunctionData *fdata,
   {
     window_redraw(NULL);
     event_q = mutt_getch(GETCH_NONE);
-  } while ((event_q.op == OP_TIMEOUT) || (event_q.op == OP_REPAINT));
+  } while ((event_q.op == OP_SYS_TIMEOUT) || (event_q.op == OP_SYS_REPAINT));
 
-  if (event_q.op != OP_ABORT)
+  if (event_q.op != OP_SYS_ABORT)
   {
     if (self_insert(wdata, event_q.ch))
     {

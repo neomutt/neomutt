@@ -115,13 +115,13 @@ int mw_multi_choice(const char *prompt, const char *letters)
     event = mutt_getch(GETCH_NONE);
     mutt_debug(LL_DEBUG1, "mw_multi_choice: EVENT(%d,%d)\n", event.ch, event.op);
 
-    if (event.op == OP_REPAINT)
+    if (event.op == OP_SYS_REPAINT)
       window_redraw(NULL);
 
-    if ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT))
+    if ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_REPAINT))
       continue;
 
-    if ((event.op == OP_ABORT) || key_is_return(event.ch))
+    if ((event.op == OP_SYS_ABORT) || key_is_return(event.ch))
     {
       choice = -1;
       break;
@@ -253,7 +253,7 @@ static enum QuadOption mw_yesorno(const char *prompt, enum QuadOption def,
   while (true)
   {
     event = mutt_getch(flags);
-    if ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT))
+    if ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_REPAINT))
     {
       window_redraw(NULL);
       mutt_refresh();
@@ -263,7 +263,7 @@ static enum QuadOption mw_yesorno(const char *prompt, enum QuadOption def,
     if (key_is_return(event.ch))
       break; // Do nothing, use default
 
-    if (event.op == OP_ABORT)
+    if (event.op == OP_SYS_ABORT)
     {
       def = MUTT_ABORT;
       break;

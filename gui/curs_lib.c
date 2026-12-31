@@ -273,7 +273,7 @@ int mw_enter_fname(const char *prompt, struct Buffer *fname, bool mailbox,
   {
     window_redraw(NULL);
     event = mutt_getch(GETCH_NONE);
-  } while ((event.op == OP_TIMEOUT) || (event.op == OP_REPAINT));
+  } while ((event.op == OP_SYS_TIMEOUT) || (event.op == OP_SYS_REPAINT));
 
   mutt_refresh();
   win = msgcont_pop_window();
