@@ -56,6 +56,7 @@ const struct Command CommandsCommands[] = {
         "optionalfeatures.html#ifdef" },
   { "formats", CMD_FORMATS, parse_formats,
         N_("List Expando format strings"),
+        /* L10N: This is the literal command name and must not be translated. */
         N_("formats"),
         "configuration.html#set" },
   { "ifdef", CMD_IFDEF, parse_ifdef,

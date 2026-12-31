@@ -8,11 +8,32 @@
 # Vsevolod Volkov <vvv@mutt.org.ua>, 2016-2019
 # Andrij Mizyk <andmizyk@gmail.com>, 2022-2023
 #
+# AI-assisted proposals; human review required:
+# - mailbox (storage) -> скринька; keep distinct from folder or directory in
+#   context ("Mailbox is read-only" -> "Скринька відкрита лише для читання";
+#   "No messages in that folder" -> "У цій теці нема листів").
+# - message/email (mail context) -> лист; distinguish NNTP articles
+#   ("Invalid message number" -> "Невірний номер листа"; "Can't decrypt
+#   encrypted message" -> "Не можу розшифрувати листа").
+# - attachment (attached MIME part) -> прикріплення
+#   ("Attachments" -> "Прикріплення"; "Can't delete attachment from POP
+#   server" -> "Неможливо видалити прикріплення зі сервера POP").
+# - thread (message conversation) -> гілка
+#   ("Threading is not enabled" -> "Формування гілок не дозволено";
+#   "Thread broken" -> "Гілку розірвано").
+# - tag (batch marking) -> provisional тег in these drafts. Reviewed wording
+#   varies ("Tag the messages you want to attach" -> "Позначте листи, які
+#   бажаєте прикріпити"; "Copy tagged to mailbox" -> "Копіювати позначені до
+#   скриньки"). Open question: use тег or позначення consistently?
+#   Keep flag -> прапорець ("Clear flag" -> "Очистити прапорець") distinct
+#   from label -> позначка ("No labels changed" -> "Нема змінених позначок").
+#   Human review: choose a consistent noun for tag without conflating label.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-30 14:59+0000\n"
+"POT-Creation-Date: 2026-12-31 01:53+0000\n"
 "PO-Revision-Date: 2022-06-30 00:19+0300\n"
 "Last-Translator: Andrij Mizyk <andmizyk@gmail.com>\n"
 "Language-Team: Ukrainian\n"
@@ -61,8 +82,9 @@ msgid "Comment: "
 msgstr "Коментар: "
 
 #: alias/alias.c:476
+#, fuzzy
 msgid "Tags (comma-separated): "
-msgstr ""
+msgstr "Теги (через кому): "
 
 #: alias/alias.c:505
 msgid "Accept?"
@@ -125,8 +147,9 @@ msgid "Warning: Bad IDN '%s' in alias '%s'"
 msgstr "Увага: Погані IDN '%s' в псевдонімі '%s'"
 
 #: alias/commands.c:364
+#, fuzzy
 msgid "Define an alias (name to email address)"
-msgstr ""
+msgstr "Визначити псевдонім (ім’я для адреси електронної пошти)"
 
 #: alias/commands.c:365
 #, fuzzy
@@ -134,8 +157,9 @@ msgid "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 msgstr "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 
 #: alias/commands.c:368
+#, fuzzy
 msgid "Define a list of alternate email addresses for the user"
-msgstr ""
+msgstr "Визначити список альтернативних адрес електронної пошти користувача"
 
 #: alias/commands.c:369
 #, fuzzy
@@ -143,8 +167,9 @@ msgid "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 msgstr "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 
 #: alias/commands.c:372
+#, fuzzy
 msgid "Add addresses to an address group"
-msgstr ""
+msgstr "Додати адреси до групи адрес"
 
 #: alias/commands.c:373
 #, fuzzy
@@ -152,8 +177,9 @@ msgid "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 msgstr "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:376
+#, fuzzy
 msgid "Add address to the list of mailing lists"
-msgstr ""
+msgstr "Додати адресу до списку поштових розсилок"
 
 #: alias/commands.c:377
 #, fuzzy
@@ -161,8 +187,9 @@ msgid "lists [ -group <name> ... ] <regex> [ ... ]"
 msgstr "lists [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:380
+#, fuzzy
 msgid "Add address to the list of subscribed mailing lists"
-msgstr ""
+msgstr "Додати адресу до списку розсилок, на які підписано"
 
 #: alias/commands.c:381
 #, fuzzy
@@ -170,8 +197,9 @@ msgid "subscribe [ -group <name> ... ] <regex> [ ... ]"
 msgstr "subscribe [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:384
+#, fuzzy
 msgid "Remove an alias definition"
-msgstr ""
+msgstr "Вилучити визначення псевдоніма"
 
 #: alias/commands.c:385
 #, fuzzy
@@ -179,8 +207,9 @@ msgid "unalias { * | <key> ... }"
 msgstr "unalias { * | <key> ... }"
 
 #: alias/commands.c:388
+#, fuzzy
 msgid "Remove addresses from `alternates` list"
-msgstr ""
+msgstr "Вилучити адреси зі списку `alternates`"
 
 #: alias/commands.c:389
 #, fuzzy
@@ -188,8 +217,9 @@ msgid "unalternates { * | <regex> ... }"
 msgstr "unalternates { * | <regex> ... }"
 
 #: alias/commands.c:392
+#, fuzzy
 msgid "Remove addresses from an address `group`"
-msgstr ""
+msgstr "Вилучити адреси з групи адрес `group`"
 
 #: alias/commands.c:393
 #, fuzzy
@@ -197,8 +227,9 @@ msgid "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ...
 msgstr "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:396
+#, fuzzy
 msgid "Remove address from the list of mailing lists"
-msgstr ""
+msgstr "Вилучити адресу зі списку поштових розсилок"
 
 #: alias/commands.c:397
 #, fuzzy
@@ -206,8 +237,9 @@ msgid "unlists { * | <regex> ... }"
 msgstr "unlists { * | <regex> ... }"
 
 #: alias/commands.c:400
+#, fuzzy
 msgid "Remove address from the list of subscribed mailing lists"
-msgstr ""
+msgstr "Вилучити адресу зі списку розсилок, на які підписано"
 
 #: alias/commands.c:401
 #, fuzzy
@@ -295,7 +327,7 @@ msgstr "Запит"
 msgid "Query command not defined"
 msgstr "Команду запиту не визначено"
 
-#: alias/dlg_query.c:506 alias/functions.c:483 alias/functions.c:502
+#: alias/dlg_query.c:506 alias/functions.c:486 alias/functions.c:505
 msgid "Query: "
 msgstr "Запит: "
 
@@ -303,36 +335,40 @@ msgstr "Запит: "
 msgid "Invalid message number"
 msgstr "Невірний номер листа"
 
-#: alias/functions.c:425
+#. L10N: Prompt for an alias pattern used to filter the Alias menu
+#: alias/functions.c:426
 msgid "Limit to addresses matching: "
 msgstr "Обмежитись зіставленням адрес: "
 
-#: alias/functions.c:445
+#. L10N: Prompt for an alias pattern used to tag matching addresses
+#: alias/functions.c:447
 #, fuzzy
 msgid "Tag addresses matching: "
-msgstr "Виділити листи за шаблоном: "
+msgstr "Позначити адреси за шаблоном: "
 
-#: alias/functions.c:462
+#. L10N: Prompt for an alias pattern used to untag matching addresses
+#: alias/functions.c:465
 #, fuzzy
 msgid "Untag addresses matching: "
-msgstr "Зняти позначення листів за шаблоном: "
+msgstr "Зняти позначення з адрес, що відповідають шаблону: "
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: alias/functions.c:583
+#: alias/functions.c:586
 #, fuzzy
 msgid "Rev-Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr "Обернути сортування псевдонімів(a), адрес(d) чи несортувати(u)?"
+msgstr "Зворотне сортування: (a)псевдонім, (n)ім’я, (e)ел. пошта чи (u)без сортування?"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: alias/functions.c:585
+#: alias/functions.c:588
 #, fuzzy
 msgid "Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr "Сортувати пседоніми(a), адреси(d) чи несортувати(u)?"
+msgstr "Сортувати за: (a)псевдонімом, (n)ім’ям, (e)ел. поштою чи (u)без сортування?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: alias/functions.c:587
+#: alias/functions.c:590
+#, fuzzy
 msgid "aneu"
-msgstr ""
+msgstr "aneu"
 
 #: alias/group.c:63
 msgid "-group: no group name"
@@ -352,8 +388,9 @@ msgstr "%s: відсутні -rx чи -addr"
 msgid "%s: warning: bad IDN '%s'"
 msgstr "%s: попередження: погане IDN: %s"
 
+#. L10N: %s is the current Alias menu filter pattern
 #. L10N: ask for a limit to apply
-#: alias/gui.c:88 index/functions.c:2555
+#: alias/gui.c:89 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
 msgstr "Обмеження: %s"
@@ -371,8 +408,9 @@ msgid "unattachments: invalid disposition"
 msgstr "відкріплення: неправильна диспозиція"
 
 #: attach/commands.c:685
+#, fuzzy
 msgid "Set attachment counting rules"
-msgstr ""
+msgstr "Встановити правила підрахунку вкладень"
 
 #: attach/commands.c:686
 #, fuzzy
@@ -380,8 +418,9 @@ msgid "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 msgstr "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 
 #: attach/commands.c:689
+#, fuzzy
 msgid "Map specified MIME types/subtypes to display handlers"
-msgstr ""
+msgstr "Призначити обробники показу для вказаних типів/підтипів MIME"
 
 #: attach/commands.c:690
 #, fuzzy
@@ -389,8 +428,9 @@ msgid "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: attach/commands.c:693
+#, fuzzy
 msgid "Remove attachment counting rules"
-msgstr ""
+msgstr "Вилучити правила підрахунку вкладень"
 
 #: attach/commands.c:694
 #, fuzzy
@@ -398,8 +438,9 @@ msgid "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 msgstr "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 
 #: attach/commands.c:697
+#, fuzzy
 msgid "Remove custom MIME-type handlers"
-msgstr ""
+msgstr "Вилучити користувацькі обробники типів MIME"
 
 #: attach/commands.c:698
 #, fuzzy
@@ -457,7 +498,7 @@ msgstr "Підтримується лише видалення в листах �
 #: attach/functions.c:768
 #, fuzzy
 msgid "You may only followup to message/rfc822 parts"
-msgstr "Ви можете відбити лише частини message/rfc822"
+msgstr "Відповідь дозволено надсилати лише до частин message/rfc822"
 
 #: attach/functions.c:773 index/functions.c:3707
 msgid "Reply by mail as poster prefers?"
@@ -473,7 +514,7 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "Написання запису mailcap вимагає %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: compose/functions.c:2534 gui/curs_lib.c:125 index/dlg_index.c:1252
 #: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
@@ -544,7 +585,7 @@ msgstr "---Прикріплення: %s"
 #: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
-msgstr "Не можливо зберегти багаточастинні прикріплення"
+msgstr "Не можна зберегти вкладення поверх самого себе"
 
 #: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
@@ -594,9 +635,9 @@ msgstr "Невідомо, як друкувати додатки типу %s"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "Надрукувати прикріплення?"
-msgstr[1] "Надрукувати прикріплення?"
-msgstr[2] "Надрукувати прикріплення?"
+msgstr[0] "Друкувати %d вкладення?"
+msgstr[1] "Друкувати %d вкладення?"
+msgstr[2] "Друкувати %d вкладень?"
 
 #: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
@@ -621,7 +662,7 @@ msgstr "Відбити листа до: "
 #: attach/recvcmd.c:188
 #, fuzzy
 msgid "Bounce messages to: "
-msgstr "Відбити листа до: "
+msgstr "Переслати повідомлення без змін на адресу: "
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -668,7 +709,7 @@ msgstr "Переслати як прикріплення?"
 #: attach/recvcmd.c:523
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "Неможливо декодувати всі виділені додатки. Пересилати їх як MIME?"
+msgstr "Не вдалося декодувати всі вибрані вкладення. Переслати решту як MIME?"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -682,7 +723,7 @@ msgstr "Неможливо створити %s"
 #: attach/recvcmd.c:793
 #, fuzzy
 msgid "Can't find any selected messages"
-msgstr "Не знайдено виділених листів"
+msgstr "Не знайдено жодного вибраного повідомлення"
 
 #: attach/recvcmd.c:826 send/send.c:1130
 msgid "No mailing lists found"
@@ -691,7 +732,7 @@ msgstr "Не знайдено списків розсилки"
 #: attach/recvcmd.c:933
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
-msgstr "Неможливо декодувати всі виділені додатки. Капсулювати їх у MIME?"
+msgstr "Не вдалося декодувати всі вибрані вкладення. Інкапсулювати решту у MIME?"
 
 #. L10N: You will see this error message if you invoke <compose-to-sender>
 #. when you are on a normal attachment.
@@ -835,8 +876,9 @@ msgstr "Видал."
 #. It currently has the content:
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
+#, fuzzy
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "Зм. стан"
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -855,15 +897,16 @@ msgstr "Облікові записи autocrypt"
 #. L10N: Autocrypt Account menu.
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
+#, fuzzy
 msgid "enabled"
-msgstr ""
+msgstr "увімкнено"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account is disabled
 #: autocrypt/expando.c:67
 #, fuzzy
 msgid "disabled"
-msgstr "[Заборонено]"
+msgstr "вимкнено"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account has prefer-encrypt set
@@ -965,7 +1008,7 @@ msgstr "Перейти"
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
 #, fuzzy
 msgid "Limit"
-msgstr "Обмеження: %s"
+msgstr "Обмеження"
 
 #: browser/dlg_browser.c:125
 msgid "List"
@@ -1006,12 +1049,12 @@ msgstr "Cкриньки [%d]"
 #: browser/dlg_browser.c:605
 #, fuzzy, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "Підписані [%s], Маска файлу: %s"
+msgstr "Підписка [%s], обмеження: %s"
 
 #: browser/dlg_browser.c:610
 #, fuzzy, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "Каталог [%s], Маска файлу: %s"
+msgstr "Каталог [%s], обмеження: %s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1024,18 +1067,18 @@ msgstr "Нова назва файлу: "
 #: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "Нема груп новин, що відповідають масці"
+msgstr "Жодна група новин не відповідає обмеженню переглядача"
 
 #: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
 #, fuzzy
 msgid "There are no mailboxes"
-msgstr "Тут нема листів"
+msgstr "Немає поштових скриньок"
 
 #: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
-msgstr "Нема файлів, що відповідають масці файлу"
+msgstr "Жоден файл не відповідає обмеженню переглядача"
 
 #: browser/functions.c:447
 msgid "Can't view a directory"
@@ -1068,7 +1111,7 @@ msgstr "Поточна скринька не видаляється"
 #: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
-msgstr "Справді видалити скриньку \"%s\"?"
+msgstr "Справді видалити %d позначених скриньок?"
 
 #: browser/functions.c:814
 #, c-format
@@ -1086,7 +1129,7 @@ msgstr "Не вдалося видалити скриньку"
 #: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
-msgstr "Скриньку видалено"
+msgstr "Видалено %d поштових скриньок"
 
 #: browser/functions.c:833
 msgid "Mailbox deleted"
@@ -1095,7 +1138,7 @@ msgstr "Скриньку видалено"
 #: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
-msgstr "Обмеження: %s"
+msgstr "Обмеження: "
 
 #: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1127,40 +1170,40 @@ msgid "Unsubscribe pattern: "
 msgstr "Шаблон відписки: "
 
 #: browser/functions.c:1421
-#, c-format
+#, fuzzy, c-format
 msgid "$folder directory does not exist: %s"
-msgstr ""
+msgstr "Каталог $folder не існує: %s"
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
 #: cli/parse.c:163
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid option syntax: %s (use space instead of '=')"
-msgstr ""
+msgstr "Некоректний синтаксис параметра %s (використайте пробіл замість '=')"
 
 #. L10N: e.g. `neomutt -X`
 #: cli/parse.c:438
 #, fuzzy, c-format
 msgid "Invalid option: -%c"
-msgstr "Неправильне число long: %s"
+msgstr "Невідомий параметр: -%c"
 
 #. L10N: e.g. `neomutt --foobar`
 #: cli/parse.c:443
 #, fuzzy, c-format
 msgid "Invalid option: %s"
-msgstr "Неправильне число long: %s"
+msgstr "Невідомий параметр: %s"
 
 #. L10N: e.g. `neomutt -F`
 #: cli/parse.c:451
-#, c-format
+#, fuzzy, c-format
 msgid "Option -%c requires an argument"
-msgstr ""
+msgstr "Для параметра -%c потрібен аргумент"
 
 #. L10N: e.g. `neomutt --config`
 #: cli/parse.c:456
 #, fuzzy, c-format
 msgid "Option %s requires an argument"
-msgstr "Змінна конфіґурації '%s' застаріла"
+msgstr "Для параметра %s потрібен аргумент"
 
 #: color/commands.c:180
 #, c-format
@@ -1168,14 +1211,14 @@ msgid "%s: no such object"
 msgstr "%s: нема такого обʼєкта"
 
 #: color/commands.c:337
-#, c-format
+#, fuzzy, c-format
 msgid "Direct colors support not compiled in: %s"
-msgstr ""
+msgstr "Підтримку прямого задання кольорів не включено під час збирання: %s"
 
 #: color/commands.c:344
 #, fuzzy, c-format
 msgid "Direct colors support disabled: %s"
-msgstr "типові кольори не підтримуються"
+msgstr "Підтримку прямого задання кольорів вимкнено: %s"
 
 #: color/commands.c:351 color/parse_color.c:189 color/parse_color.c:228
 #, c-format
@@ -1199,8 +1242,9 @@ msgid "%s: invalid number: %s"
 msgstr "%s: некоректне число: %s"
 
 #: color/commands.c:574
+#, fuzzy
 msgid "Define colors for the user interface"
-msgstr ""
+msgstr "Визначити кольори інтерфейсу користувача"
 
 #: color/commands.c:575
 #, fuzzy
@@ -1208,8 +1252,9 @@ msgid "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 msgstr "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 
 #: color/commands.c:578
+#, fuzzy
 msgid "Deprecated: Use `color` instead"
-msgstr ""
+msgstr "Застаріло: використовуйте `color` натомість"
 
 #: color/commands.c:579
 #, fuzzy
@@ -1217,8 +1262,9 @@ msgid "mono <object> <attribute> [ <pattern> | <regex> ]"
 msgstr "mono <object> <attribute> [ <pattern> | <regex> ]"
 
 #: color/commands.c:582
+#, fuzzy
 msgid "Remove a `color` definition"
-msgstr ""
+msgstr "Вилучити визначення `color`"
 
 #: color/commands.c:583
 #, fuzzy
@@ -1226,8 +1272,9 @@ msgid "uncolor <object> { * | <pattern> ... }"
 msgstr "uncolor <object> { * | <pattern> ... }"
 
 #: color/commands.c:586
+#, fuzzy
 msgid "Deprecated: Use `uncolor` instead"
-msgstr ""
+msgstr "Застаріло: використовуйте `uncolor` натомість"
 
 #: color/commands.c:587
 #, fuzzy
@@ -1240,25 +1287,29 @@ msgid "Too many colors: %d / %d"
 msgstr "Забагато кольорів: %d / %d"
 
 #: color/dump.c:231
+#, fuzzy
 msgid "# Quoted Colors\n"
-msgstr ""
+msgstr "# Кольори цитат\n"
 
 #: color/dump.c:277
-#, c-format
+#, fuzzy, c-format
 msgid "# Regex Color %s\n"
-msgstr ""
+msgstr "# Колір за регулярним виразом %s\n"
 
 #: color/dump.c:323
+#, fuzzy
 msgid "# Simple Colors\n"
-msgstr ""
+msgstr "# Прості кольори\n"
 
 #: color/dump.c:357
+#, fuzzy
 msgid "# Compose Colors\n"
-msgstr ""
+msgstr "# Кольори написання\n"
 
 #: color/dump.c:406
+#, fuzzy
 msgid "# Status Colors\n"
-msgstr ""
+msgstr "# Кольори рядка стану\n"
 
 #. L10N: '%s' is the file name of the temporary file
 #: color/dump.c:460 commands/parse.c:149 commands/setenv.c:97 hooks/dump.c:254
@@ -1278,8 +1329,9 @@ msgid "%s: no such attribute"
 msgstr "%s: нема такого атрибуту"
 
 #: commands/commands.c:46
+#, fuzzy
 msgid "Change NeoMutt's current working directory"
-msgstr ""
+msgstr "Змінити поточний робочий каталог NeoMutt"
 
 #: commands/commands.c:47
 #, fuzzy
@@ -1287,8 +1339,9 @@ msgid "cd [ <directory> ]"
 msgstr "cd [ <directory> ]"
 
 #: commands/commands.c:50
+#, fuzzy
 msgid "Print a message to the status line"
-msgstr ""
+msgstr "Вивести повідомлення в рядок стану"
 
 #: commands/commands.c:51
 #, fuzzy
@@ -1296,8 +1349,9 @@ msgid "echo <message>"
 msgstr "echo <message>"
 
 #: commands/commands.c:54
+#, fuzzy
 msgid "Stop reading current config file"
-msgstr ""
+msgstr "Припинити читання поточного файла налаштувань"
 
 #: commands/commands.c:55
 #, fuzzy
@@ -1305,126 +1359,142 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
+#, fuzzy
 msgid "List Expando format strings"
-msgstr ""
+msgstr "Показати рядки форматування Expando"
 
-#: commands/commands.c:59
+#. L10N: This is the literal command name and must not be translated.
+#: commands/commands.c:60
+#, fuzzy
 msgid "formats"
-msgstr ""
-
-#: commands/commands.c:62
-msgid "Conditionally include config commands if symbol defined"
-msgstr ""
+msgstr "formats"
 
 #: commands/commands.c:63
+#, fuzzy
+msgid "Conditionally include config commands if symbol defined"
+msgstr "Умовно включити команди налаштування, якщо символ визначено"
+
+#: commands/commands.c:64
 #, fuzzy
 msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:66
-msgid "Conditionally include if symbol is not defined"
-msgstr ""
-
 #: commands/commands.c:67
+#, fuzzy
+msgid "Conditionally include if symbol is not defined"
+msgstr "Умовно включити, якщо символ не визначено"
+
+#: commands/commands.c:68
 #, fuzzy
 msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:70
-msgid "Define a list of mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:71
+#, fuzzy
+msgid "Define a list of mailboxes to watch"
+msgstr "Визначити список поштових скриньок для стеження"
+
+#: commands/commands.c:72
 #, fuzzy
 msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
-#: commands/commands.c:74
-msgid "Define a list of labelled mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:75
+#, fuzzy
+msgid "Define a list of labelled mailboxes to watch"
+msgstr "Визначити список позначених скриньок для стеження"
+
+#: commands/commands.c:76
 #, fuzzy
 msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
-#: commands/commands.c:78
-msgid "Reset a config option to its initial value"
-msgstr ""
-
 #: commands/commands.c:79
+#, fuzzy
+msgid "Reset a config option to its initial value"
+msgstr "Скинути параметр налаштування до початкового значення"
+
+#: commands/commands.c:80
 #, fuzzy
 msgid "reset <variable> [ <variable> ... ]"
 msgstr "reset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:82
-msgid "Set a config variable"
-msgstr ""
-
 #: commands/commands.c:83
+#, fuzzy
+msgid "Set a config variable"
+msgstr "Встановити змінну налаштування"
+
+#: commands/commands.c:84
 #, fuzzy
 msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
-#: commands/commands.c:86
-msgid "Set an environment variable"
-msgstr ""
-
 #: commands/commands.c:87
+#, fuzzy
+msgid "Set an environment variable"
+msgstr "Встановити змінну середовища"
+
+#: commands/commands.c:88
 #, fuzzy
 msgid "setenv { <variable>? | <variable>=<value> }"
 msgstr "setenv { <variable>? | <variable>=<value> }"
 
-#: commands/commands.c:90
-msgid "Read and execute commands from a config file"
-msgstr ""
-
 #: commands/commands.c:91
+#, fuzzy
+msgid "Read and execute commands from a config file"
+msgstr "Читати й виконувати команди з файла налаштувань"
+
+#: commands/commands.c:92
 #, fuzzy
 msgid "source <filename> [ <filename> ... ]"
 msgstr "source <filename> [ <filename> ... ]"
 
-#: commands/commands.c:94
-msgid "Toggle the value of a boolean/quad config option"
-msgstr ""
-
 #: commands/commands.c:95
+#, fuzzy
+msgid "Toggle the value of a boolean/quad config option"
+msgstr "Перемкнути логічний параметр або параметр типу quad"
+
+#: commands/commands.c:96
 #, fuzzy
 msgid "toggle <variable> [ ... ]"
 msgstr "toggle <variable> [ ... ]"
 
-#: commands/commands.c:98
-msgid "Remove mailboxes from the watch list"
-msgstr ""
-
 #: commands/commands.c:99
+#, fuzzy
+msgid "Remove mailboxes from the watch list"
+msgstr "Вилучити скриньки зі списку стеження"
+
+#: commands/commands.c:100
 #, fuzzy
 msgid "unmailboxes { * | <mailbox> ... }"
 msgstr "unmailboxes { * | <mailbox> ... }"
 
-#: commands/commands.c:102
-msgid "Reset a config option to false/empty"
-msgstr ""
-
 #: commands/commands.c:103
+#, fuzzy
+msgid "Reset a config option to false/empty"
+msgstr "Скинути параметр налаштування до false/порожнього значення"
+
+#: commands/commands.c:104
 #, fuzzy
 msgid "unset <variable> [ <variable> ... ]"
 msgstr "unset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:106
-msgid "Unset an environment variable"
-msgstr ""
-
 #: commands/commands.c:107
+#, fuzzy
+msgid "Unset an environment variable"
+msgstr "Скасувати змінну середовища"
+
+#: commands/commands.c:108
 #, fuzzy
 msgid "unsetenv <variable>"
 msgstr "unsetenv <variable>"
 
-#: commands/commands.c:110
-msgid "Show NeoMutt version and build information"
-msgstr ""
-
 #: commands/commands.c:111
+#, fuzzy
+msgid "Show NeoMutt version and build information"
+msgstr "Показати версію NeoMutt та інформацію про збирання"
+
+#: commands/commands.c:112
 #, fuzzy
 msgid "version"
 msgstr "version"
@@ -1437,12 +1507,12 @@ msgstr "Помилка: %s"
 #: commands/setenv.c:135 commands/setenv.c:170 parse/set.c:572
 #, fuzzy, c-format
 msgid "Can't query option with the '%s' command"
-msgstr "Не можливо запитати змінну командою '%s'"
+msgstr "Не можна запитати параметр командою '%s'"
 
 #: commands/setenv.c:152 commands/setenv.c:160
 #, fuzzy, c-format
 msgid "%s: invalid variable name '%s'"
-msgstr "%s: некоректне число: %s"
+msgstr "%s: неприпустиме ім’я змінної '%s'"
 
 #: commands/setenv.c:176 parse/set.c:566
 msgid "Can't use a prefix when querying a variable"
@@ -1464,9 +1534,9 @@ msgid "Error: Cyclic sourcing of configuration file '%s'"
 msgstr "Помилка: Циклічне підтягування файлу конфіґурації '%s'"
 
 #: commands/source.c:186
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' exited with status %d"
-msgstr ""
+msgstr "Команда '%s' завершилася зі статусом %d"
 
 #: commands/source.c:196
 #, c-format
@@ -1497,8 +1567,9 @@ msgid "source: file %s could not be sourced"
 msgstr "source: файл %s не можливо підтягнути"
 
 #: compmbox/compress.c:65
+#, fuzzy
 msgid "Define command to append to a compressed mailbox"
-msgstr ""
+msgstr "Визначити команду для додавання до стиснутої поштової скриньки"
 
 #: compmbox/compress.c:66
 #, fuzzy
@@ -1506,8 +1577,9 @@ msgid "append-hook <regex> <shell-command>"
 msgstr "append-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:69
+#, fuzzy
 msgid "Define command to close a compressed mailbox"
-msgstr ""
+msgstr "Визначити команду для закриття стиснутої поштової скриньки"
 
 #: compmbox/compress.c:70
 #, fuzzy
@@ -1515,8 +1587,9 @@ msgid "close-hook <regex> <shell-command>"
 msgstr "close-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:73
+#, fuzzy
 msgid "Define command to open a compressed mailbox"
-msgstr ""
+msgstr "Визначити команду для відкриття стиснутої поштової скриньки"
 
 #: compmbox/compress.c:74
 #, fuzzy
@@ -1577,8 +1650,9 @@ msgstr "Помилка. Зберігання тимчасового файлу: 
 
 #. L10N: $compose_format default format
 #: compose/config.c:80
+#, fuzzy
 msgid "-- NeoMutt: Compose  [Approx. msg size: %l   Atts: %a]%>-"
-msgstr ""
+msgstr "-- NeoMutt: Написання  [Прибл. розмір листа: %l   Вкладення: %a]%>-"
 
 #: compose/dlg_compose.c:96 compose/dlg_compose.c:114
 msgid "Send"
@@ -1620,8 +1694,9 @@ msgid "-- Attachments"
 msgstr "-- Прикріплення"
 
 #: compose/dlg_compose.c:346 compose/preview.c:145
+#, fuzzy
 msgid "-- Preview"
-msgstr ""
+msgstr "-- Попередній перегляд"
 
 #: compose/functions.c:269
 msgid "There are no attachments"
@@ -1656,7 +1731,7 @@ msgstr "Це єдина частина листа, її неможливо ви�
 #: compose/functions.c:432
 #, fuzzy
 msgid "Really delete the main message?"
-msgstr "Справді видалити скриньку \"%s\"?"
+msgstr "Справді видалити основне повідомлення?"
 
 #: compose/functions.c:448 compose/functions.c:885
 msgid "Can't leave group with only one attachment"
@@ -1665,13 +1740,13 @@ msgstr "Не можливо покинути групу лише з одним �
 #: compose/functions.c:764
 #, fuzzy
 msgid "Selected attachments must be siblings"
-msgstr "Налаштування поточного прикріплення:"
+msgstr "Вибрані вкладення мають бути на одному рівні"
 
-#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
+#: compose/functions.c:805 compose/functions.c:1903 compose/functions.c:1922
 msgid "Attachment is already at bottom"
 msgstr "Прикріплення вже внизу"
 
-#: compose/functions.c:805 compose/functions.c:1960
+#: compose/functions.c:805 compose/functions.c:1962
 msgid "Attachment is already at top"
 msgstr "Прикріплення вже вгорі"
 
@@ -1691,191 +1766,195 @@ msgstr[2] "Прикріплення вибраних файлів..."
 msgid "Unable to attach %s"
 msgstr "Не можливо прикріпити %s"
 
-#: compose/functions.c:1153
+#. L10N: Prompt for the mailbox containing the message to attach
+#: compose/functions.c:1154
 msgid "Open mailbox to attach message from"
 msgstr "Відкрити скриньку для прикріплення листа звідти"
 
-#: compose/functions.c:1164
+#. L10N: Prompt for the newsgroup containing the message to attach
+#: compose/functions.c:1166
 msgid "Open newsgroup to attach message from"
 msgstr "Відкрити групу новин для прикріплення листа звідти"
 
-#: compose/functions.c:1218 main.c:1620
+#: compose/functions.c:1220 main.c:1620
 #, c-format
 msgid "Unable to open mailbox %s"
 msgstr "Неможливо відкрити скриньку %s"
 
-#: compose/functions.c:1229
+#: compose/functions.c:1231
 msgid "No messages in that folder"
 msgstr "У цій теці нема листів"
 
-#: compose/functions.c:1238
+#: compose/functions.c:1240
 msgid "Tag the messages you want to attach"
 msgstr "Позначте листи, які бажаєте прикріпити"
 
-#: compose/functions.c:1275
+#: compose/functions.c:1277
 msgid "Unable to attach"
 msgstr "Не можливо прикріпити"
 
-#: compose/functions.c:1452
+#: compose/functions.c:1454
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
 msgstr "Content-ID може містити лише знаки: -.0-9@A-Z_a-z"
 
-#: compose/functions.c:1571
+#: compose/functions.c:1573
 msgid "Invalid encoding"
 msgstr "Неправильне кодування"
 
-#: compose/functions.c:1628
+#: compose/functions.c:1630
 msgid "Empty 'Content-Language'"
 msgstr "Порожнє 'Content-Language'"
 
-#: compose/functions.c:1724
+#: compose/functions.c:1726
 msgid "Can't filter multipart attachments"
 msgstr "Не можливо фільтрувати багаточастинні прикріплення"
 
-#: compose/functions.c:1767
+#: compose/functions.c:1769
 msgid "Can't get multipart attachments"
 msgstr "Не можливо отримати багаточастинні прикріплення"
 
-#: compose/functions.c:1799
+#: compose/functions.c:1801
 #, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr "Групування 'альтернатив' вимагає щонайменше 2 позначених листа"
+msgstr "Для групування як 'alternatives' потрібно вибрати щонайменше 2 вкладення"
 
-#: compose/functions.c:1820
+#: compose/functions.c:1822
 #, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr "Групування 'multilingual' вимагає щонайменше 2 позначених листи"
+msgstr "Для групування як 'multilingual' потрібно вибрати щонайменше 2 вкладення"
 
-#: compose/functions.c:1834
+#: compose/functions.c:1836
 msgid "Not all parts have 'Content-Language' set, continue?"
 msgstr "Не всі частини мають набір 'Content-Language', продовжити?"
 
-#: compose/functions.c:1838
+#: compose/functions.c:1840
 msgid "Not sending this message"
 msgstr "Цей лист не надсилається"
 
-#: compose/functions.c:1860
+#: compose/functions.c:1862
 #, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr "Групування 'related' вимагає щонайменше 2 позначених листи"
+msgstr "Для групування як 'related' потрібно вибрати щонайменше 2 вкладення"
 
-#: compose/functions.c:1907 compose/functions.c:1965
+#: compose/functions.c:1909 compose/functions.c:1967
 msgid "Attachment can't be moved out of group"
 msgstr "Прикріплення не можна перемістити за межі групи"
 
-#: compose/functions.c:1994
+#: compose/functions.c:1996
 msgid "New file: "
 msgstr "Новий файл: "
 
-#: compose/functions.c:2014
+#: compose/functions.c:2016
 msgid "Content-Type is of the form base/sub"
 msgstr "Content-Type повинно мати форму тип/підтип"
 
-#: compose/functions.c:2021
+#: compose/functions.c:2023
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "Невідомий Content-Type %s"
 
-#: compose/functions.c:2029
+#: compose/functions.c:2031
 #, c-format
 msgid "Can't create file %s"
 msgstr "Не можливо створити файл %s"
 
-#: compose/functions.c:2036
+#: compose/functions.c:2038
 #, fuzzy
 msgid "Error attaching file"
-msgstr "Ми маємо тут невдале прикріплення"
+msgstr "Помилка додавання вкладення"
 
-#: compose/functions.c:2086
+#: compose/functions.c:2088
 msgid "Can't print multipart attachments"
 msgstr "Не можливо надрукувати багаточастинні прикріплення"
 
-#: compose/functions.c:2117
+#: compose/functions.c:2119
 msgid "Send attachment with name: "
 msgstr "Надіслати прикріплення з назвою: "
 
-#: compose/functions.c:2150
+#: compose/functions.c:2152
 msgid "Can't save multipart attachments"
 msgstr "Не можливо зберегти багаточастинні прикріплення"
 
-#: compose/functions.c:2227
+#: compose/functions.c:2229
 msgid "Recoding only affects text attachments"
 msgstr "Перекодування діє лише на текстові прикріплення"
 
-#: compose/functions.c:2236
+#: compose/functions.c:2238
 msgid "The current attachment won't be converted"
 msgstr "Поточне прикріплення не буде перетворено"
 
-#: compose/functions.c:2238
+#: compose/functions.c:2240
 msgid "The current attachment will be converted"
 msgstr "Поточне перетворення не буде перетворено"
 
-#: compose/functions.c:2296
+#: compose/functions.c:2298
 msgid "Attachment is not 'multipart'"
 msgstr "Прикріплення не є 'багаточастинним'"
 
-#: compose/functions.c:2416 send/send.c:2673
+#: compose/functions.c:2418 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "Погані IDN в '%s': '%s'"
 
-#: compose/functions.c:2450
+#: compose/functions.c:2452
 msgid "Can't edit multipart attachments"
 msgstr "Не можливо змінити багаточастинні прикріплення"
 
-#: compose/functions.c:2572
+#: compose/functions.c:2574
 msgid "Can't rename multipart attachments"
 msgstr "Не можливо перейменувати багаточастинні прикріплення"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2581
 msgid "Rename to: "
 msgstr "Перейменувати на: "
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2589 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "Неможливо отримати дані %s: %s"
 
-#: compose/functions.c:2626
+#: compose/functions.c:2628
 msgid "Save a copy of this message?"
 msgstr "Зберегти копію цього листа?"
 
-#: compose/functions.c:2653
+#: compose/functions.c:2655
 msgid "Write message to mailbox"
 msgstr "Записати лист до скриньки"
 
-#: compose/functions.c:2657
+#: compose/functions.c:2659
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "Запис листа до %s..."
 
-#: compose/functions.c:2665
+#: compose/functions.c:2667
 msgid "Message written"
 msgstr "Лист записано"
 
-#: compose/functions.c:2743
+#: compose/functions.c:2745
 msgid "Save (postpone) draft message?"
 msgstr "Зберегти (відкласти) чернетку?"
 
 #: compose/preview.c:150
+#, fuzzy
 msgid "Only inline attachments with content-type text/* can be previewed"
-msgstr ""
+msgstr "Попередньо переглядати можна лише вбудовані вкладення типу text/*"
 
 #: compose/preview.c:158
+#, fuzzy
 msgid "Email too large to preview"
-msgstr ""
+msgstr "Повідомлення завелике для попереднього перегляду"
 
 #: compose/preview.c:204
 #, fuzzy
 msgid "Failed to move cursor!"
-msgstr "Не вдалося перевірити відправника"
+msgstr "Не вдалося перемістити курсор!"
 
 #: compose/preview.c:240
-#, c-format
+#, fuzzy, c-format
 msgid "-- Preview (%.0f%%)"
-msgstr ""
+msgstr "-- Попередній перегляд (%.0f%%)"
 
 #: compose/preview.c:391 compose/preview.c:434 compose/preview.c:477
 #: compose/preview.c:519 pager/functions.c:233 pager/functions.c:315
@@ -1893,13 +1972,13 @@ msgstr "Кінець листа"
 #: hcache/config.c:73 hcache/config.c:108
 #, fuzzy, c-format
 msgid "Invalid value for %s"
-msgstr "Неправильне значення для параметра %s: \"%s\""
+msgstr "Неприпустиме значення для %s"
 
 #: config/bool.c:78 config/enum.c:67 config/quad.c:89 config/sort.c:117
 #: hcache/config.c:86 hcache/config.c:121
 #, fuzzy, c-format
 msgid "Choose from: %s"
-msgstr "   від %s"
+msgstr "Виберіть одне з таких значень: %s"
 
 #: config/bool.c:135
 #, c-format
@@ -1914,7 +1993,7 @@ msgstr "'charset' повинен містити одну назву кодува
 #: hcache/config.c:148
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %s"
-msgstr "Неправильне значення для параметра %s: \"%s\""
+msgstr "Неприпустиме значення параметра %s: %s"
 
 #: config/enum.c:138
 #, c-format
@@ -1927,7 +2006,7 @@ msgstr "Неправильне значення enum: %ld"
 #: parse/set.c:438
 #, fuzzy, c-format
 msgid "Unknown option %s"
-msgstr "Невідома змінна '%s'"
+msgstr "Невідомий параметр %s"
 
 #: config/long.c:58 config/long.c:157 config/long.c:195
 #, c-format
@@ -1939,7 +2018,7 @@ msgstr "Неправильне число long: %s"
 #: config/number.c:250
 #, fuzzy, c-format
 msgid "Option %s may not be negative"
-msgstr "Параметр %s не може бути негативним"
+msgstr "Параметр %s не може бути від’ємним"
 
 #: config/number.c:85 config/number.c:196 config/number.c:237
 #: expando/node_conddate.c:248 expando/node_expando.c:180
@@ -1966,7 +2045,7 @@ msgstr "Неправильне чотиризначне число: %ld"
 #: config/set.c:262 config/set.c:902
 #, fuzzy, c-format
 msgid "Option %s has an invalid type %d"
-msgstr "Змінна '%s' має неправильний тип %d"
+msgstr "Параметр %s має неприпустимий тип %d"
 
 #. L10N: e.g. Type 'boolean' doesn't support operation '+='
 #: config/set.c:954 config/set.c:1013
@@ -2101,7 +2180,7 @@ msgstr "Помилка обробки даних сертифіката"
 #: conn/gnutls.c:492 conn/openssl.c:907
 #, fuzzy
 msgid "Untrusted server certificate"
-msgstr "Увага: не можливо зберегти сертифікат"
+msgstr "Сертифікат сервера не є довіреним"
 
 #: conn/gnutls.c:510 conn/openssl.c:914
 msgid "This certificate belongs to:"
@@ -2432,8 +2511,9 @@ msgid "tag transform '%s' already registered as '%s'"
 msgstr "перетворену позначку '%s' вже зареєстровано як '%s'"
 
 #: email/commands.c:224
+#, fuzzy
 msgid "Set preference order for multipart alternatives"
-msgstr ""
+msgstr "Встановити пріоритетний порядок альтернатив multipart"
 
 #: email/commands.c:225
 #, fuzzy
@@ -2441,8 +2521,9 @@ msgid "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:228
+#, fuzzy
 msgid "Automatically display specified MIME types inline"
-msgstr ""
+msgstr "Автоматично показувати вбудовано вказані типи MIME"
 
 #: email/commands.c:229
 #, fuzzy
@@ -2450,8 +2531,9 @@ msgid "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:232
+#, fuzzy
 msgid "Define custom order of headers displayed"
-msgstr ""
+msgstr "Визначити власний порядок показу заголовків"
 
 #: email/commands.c:233
 #, fuzzy
@@ -2459,8 +2541,9 @@ msgid "header-order <header> [ <header> ... ]"
 msgstr "header-order <header> [ <header> ... ]"
 
 #: email/commands.c:236
+#, fuzzy
 msgid "Hide specified headers when displaying messages"
-msgstr ""
+msgstr "Приховувати вказані заголовки під час показу повідомлень"
 
 #: email/commands.c:237
 #, fuzzy
@@ -2468,8 +2551,9 @@ msgid "ignore <string> [ <string> ...]"
 msgstr "ignore <string> [ <string> ...]"
 
 #: email/commands.c:240
+#, fuzzy
 msgid "Permit specific header-fields in mailto URL processing"
-msgstr ""
+msgstr "Дозволити певні поля заголовків під час обробки URL mailto"
 
 #: email/commands.c:241
 #, fuzzy
@@ -2477,8 +2561,9 @@ msgid "mailto-allow { * | <header-field> ... }"
 msgstr "mailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:244
+#, fuzzy
 msgid "Remove a spam detection rule"
-msgstr ""
+msgstr "Вилучити правило виявлення спаму"
 
 #: email/commands.c:245
 #, fuzzy
@@ -2486,8 +2571,9 @@ msgid "nospam { * | <regex> }"
 msgstr "nospam { * | <regex> }"
 
 #: email/commands.c:248
+#, fuzzy
 msgid "Set a score value on emails matching a pattern"
-msgstr ""
+msgstr "Встановити оцінку для листів, що відповідають шаблону"
 
 #: email/commands.c:249
 #, fuzzy
@@ -2495,8 +2581,9 @@ msgid "score <pattern> <value>"
 msgstr "score <pattern> <value>"
 
 #: email/commands.c:252
+#, fuzzy
 msgid "Define rules to parse spam detection headers"
-msgstr ""
+msgstr "Визначити правила розбору заголовків виявлення спаму"
 
 #: email/commands.c:253
 #, fuzzy
@@ -2504,8 +2591,9 @@ msgid "spam <regex> [ <format> ]"
 msgstr "spam <regex> [ <format> ]"
 
 #: email/commands.c:256
+#, fuzzy
 msgid "Define expandos tags"
-msgstr ""
+msgstr "Визначити теги форматування Expando"
 
 #: email/commands.c:257
 #, fuzzy
@@ -2513,8 +2601,9 @@ msgid "tag-formats <tag> <format-string> [ ... ] }"
 msgstr "tag-formats <tag> <format-string> [ ... ] }"
 
 #: email/commands.c:260
+#, fuzzy
 msgid "Rules to transform tags into icons"
-msgstr ""
+msgstr "Правила перетворення тегів на піктограми"
 
 #: email/commands.c:261
 #, fuzzy
@@ -2522,8 +2611,9 @@ msgid "tag-transforms <tag> <transformed-string> [ ... ]"
 msgstr "tag-transforms <tag> <transformed-string> [ ... ]"
 
 #: email/commands.c:264
+#, fuzzy
 msgid "Remove MIME types from preference order"
-msgstr ""
+msgstr "Вилучити типи MIME зі списку пріоритетів"
 
 #: email/commands.c:265
 #, fuzzy
@@ -2531,8 +2621,9 @@ msgid "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:268
+#, fuzzy
 msgid "Remove MIME types from `auto-view` list"
-msgstr ""
+msgstr "Вилучити типи MIME зі списку `auto-view`"
 
 #: email/commands.c:269
 #, fuzzy
@@ -2540,8 +2631,9 @@ msgid "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:272
+#, fuzzy
 msgid "Remove header from `header-order` list"
-msgstr ""
+msgstr "Вилучити заголовок зі списку `header-order`"
 
 #: email/commands.c:273
 #, fuzzy
@@ -2549,8 +2641,9 @@ msgid "unheader-order { * | <header> ... }"
 msgstr "unheader-order { * | <header> ... }"
 
 #: email/commands.c:276
+#, fuzzy
 msgid "Remove a header from the `header-order` list"
-msgstr ""
+msgstr "Вилучити заголовок зі списку `header-order`"
 
 #: email/commands.c:277
 #, fuzzy
@@ -2558,8 +2651,9 @@ msgid "unignore { * | <string> ... }"
 msgstr "unignore { * | <string> ... }"
 
 #: email/commands.c:280
+#, fuzzy
 msgid "Disallow header-fields in mailto processing"
-msgstr ""
+msgstr "Заборонити поля заголовків під час обробки mailto"
 
 #: email/commands.c:281
 #, fuzzy
@@ -2567,8 +2661,9 @@ msgid "unmailto-allow { * | <header-field> ... }"
 msgstr "unmailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:284
+#, fuzzy
 msgid "Remove scoring rules for matching patterns"
-msgstr ""
+msgstr "Вилучити правила оцінювання для відповідних шаблонів"
 
 #: email/commands.c:285
 #, fuzzy
@@ -2595,8 +2690,9 @@ msgstr "unscore { * | <pattern> ... }"
 #. NeoMutt's threading behavior.  Note: the header cache can interfere with
 #. testing, so be sure to test with $header_cache unset.
 #: email/config.c:113
+#, fuzzy
 msgid "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
-msgstr ""
+msgstr "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
 
 #: email/copy_email.c:747
 #, c-format
@@ -2787,7 +2883,7 @@ msgstr "не вдалося повторно відкрити 'потік пам
 #: email/handler.c:1461
 #, fuzzy
 msgid "failed to re-open temporary file"
-msgstr "Не можливо відкрити тимчасовий файл"
+msgstr "не вдалося повторно відкрити тимчасовий файл"
 
 #: email/handler.c:1759
 msgid "Error: multipart/signed has no protocol"
@@ -2861,7 +2957,7 @@ msgstr "запису для типу %s в mailcap не знайдено"
 #: email/mailcap.c:539
 #, fuzzy, c-format
 msgid "mailcap entry with field '%s' for type %s not found"
-msgstr "запису для типу %s в mailcap не знайдено"
+msgstr "не знайдено запис mailcap з полем '%s' для типу %s"
 
 #: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
@@ -3077,58 +3173,58 @@ msgstr[2] "+%d більше"
 #: expando/config_type.c:84 expando/config_type.c:246
 #, fuzzy, c-format
 msgid "Option %s: "
-msgstr "параметри:"
+msgstr "Параметр %s: "
 
 #. L10N: The 'ymwdHM' should not be translated
 #: expando/node_conddate.c:262
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid time period: '%c', must be one of 'ymwdHM'"
-msgstr ""
+msgstr "Неприпустима одиниця часу: '%c'; має бути одна з 'ymwdHM'"
 
 #: expando/node_condition.c:181 expando/node_condition.c:199
 #: expando/node_expando.c:410
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing closing '}'"
-msgstr ""
+msgstr "У Expando немає закривальної дужки '}'"
 
 #. L10N: e.g. "Unknown expando: %{bad}"
 #: expando/node_condition.c:202 expando/node_expando.c:416
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%.*s}"
-msgstr "Невідома змінна '%s'"
+msgstr "Невідомий expando: %%{%.*s}"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_condition.c:230 expando/node_condition.c:274
-#, c-format
+#, fuzzy, c-format
 msgid "Conditional expando is missing '%c'"
-msgstr ""
+msgstr "Умовному expando бракує символу '%c'"
 
 #. L10N: e.g. "Unknown expando: %Q"
 #: expando/node_expando.c:360
 #, fuzzy, c-format
 msgid "Unknown expando: %%%.1s"
-msgstr "Невідома змінна '%s'"
+msgstr "Невідомий expando: %%%.1s"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_expando.c:493
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing terminator: '%c'"
-msgstr ""
+msgstr "У Expando бракує завершального символу '%c'"
 
 #. L10N: Padding expandos, %* %> %|, don't use formatting, e.g. %-30x
 #: expando/node_padding.c:242
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be formatted"
-msgstr ""
+msgstr "Не можна форматувати доповнення"
 
 #. L10N: Conditional Expandos can only depend on other Expandos
 #. e.g. "%<X?apple>" displays "apple" if "%X" is true.
 #: expando/node_padding.c:252
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be used as a condition"
-msgstr ""
+msgstr "Доповнення не можна використовувати як умову"
 
 #: external.c:114
 msgid "Bounce tagged messages to: "
@@ -3191,100 +3287,101 @@ msgstr "Команда системи: "
 msgid "Copying tagged messages..."
 msgstr "Копіювання позначених листів..."
 
-#: external.c:810
+#. L10N: Prompt to choose a mailbox for copying tagged messages
+#: external.c:811
 msgid "Copy tagged to mailbox"
 msgstr "Копіювати позначені до скриньки"
 
-#: external.c:810
+#: external.c:811
 msgid "Copy to mailbox"
 msgstr "Копіювати до скриньки"
 
-#: external.c:813
+#: external.c:814
 msgid "Decrypt-copy tagged to mailbox"
 msgstr "Розшифрувати-копіювати позначені до скриньки"
 
-#: external.c:814
+#: external.c:815
 msgid "Decrypt-copy to mailbox"
 msgstr "Розшифрувати-копіювати до скриньки"
 
-#: external.c:817
+#: external.c:818
 msgid "Decode-copy tagged to mailbox"
 msgstr "Розкодувати-копіювати позначені до скриньки"
 
-#: external.c:818
+#: external.c:819
 msgid "Decode-copy to mailbox"
 msgstr "Розкодувати-копіювати до скриньки"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:825
+#: external.c:826
 msgid "Saving tagged messages..."
 msgstr "Зберігання позначених листів..."
 
-#: external.c:829
+#: external.c:830
 msgid "Save tagged to mailbox"
 msgstr "Зберегти позначені до скриньки"
 
-#: external.c:829
+#: external.c:830
 msgid "Save to mailbox"
 msgstr "Зберегти до скриньки"
 
-#: external.c:832
+#: external.c:833
 msgid "Decrypt-save tagged to mailbox"
 msgstr "Розшифрувати-зберегти позначені до скриньки"
 
-#: external.c:833
+#: external.c:834
 msgid "Decrypt-save to mailbox"
 msgstr "Розшифрувати-зберегти до скриньки"
 
-#: external.c:836
+#: external.c:837
 msgid "Decode-save tagged to mailbox"
 msgstr "Розкодувати-зберегти позначені до скриньки"
 
-#: external.c:837
+#: external.c:838
 msgid "Decode-save to mailbox"
 msgstr "Розкодувати-зберегти до скриньки"
 
-#: external.c:880
+#: external.c:881
 #, c-format
 msgid "Copying to %s..."
 msgstr "Копіювання до %s..."
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1034
+#: external.c:1035
 msgid "Error saving tagged messages"
 msgstr "Помилка зберігання позначених листів"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1039
+#: external.c:1040
 msgid "Error saving message"
 msgstr "Помилка зберігання листа"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1046
+#: external.c:1047
 msgid "Error copying tagged messages"
 msgstr "Помилка копіювання позначених листів"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1051
+#: external.c:1052
 msgid "Error copying message"
 msgstr "Помилка копіювання листа"
 
-#: external.c:1121
+#: external.c:1122
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "Перетворити на %s при надсиланні?"
 
-#: external.c:1132
+#: external.c:1133
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "Тип даних змінено на %s"
 
-#: external.c:1137
+#: external.c:1138
 #, c-format
 msgid "Character set changed to %s; not converting"
 msgstr "Кодування змінено на %s; не перетворюється"
 
-#: external.c:1138
+#: external.c:1139
 #, c-format
 msgid "Character set changed to %s; converting"
 msgstr "Кодування змінено на %s; перетворюється"
@@ -4937,18 +5034,21 @@ msgstr "Побачити ідентіфікатор користувача кл�
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
+#, fuzzy
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "Відкрити архів поштової розсилки"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
+#, fuzzy
 msgid "Get mailing list help"
-msgstr ""
+msgstr "Отримати довідку щодо поштової розсилки"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
+#, fuzzy
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "Зв’язатися з власником поштової розсилки"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
@@ -5054,8 +5154,9 @@ msgstr "Пересунути позицію догори екрану"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
+#, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "Нечіткий пошук на бічній панелі"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
@@ -5166,7 +5267,7 @@ msgstr "Батьківський лист не можна побачити пр�
 #: hcache/config.c:52 hcache/config.c:140
 #, fuzzy, c-format
 msgid "Set option %s before setting %s"
-msgstr "Вказати параметр %s перед налаштуванням %s"
+msgstr "Спочатку встановіть параметр %s, а потім %s"
 
 #. L10N: This applies to the "$header_cache_compress_level" config variable.
 #. It shows the minimum and maximum values, e.g. 'between 1 and 22'
@@ -5175,104 +5276,127 @@ msgstr "Вказати параметр %s перед налаштуванням
 #: hcache/config.c:157 mutt_config.c:66 send/config.c:69
 #, fuzzy, c-format
 msgid "Option %s must be between %d and %d inclusive"
-msgstr "Параметр %s має бути між %d і %d включно"
+msgstr "Параметр %s має бути в діапазоні від %d до %d включно"
 
 #: help.c:51
+#, fuzzy
 msgid "message is tagged"
-msgstr ""
+msgstr "лист позначено тегом"
 
 #: help.c:52
+#, fuzzy
 msgid "message is flagged"
-msgstr ""
+msgstr "для листа встановлено прапорець"
 
 #: help.c:53
+#, fuzzy
 msgid "message is deleted"
-msgstr ""
+msgstr "лист позначено для видалення"
 
 #: help.c:54
+#, fuzzy
 msgid "attachment is deleted"
-msgstr ""
+msgstr "вкладення позначено для видалення"
 
 #: help.c:55
+#, fuzzy
 msgid "message has been replied to"
-msgstr ""
+msgstr "на лист було надіслано відповідь"
 
 #: help.c:56
+#, fuzzy
 msgid "message has been read"
-msgstr ""
+msgstr "лист прочитано"
 
 #: help.c:57
+#, fuzzy
 msgid "message is new"
-msgstr ""
+msgstr "лист новий"
 
 #: help.c:58
+#, fuzzy
 msgid "thread has been read"
-msgstr ""
+msgstr "гілку прочитано"
 
 #: help.c:59
+#, fuzzy
 msgid "thread has at least one new message"
-msgstr ""
+msgstr "у гілці є принаймні один новий лист"
 
 #: help.c:60
-#, c-format
+#, fuzzy, c-format
 msgid "message has been read (%S expando)"
-msgstr ""
+msgstr "лист прочитано (expando %S)"
 
 #: help.c:61
+#, fuzzy
 msgid "message has been read (%Z expando)"
-msgstr ""
+msgstr "лист прочитано (expando %Z)"
 
 #: help.c:70
+#, fuzzy
 msgid "message signed with a verified key"
-msgstr ""
+msgstr "лист підписано перевіреним ключем"
 
 #: help.c:71
+#, fuzzy
 msgid "message is PGP-encrypted"
-msgstr ""
+msgstr "лист зашифровано PGP"
 
 #: help.c:72
+#, fuzzy
 msgid "message is signed"
-msgstr ""
+msgstr "лист підписано"
 
 #: help.c:73
+#, fuzzy
 msgid "message contains a PGP key"
-msgstr ""
+msgstr "лист містить ключ PGP"
 
 #: help.c:74
+#, fuzzy
 msgid "message has no cryptography information"
-msgstr ""
+msgstr "лист не містить криптографічних даних"
 
 #: help.c:83
+#, fuzzy
 msgid "message is not To: you"
-msgstr ""
+msgstr "лист адресовано не вам у полі To:"
 
 #: help.c:84
+#, fuzzy
 msgid "message is To: you and only you"
-msgstr ""
+msgstr "лист адресовано лише вам у полі To:"
 
 #: help.c:85
+#, fuzzy
 msgid "message is To: you"
-msgstr ""
+msgstr "лист адресовано вам у полі To:"
 
 #: help.c:86
+#, fuzzy
 msgid "message is Cc: to you"
-msgstr ""
+msgstr "вас зазначено в полі Cc: листа"
 
 #: help.c:87
+#, fuzzy
 msgid "message is From: you"
-msgstr ""
+msgstr "лист надіслано вами"
 
 #: help.c:88
+#, fuzzy
 msgid "message is sent to a subscribed mailing list"
-msgstr ""
+msgstr "лист надіслано до розсилки, на яку ви підписані"
 
 #: help.c:89
+#, fuzzy
 msgid "you are in the Reply-To: list"
-msgstr ""
+msgstr "вашу адресу зазначено в Reply-To:"
 
 #: help.c:111
+#, fuzzy
 msgid "Message flags:"
-msgstr ""
+msgstr "Прапорці листа:"
 
 #: help.c:263
 #, c-format
@@ -5307,8 +5431,9 @@ msgid "Can't create temporary file"
 msgstr "Не можливо створити тимчасовий файл"
 
 #: hooks/commands.c:43
+#, fuzzy
 msgid "Run a command when switching to a matching account"
-msgstr ""
+msgstr "Виконувати команду під час переходу до відповідного облікового запису"
 
 #: hooks/commands.c:44
 #, fuzzy
@@ -5316,8 +5441,9 @@ msgid "account-hook <regex> <command>"
 msgstr "account-hook <regex> <command>"
 
 #: hooks/commands.c:47
+#, fuzzy
 msgid "Define charset alias for languages"
-msgstr ""
+msgstr "Визначити псевдонім кодування для мов"
 
 #: hooks/commands.c:48
 #, fuzzy
@@ -5325,8 +5451,9 @@ msgid "charset-hook <alias> <charset>"
 msgstr "charset-hook <alias> <charset>"
 
 #: hooks/commands.c:51
+#, fuzzy
 msgid "Specify which keyid to use for recipients matching regex"
-msgstr ""
+msgstr "Вказати keyid для отримувачів, що відповідають регулярному виразу"
 
 #: hooks/commands.c:52
 #, fuzzy
@@ -5334,8 +5461,9 @@ msgid "crypt-hook <regex> <keyid>"
 msgstr "crypt-hook <regex> <keyid>"
 
 #: hooks/commands.c:55
+#, fuzzy
 msgid "Pattern rule to set the save location for outgoing mail"
-msgstr ""
+msgstr "Правило шаблону для визначення місця збереження вихідної пошти"
 
 #: hooks/commands.c:56
 #, fuzzy
@@ -5343,8 +5471,9 @@ msgid "fcc-hook <pattern> <mailbox>"
 msgstr "fcc-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:59
+#, fuzzy
 msgid "Equivalent to both `fcc-hook` and `save-hook`"
-msgstr ""
+msgstr "Рівнозначно обом командам `fcc-hook` і `save-hook`"
 
 #: hooks/commands.c:60
 #, fuzzy
@@ -5352,8 +5481,9 @@ msgid "fcc-save-hook <pattern> <mailbox>"
 msgstr "fcc-save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:63
+#, fuzzy
 msgid "Run a command upon entering a folder matching regex"
-msgstr ""
+msgstr "Виконати команду під час входу до теки, що відповідає регулярному виразу"
 
 #: hooks/commands.c:64
 #, fuzzy
@@ -5361,8 +5491,9 @@ msgid "folder-hook [ -noregex ] <regex> <command>"
 msgstr "folder-hook [ -noregex ] <regex> <command>"
 
 #: hooks/commands.c:67
+#, fuzzy
 msgid "Define a system-specific alias for a character set"
-msgstr ""
+msgstr "Визначити системний псевдонім набору символів"
 
 #: hooks/commands.c:68
 #, fuzzy
@@ -5370,8 +5501,9 @@ msgid "iconv-hook <charset> <local-charset>"
 msgstr "iconv-hook <charset> <local-charset>"
 
 #: hooks/commands.c:71
+#, fuzzy
 msgid "Create dynamic index format strings"
-msgstr ""
+msgstr "Створити динамічні рядки форматування індексу"
 
 #: hooks/commands.c:72
 #, fuzzy
@@ -5379,8 +5511,9 @@ msgid "index-format-hook <name> [!]<pattern> <format-string>"
 msgstr "index-format-hook <name> [!]<pattern> <format-string>"
 
 #: hooks/commands.c:75
+#, fuzzy
 msgid "On leaving a mailbox, move read messages matching a regex"
-msgstr ""
+msgstr "Під час виходу зі скриньки перемістити прочитані повідомлення, що відповідають регулярному виразу"
 
 #: hooks/commands.c:76
 #, fuzzy
@@ -5388,8 +5521,9 @@ msgid "mbox-hook [ -noregex ] <regex> <mailbox>"
 msgstr "mbox-hook [ -noregex ] <regex> <mailbox>"
 
 #: hooks/commands.c:79
+#, fuzzy
 msgid "Run a command when viewing a message matching patterns"
-msgstr ""
+msgstr "Виконати команду під час перегляду повідомлення, що відповідає шаблонам"
 
 #: hooks/commands.c:80
 #, fuzzy
@@ -5397,8 +5531,9 @@ msgid "message-hook <pattern> <command>"
 msgstr "message-hook <pattern> <command>"
 
 #: hooks/commands.c:83
+#, fuzzy
 msgid "Run a command when replying to messages matching a pattern"
-msgstr ""
+msgstr "Виконати команду під час відповіді на повідомлення, що відповідає шаблону"
 
 #: hooks/commands.c:84
 #, fuzzy
@@ -5406,8 +5541,9 @@ msgid "reply-hook <pattern> <command>"
 msgstr "reply-hook <pattern> <command>"
 
 #: hooks/commands.c:87
+#, fuzzy
 msgid "Set default save folder for messages"
-msgstr ""
+msgstr "Встановити типову теку для збереження повідомлень"
 
 #: hooks/commands.c:88
 #, fuzzy
@@ -5415,8 +5551,9 @@ msgid "save-hook <pattern> <mailbox>"
 msgstr "save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:91
+#, fuzzy
 msgid "Run a command when sending a message, new or reply, matching a pattern"
-msgstr ""
+msgstr "Виконати команду під час надсилання нового повідомлення або відповіді, що відповідає шаблону"
 
 #: hooks/commands.c:92
 #, fuzzy
@@ -5424,8 +5561,9 @@ msgid "send-hook <pattern> <command>"
 msgstr "send-hook <pattern> <command>"
 
 #: hooks/commands.c:95
+#, fuzzy
 msgid "Run command whenever a composed message is edited"
-msgstr ""
+msgstr "Виконувати команду щоразу, коли редагується написане повідомлення"
 
 #: hooks/commands.c:96
 #, fuzzy
@@ -5433,8 +5571,9 @@ msgid "send2-hook <pattern> <command>"
 msgstr "send2-hook <pattern> <command>"
 
 #: hooks/commands.c:99
+#, fuzzy
 msgid "Run a command before NeoMutt exits"
-msgstr ""
+msgstr "Виконати команду перед виходом NeoMutt"
 
 #: hooks/commands.c:100
 #, fuzzy
@@ -5442,8 +5581,9 @@ msgid "shutdown-hook <command>"
 msgstr "shutdown-hook <command>"
 
 #: hooks/commands.c:103
+#, fuzzy
 msgid "Run a command when NeoMutt starts up"
-msgstr ""
+msgstr "Виконати команду під час запуску NeoMutt"
 
 #: hooks/commands.c:104
 #, fuzzy
@@ -5451,8 +5591,9 @@ msgid "startup-hook <command>"
 msgstr "startup-hook <command>"
 
 #: hooks/commands.c:107
+#, fuzzy
 msgid "Run a command after a specified timeout or idle period"
-msgstr ""
+msgstr "Виконати команду після заданого часу очікування або бездіяльності"
 
 #: hooks/commands.c:108
 #, fuzzy
@@ -5460,8 +5601,9 @@ msgid "timeout-hook <command>"
 msgstr "timeout-hook <command>"
 
 #: hooks/commands.c:111
+#, fuzzy
 msgid "Remove hooks of a given type"
-msgstr ""
+msgstr "Вилучити хуки вказаного типу"
 
 #: hooks/commands.c:112
 #, fuzzy
@@ -5469,8 +5611,9 @@ msgid "unhook { * | <hook-type> }"
 msgstr "unhook { * | <hook-type> }"
 
 #: hooks/commands.c:116
+#, fuzzy
 msgid "Show a list of all the hooks"
-msgstr ""
+msgstr "Показати список усіх хуків"
 
 #: hooks/commands.c:117
 #, fuzzy
@@ -5480,7 +5623,7 @@ msgstr "hooks"
 #: hooks/dump.c:244
 #, fuzzy, c-format
 msgid "%s: No Hooks are configured"
-msgstr "Підтримку PGP не налаштовано"
+msgstr "%s: хуки не налаштовано"
 
 #: hooks/parse.c:587 hooks/parse.c:825
 msgid "current mailbox shortcut '^' is unset"
@@ -5593,32 +5736,32 @@ msgstr "Скриньку перейменовано"
 #: imap/command.c:218
 #, fuzzy, c-format
 msgid "Connection lost. Retrying in %u seconds..."
-msgstr "З’єднання з %s втрачено. Зʼєднатися повторно?"
+msgstr "З’єднання втрачено. Повторна спроба за %u с..."
 
 #: imap/command.c:227
 #, fuzzy, c-format
 msgid "Reconnected to %s"
-msgstr "З’єднання з %s. %s"
+msgstr "Повторно з’єднано з %s"
 
 #: imap/command.c:232
 #, fuzzy, c-format
 msgid "Reopened mailbox on %s"
-msgstr "Перейменувати скриньку %s на: "
+msgstr "Повторно відкрито скриньку на %s"
 
 #: imap/command.c:236
 #, fuzzy, c-format
 msgid "Reconnected to %s but failed to reopen mailbox"
-msgstr "Не вийшло повторно відкрити скриньку"
+msgstr "З’єднання з %s відновлено, але не вдалося повторно відкрити скриньку"
 
 #: imap/command.c:248
-#, c-format
+#, fuzzy, c-format
 msgid "Failed to reconnect to %s after %d attempts"
-msgstr ""
+msgstr "Не вдалося відновити з’єднання з %s після %d спроб"
 
 #: imap/command.c:254
-#, c-format
+#, fuzzy, c-format
 msgid "Reconnection to %s failed. Will retry automatically."
-msgstr ""
+msgstr "Не вдалося відновити з’єднання з %s. Повторну спробу буде виконано автоматично."
 
 #: imap/command.c:1344
 #, c-format
@@ -5628,17 +5771,17 @@ msgstr "Невдала команда IMAP: %s"
 #: imap/command.c:1610
 #, fuzzy, c-format
 msgid "Connection to %s timed out waiting for IDLE response"
-msgstr "Вичерпано час очікування з’єднання з %s"
+msgstr "Час очікування відповіді IDLE від %s вичерпано"
 
 #: imap/command.c:1634
 #, fuzzy, c-format
 msgid "IDLE command failed for %s"
-msgstr "Невдала команда IMAP: %s"
+msgstr "Помилка команди IDLE для %s"
 
 #: imap/config.c:60 pop/config.c:60 send/config.c:92
 #, fuzzy, c-format
 msgid "Option %s: %s is not a valid authenticator"
-msgstr "Параметр %s: %s не є коректним автентифікатором"
+msgstr "Параметр %s: %s не є допустимим засобом автентифікації"
 
 #: imap/imap.c:121
 #, c-format
@@ -5661,8 +5804,9 @@ msgid "Unsubscribed from %s"
 msgstr "Відписано від %s..."
 
 #: imap/imap.c:189
+#, fuzzy
 msgid "Subscribe to an IMAP mailbox"
-msgstr ""
+msgstr "Підписатися на скриньку IMAP"
 
 #: imap/imap.c:190
 #, fuzzy
@@ -5670,8 +5814,9 @@ msgid "subscribe-to <imap-folder-uri>"
 msgstr "subscribe-to <imap-folder-uri>"
 
 #: imap/imap.c:193
+#, fuzzy
 msgid "Unsubscribe from an IMAP mailbox"
-msgstr ""
+msgstr "Відписатися від скриньки IMAP"
 
 #: imap/imap.c:194
 #, fuzzy
@@ -5695,12 +5840,12 @@ msgstr "Закриття з’єднання з %s..."
 #: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
-msgstr "Пошук перервано"
+msgstr "Завантаження перервано"
 
 #: imap/imap.c:751
-#, c-format
+#, fuzzy, c-format
 msgid "Download stalled - no data received for %d seconds"
-msgstr ""
+msgstr "Завантаження зависло — дані не надходили %d с"
 
 #: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
@@ -5827,11 +5972,11 @@ msgstr "Відвантаження листа..."
 msgid "Copying message %d to %s..."
 msgstr "Копіювання %d листів до %s..."
 
-#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1071
 msgid "Fetching message..."
 msgstr "Отримання листа..."
 
-#: imap/message.c:2084 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1048
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "Некоректний індекс листа. Спробуйте відкрити скриньку ще раз."
 
@@ -5850,8 +5995,9 @@ msgid "Continue?"
 msgstr "Далі?"
 
 #: index/commands.c:41
+#, fuzzy
 msgid "Apply regex-based rewriting to message subjects"
-msgstr ""
+msgstr "Переписувати теми повідомлень за регулярним виразом"
 
 #: index/commands.c:42
 #, fuzzy
@@ -5859,8 +6005,9 @@ msgid "subject-regex <regex> <replacement>"
 msgstr "subject-regex <regex> <replacement>"
 
 #: index/commands.c:45
+#, fuzzy
 msgid "Remove subject-rewriting rules"
-msgstr ""
+msgstr "Вилучити правила переписування тем"
 
 #: index/commands.c:46
 #, fuzzy
@@ -5869,18 +6016,21 @@ msgstr "unsubject-regex { * | <regex> }"
 
 #. L10N: $status_format default format
 #: index/config.c:123
+#, fuzzy
 msgid "-%r-NeoMutt: %D [Msgs:%<M?%M/>%m%<n? New:%n>%<o? Old:%o>%<d? Del:%d>%<F? Flag:%F>%<t? Tag:%t>%<p? Post:%p>%<b? Inc:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
-msgstr ""
+msgstr "-%r-NeoMutt: %D [Листи:%<M?%M/>%m%<n? Нові:%n>%<o? Старі:%o>%<d? Видалені:%d>%<F? Прапорці:%F>%<t? Теги:%t>%<p? Відкладені:%p>%<b? Вхідні:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
 
 #. L10N: $ts_icon_format default format
 #: index/config.c:136
+#, fuzzy
 msgid "M%<n?AIL&ail>"
-msgstr ""
+msgstr "M%<n?AIL&ail>"
 
 #. L10N: $ts_status_format default format
 #: index/config.c:140
+#, fuzzy
 msgid "NeoMutt with %<m?%m messages&no messages>%<n? [%n NEW]>"
-msgstr ""
+msgstr "NeoMutt: %<m?%m листів&немає листів>%<n? [%n НОВИХ]>"
 
 #: index/dlg_index.c:103 index/dlg_index.c:118
 msgid "Quit"
@@ -6307,7 +6457,7 @@ msgstr "%s: порожня послідовність клавіш"
 #: key/commands.c:331
 #, fuzzy, c-format
 msgid "%s: no such function: %s"
-msgstr "%s: нема такої функції"
+msgstr "%s: немає такої функції: %s"
 
 #: key/commands.c:718
 msgid "macro: empty key sequence"
@@ -6344,8 +6494,9 @@ msgid "Macro loop detected"
 msgstr "Знайдено зациклення макросу"
 
 #: key/init.c:52
+#, fuzzy
 msgid "Bind a key to a function"
-msgstr ""
+msgstr "Прив’язати клавішу до функції"
 
 #: key/init.c:53
 #, fuzzy
@@ -6353,8 +6504,9 @@ msgid "bind <map>[,<map> ... ] <key> <function>"
 msgstr "bind <map>[,<map> ... ] <key> <function>"
 
 #: key/init.c:56
+#, fuzzy
 msgid "Execute a function"
-msgstr ""
+msgstr "Виконати функцію"
 
 #: key/init.c:57
 #, fuzzy
@@ -6362,8 +6514,9 @@ msgid "exec <function> [ <function> ... ]"
 msgstr "exec <function> [ <function> ... ]"
 
 #: key/init.c:60
+#, fuzzy
 msgid "Define a keyboard macro"
-msgstr ""
+msgstr "Визначити клавіатурний макрос"
 
 #: key/init.c:61
 #, fuzzy
@@ -6371,8 +6524,9 @@ msgid "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 msgstr "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 
 #: key/init.c:64
+#, fuzzy
 msgid "Push a string into NeoMutt's input queue (simulate typing)"
-msgstr ""
+msgstr "Додати рядок до черги введення NeoMutt (імітація набору тексту)"
 
 #: key/init.c:65
 #, fuzzy
@@ -6380,8 +6534,9 @@ msgid "push <string>"
 msgstr "push <string>"
 
 #: key/init.c:68
+#, fuzzy
 msgid "Remove a key binding"
-msgstr ""
+msgstr "Вилучити прив’язку клавіші"
 
 #: key/init.c:69
 #, fuzzy
@@ -6389,8 +6544,9 @@ msgid "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:72
+#, fuzzy
 msgid "Remove a keyboard `macro`"
-msgstr ""
+msgstr "Вилучити клавіатурний `macro`"
 
 #: key/init.c:73
 #, fuzzy
@@ -6412,8 +6568,9 @@ msgid "Couldn't source lua source: %s"
 msgstr "Не вийшло підтягнути сирці lua: %s"
 
 #: lua/commands.c:154
+#, fuzzy
 msgid "Run a Lua expression or call a Lua function"
-msgstr ""
+msgstr "Виконати вираз Lua або викликати функцію Lua"
 
 #: lua/commands.c:155
 #, fuzzy
@@ -6421,8 +6578,9 @@ msgid "lua <lua-command>"
 msgstr "lua <lua-command>"
 
 #: lua/commands.c:158
+#, fuzzy
 msgid "Execute a Lua script file"
-msgstr ""
+msgstr "Виконати файл сценарію Lua"
 
 #: lua/commands.c:159
 #, fuzzy
@@ -6435,13 +6593,15 @@ msgstr "Помилка: не можливо завантажити інтерп�
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:51
+#, fuzzy
 msgid "maildir_field_delimiter must be exactly one character long"
-msgstr ""
+msgstr "maildir_field_delimiter має складатися рівно з одного символу"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:58
+#, fuzzy
 msgid "maildir_field_delimiter cannot be alphanumeric or '-.\\/'"
-msgstr ""
+msgstr "maildir_field_delimiter не може бути літерою, цифрою або одним із символів '-.\\/'"
 
 #: maildir/mailbox.c:500 mh/mh.c:683
 #, c-format
@@ -6486,7 +6646,7 @@ msgstr "неможливо визначити ім’я вузла за допо
 #: parse/set.c:336 parse/set.c:377 parse/set.c:444
 #, fuzzy, c-format
 msgid "Option %s is deprecated"
-msgstr "Змінна конфіґурації '%s' застаріла"
+msgstr "Параметр %s застарів"
 
 #: main.c:739
 msgid "Error initializing terminal"
@@ -6631,45 +6791,49 @@ msgid "No tagged entries"
 msgstr "Жодної позиції не вибрано"
 
 #: mlist/dlg_mlist.c:46
+#, fuzzy
 msgid "Archive"
-msgstr ""
+msgstr "Архів"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Власник"
 
 #: mlist/dlg_mlist.c:138
 #, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "Підписатися на поштову розсилку"
+msgstr "Не вдалося прочитати заголовки поштової розсилки"
 
 #: mlist/dlg_mlist.c:152
 #, fuzzy
 msgid "No mailing list actions available"
-msgstr "Немає механізму розшифрування для листа"
+msgstr "Немає доступних дій для поштової розсилки"
 
 #: mlist/dlg_mlist.c:169
 #, fuzzy
 msgid "Available mailing list actions"
-msgstr "Не знайдено списків розсилки"
+msgstr "Доступні дії для поштової розсилки"
 
 #: mlist/functions.c:51
+#, fuzzy
 msgid "Archives"
-msgstr ""
+msgstr "Архіви"
 
 #: mlist/functions.c:130
 #, fuzzy
 msgid "No list action available"
-msgstr "Немає механізму розшифрування для листа"
+msgstr "Немає доступних дій для розсилки"
 
 #: mlist/functions.c:144
 #, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "Не вийшло повторно відкрити скриньку"
+msgstr "Не вдалося розібрати URI mailto:"
 
 #: mutt/buffer.c:359
+#, fuzzy
 msgid "Out of memory"
-msgstr ""
+msgstr "Недостатньо пам’яті"
 
 #: mutt/file.c:657
 #, c-format
@@ -6740,17 +6904,17 @@ msgstr "Недостатньо підвиразів для шаблону"
 #: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
-msgstr "Невідома змінна '%s'"
+msgstr "Невідомий expando: %%{%s}"
 
 #: mutt_config.c:235
-#, c-format
+#, fuzzy, c-format
 msgid "index-hook cannot be used as a condition"
-msgstr ""
+msgstr "index-hook не можна використовувати як умову"
 
 #: mutt_logging.c:275
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %ld"
-msgstr "Неправильне значення для параметра %s: %ld"
+msgstr "Неприпустиме значення параметра %s: %ld"
 
 #: mutt_mailbox.c:254
 msgid "New mail in "
@@ -7156,21 +7320,23 @@ msgstr "створено: "
 #. L10N: Show the algorithm and key ID of the encryption recipients, e.g
 #. Recipient: RSA key, ID 1111111111111111
 #: ncrypt/crypt_gpgme.c:1439
-#, c-format
+#, fuzzy, c-format
 msgid "Recipient: %s key, ID %s\n"
-msgstr ""
+msgstr "Отримувач: ключ %s, ID %s\n"
 
 #: ncrypt/crypt_gpgme.c:1452
 #, fuzzy
 msgid "[-- Begin encryption information --]\n"
-msgstr "[-- Початок інформації про підпис --]\n"
+msgstr "[-- Початок інформації про шифрування --]\n"
 
 #: ncrypt/crypt_gpgme.c:1457
 #, fuzzy
 msgid ""
 "[-- End encryption information --]\n"
 "\n"
-msgstr "[-- Кінець інформації про підпис --]\n"
+msgstr ""
+"[-- Кінець інформації про шифрування --]\n"
+"\n"
 
 #: ncrypt/crypt_gpgme.c:1534
 #, c-format
@@ -7869,7 +8035,7 @@ msgstr "Ключ PGP %s"
 #: ncrypt/pgpkey.c:613
 #, fuzzy
 msgid "A key can't be used: expired/disabled/revoked"
-msgstr "Цей ключ неможливо використати: прострочений/заборонений/відкликаний"
+msgstr "Неможливо використати ключ: протермінований/вимкнений/відкликаний"
 
 #: ncrypt/smime.c:160
 msgid "Enter S/MIME passphrase:"
@@ -7996,7 +8162,7 @@ msgstr "Не визначено сервера новин"
 msgid "%s is an invalid news server specification"
 msgstr "%s — неправильне визначення сервера новин"
 
-#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:706
+#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:707
 msgid "Server closed connection"
 msgstr "Сервер закрив з’єднання"
 
@@ -8017,7 +8183,7 @@ msgstr "З’єднання з %s втрачено. Зʼєднатися пов�
 msgid "Fetching list of articles..."
 msgstr "Отримання переліку статтей..."
 
-#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:859
+#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:860
 msgid "Checking for new messages..."
 msgstr "Перевірка на наявність нових листів..."
 
@@ -8175,9 +8341,9 @@ msgid "Help is currently being shown"
 msgstr "Підказку зараз показано"
 
 #: pager/functions.c:959
-#, c-format
+#, fuzzy, c-format
 msgid "Saved to: %s"
-msgstr ""
+msgstr "Збережено до: %s"
 
 #. L10N: Used for the $crypt_verify_sig prompt
 #: pager/message.c:191
@@ -8250,11 +8416,12 @@ msgstr "Не можливо використовувати префікс під
 #: parse/set.c:589 parse/set.c:619
 #, fuzzy, c-format
 msgid "Can't set option with the '%s' command"
-msgstr "Не можливо задати змінну командою '%s'"
+msgstr "Не можна встановити параметр командою '%s'"
 
 #: parse/set.c:605
+#, fuzzy
 msgid "'+' and '-' must be followed by '='"
-msgstr ""
+msgstr "Після '+' і '-' має бути '='"
 
 #: parse/set.c:613
 msgid "Can't use prefix when setting a variable"
@@ -8263,12 +8430,12 @@ msgstr "Не можливо використовувати префікс під
 #: parse/set.c:631
 #, fuzzy
 msgid "Prefixes 'no' and 'inv' may only be used with bool/quad/number variables"
-msgstr "Префікси 'no' та 'inv' можуть використовуватися лише зі змінними bool/quad"
+msgstr "Префікси 'no' та 'inv' можна використовувати лише зі змінними типу bool/quad/number"
 
 #: parse/set.c:635
 #, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad/number variables"
-msgstr "Команда '%s' може використовуватися лише зі змінними bool/quad"
+msgstr "Команду '%s' можна використовувати лише зі змінними типу bool/quad/number"
 
 #: pattern/compile.c:81 pattern/compile.c:124 pattern/compile.c:156
 #: pattern/compile.c:221 pattern/compile.c:782
@@ -8351,8 +8518,9 @@ msgstr "ДІАПАЗОНДАТ"
 #. Used by %c, %C, %e, %f, %L.
 #.
 #: pattern/dlg_pattern.c:158
+#, fuzzy
 msgid "GROUP"
-msgstr ""
+msgstr "ГРУПА"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a message range.
@@ -8361,7 +8529,7 @@ msgstr ""
 #: pattern/dlg_pattern.c:165
 #, fuzzy
 msgid "MSGRANGE"
-msgstr "ДІАПАЗОН"
+msgstr "ДІАПАЗОН ПОВІДОМЛЕНЬ"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a query
@@ -8391,8 +8559,9 @@ msgstr "ВИР"
 #. Used by =b, =B, =h, =/.
 #.
 #: pattern/dlg_pattern.c:192
+#, fuzzy
 msgid "STRING"
-msgstr ""
+msgstr "РЯДОК"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a nested pattern.
@@ -8469,8 +8638,9 @@ msgstr "листи, тіло яких відповідає ВИР"
 
 #. L10N: Pattern Completion Menu description for =b
 #: pattern/flags.c:57
+#, fuzzy
 msgid "IMAP: messages whose body contains STRING"
-msgstr ""
+msgstr "IMAP: листи, тіло яких містить РЯДОК"
 
 #. L10N: Pattern Completion Menu description for ~B
 #: pattern/flags.c:60
@@ -8479,8 +8649,9 @@ msgstr "листи, тіло або заголовки яких відповід
 
 #. L10N: Pattern Completion Menu description for =B
 #: pattern/flags.c:63
+#, fuzzy
 msgid "IMAP: messages whose body or headers contain STRING"
-msgstr ""
+msgstr "IMAP: листи, тіло або заголовки яких містять РЯДОК"
 
 #. L10N: Pattern Completion Menu description for ~c
 #: pattern/flags.c:66
@@ -8489,8 +8660,9 @@ msgstr "листи, заголовок CC яких відповідає ВИР"
 
 #. L10N: Pattern Completion Menu description for %c
 #: pattern/flags.c:69
+#, fuzzy
 msgid "messages whose Cc: is a member of GROUP"
-msgstr ""
+msgstr "листи, де поле Cc: містить адресу з ГРУПИ"
 
 #. L10N: Pattern Completion Menu description for ~C
 #: pattern/flags.c:72
@@ -8499,8 +8671,9 @@ msgstr "листи, отримувач яких відповідає ВИР"
 
 #. L10N: Pattern Completion Menu description for %C
 #: pattern/flags.c:75
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "листи, адресовані комусь із ГРУПИ в полях To:, Cc: або Bcc:"
 
 #. L10N: Pattern Completion Menu description for ~d
 #: pattern/flags.c:78
@@ -8519,8 +8692,9 @@ msgstr "листи, заголовок Надсилач яких відпові�
 
 #. L10N: Pattern Completion Menu description for %e
 #: pattern/flags.c:87
+#, fuzzy
 msgid "messages whose Sender: is a member of GROUP"
-msgstr ""
+msgstr "листи, де адреса Sender: належить до ГРУПИ"
 
 #. L10N: Pattern Completion Menu description for ~E
 #: pattern/flags.c:90
@@ -8534,8 +8708,9 @@ msgstr "листи, заголовок Від яких відповідає ВИ
 
 #. L10N: Pattern Completion Menu description for %f
 #: pattern/flags.c:96
+#, fuzzy
 msgid "messages whose From: is a member of GROUP"
-msgstr ""
+msgstr "листи, де адреса From: належить до ГРУПИ"
 
 #. L10N: Pattern Completion Menu description for ~F
 #: pattern/flags.c:99
@@ -8559,8 +8734,9 @@ msgstr "листи, заголовок яких відповідає ВИР"
 
 #. L10N: Pattern Completion Menu description for =h
 #: pattern/flags.c:111
+#, fuzzy
 msgid "IMAP: messages whose header contains STRING"
-msgstr ""
+msgstr "IMAP: листи, заголовок яких містить РЯДОК"
 
 #. L10N: Pattern Completion Menu description for ~H
 #: pattern/flags.c:114
@@ -8596,13 +8772,13 @@ msgstr "листи, адресовані відомим поштовим роз�
 #: pattern/flags.c:132
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: header matches REGEX"
-msgstr "листи, Від/Надсилач/Кому/CC яких відповідають ВИР"
+msgstr "листи, де заголовок From:, Sender:, To:, Cc: або Bcc: відповідає РЕГУЛЯРНОМУ ВИРАЗУ"
 
 #. L10N: Pattern Completion Menu description for %L
 #: pattern/flags.c:135
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: is a member of GROUP"
-msgstr "листи, Від/Надсилач/Кому/CC яких відповідають ВИР"
+msgstr "листи, де адреса в полі From:, Sender:, To:, Cc: або Bcc: належить до ГРУПИ"
 
 #. L10N: Pattern Completion Menu description for ~m
 #: pattern/flags.c:138
@@ -8839,7 +9015,7 @@ msgstr[2] "%d листів втрачено. Спробуйте відкрити
 msgid "POP host is not defined"
 msgstr "Не визначено хост POP"
 
-#: pop/pop.c:561 pop/pop.c:740 pop/pop.c:773
+#: pop/pop.c:561 pop/pop.c:741 pop/pop.c:774
 #, c-format
 msgid "%s is an invalid POP path"
 msgstr "%s - неприпустимий шлях POP"
@@ -8848,11 +9024,12 @@ msgstr "%s - неприпустимий шлях POP"
 msgid "No new mail in POP mailbox"
 msgstr "У скринці POP нема нових листів"
 
-#: pop/pop.c:622
+#. L10N: Ask whether messages should be deleted from the remote POP server
+#: pop/pop.c:623
 msgid "Delete messages from server?"
 msgstr "Видалити листи зі сервера?"
 
-#: pop/pop.c:626
+#: pop/pop.c:627
 #, c-format
 msgid "Reading new messages (%d byte)..."
 msgid_plural "Reading new messages (%d bytes)..."
@@ -8860,13 +9037,13 @@ msgstr[0] "Читання нових листів (%d байт)..."
 msgstr[1] "Читання нових листів (%d байти)..."
 msgstr[2] "Читання нових листів (%d байтів)..."
 
-#: pop/pop.c:674
+#: pop/pop.c:675
 msgid "Error while writing mailbox"
 msgstr "Помилка під час запису до скриньки"
 
 #. L10N: The plural is picked by the second numerical argument, i.e.
 #. the %d right before 'messages', i.e. the total number of messages.
-#: pop/pop.c:680
+#: pop/pop.c:681
 #, c-format
 msgid "%s [%d of %d message read]"
 msgid_plural "%s [%d of %d messages read]"
@@ -8874,21 +9051,22 @@ msgstr[0] "%s [%d з %d листів прочитано]"
 msgstr[1] "%s [%d з %d листів прочитано]"
 msgstr[2] "%s [%d з %d листів прочитано]"
 
-#: pop/pop.c:824
+#: pop/pop.c:825
 msgid "Fetching list of messages..."
 msgstr "Отримання списку листів..."
 
-#: pop/pop.c:914
+#: pop/pop.c:915
 msgid "Marking messages deleted..."
 msgstr "Позначення листів видаленими..."
 
-#: pop/pop.c:1093
+#: pop/pop.c:1094
 msgid "Can't write message to temporary file"
 msgstr "Неможливо записати листа в тимчасовий файл"
 
 #: postpone/dlg_postpone.c:93
+#, fuzzy
 msgid "Tag"
-msgstr ""
+msgstr "Тег"
 
 #: postpone/dlg_postpone.c:269
 msgid "Postponed Messages"
@@ -8909,7 +9087,7 @@ msgstr "Розшифровка листа..."
 #: postpone/postpone.c:548
 #, fuzzy
 msgid "Could not decrypt postponed message"
-msgstr "Не вийшло розшифрувати повідомлення PGP"
+msgstr "Не вдалося розшифрувати відкладене повідомлення"
 
 #: postpone/postpone.c:683 postpone/postpone.c:694
 msgid "No postponed messages"
@@ -8977,8 +9155,9 @@ msgid "%s no longer exists"
 msgstr "%s більше не існує"
 
 #: send/commands.c:41
+#, fuzzy
 msgid "Add a custom header to outgoing messages"
-msgstr ""
+msgstr "Додати власний заголовок до вихідних повідомлень"
 
 #: send/commands.c:42
 #, fuzzy
@@ -8986,8 +9165,9 @@ msgid "my-header <string>"
 msgstr "my-header <string>"
 
 #: send/commands.c:45
+#, fuzzy
 msgid "Remove a header previously added with `my-header`"
-msgstr ""
+msgstr "Вилучити заголовок, раніше доданий командою `my-header`"
 
 #: send/commands.c:46
 #, fuzzy
@@ -8998,7 +9178,7 @@ msgstr "unmy-header { * | <field> ... }"
 #: send/config.c:115
 #, fuzzy, c-format
 msgid "Option %s must not contain shell metacharacters: %c"
-msgstr "Параметр %s не повинен містити метазнаків оболонки: %c"
+msgstr "Параметр %s не може містити метасимвол оболонки: %c"
 
 #. L10N: $abort_noattach_regex default format
 #: send/config.c:167
@@ -9007,20 +9187,21 @@ msgstr ""
 
 #. L10N: $attribution_intro default format
 #: send/config.c:195
-#, c-format
+#, fuzzy, c-format
 msgid "On %d, %n wrote:"
-msgstr ""
+msgstr "На дату %d автор %n написав:"
 
 #. L10N: $forward_attribution_intro default format
 #: send/config.c:265
-#, c-format
+#, fuzzy, c-format
 msgid "----- Forwarded message from %f -----"
-msgstr ""
+msgstr "----- Переслане повідомлення від %f -----"
 
 #. L10N: $forward_attribution_trailer default format
 #: send/config.c:269
+#, fuzzy
 msgid "----- End forwarded message -----"
-msgstr ""
+msgstr "----- Кінець пересланого повідомлення -----"
 
 #: send/my_header.c:70
 msgid "invalid header field"
@@ -9083,7 +9264,7 @@ msgstr "Зберегти додатки в Fcc?"
 #: send/send.c:1773
 #, fuzzy, c-format
 msgid "Warning: Fcc to %s failed"
-msgstr "Пропустити Fcc для %s"
+msgstr "Попередження: не вдалося зберегти копію в %s"
 
 #. L10N: Called when saving to $record or Fcc failed after sending.
 #. (r)etry tries the same mailbox again.
@@ -9169,19 +9350,21 @@ msgstr "Не вказано групу новин"
 #: send/send.c:2710
 #, fuzzy
 msgid "No recipients specified in To. Send anyway?"
-msgstr "Отримувачів не вказано"
+msgstr "У полі To: не вказано отримувачів. Надіслати попри це?"
 
 #: send/send.c:2751
+#, fuzzy
 msgid "Missing encryption key; mail not sent"
-msgstr ""
+msgstr "Немає ключа шифрування; лист не надіслано"
 
 #: send/send.c:2775 send/smtp.c:273
 msgid "Sending message..."
 msgstr "Надсилання листа..."
 
 #: send/send.c:2786
+#, fuzzy
 msgid "Fcc failed.  Aborting sending."
-msgstr ""
+msgstr "Не вдалося зберегти копію.  Надсилання скасовано."
 
 #: send/send.c:2829
 msgid "Could not send the message"
@@ -9246,7 +9429,7 @@ msgstr "Невдача сеансу SMTP: %s"
 #: send/smtp.c:235
 #, fuzzy, c-format
 msgid "SMTP session failed: cannot add recipient <%s>"
-msgstr "Помилка SMTP: неможливо відкрити %s"
+msgstr "Помилка сеансу SMTP: не вдалося додати отримувача <%s>"
 
 #: send/smtp.c:262
 #, c-format
@@ -9263,7 +9446,7 @@ msgstr "Неправильний SMTP URL: %s"
 #: send/smtp.c:810
 #, fuzzy, c-format
 msgid "%s authentication failed: %s"
-msgstr "Не вдала автентифікація %s"
+msgstr "Помилка автентифікації %s: %s"
 
 #: send/smtp.c:1140
 msgid "SMTP server does not support authentication"
@@ -9288,11 +9471,12 @@ msgstr "Неправильна відповідь сервера"
 #: sidebar/functions_fuzzy.c:218
 #, fuzzy
 msgid "Sidebar search: "
-msgstr "Зворотній пошук виразу: "
+msgstr "Пошук на бічній панелі: "
 
 #: sidebar/sidebar.c:50
+#, fuzzy
 msgid "Pin a mailbox in the sidebar (keep visible)"
-msgstr ""
+msgstr "Закріпити скриньку на бічній панелі (залишити видимою)"
 
 #: sidebar/sidebar.c:51
 #, fuzzy
@@ -9300,8 +9484,9 @@ msgid "sidebar-pin <mailbox> [ <mailbox> ... ]"
 msgstr "sidebar-pin <mailbox> [ <mailbox> ... ]"
 
 #: sidebar/sidebar.c:54
+#, fuzzy
 msgid "Unpin a previously pinned mailbox in the sidebar"
-msgstr ""
+msgstr "Відкріпити скриньку на бічній панелі"
 
 #: sidebar/sidebar.c:55
 #, fuzzy
@@ -9315,290 +9500,290 @@ msgstr "sidebar-unpin { * | <mailbox> ... }"
 #: usage.c:60
 #, fuzzy
 msgid "NeoMutt has four modes of operation:"
-msgstr "NeoMutt has four modes of operation:"
+msgstr "NeoMutt має чотири режими роботи:"
 
 #: usage.c:66
 #, fuzzy
 msgid "The default mode, if no command line arguments are specified, is tui."
-msgstr "The default mode, if no command line arguments are specified, is tui."
+msgstr "Типовим режимом, якщо не вказано аргументів командного рядка, є tui."
 
 #. L10N: Parameters in <>s may be translated
 #. L10N: Shared Help -- `neomutt --help shared`
 #: usage.c:70 usage.c:131
 #, fuzzy
 msgid "Options that apply to all modes"
-msgstr "Options that apply to all modes"
+msgstr "Параметри, що діють у всіх режимах"
 
 #: usage.c:71
 #, fuzzy
 msgid "neomutt -n, --no-system-config       Don't read system config file"
-msgstr "neomutt -n, --no-system-config       Don't read system config file"
+msgstr "neomutt -n, --no-system-config       Не читати системний файл налаштувань"
 
 #: usage.c:72
 #, fuzzy
 msgid "        -F, --config <file>          Use this user config file"
-msgstr "        -F, --config <file>          Use this user config file"
+msgstr "        -F, --config <file>          Використовувати цей файл налаштувань користувача"
 
 #: usage.c:73
 #, fuzzy
 msgid "        -e, --command <command>      Run extra commands"
-msgstr "        -e, --command <command>      Run extra commands"
+msgstr "        -e, --command <command>      Виконати додаткові команди"
 
 #: usage.c:74
 #, fuzzy
 msgid "        -m, --mbox-type <type>       Set default mailbox type"
-msgstr "        -m, --mbox-type <type>       Set default mailbox type"
+msgstr "        -m, --mbox-type <type>       Встановити типовий тип скриньки"
 
 #: usage.c:75
 #, fuzzy
 msgid "        -d, --debug-level <level>    Set logging level (0..5)"
-msgstr "        -d, --debug-level <level>    Set logging level (0..5)"
+msgstr "        -d, --debug-level <level>    Встановити рівень журналювання (0..5)"
 
 #: usage.c:76
 #, fuzzy
 msgid "        -l, --debug-file <file>      Set logging file"
-msgstr "        -l, --debug-file <file>      Set logging file"
+msgstr "        -l, --debug-file <file>      Встановити файл журналу"
 
 #. L10N: Help Help -- `neomutt --help help`
 #: usage.c:79 usage.c:187
 #, fuzzy
 msgid "Get command line help for NeoMutt"
-msgstr "Get command line help for NeoMutt"
+msgstr "Отримати довідку командного рядка NeoMutt"
 
 #: usage.c:80
 #, fuzzy
 msgid "neomutt -h, --help <mode>            Detailed help for a mode"
-msgstr "neomutt -h, --help <mode>            Detailed help for a mode"
+msgstr "neomutt -h, --help <mode>            Докладна довідка щодо режиму"
 
 #: usage.c:81
 #, fuzzy
 msgid "        -v, --version                Version"
-msgstr "        -v, --version                Version"
+msgstr "        -v, --version                Версія"
 
 #: usage.c:82
 #, fuzzy
 msgid "        -vv, --license               License"
-msgstr "        -vv, --license               License"
+msgstr "        -vv, --license               Ліцензія"
 
 #. L10N: Info Help -- `neomutt --help info`
 #: usage.c:85 usage.c:214
 #, fuzzy
 msgid "Ask NeoMutt for config information"
-msgstr "Ask NeoMutt for config information"
+msgstr "Запитати NeoMutt про налаштування"
 
 #: usage.c:86
 #, fuzzy
 msgid "neomutt -A, --alias <alias> [...]             Lookup email aliases"
-msgstr "neomutt -A, --alias <alias> [...]             Lookup email aliases"
+msgstr "neomutt -A, --alias <alias> [...]             Знайти псевдоніми адрес електронної пошти"
 
 #: usage.c:87
 #, fuzzy
 msgid "        -D, --dump-config [-O] [-S]           Dump the config"
-msgstr "        -D, --dump-config [-O] [-S]           Dump the config"
+msgstr "        -D, --dump-config [-O] [-S]           Вивести налаштування"
 
 #: usage.c:88
 #, fuzzy
 msgid "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
-msgstr "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
+msgstr "        -DD, --dump-changed-config [-O] [-S]  Вивести змінені параметри налаштувань"
 
 #: usage.c:89
 #, fuzzy
 msgid "        -Q, --query <option> [...] [-O] [-S]  Query config options"
-msgstr "        -Q, --query <option> [...] [-O] [-S]  Query config options"
+msgstr "        -Q, --query <option> [...] [-O] [-S]  Запитати значення параметрів"
 
 #: usage.c:90
 #, fuzzy
 msgid "        -O, --with-docs                       Add one-liner documentation"
-msgstr "        -O, --with-docs                       Add one-liner documentation"
+msgstr "        -O, --with-docs                       Додати короткий опис параметрів"
 
 #: usage.c:91
 #, fuzzy
 msgid "        -S, --hide-sensitive                  Hide sensitive option values"
-msgstr "        -S, --hide-sensitive                  Hide sensitive option values"
+msgstr "        -S, --hide-sensitive                  Приховати значення чутливих параметрів"
 
 #. L10N: Sending Help -- `neomutt --help send`
 #: usage.c:94 usage.c:253
 #, fuzzy
 msgid "Send an email from the command line"
-msgstr "Send an email from the command line"
+msgstr "Надіслати лист із командного рядка"
 
 #: usage.c:95
 #, fuzzy
 msgid "neomutt -a, --attach <file> [...]    Attach files"
-msgstr "neomutt -a, --attach <file> [...]    Attach files"
+msgstr "neomutt -a, --attach <file> [...]    Додати вкладення"
 
 #: usage.c:96
 #, fuzzy
 msgid "        -b, --bcc <address>          Add Bcc: address"
-msgstr "        -b, --bcc <address>          Add Bcc: address"
+msgstr "        -b, --bcc <address>          Додати адресу Bcc:"
 
 #: usage.c:97
 #, fuzzy
 msgid "        -C, --crypto                 Use crypto (signing/encryption)"
-msgstr "        -C, --crypto                 Use crypto (signing/encryption)"
+msgstr "        -C, --crypto                 Використати криптографію (підпис/шифрування)"
 
 #: usage.c:98
 #, fuzzy
 msgid "        -c, --cc <address>           Add Cc: address"
-msgstr "        -c, --cc <address>           Add Cc: address"
+msgstr "        -c, --cc <address>           Додати адресу Cc:"
 
 #: usage.c:99
 #, fuzzy
 msgid "        -E, --edit-message           Edit message (draft/include)"
-msgstr "        -E, --edit-message           Edit message (draft/include)"
+msgstr "        -E, --edit-message           Редагувати повідомлення (чернетка/включення)"
 
 #: usage.c:100
 #, fuzzy
 msgid "        -H, --draft <file>           Use draft email file"
-msgstr "        -H, --draft <file>           Use draft email file"
+msgstr "        -H, --draft <file>           Використати файл чернетки листа"
 
 #: usage.c:101
 #, fuzzy
 msgid "        -i, --include <file>         Include body file"
-msgstr "        -i, --include <file>         Include body file"
+msgstr "        -i, --include <file>         Включити файл із текстом листа"
 
 #: usage.c:102
 #, fuzzy
 msgid "        -s, --subject <subject>      Set Subject:"
-msgstr "        -s, --subject <subject>      Set Subject:"
+msgstr "        -s, --subject <subject>      Встановити Subject:"
 
 #: usage.c:103
 #, fuzzy
 msgid "        -- <address> [...]           Add To: addresses"
-msgstr "        -- <address> [...]           Add To: addresses"
+msgstr "        -- <address> [...]           Додати адреси To:"
 
 #. L10N: TUI Help -- `neomutt --help tui`
 #: usage.c:106 usage.c:297
 #, fuzzy
 msgid "Start NeoMutt's TUI (Terminal User Interface)"
-msgstr "Start NeoMutt's TUI (Terminal User Interface)"
+msgstr "Запустити TUI NeoMutt (текстовий інтерфейс)"
 
 #: usage.c:107
 #, fuzzy
 msgid "neomutt                              Start NeoMutt's TUI"
-msgstr "neomutt                              Start NeoMutt's TUI"
+msgstr "neomutt                              Запустити TUI NeoMutt"
 
 #: usage.c:108
 #, fuzzy
 msgid "        -f, --folder <mailbox>       Open this mailbox"
-msgstr "        -f, --folder <mailbox>       Open this mailbox"
+msgstr "        -f, --folder <mailbox>       Відкрити цю скриньку"
 
 #: usage.c:109
 #, fuzzy
 msgid "        -G, --nntp-browser           Open NNTP browser"
-msgstr "        -G, --nntp-browser           Open NNTP browser"
+msgstr "        -G, --nntp-browser           Відкрити оглядач NNTP"
 
 #: usage.c:110
 #, fuzzy
 msgid "        -g, --nntp-server <server>   Use this NNTP server"
-msgstr "        -g, --nntp-server <server>   Use this NNTP server"
+msgstr "        -g, --nntp-server <server>   Використати цей сервер NNTP"
 
 #: usage.c:111
 #, fuzzy
 msgid "        -p, --postponed              Resume postponed email"
-msgstr "        -p, --postponed              Resume postponed email"
+msgstr "        -p, --postponed              Відновити відкладений лист"
 
 #: usage.c:112
 #, fuzzy
 msgid "        -R, --read-only              Open mailbox read-only"
-msgstr "        -R, --read-only              Open mailbox read-only"
+msgstr "        -R, --read-only              Відкрити скриньку лише для читання"
 
 #: usage.c:113
 #, fuzzy
 msgid "        -y, --browser                Open mailbox browser"
-msgstr "        -y, --browser                Open mailbox browser"
+msgstr "        -y, --browser                Відкрити оглядач скриньок"
 
 #: usage.c:114
 #, fuzzy
 msgid "        -Z, --check-new-mail         Check for new mail"
-msgstr "        -Z, --check-new-mail         Check for new mail"
+msgstr "        -Z, --check-new-mail         Перевірити наявність нової пошти"
 
 #: usage.c:115
 #, fuzzy
 msgid "        -z, --check-any-mail         Check for any mail"
-msgstr "        -z, --check-any-mail         Check for any mail"
+msgstr "        -z, --check-any-mail         Перевірити наявність пошти"
 
 #: usage.c:119 usage.c:121
 #, fuzzy
 msgid "For detailed help, run:"
-msgstr "For detailed help, run:"
+msgstr "Щоб отримати докладну довідку, виконайте:"
 
 #: usage.c:134
 #, fuzzy
 msgid "By default NeoMutt loads one system and one user config file,"
-msgstr "By default NeoMutt loads one system and one user config file,"
+msgstr "Типово NeoMutt завантажує один системний файл і один файл налаштувань користувача,"
 
 #: usage.c:135
 #, fuzzy
 msgid "e.g. /etc/neomuttrc and ~/.neomuttrc"
-msgstr "e.g. /etc/neomuttrc and ~/.neomuttrc"
+msgstr "наприклад, /etc/neomuttrc і ~/.neomuttrc"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:138
 #, fuzzy
 msgid "  -n, --no-system-config      Don't read system config file"
-msgstr "  -n, --no-system-config      Don't read system config file"
+msgstr "  -n, --no-system-config      Не читати системний файл налаштувань"
 
 #: usage.c:139
 #, fuzzy
 msgid "  -F, --config <file>         Use this user config file"
-msgstr "  -F, --config <file>         Use this user config file"
+msgstr "  -F, --config <file>         Використати цей файл налаштувань користувача"
 
 #: usage.c:140 usage.c:147
 #, fuzzy
 msgid "                              May be used multiple times"
-msgstr "                              May be used multiple times"
+msgstr "                              Можна вказати кілька разів"
 
 #: usage.c:143
 #, fuzzy
 msgid "These options override the config:"
-msgstr "These options override the config:"
+msgstr "Ці параметри перевизначають налаштування:"
 
 #: usage.c:144
 #, fuzzy
 msgid "  -m, --mbox-type <type>      Set default mailbox type"
-msgstr "  -m, --mbox-type <type>      Set default mailbox type"
+msgstr "  -m, --mbox-type <type>      Встановити типовий тип скриньки"
 
 #: usage.c:145
 #, fuzzy
 msgid "                              May be: maildir, mbox, mh, mmdf"
-msgstr "                              May be: maildir, mbox, mh, mmdf"
+msgstr "                              Можливі значення: maildir, mbox, mh, mmdf"
 
 #: usage.c:146
 #, fuzzy
 msgid "  -e, --command <command>     Run extra commands"
-msgstr "  -e, --command <command>     Run extra commands"
+msgstr "  -e, --command <command>     Виконати додаткові команди"
 
 #: usage.c:150
 #, fuzzy
 msgid "These logging options override the config:"
-msgstr "These logging options override the config:"
+msgstr "Ці параметри журналювання перевизначають налаштування:"
 
 #: usage.c:151
 #, fuzzy
 msgid "  -d, --debug-level <level>   Set logging level"
-msgstr "  -d, --debug-level <level>   Set logging level"
+msgstr "  -d, --debug-level <level>   Встановити рівень журналювання"
 
 #: usage.c:152
 #, fuzzy
 msgid "                              0 (off), 1 (low) .. 5 (high)"
-msgstr "                              0 (off), 1 (low) .. 5 (high)"
+msgstr "                              0 (вимкнено), 1 (низький) .. 5 (високий)"
 
 #: usage.c:153
 #, fuzzy
 msgid "  -l, --debug-file <file>     Set logging file"
-msgstr "  -l, --debug-file <file>     Set logging file"
+msgstr "  -l, --debug-file <file>     Встановити файл журналу"
 
 #: usage.c:154
 #, fuzzy
 msgid "                              Default file '~/.neomuttdebug0'"
-msgstr "                              Default file '~/.neomuttdebug0'"
+msgstr "                              Типовий файл '~/.neomuttdebug0'"
 
 #: usage.c:158 usage.c:160 usage.c:198 usage.c:200 usage.c:235 usage.c:237
 #: usage.c:279 usage.c:281 usage.c:321 usage.c:323
 #, fuzzy
 msgid "Examples:"
-msgstr "Examples:"
+msgstr "Приклади:"
 
 #. L10N: Examples: Filenames may be translated
 #: usage.c:163
@@ -9639,33 +9824,33 @@ msgstr "  neomutt --debug-level 5 --debug-file neolog"
 #: usage.c:176
 #, fuzzy
 msgid "See also:"
-msgstr "See also:"
+msgstr "Див. також:"
 
 #: usage.c:177
 #, fuzzy
 msgid "- Config files: https://neomutt.org/guide/configuration"
-msgstr "- Config files: https://neomutt.org/guide/configuration"
+msgstr "- Файли налаштувань: https://neomutt.org/guide/configuration"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:191
 #, fuzzy
 msgid "  -h, --help           Overview of command line options"
-msgstr "  -h, --help           Overview of command line options"
+msgstr "  -h, --help           Огляд параметрів командного рядка"
 
 #: usage.c:192
 #, fuzzy
 msgid "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
-msgstr "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
+msgstr "  -h, --help <mode>    Докладна довідка для: shared, help, info, send, tui, all"
 
 #: usage.c:193
 #, fuzzy
 msgid "  -v, --version        NeoMutt version and build parameters"
-msgstr "  -v, --version        NeoMutt version and build parameters"
+msgstr "  -v, --version        Версія NeoMutt і параметри збирання"
 
 #: usage.c:194
 #, fuzzy
 msgid "  -vv, --license       NeoMutt Copyright and license"
-msgstr "  -vv, --license       NeoMutt Copyright and license"
+msgstr "  -vv, --license       Авторське право та ліцензія NeoMutt"
 
 #. L10N: Examples
 #: usage.c:203
@@ -9682,47 +9867,47 @@ msgstr "  neomutt --license"
 #: usage.c:218
 #, fuzzy
 msgid "  -A, --alias <alias> [...]   Lookup email aliases"
-msgstr "  -A, --alias <alias> [...]   Lookup email aliases"
+msgstr "  -A, --alias <alias> [...]   Пошук псевдонімів адрес електронної пошти"
 
 #: usage.c:219
 #, fuzzy
 msgid "                              Multiple aliases can be looked up (space-separated)"
-msgstr "                              Multiple aliases can be looked up (space-separated)"
+msgstr "                              Можна шукати кілька псевдонімів (розділених пробілами)"
 
 #: usage.c:222
 #, fuzzy
 msgid "  -D, --dump-config           Dump all the config options"
-msgstr "  -D, --dump-config           Dump all the config options"
+msgstr "  -D, --dump-config           Вивести всі параметри налаштувань"
 
 #: usage.c:223
 #, fuzzy
 msgid "  -DD, --dump-changed-config  Dump the changed config options"
-msgstr "  -DD, --dump-changed-config  Dump the changed config options"
+msgstr "  -DD, --dump-changed-config  Вивести змінені параметри налаштувань"
 
 #: usage.c:226
 #, fuzzy
 msgid "  -Q, --query <option> [...]  Query config options"
-msgstr "  -Q, --query <option> [...]  Query config options"
+msgstr "  -Q, --query <option> [...]  Запитати значення параметрів"
 
 #: usage.c:227
 #, fuzzy
 msgid "                              Multiple options can be looked up (space-separated)"
-msgstr "                              Multiple options can be looked up (space-separated)"
+msgstr "                              Можна запитати кілька параметрів (розділених пробілами)"
 
 #: usage.c:229
 #, fuzzy
 msgid "Modify the -D and -Q options:"
-msgstr "Modify the -D and -Q options:"
+msgstr "Змінити поведінку параметрів -D і -Q:"
 
 #: usage.c:230
 #, fuzzy
 msgid "  -O, --with-docs             Add one-liner documentation"
-msgstr "  -O, --with-docs             Add one-liner documentation"
+msgstr "  -O, --with-docs             Додати короткий опис параметрів"
 
 #: usage.c:231
 #, fuzzy
 msgid "  -S, --hide-sensitive        Hide the value of sensitive options"
-msgstr "  -S, --hide-sensitive        Hide the value of sensitive options"
+msgstr "  -S, --hide-sensitive        Приховати значення чутливих параметрів"
 
 #. L10N: Examples
 #: usage.c:240
@@ -9748,88 +9933,88 @@ msgstr "  neomutt --with-docs --query alias_format index_format"
 #: usage.c:256
 #, fuzzy
 msgid "These options can supply everything NeoMutt needs to send an email."
-msgstr "These options can supply everything NeoMutt needs to send an email."
+msgstr "Цих параметрів достатньо, щоб NeoMutt надіслав лист."
 
 #: usage.c:257
 #, fuzzy
 msgid "If any parts are missing, NeoMutt will start the TUI to ask for them."
-msgstr "If any parts are missing, NeoMutt will start the TUI to ask for them."
+msgstr "Якщо чогось бракує, NeoMutt запустить TUI і запитає потрібні дані."
 
 #: usage.c:258
 #, fuzzy
 msgid "Addresses may be used before the options, or after a -- marker."
-msgstr "Addresses may be used before the options, or after a -- marker."
+msgstr "Адреси можна вказати перед параметрами або після роздільника --."
 
 #: usage.c:259
 #, fuzzy
 msgid "Aliases may be used in place of addresses."
-msgstr "Aliases may be used in place of addresses."
+msgstr "Замість адрес можна використовувати псевдоніми."
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:263
 #, fuzzy
 msgid "  -a, --attach <file> [...]   Attach files"
-msgstr "  -a, --attach <file> [...]   Attach files"
+msgstr "  -a, --attach <file> [...]   Додати вкладення"
 
 #: usage.c:264
 #, fuzzy
 msgid "                              Terminated by -- or another option"
-msgstr "                              Terminated by -- or another option"
+msgstr "                              Завершується -- або наступним параметром"
 
 #: usage.c:265
 #, fuzzy
 msgid "  -b, --bcc <address>         Add Bcc: address"
-msgstr "  -b, --bcc <address>         Add Bcc: address"
+msgstr "  -b, --bcc <address>         Додати адресу Bcc:"
 
 #: usage.c:266
 #, fuzzy
 msgid "  -C, --crypto                Use crypto (signing/encryption)"
-msgstr "  -C, --crypto                Use crypto (signing/encryption)"
+msgstr "  -C, --crypto                Використати криптографію (підпис/шифрування)"
 
 #: usage.c:267
 #, fuzzy
 msgid "                              Must be set up in the config file"
-msgstr "                              Must be set up in the config file"
+msgstr "                              Потрібно налаштувати у файлі налаштувань"
 
 #: usage.c:268
 #, fuzzy
 msgid "  -c, --cc <address>          Add Cc: address"
-msgstr "  -c, --cc <address>          Add Cc: address"
+msgstr "  -c, --cc <address>          Додати адресу Cc:"
 
 #: usage.c:269
 #, fuzzy
 msgid "  -E, --edit-message          Edit message (draft/include)"
-msgstr "  -E, --edit-message          Edit message (draft/include)"
+msgstr "  -E, --edit-message          Редагувати повідомлення (чернетка/включення)"
 
 #: usage.c:270
 #, fuzzy
 msgid "                              (supplied by -H or -i)"
-msgstr "                              (supplied by -H or -i)"
+msgstr "                              (задається через -H або -i)"
 
 #: usage.c:271
 #, fuzzy
 msgid "  -H, --draft <file>          Use draft email file"
-msgstr "  -H, --draft <file>          Use draft email file"
+msgstr "  -H, --draft <file>          Використати файл чернетки листа"
 
 #: usage.c:272
 #, fuzzy
 msgid "                              Full email with headers and body"
-msgstr "                              Full email with headers and body"
+msgstr "                              Повний лист із заголовками та текстом"
 
 #: usage.c:273
 #, fuzzy
 msgid "  -i, --include <file>        Include body file"
-msgstr "  -i, --include <file>        Include body file"
+msgstr "  -i, --include <file>        Включити файл із текстом листа"
 
 #: usage.c:274
 #, fuzzy
 msgid "  -s, --subject <subject>     Set Subject:"
-msgstr "  -s, --subject <subject>     Set Subject:"
+msgstr "  -s, --subject <subject>     Встановити Subject:"
 
 #: usage.c:275
 #, fuzzy
 msgid "  -- <address> [...]          Add To: addresses"
-msgstr "  -- <address> [...]          Add To: addresses"
+msgstr "  -- <address> [...]          Додати адреси To:"
 
 #. L10N: Examples: Filenames and email subjects may be translated
 #: usage.c:284
@@ -9855,68 +10040,68 @@ msgstr "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
 #: usage.c:300
 #, fuzzy
 msgid "Running NeoMutt with no options will read the config and start the TUI."
-msgstr "Running NeoMutt with no options will read the config and start the TUI."
+msgstr "Якщо запустити NeoMutt без параметрів, він прочитає налаштування й запустить TUI."
 
 #: usage.c:301
 #, fuzzy
 msgid "By default, it will open the Index Dialog with the $spool_file Mailbox."
-msgstr "By default, it will open the Index Dialog with the $spool_file Mailbox."
+msgstr "Типово буде відкрито діалог індексу зі скринькою $spool_file."
 
 #: usage.c:304
 #, fuzzy
 msgid "These options cause NeoMutt to check a mailbox for mail."
-msgstr "These options cause NeoMutt to check a mailbox for mail."
+msgstr "Ці параметри змушують NeoMutt перевірити наявність пошти у скриньці."
 
 #: usage.c:305
 #, fuzzy
 msgid "If the condition isn't matched, NeoMutt exits."
-msgstr "If the condition isn't matched, NeoMutt exits."
+msgstr "Якщо умову не виконано, NeoMutt завершує роботу."
 
 #: usage.c:306
 #, fuzzy
 msgid "  -p, --postponed       Resume postponed email"
-msgstr "  -p, --postponed       Resume postponed email"
+msgstr "  -p, --postponed       Відновити відкладений лист"
 
 #: usage.c:307
 #, fuzzy
 msgid "  -Z, --check-new-mail  Check for new mail"
-msgstr "перевірити наявність нової пошти у скриньках"
+msgstr "  -Z, --check-new-mail  Перевірити наявність нової пошти"
 
 #: usage.c:308
 #, fuzzy
 msgid "  -z, --check-any-mail  Check for any mail"
-msgstr "перевірити наявність нової пошти у скриньках"
+msgstr "  -z, --check-any-mail  Перевірити наявність пошти"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:312
 #, fuzzy
 msgid "These options change the starting behavior:"
-msgstr "These options change the starting behavior:"
+msgstr "Ці параметри змінюють поведінку під час запуску:"
 
 #: usage.c:313
 #, fuzzy
 msgid "  -f, --folder <mailbox>      Open this mailbox"
-msgstr "  -f, --folder <mailbox>      Open this mailbox"
+msgstr "  -f, --folder <mailbox>      Відкрити цю скриньку"
 
 #: usage.c:314
 #, fuzzy
 msgid "  -G, --nntp-browser          Open NNTP browser"
-msgstr "  -G, --nntp-browser          Open NNTP browser"
+msgstr "  -G, --nntp-browser          Відкрити оглядач NNTP"
 
 #: usage.c:315
 #, fuzzy
 msgid "  -g, --nntp-server <server>  Use this NNTP server"
-msgstr "  -g, --nntp-server <server>  Use this NNTP server"
+msgstr "  -g, --nntp-server <server>  Використати цей сервер NNTP"
 
 #: usage.c:316
 #, fuzzy
 msgid "  -R, --read-only             Open mailbox read-only"
-msgstr "  -R, --read-only             Open mailbox read-only"
+msgstr "  -R, --read-only             Відкрити скриньку лише для читання"
 
 #: usage.c:317
 #, fuzzy
 msgid "  -y, --browser               Open mailbox browser"
-msgstr "  -y, --browser               Open mailbox browser"
+msgstr "  -y, --browser               Відкрити оглядач скриньок"
 
 #. L10N: Examples: Path may be translated
 #: usage.c:326
@@ -9985,8 +10170,9 @@ msgid "Copyright (C) 2015-2026 Richard Russon and friends"
 msgstr "Copyright (C) 2015-2026 Richard Russon та інші"
 
 #: version.c:111
+#, fuzzy
 msgid "NeoMutt is free software, provided without warranty: `neomutt -vv` for details"
-msgstr ""
+msgstr "NeoMutt — вільне програмне забезпечення без гарантій: подробиці в `neomutt -vv`"
 
 #: version.c:673
 msgid "Compile options:"

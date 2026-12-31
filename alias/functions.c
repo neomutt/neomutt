@@ -422,6 +422,7 @@ static int op_limit_entries(struct AliasFunctionData *fdata, const struct KeyEve
 {
   struct AliasMenuData *mdata = fdata->wdata;
   struct Menu *menu = mdata->menu;
+  // L10N: Prompt for an alias pattern used to filter the Alias menu
   int rc = mutt_pattern_alias_func(_("Limit to addresses matching: "), mdata,
                                    PAA_VISIBLE, menu);
   if (rc != 0)
@@ -442,6 +443,7 @@ static int op_tag_pattern(struct AliasFunctionData *fdata, const struct KeyEvent
 {
   struct AliasMenuData *mdata = fdata->wdata;
   struct Menu *menu = mdata->menu;
+  // L10N: Prompt for an alias pattern used to tag matching addresses
   int rc = mutt_pattern_alias_func(_("Tag addresses matching: "), mdata, PAA_TAG, menu);
   if (rc != 0)
     return FR_NO_ACTION;
@@ -459,6 +461,7 @@ static int op_untag_pattern(struct AliasFunctionData *fdata, const struct KeyEve
 {
   struct AliasMenuData *mdata = fdata->wdata;
   struct Menu *menu = mdata->menu;
+  // L10N: Prompt for an alias pattern used to untag matching addresses
   int rc = mutt_pattern_alias_func(_("Untag addresses matching: "), mdata, PAA_UNTAG, menu);
   if (rc != 0)
     return FR_NO_ACTION;

@@ -11,11 +11,27 @@
 # Bo Yu <tsu.yubo@gmail.com>, 2017-2019
 # Zero King <l2dy@macports.org>, 2019-2022
 #
+# AI-assisted proposals; human review required
+# - message/email -> 信件 in mail-message contexts; evidence: "Message printed"
+#   -> "信件已打印"; "Bounce messages to: " -> "转递邮件至：".
+# - mailbox -> 信箱; distinguish stored mailboxes from filesystem directories.
+#   Evidence: "There are no mailboxes" -> "没有邮箱"; "$folder directory
+#   does not exist: %s" -> "$folder 目录不存在：%s".
+# - directory -> 目录 for filesystem paths; folder -> 文件夹 when a folder is
+#   meant. Evidence: "Directory [%s], Limit: %s" -> "目录 [%s]，限制：%s";
+#   existing "No such folder: %s" -> "无此文件夹: %s".
+# - alias -> 别名 for a user-defined address shortcut; address -> 地址.
+#   Evidence: "Define an alias (name to email address)" ->
+#   "定义别名（名称对应电子邮件地址）"; existing "Address: " -> "地址：".
+# - thread -> 会话 proposed for message conversations; existing translations use
+#   线索. Please review the conflicting terminology.
+# - tag/flag/label remain an open distinction: existing usage varies; review
+#   backend and message-status meanings before standardizing.
 msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-30 14:59+0000\n"
+"POT-Creation-Date: 2026-12-31 01:53+0000\n"
 "PO-Revision-Date: 2022-04-23 12:04+0000\n"
 "Last-Translator: Mingcong Bai <jeffbai@aosc.io>\n"
 "Language-Team: i18n-zh <i18n-zh@googlegroups.com>\n"
@@ -31,7 +47,7 @@ msgstr ""
 #: expando/config_type.c:69 expando/config_type.c:167
 #, fuzzy, c-format
 msgid "Option %s may not be empty"
-msgstr "不能从分页器设置或重置选项 %s"
+msgstr "选项 %s 不能为空"
 
 #. L10N: prompt to add a new alias
 #: alias/alias.c:398
@@ -65,8 +81,9 @@ msgid "Comment: "
 msgstr "注释: "
 
 #: alias/alias.c:476
+#, fuzzy
 msgid "Tags (comma-separated): "
-msgstr ""
+msgstr "标签（以逗号分隔）："
 
 #: alias/alias.c:505
 msgid "Accept?"
@@ -129,8 +146,9 @@ msgid "Warning: Bad IDN '%s' in alias '%s'"
 msgstr "警告：错误的 IDN '%s' 在别名 '%s' 中"
 
 #: alias/commands.c:364
+#, fuzzy
 msgid "Define an alias (name to email address)"
-msgstr ""
+msgstr "定义别名（名称对应电子邮件地址）"
 
 #: alias/commands.c:365
 #, fuzzy
@@ -138,8 +156,9 @@ msgid "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 msgstr "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 
 #: alias/commands.c:368
+#, fuzzy
 msgid "Define a list of alternate email addresses for the user"
-msgstr ""
+msgstr "定义用户的备用电子邮件地址列表"
 
 #: alias/commands.c:369
 #, fuzzy
@@ -147,8 +166,9 @@ msgid "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 msgstr "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 
 #: alias/commands.c:372
+#, fuzzy
 msgid "Add addresses to an address group"
-msgstr ""
+msgstr "将地址添加到地址组"
 
 #: alias/commands.c:373
 #, fuzzy
@@ -156,8 +176,9 @@ msgid "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 msgstr "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:376
+#, fuzzy
 msgid "Add address to the list of mailing lists"
-msgstr ""
+msgstr "将地址添加到邮件列表"
 
 #: alias/commands.c:377
 #, fuzzy
@@ -165,8 +186,9 @@ msgid "lists [ -group <name> ... ] <regex> [ ... ]"
 msgstr "lists [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:380
+#, fuzzy
 msgid "Add address to the list of subscribed mailing lists"
-msgstr ""
+msgstr "将地址添加到已订阅邮件列表"
 
 #: alias/commands.c:381
 #, fuzzy
@@ -174,8 +196,9 @@ msgid "subscribe [ -group <name> ... ] <regex> [ ... ]"
 msgstr "subscribe [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:384
+#, fuzzy
 msgid "Remove an alias definition"
-msgstr ""
+msgstr "删除别名定义"
 
 #: alias/commands.c:385
 #, fuzzy
@@ -183,8 +206,9 @@ msgid "unalias { * | <key> ... }"
 msgstr "unalias { * | <key> ... }"
 
 #: alias/commands.c:388
+#, fuzzy
 msgid "Remove addresses from `alternates` list"
-msgstr ""
+msgstr "从 `alternates` 列表中删除地址"
 
 #: alias/commands.c:389
 #, fuzzy
@@ -192,8 +216,9 @@ msgid "unalternates { * | <regex> ... }"
 msgstr "unalternates { * | <regex> ... }"
 
 #: alias/commands.c:392
+#, fuzzy
 msgid "Remove addresses from an address `group`"
-msgstr ""
+msgstr "从地址 `group` 中删除地址"
 
 #: alias/commands.c:393
 #, fuzzy
@@ -201,8 +226,9 @@ msgid "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ...
 msgstr "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:396
+#, fuzzy
 msgid "Remove address from the list of mailing lists"
-msgstr ""
+msgstr "从邮件列表中删除地址"
 
 #: alias/commands.c:397
 #, fuzzy
@@ -210,8 +236,9 @@ msgid "unlists { * | <regex> ... }"
 msgstr "unlists { * | <regex> ... }"
 
 #: alias/commands.c:400
+#, fuzzy
 msgid "Remove address from the list of subscribed mailing lists"
-msgstr ""
+msgstr "从已订阅邮件列表中删除地址"
 
 #: alias/commands.c:401
 #, fuzzy
@@ -299,7 +326,7 @@ msgstr "查询"
 msgid "Query command not defined"
 msgstr "查询命令未定义"
 
-#: alias/dlg_query.c:506 alias/functions.c:483 alias/functions.c:502
+#: alias/dlg_query.c:506 alias/functions.c:486 alias/functions.c:505
 msgid "Query: "
 msgstr "查询："
 
@@ -307,36 +334,40 @@ msgstr "查询："
 msgid "Invalid message number"
 msgstr "无效的信件编号"
 
-#: alias/functions.c:425
+#. L10N: Prompt for an alias pattern used to filter the Alias menu
+#: alias/functions.c:426
 msgid "Limit to addresses matching: "
 msgstr "限制到符合此地址的信件："
 
-#: alias/functions.c:445
+#. L10N: Prompt for an alias pattern used to tag matching addresses
+#: alias/functions.c:447
 #, fuzzy
 msgid "Tag addresses matching: "
-msgstr "标记符合此模式的信件："
+msgstr "标记符合以下条件的地址："
 
-#: alias/functions.c:462
+#. L10N: Prompt for an alias pattern used to untag matching addresses
+#: alias/functions.c:465
 #, fuzzy
 msgid "Untag addresses matching: "
-msgstr "反标记符合此模式的信件："
+msgstr "取消标记符合以下条件的地址："
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: alias/functions.c:583
+#: alias/functions.c:586
 #, fuzzy
 msgid "Rev-Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr "按别名(a)、地址(d)反向排序或不排序(u)？"
+msgstr "反向排序：(a)别名、(n)名称、(e)邮箱还是(u)不排序？"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: alias/functions.c:585
+#: alias/functions.c:588
 #, fuzzy
 msgid "Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
-msgstr "按别名(a)、地址(d)排序或不排序(u)？"
+msgstr "排序：(a)别名、(n)名称、(e)邮箱还是(u)不排序？"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: alias/functions.c:587
+#: alias/functions.c:590
+#, fuzzy
 msgid "aneu"
-msgstr ""
+msgstr "aneu"
 
 #: alias/group.c:63
 msgid "-group: no group name"
@@ -356,8 +387,9 @@ msgstr "%sgroup：缺少 -rx 或 -addr"
 msgid "%s: warning: bad IDN '%s'"
 msgstr "%sgroup：警告：错误的 IDN '%s'"
 
+#. L10N: %s is the current Alias menu filter pattern
 #. L10N: ask for a limit to apply
-#: alias/gui.c:88 index/functions.c:2555
+#: alias/gui.c:89 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
 msgstr "限制：%s"
@@ -375,8 +407,9 @@ msgid "unattachments: invalid disposition"
 msgstr "去掉附件：无效的处理方式"
 
 #: attach/commands.c:685
+#, fuzzy
 msgid "Set attachment counting rules"
-msgstr ""
+msgstr "设置附件计数规则"
 
 #: attach/commands.c:686
 #, fuzzy
@@ -384,8 +417,9 @@ msgid "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 msgstr "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 
 #: attach/commands.c:689
+#, fuzzy
 msgid "Map specified MIME types/subtypes to display handlers"
-msgstr ""
+msgstr "为指定的 MIME 类型/子类型指定显示处理程序"
 
 #: attach/commands.c:690
 #, fuzzy
@@ -393,8 +427,9 @@ msgid "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: attach/commands.c:693
+#, fuzzy
 msgid "Remove attachment counting rules"
-msgstr ""
+msgstr "删除附件计数规则"
 
 #: attach/commands.c:694
 #, fuzzy
@@ -402,8 +437,9 @@ msgid "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 msgstr "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 
 #: attach/commands.c:697
+#, fuzzy
 msgid "Remove custom MIME-type handlers"
-msgstr ""
+msgstr "删除自定义 MIME 类型处理程序"
 
 #: attach/commands.c:698
 #, fuzzy
@@ -461,7 +497,7 @@ msgstr "只支持删除多部分附件"
 #: attach/functions.c:768
 #, fuzzy
 msgid "You may only followup to message/rfc822 parts"
-msgstr "您只能重发 message/rfc822 的部分"
+msgstr "只能对 message/rfc822 部分执行后续跟帖"
 
 #: attach/functions.c:773 index/functions.c:3707
 msgid "Reply by mail as poster prefers?"
@@ -477,7 +513,7 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "Mailcap 撰写条目需要 %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: compose/functions.c:2534 gui/curs_lib.c:125 index/dlg_index.c:1252
 #: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
@@ -548,7 +584,7 @@ msgstr "---附件：%s"
 #: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
-msgstr "无法保存多部分附件"
+msgstr "无法将附件保存到其自身"
 
 #: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
@@ -596,7 +632,7 @@ msgstr "我不知道要如何打印 %s 类型的附件"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "打印附件？"
+msgstr[0] "打印 %d 个附件？"
 
 #: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
@@ -621,7 +657,7 @@ msgstr "重发信件至："
 #: attach/recvcmd.c:188
 #, fuzzy
 msgid "Bounce messages to: "
-msgstr "重发信件至："
+msgstr "转递邮件至："
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -660,7 +696,7 @@ msgstr "作为附件转发？"
 #: attach/recvcmd.c:523
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "无法解码所有已标记的附件。通过 MIME 转发其它的吗？"
+msgstr "无法解码所有选中的附件。是否以 MIME 格式转发其余部分？"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -674,7 +710,7 @@ msgstr "无法创建 %s"
 #: attach/recvcmd.c:793
 #, fuzzy
 msgid "Can't find any selected messages"
-msgstr "无法找到任何已标记的信件"
+msgstr "找不到任何选中的邮件"
 
 #: attach/recvcmd.c:826 send/send.c:1130
 msgid "No mailing lists found"
@@ -683,7 +719,7 @@ msgstr "没有找到邮件列表"
 #: attach/recvcmd.c:933
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
-msgstr "无法解码所有已标记的附件。通过 MIME 封装其它的吗？"
+msgstr "无法解码所有选中的附件。是否将其余部分封装为 MIME 格式？"
 
 #. L10N: You will see this error message if you invoke <compose-to-sender>
 #. when you are on a normal attachment.
@@ -827,8 +863,9 @@ msgstr "删除"
 #. It currently has the content:
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
+#, fuzzy
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "启用状态"
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -847,15 +884,16 @@ msgstr "Autocrypt 帐号"
 #. L10N: Autocrypt Account menu.
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
+#, fuzzy
 msgid "enabled"
-msgstr ""
+msgstr "已启用"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account is disabled
 #: autocrypt/expando.c:67
 #, fuzzy
 msgid "disabled"
-msgstr "[已禁用]"
+msgstr "已停用"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account has prefer-encrypt set
@@ -957,7 +995,7 @@ msgstr "转到"
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
 #, fuzzy
 msgid "Limit"
-msgstr "限制：%s"
+msgstr "限制"
 
 #: browser/dlg_browser.c:125
 msgid "List"
@@ -998,12 +1036,12 @@ msgstr "信箱 [%d]"
 #: browser/dlg_browser.c:605
 #, fuzzy, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "已订阅 [%s], 文件掩码: %s"
+msgstr "已订阅 [%s]，限制：%s"
 
 #: browser/dlg_browser.c:610
 #, fuzzy, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "目录 [%s], 文件掩码：%s"
+msgstr "目录 [%s]，限制：%s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1016,18 +1054,18 @@ msgstr "新文件名："
 #: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "没有新闻组与掩码相符"
+msgstr "没有新闻组符合浏览器限制条件"
 
 #: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
 #, fuzzy
 msgid "There are no mailboxes"
-msgstr "没有信件"
+msgstr "没有邮箱"
 
 #: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
-msgstr "没有文件与文件掩码相符"
+msgstr "没有文件符合浏览器限制条件"
 
 #: browser/functions.c:447
 msgid "Can't view a directory"
@@ -1060,7 +1098,7 @@ msgstr "无法删除当前选中的信箱"
 #: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
-msgstr "真的要删除 \"%s\" 信箱吗？"
+msgstr "确定删除 %d 个已标记的邮箱吗？"
 
 #: browser/functions.c:814
 #, c-format
@@ -1078,7 +1116,7 @@ msgstr "信箱删除失败"
 #: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
-msgstr "信箱已删除"
+msgstr "已删除 %d 个邮箱"
 
 #: browser/functions.c:833
 msgid "Mailbox deleted"
@@ -1087,7 +1125,7 @@ msgstr "信箱已删除"
 #: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
-msgstr "限制：%s"
+msgstr "限制："
 
 #: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1119,40 +1157,40 @@ msgid "Unsubscribe pattern: "
 msgstr "退订模式："
 
 #: browser/functions.c:1421
-#, c-format
+#, fuzzy, c-format
 msgid "$folder directory does not exist: %s"
-msgstr ""
+msgstr "$folder 目录不存在：%s"
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
 #: cli/parse.c:163
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid option syntax: %s (use space instead of '=')"
-msgstr ""
+msgstr "选项语法无效：%s（请用空格代替 '='）"
 
 #. L10N: e.g. `neomutt -X`
 #: cli/parse.c:438
 #, fuzzy, c-format
 msgid "Invalid option: -%c"
-msgstr "无效的长精度：%s"
+msgstr "无效选项：-%c"
 
 #. L10N: e.g. `neomutt --foobar`
 #: cli/parse.c:443
 #, fuzzy, c-format
 msgid "Invalid option: %s"
-msgstr "无效的长精度：%s"
+msgstr "无效选项：%s"
 
 #. L10N: e.g. `neomutt -F`
 #: cli/parse.c:451
-#, c-format
+#, fuzzy, c-format
 msgid "Option -%c requires an argument"
-msgstr ""
+msgstr "选项 -%c 需要参数"
 
 #. L10N: e.g. `neomutt --config`
 #: cli/parse.c:456
 #, fuzzy, c-format
 msgid "Option %s requires an argument"
-msgstr "配置变量 '%s' 已废弃"
+msgstr "选项 %s 需要参数"
 
 #: color/commands.c:180
 #, c-format
@@ -1160,14 +1198,14 @@ msgid "%s: no such object"
 msgstr "%s：没有这个对象"
 
 #: color/commands.c:337
-#, c-format
+#, fuzzy, c-format
 msgid "Direct colors support not compiled in: %s"
-msgstr ""
+msgstr "此版本未编译直接颜色支持：%s"
 
 #: color/commands.c:344
 #, fuzzy, c-format
 msgid "Direct colors support disabled: %s"
-msgstr "不支持默认的颜色"
+msgstr "直接颜色支持已禁用：%s"
 
 #: color/commands.c:351 color/parse_color.c:189 color/parse_color.c:228
 #, c-format
@@ -1191,8 +1229,9 @@ msgid "%s: invalid number: %s"
 msgstr "%s：无效数字：%s"
 
 #: color/commands.c:574
+#, fuzzy
 msgid "Define colors for the user interface"
-msgstr ""
+msgstr "定义用户界面颜色"
 
 #: color/commands.c:575
 #, fuzzy
@@ -1200,8 +1239,9 @@ msgid "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 msgstr "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 
 #: color/commands.c:578
+#, fuzzy
 msgid "Deprecated: Use `color` instead"
-msgstr ""
+msgstr "已弃用：请改用 `color`"
 
 #: color/commands.c:579
 #, fuzzy
@@ -1209,8 +1249,9 @@ msgid "mono <object> <attribute> [ <pattern> | <regex> ]"
 msgstr "mono <object> <attribute> [ <pattern> | <regex> ]"
 
 #: color/commands.c:582
+#, fuzzy
 msgid "Remove a `color` definition"
-msgstr ""
+msgstr "删除 `color` 定义"
 
 #: color/commands.c:583
 #, fuzzy
@@ -1218,8 +1259,9 @@ msgid "uncolor <object> { * | <pattern> ... }"
 msgstr "uncolor <object> { * | <pattern> ... }"
 
 #: color/commands.c:586
+#, fuzzy
 msgid "Deprecated: Use `uncolor` instead"
-msgstr ""
+msgstr "已弃用：请改用 `uncolor`"
 
 #: color/commands.c:587
 #, fuzzy
@@ -1232,25 +1274,29 @@ msgid "Too many colors: %d / %d"
 msgstr "颜色过多：%d / %d"
 
 #: color/dump.c:231
+#, fuzzy
 msgid "# Quoted Colors\n"
-msgstr ""
+msgstr "# 引用颜色\n"
 
 #: color/dump.c:277
-#, c-format
+#, fuzzy, c-format
 msgid "# Regex Color %s\n"
-msgstr ""
+msgstr "# 正则表达式颜色 %s\n"
 
 #: color/dump.c:323
+#, fuzzy
 msgid "# Simple Colors\n"
-msgstr ""
+msgstr "# 简单颜色\n"
 
 #: color/dump.c:357
+#, fuzzy
 msgid "# Compose Colors\n"
-msgstr ""
+msgstr "# 编辑邮件颜色\n"
 
 #: color/dump.c:406
+#, fuzzy
 msgid "# Status Colors\n"
-msgstr ""
+msgstr "# 状态颜色\n"
 
 #. L10N: '%s' is the file name of the temporary file
 #: color/dump.c:460 commands/parse.c:149 commands/setenv.c:97 hooks/dump.c:254
@@ -1270,8 +1316,9 @@ msgid "%s: no such attribute"
 msgstr "%s：没有这个属性"
 
 #: commands/commands.c:46
+#, fuzzy
 msgid "Change NeoMutt's current working directory"
-msgstr ""
+msgstr "更改 NeoMutt 的当前工作目录"
 
 #: commands/commands.c:47
 #, fuzzy
@@ -1279,8 +1326,9 @@ msgid "cd [ <directory> ]"
 msgstr "cd [ <directory> ]"
 
 #: commands/commands.c:50
+#, fuzzy
 msgid "Print a message to the status line"
-msgstr ""
+msgstr "在状态栏显示一条消息"
 
 #: commands/commands.c:51
 #, fuzzy
@@ -1288,8 +1336,9 @@ msgid "echo <message>"
 msgstr "echo <message>"
 
 #: commands/commands.c:54
+#, fuzzy
 msgid "Stop reading current config file"
-msgstr ""
+msgstr "停止读取当前配置文件"
 
 #: commands/commands.c:55
 #, fuzzy
@@ -1297,126 +1346,142 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
+#, fuzzy
 msgid "List Expando format strings"
-msgstr ""
+msgstr "列出 Expando 格式字符串"
 
-#: commands/commands.c:59
+#. L10N: This is the literal command name and must not be translated.
+#: commands/commands.c:60
+#, fuzzy
 msgid "formats"
-msgstr ""
-
-#: commands/commands.c:62
-msgid "Conditionally include config commands if symbol defined"
-msgstr ""
+msgstr "formats"
 
 #: commands/commands.c:63
+#, fuzzy
+msgid "Conditionally include config commands if symbol defined"
+msgstr "如果符号已定义，则有条件地包含配置命令"
+
+#: commands/commands.c:64
 #, fuzzy
 msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:66
-msgid "Conditionally include if symbol is not defined"
-msgstr ""
-
 #: commands/commands.c:67
+#, fuzzy
+msgid "Conditionally include if symbol is not defined"
+msgstr "如果符号未定义，则有条件地包含配置命令"
+
+#: commands/commands.c:68
 #, fuzzy
 msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:70
-msgid "Define a list of mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:71
+#, fuzzy
+msgid "Define a list of mailboxes to watch"
+msgstr "定义要监视的邮箱列表"
+
+#: commands/commands.c:72
 #, fuzzy
 msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
-#: commands/commands.c:74
-msgid "Define a list of labelled mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:75
+#, fuzzy
+msgid "Define a list of labelled mailboxes to watch"
+msgstr "定义要监视的带标签邮箱列表"
+
+#: commands/commands.c:76
 #, fuzzy
 msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
-#: commands/commands.c:78
-msgid "Reset a config option to its initial value"
-msgstr ""
-
 #: commands/commands.c:79
+#, fuzzy
+msgid "Reset a config option to its initial value"
+msgstr "将配置选项重置为初始值"
+
+#: commands/commands.c:80
 #, fuzzy
 msgid "reset <variable> [ <variable> ... ]"
 msgstr "reset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:82
-msgid "Set a config variable"
-msgstr ""
-
 #: commands/commands.c:83
+#, fuzzy
+msgid "Set a config variable"
+msgstr "设置配置变量"
+
+#: commands/commands.c:84
 #, fuzzy
 msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
-#: commands/commands.c:86
-msgid "Set an environment variable"
-msgstr ""
-
 #: commands/commands.c:87
+#, fuzzy
+msgid "Set an environment variable"
+msgstr "设置环境变量"
+
+#: commands/commands.c:88
 #, fuzzy
 msgid "setenv { <variable>? | <variable>=<value> }"
 msgstr "setenv { <variable>? | <variable>=<value> }"
 
-#: commands/commands.c:90
-msgid "Read and execute commands from a config file"
-msgstr ""
-
 #: commands/commands.c:91
+#, fuzzy
+msgid "Read and execute commands from a config file"
+msgstr "读取并执行配置文件中的命令"
+
+#: commands/commands.c:92
 #, fuzzy
 msgid "source <filename> [ <filename> ... ]"
 msgstr "source <filename> [ <filename> ... ]"
 
-#: commands/commands.c:94
-msgid "Toggle the value of a boolean/quad config option"
-msgstr ""
-
 #: commands/commands.c:95
+#, fuzzy
+msgid "Toggle the value of a boolean/quad config option"
+msgstr "切换布尔型/四值配置选项的值"
+
+#: commands/commands.c:96
 #, fuzzy
 msgid "toggle <variable> [ ... ]"
 msgstr "toggle <variable> [ ... ]"
 
-#: commands/commands.c:98
-msgid "Remove mailboxes from the watch list"
-msgstr ""
-
 #: commands/commands.c:99
+#, fuzzy
+msgid "Remove mailboxes from the watch list"
+msgstr "从监视列表中移除邮箱"
+
+#: commands/commands.c:100
 #, fuzzy
 msgid "unmailboxes { * | <mailbox> ... }"
 msgstr "unmailboxes { * | <mailbox> ... }"
 
-#: commands/commands.c:102
-msgid "Reset a config option to false/empty"
-msgstr ""
-
 #: commands/commands.c:103
+#, fuzzy
+msgid "Reset a config option to false/empty"
+msgstr "将配置选项重置为 false/空值"
+
+#: commands/commands.c:104
 #, fuzzy
 msgid "unset <variable> [ <variable> ... ]"
 msgstr "unset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:106
-msgid "Unset an environment variable"
-msgstr ""
-
 #: commands/commands.c:107
+#, fuzzy
+msgid "Unset an environment variable"
+msgstr "取消设置环境变量"
+
+#: commands/commands.c:108
 #, fuzzy
 msgid "unsetenv <variable>"
 msgstr "unsetenv <variable>"
 
-#: commands/commands.c:110
-msgid "Show NeoMutt version and build information"
-msgstr ""
-
 #: commands/commands.c:111
+#, fuzzy
+msgid "Show NeoMutt version and build information"
+msgstr "显示 NeoMutt 版本和构建信息"
+
+#: commands/commands.c:112
 #, fuzzy
 msgid "version"
 msgstr "version"
@@ -1429,12 +1494,12 @@ msgstr "错误：%s"
 #: commands/setenv.c:135 commands/setenv.c:170 parse/set.c:572
 #, fuzzy, c-format
 msgid "Can't query option with the '%s' command"
-msgstr "无法使用 '%s' 命令查询变量"
+msgstr "不能使用“%s”命令查询选项"
 
 #: commands/setenv.c:152 commands/setenv.c:160
 #, fuzzy, c-format
 msgid "%s: invalid variable name '%s'"
-msgstr "%s：无效数字：%s"
+msgstr "%s：变量名“%s”无效"
 
 #: commands/setenv.c:176 parse/set.c:566
 msgid "Can't use a prefix when querying a variable"
@@ -1456,9 +1521,9 @@ msgid "Error: Cyclic sourcing of configuration file '%s'"
 msgstr "错误：循环读取配置文件“%s”"
 
 #: commands/source.c:186
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' exited with status %d"
-msgstr ""
+msgstr "命令“%s”以状态码 %d 退出"
 
 #: commands/source.c:196
 #, c-format
@@ -1487,8 +1552,9 @@ msgid "source: file %s could not be sourced"
 msgstr "source：文件 %s 无法被加载"
 
 #: compmbox/compress.c:65
+#, fuzzy
 msgid "Define command to append to a compressed mailbox"
-msgstr ""
+msgstr "定义向压缩邮箱追加内容时运行的命令"
 
 #: compmbox/compress.c:66
 #, fuzzy
@@ -1496,8 +1562,9 @@ msgid "append-hook <regex> <shell-command>"
 msgstr "append-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:69
+#, fuzzy
 msgid "Define command to close a compressed mailbox"
-msgstr ""
+msgstr "定义关闭压缩邮箱时运行的命令"
 
 #: compmbox/compress.c:70
 #, fuzzy
@@ -1505,8 +1572,9 @@ msgid "close-hook <regex> <shell-command>"
 msgstr "close-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:73
+#, fuzzy
 msgid "Define command to open a compressed mailbox"
-msgstr ""
+msgstr "定义打开压缩邮箱时运行的命令"
 
 #: compmbox/compress.c:74
 #, fuzzy
@@ -1567,8 +1635,9 @@ msgstr "错误。保留临时文件：%s"
 
 #. L10N: $compose_format default format
 #: compose/config.c:80
+#, fuzzy
 msgid "-- NeoMutt: Compose  [Approx. msg size: %l   Atts: %a]%>-"
-msgstr ""
+msgstr "-- NeoMutt：撰写  [邮件大小约 %l   附件：%a]%>-"
 
 #: compose/dlg_compose.c:96 compose/dlg_compose.c:114
 msgid "Send"
@@ -1610,8 +1679,9 @@ msgid "-- Attachments"
 msgstr "-- 附件"
 
 #: compose/dlg_compose.c:346 compose/preview.c:145
+#, fuzzy
 msgid "-- Preview"
-msgstr ""
+msgstr "-- 预览"
 
 #: compose/functions.c:269
 msgid "There are no attachments"
@@ -1646,7 +1716,7 @@ msgstr "您不可以删除唯一的附件"
 #: compose/functions.c:432
 #, fuzzy
 msgid "Really delete the main message?"
-msgstr "真的要删除 \"%s\" 信箱吗？"
+msgstr "确定删除主邮件吗？"
 
 #: compose/functions.c:448 compose/functions.c:885
 msgid "Can't leave group with only one attachment"
@@ -1655,13 +1725,13 @@ msgstr "组合内的附件不能少于两个"
 #: compose/functions.c:764
 #, fuzzy
 msgid "Selected attachments must be siblings"
-msgstr "当前附件设置："
+msgstr "所选附件必须是同级项目"
 
-#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
+#: compose/functions.c:805 compose/functions.c:1903 compose/functions.c:1922
 msgid "Attachment is already at bottom"
 msgstr "附件已在底部"
 
-#: compose/functions.c:805 compose/functions.c:1960
+#: compose/functions.c:805 compose/functions.c:1962
 msgid "Attachment is already at top"
 msgstr "附件已在顶部"
 
@@ -1679,191 +1749,195 @@ msgstr[0] "正在附加已选择的文件..."
 msgid "Unable to attach %s"
 msgstr "无法附加 %s"
 
-#: compose/functions.c:1153
+#. L10N: Prompt for the mailbox containing the message to attach
+#: compose/functions.c:1154
 msgid "Open mailbox to attach message from"
 msgstr "打开信箱并从中附加信件"
 
-#: compose/functions.c:1164
+#. L10N: Prompt for the newsgroup containing the message to attach
+#: compose/functions.c:1166
 msgid "Open newsgroup to attach message from"
 msgstr "打开新闻组并从中附加信件"
 
-#: compose/functions.c:1218 main.c:1620
+#: compose/functions.c:1220 main.c:1620
 #, c-format
 msgid "Unable to open mailbox %s"
 msgstr "无法打开信箱 %s"
 
-#: compose/functions.c:1229
+#: compose/functions.c:1231
 msgid "No messages in that folder"
 msgstr "这个文件夹中没有信件"
 
-#: compose/functions.c:1238
+#: compose/functions.c:1240
 msgid "Tag the messages you want to attach"
 msgstr "请标记您要附加的信件"
 
-#: compose/functions.c:1275
+#: compose/functions.c:1277
 msgid "Unable to attach"
 msgstr "无法附加"
 
-#: compose/functions.c:1452
+#: compose/functions.c:1454
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
 msgstr "Content-ID 只能包含这些字符：-.0-9@A-Z_a-z"
 
-#: compose/functions.c:1571
+#: compose/functions.c:1573
 msgid "Invalid encoding"
 msgstr "无效的编码"
 
-#: compose/functions.c:1628
+#: compose/functions.c:1630
 msgid "Empty 'Content-Language'"
 msgstr "空的 'Content-Language'"
 
-#: compose/functions.c:1724
+#: compose/functions.c:1726
 msgid "Can't filter multipart attachments"
 msgstr "无法过滤多部分附件"
 
-#: compose/functions.c:1767
+#: compose/functions.c:1769
 msgid "Can't get multipart attachments"
 msgstr "无法获取多部分附件"
 
-#: compose/functions.c:1799
+#: compose/functions.c:1801
 #, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr "组合备选部分需要至少标记两个信件"
+msgstr "将附件分组为 'alternatives' 至少需要选中 2 个附件"
 
-#: compose/functions.c:1820
+#: compose/functions.c:1822
 #, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr "组合多语言部分需要至少标记两个信件"
+msgstr "将附件分组为 'multilingual' 至少需要选中 2 个附件"
 
-#: compose/functions.c:1834
+#: compose/functions.c:1836
 msgid "Not all parts have 'Content-Language' set, continue?"
 msgstr "有些部分没有设置 'Content-Language' ，是否继续？"
 
-#: compose/functions.c:1838
+#: compose/functions.c:1840
 msgid "Not sending this message"
 msgstr "未发送此信件"
 
-#: compose/functions.c:1860
+#: compose/functions.c:1862
 #, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr "组合关联部分需要至少标记两个信件"
+msgstr "将附件分组为 'related' 至少需要选中 2 个附件"
 
-#: compose/functions.c:1907 compose/functions.c:1965
+#: compose/functions.c:1909 compose/functions.c:1967
 msgid "Attachment can't be moved out of group"
 msgstr "附件无法从组中移除"
 
-#: compose/functions.c:1994
+#: compose/functions.c:1996
 msgid "New file: "
 msgstr "新文件："
 
-#: compose/functions.c:2014
+#: compose/functions.c:2016
 msgid "Content-Type is of the form base/sub"
 msgstr "内容类型(Content-Type)的格式是 base/sub"
 
-#: compose/functions.c:2021
+#: compose/functions.c:2023
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "未知的内容类型(Content-Type) %s"
 
-#: compose/functions.c:2029
+#: compose/functions.c:2031
 #, c-format
 msgid "Can't create file %s"
 msgstr "无法创建文件 %s"
 
-#: compose/functions.c:2036
+#: compose/functions.c:2038
 #, fuzzy
 msgid "Error attaching file"
-msgstr "目前情况是我们无法加上附件"
+msgstr "附加文件时出错"
 
-#: compose/functions.c:2086
+#: compose/functions.c:2088
 msgid "Can't print multipart attachments"
 msgstr "无法打印多部分附件"
 
-#: compose/functions.c:2117
+#: compose/functions.c:2119
 msgid "Send attachment with name: "
 msgstr "使用什么名字发送附件："
 
-#: compose/functions.c:2150
+#: compose/functions.c:2152
 msgid "Can't save multipart attachments"
 msgstr "无法保存多部分附件"
 
-#: compose/functions.c:2227
+#: compose/functions.c:2229
 msgid "Recoding only affects text attachments"
 msgstr "重新编码只对文本附件有效"
 
-#: compose/functions.c:2236
+#: compose/functions.c:2238
 msgid "The current attachment won't be converted"
 msgstr "当前附件不会被转换"
 
-#: compose/functions.c:2238
+#: compose/functions.c:2240
 msgid "The current attachment will be converted"
 msgstr "当前附件将被转换"
 
-#: compose/functions.c:2296
+#: compose/functions.c:2298
 msgid "Attachment is not 'multipart'"
 msgstr "附件不是多部分的"
 
-#: compose/functions.c:2416 send/send.c:2673
+#: compose/functions.c:2418 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "在 '%s' 中有错误的 IDN：'%s'"
 
-#: compose/functions.c:2450
+#: compose/functions.c:2452
 msgid "Can't edit multipart attachments"
 msgstr "无法编辑多部分附件"
 
-#: compose/functions.c:2572
+#: compose/functions.c:2574
 msgid "Can't rename multipart attachments"
 msgstr "无法重命名多部分附件"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2581
 msgid "Rename to: "
 msgstr "重命名为："
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2589 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "无法 stat %s：%s"
 
-#: compose/functions.c:2626
+#: compose/functions.c:2628
 msgid "Save a copy of this message?"
 msgstr "保存这封信件的副本吗？"
 
-#: compose/functions.c:2653
+#: compose/functions.c:2655
 msgid "Write message to mailbox"
 msgstr "将信件写入到信箱"
 
-#: compose/functions.c:2657
+#: compose/functions.c:2659
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "写入信件到 %s ..."
 
-#: compose/functions.c:2665
+#: compose/functions.c:2667
 msgid "Message written"
 msgstr "信件已写入"
 
-#: compose/functions.c:2743
+#: compose/functions.c:2745
 msgid "Save (postpone) draft message?"
 msgstr "要保存（延迟寄出的）信件草稿吗？"
 
 #: compose/preview.c:150
+#, fuzzy
 msgid "Only inline attachments with content-type text/* can be previewed"
-msgstr ""
+msgstr "只有 content-type 为 text/* 的内嵌附件才能预览"
 
 #: compose/preview.c:158
+#, fuzzy
 msgid "Email too large to preview"
-msgstr ""
+msgstr "邮件过大，无法预览"
 
 #: compose/preview.c:204
 #, fuzzy
 msgid "Failed to move cursor!"
-msgstr "验证发送者失败"
+msgstr "无法移动光标！"
 
 #: compose/preview.c:240
-#, c-format
+#, fuzzy, c-format
 msgid "-- Preview (%.0f%%)"
-msgstr ""
+msgstr "-- 预览 (%.0f%%)"
 
 #: compose/preview.c:391 compose/preview.c:434 compose/preview.c:477
 #: compose/preview.c:519 pager/functions.c:233 pager/functions.c:315
@@ -1881,13 +1955,13 @@ msgstr "已显示信件的最末端"
 #: hcache/config.c:73 hcache/config.c:108
 #, fuzzy, c-format
 msgid "Invalid value for %s"
-msgstr "选项 %s 的值无效：%s"
+msgstr "%s 的值无效"
 
 #: config/bool.c:78 config/enum.c:67 config/quad.c:89 config/sort.c:117
 #: hcache/config.c:86 hcache/config.c:121
 #, fuzzy, c-format
 msgid "Choose from: %s"
-msgstr "   来自 %s"
+msgstr "请从以下选项中选择：%s"
 
 #: config/bool.c:135
 #, c-format
@@ -1915,7 +1989,7 @@ msgstr "无效的枚举值: %ld"
 #: parse/set.c:438
 #, fuzzy, c-format
 msgid "Unknown option %s"
-msgstr "未知的变量 '%s'"
+msgstr "未知选项 %s"
 
 #: config/long.c:58 config/long.c:157 config/long.c:195
 #, c-format
@@ -1927,7 +2001,7 @@ msgstr "无效的长精度：%s"
 #: config/number.c:250
 #, fuzzy, c-format
 msgid "Option %s may not be negative"
-msgstr "不能从分页器设置或重置选项 %s"
+msgstr "选项 %s 不能为负数"
 
 #: config/number.c:85 config/number.c:196 config/number.c:237
 #: expando/node_conddate.c:248 expando/node_expando.c:180
@@ -1954,7 +2028,7 @@ msgstr "无效的四项值：“%ld”"
 #: config/set.c:262 config/set.c:902
 #, fuzzy, c-format
 msgid "Option %s has an invalid type %d"
-msgstr "变量'%s'有一个无效类型 %d"
+msgstr "选项 %s 的类型 %d 无效"
 
 #. L10N: e.g. Type 'boolean' doesn't support operation '+='
 #: config/set.c:954 config/set.c:1013
@@ -1968,19 +2042,19 @@ msgid "Invalid sort type: %ld"
 msgstr "无效的排序类型：%ld"
 
 #: conn/accountcmd.c:88
-#, c-format
+#, fuzzy, c-format
 msgid "Line is malformed: expected <key: val>, got <%s>"
-msgstr ""
+msgstr "行格式错误：应为 <key: val>，实际为 <%s>"
 
 #: conn/accountcmd.c:128
-#, c-format
+#, fuzzy, c-format
 msgid "Unhandled key in line <%s: %s>"
-msgstr ""
+msgstr "行 <%s: %s> 中包含未处理的键"
 
 #: conn/accountcmd.c:149
 #, fuzzy
 msgid "Unable to run account command"
-msgstr "无法运行刷新命令"
+msgstr "无法运行账户命令"
 
 #. L10N: Example: Username at myhost.com
 #: conn/connaccount.c:79
@@ -2090,7 +2164,7 @@ msgstr "处理证书数据出错"
 #: conn/gnutls.c:492 conn/openssl.c:907
 #, fuzzy
 msgid "Untrusted server certificate"
-msgstr "警告：无法保存证书"
+msgstr "不受信任的服务器证书"
 
 #: conn/gnutls.c:510 conn/openssl.c:914
 msgid "This certificate belongs to:"
@@ -2421,8 +2495,9 @@ msgid "tag transform '%s' already registered as '%s'"
 msgstr "标签变换 '%s' 已被注册为 '%s'"
 
 #: email/commands.c:224
+#, fuzzy
 msgid "Set preference order for multipart alternatives"
-msgstr ""
+msgstr "设置多部分替代内容的首选顺序"
 
 #: email/commands.c:225
 #, fuzzy
@@ -2430,8 +2505,9 @@ msgid "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:228
+#, fuzzy
 msgid "Automatically display specified MIME types inline"
-msgstr ""
+msgstr "自动以内嵌方式显示指定的 MIME 类型"
 
 #: email/commands.c:229
 #, fuzzy
@@ -2439,8 +2515,9 @@ msgid "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:232
+#, fuzzy
 msgid "Define custom order of headers displayed"
-msgstr ""
+msgstr "定义显示邮件头的自定义顺序"
 
 #: email/commands.c:233
 #, fuzzy
@@ -2448,8 +2525,9 @@ msgid "header-order <header> [ <header> ... ]"
 msgstr "header-order <header> [ <header> ... ]"
 
 #: email/commands.c:236
+#, fuzzy
 msgid "Hide specified headers when displaying messages"
-msgstr ""
+msgstr "显示邮件时隐藏指定的邮件头"
 
 #: email/commands.c:237
 #, fuzzy
@@ -2457,8 +2535,9 @@ msgid "ignore <string> [ <string> ...]"
 msgstr "ignore <string> [ <string> ...]"
 
 #: email/commands.c:240
+#, fuzzy
 msgid "Permit specific header-fields in mailto URL processing"
-msgstr ""
+msgstr "允许处理 mailto URL 时使用指定的邮件头字段"
 
 #: email/commands.c:241
 #, fuzzy
@@ -2466,8 +2545,9 @@ msgid "mailto-allow { * | <header-field> ... }"
 msgstr "mailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:244
+#, fuzzy
 msgid "Remove a spam detection rule"
-msgstr ""
+msgstr "删除垃圾邮件检测规则"
 
 #: email/commands.c:245
 #, fuzzy
@@ -2475,8 +2555,9 @@ msgid "nospam { * | <regex> }"
 msgstr "nospam { * | <regex> }"
 
 #: email/commands.c:248
+#, fuzzy
 msgid "Set a score value on emails matching a pattern"
-msgstr ""
+msgstr "为符合模式的邮件设置评分"
 
 #: email/commands.c:249
 #, fuzzy
@@ -2484,8 +2565,9 @@ msgid "score <pattern> <value>"
 msgstr "score <pattern> <value>"
 
 #: email/commands.c:252
+#, fuzzy
 msgid "Define rules to parse spam detection headers"
-msgstr ""
+msgstr "定义解析垃圾邮件检测邮件头的规则"
 
 #: email/commands.c:253
 #, fuzzy
@@ -2493,8 +2575,9 @@ msgid "spam <regex> [ <format> ]"
 msgstr "spam <regex> [ <format> ]"
 
 #: email/commands.c:256
+#, fuzzy
 msgid "Define expandos tags"
-msgstr ""
+msgstr "定义 Expando 标签"
 
 #: email/commands.c:257
 #, fuzzy
@@ -2502,8 +2585,9 @@ msgid "tag-formats <tag> <format-string> [ ... ] }"
 msgstr "tag-formats <tag> <format-string> [ ... ] }"
 
 #: email/commands.c:260
+#, fuzzy
 msgid "Rules to transform tags into icons"
-msgstr ""
+msgstr "将标签转换为图标的规则"
 
 #: email/commands.c:261
 #, fuzzy
@@ -2511,8 +2595,9 @@ msgid "tag-transforms <tag> <transformed-string> [ ... ]"
 msgstr "tag-transforms <tag> <transformed-string> [ ... ]"
 
 #: email/commands.c:264
+#, fuzzy
 msgid "Remove MIME types from preference order"
-msgstr ""
+msgstr "从首选顺序中移除 MIME 类型"
 
 #: email/commands.c:265
 #, fuzzy
@@ -2520,8 +2605,9 @@ msgid "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:268
+#, fuzzy
 msgid "Remove MIME types from `auto-view` list"
-msgstr ""
+msgstr "从 `auto-view` 列表中移除 MIME 类型"
 
 #: email/commands.c:269
 #, fuzzy
@@ -2529,8 +2615,9 @@ msgid "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:272
+#, fuzzy
 msgid "Remove header from `header-order` list"
-msgstr ""
+msgstr "从 `header-order` 列表中移除邮件头"
 
 #: email/commands.c:273
 #, fuzzy
@@ -2538,8 +2625,9 @@ msgid "unheader-order { * | <header> ... }"
 msgstr "unheader-order { * | <header> ... }"
 
 #: email/commands.c:276
+#, fuzzy
 msgid "Remove a header from the `header-order` list"
-msgstr ""
+msgstr "从 `header-order` 列表中移除邮件头"
 
 #: email/commands.c:277
 #, fuzzy
@@ -2547,8 +2635,9 @@ msgid "unignore { * | <string> ... }"
 msgstr "unignore { * | <string> ... }"
 
 #: email/commands.c:280
+#, fuzzy
 msgid "Disallow header-fields in mailto processing"
-msgstr ""
+msgstr "禁止在处理 mailto 时使用邮件头字段"
 
 #: email/commands.c:281
 #, fuzzy
@@ -2556,8 +2645,9 @@ msgid "unmailto-allow { * | <header-field> ... }"
 msgstr "unmailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:284
+#, fuzzy
 msgid "Remove scoring rules for matching patterns"
-msgstr ""
+msgstr "删除匹配模式的评分规则"
 
 #: email/commands.c:285
 #, fuzzy
@@ -2584,8 +2674,9 @@ msgstr "unscore { * | <pattern> ... }"
 #. NeoMutt's threading behavior.  Note: the header cache can interfere with
 #. testing, so be sure to test with $header_cache unset.
 #: email/config.c:113
+#, fuzzy
 msgid "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
-msgstr ""
+msgstr "^((re)(\\[[0-9]+\\])*:[ \t]*)*"
 
 #: email/copy_email.c:747
 #, c-format
@@ -2766,7 +2857,7 @@ msgstr "无法重新打开内存流临时文件"
 #: email/handler.c:1461
 #, fuzzy
 msgid "failed to re-open temporary file"
-msgstr "无法打开临时文件"
+msgstr "重新打开临时文件失败"
 
 #: email/handler.c:1759
 msgid "Error: multipart/signed has no protocol"
@@ -2840,7 +2931,7 @@ msgstr "没有发现类型 %s 的 mailcap 纪录"
 #: email/mailcap.c:539
 #, fuzzy, c-format
 msgid "mailcap entry with field '%s' for type %s not found"
-msgstr "没有发现类型 %s 的 mailcap 纪录"
+msgstr "找不到字段为“%s”、类型为 %s 的 mailcap 条目"
 
 #: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
@@ -3055,58 +3146,58 @@ msgstr[0] "(+%d 更多)"
 #: expando/config_type.c:84 expando/config_type.c:246
 #, fuzzy, c-format
 msgid "Option %s: "
-msgstr "选项："
+msgstr "选项 %s："
 
 #. L10N: The 'ymwdHM' should not be translated
 #: expando/node_conddate.c:262
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid time period: '%c', must be one of 'ymwdHM'"
-msgstr ""
+msgstr "时间段无效：“%c”，必须是 'ymwdHM' 之一"
 
 #: expando/node_condition.c:181 expando/node_condition.c:199
 #: expando/node_expando.c:410
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing closing '}'"
-msgstr ""
+msgstr "Expando 缺少右花括号 '}'"
 
 #. L10N: e.g. "Unknown expando: %{bad}"
 #: expando/node_condition.c:202 expando/node_expando.c:416
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%.*s}"
-msgstr "未知的变量 '%s'"
+msgstr "未知 Expando：%%{%.*s}"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_condition.c:230 expando/node_condition.c:274
-#, c-format
+#, fuzzy, c-format
 msgid "Conditional expando is missing '%c'"
-msgstr ""
+msgstr "条件 Expando 缺少“%c”"
 
 #. L10N: e.g. "Unknown expando: %Q"
 #: expando/node_expando.c:360
 #, fuzzy, c-format
 msgid "Unknown expando: %%%.1s"
-msgstr "未知的变量 '%s'"
+msgstr "未知 Expando：%%%.1s"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
 #: expando/node_expando.c:493
-#, c-format
+#, fuzzy, c-format
 msgid "Expando is missing terminator: '%c'"
-msgstr ""
+msgstr "Expando 缺少结束符：“%c”"
 
 #. L10N: Padding expandos, %* %> %|, don't use formatting, e.g. %-30x
 #: expando/node_padding.c:242
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be formatted"
-msgstr ""
+msgstr "填充 Expando 不支持格式化"
 
 #. L10N: Conditional Expandos can only depend on other Expandos
 #. e.g. "%<X?apple>" displays "apple" if "%X" is true.
 #: expando/node_padding.c:252
-#, c-format
+#, fuzzy, c-format
 msgid "Padding cannot be used as a condition"
-msgstr ""
+msgstr "填充 Expando 不能用作条件"
 
 #: external.c:114
 msgid "Bounce tagged messages to: "
@@ -3163,100 +3254,101 @@ msgstr "Shell 指令："
 msgid "Copying tagged messages..."
 msgstr "正在复制标记的信件..."
 
-#: external.c:810
+#. L10N: Prompt to choose a mailbox for copying tagged messages
+#: external.c:811
 msgid "Copy tagged to mailbox"
 msgstr "复制已标记的信件到信箱"
 
-#: external.c:810
+#: external.c:811
 msgid "Copy to mailbox"
 msgstr "复制到信箱"
 
-#: external.c:813
+#: external.c:814
 msgid "Decrypt-copy tagged to mailbox"
 msgstr "解密复制已标记的信件到信箱"
 
-#: external.c:814
+#: external.c:815
 msgid "Decrypt-copy to mailbox"
 msgstr "解密复制到信箱"
 
-#: external.c:817
+#: external.c:818
 msgid "Decode-copy tagged to mailbox"
 msgstr "解码复制已标记的信件到信箱"
 
-#: external.c:818
+#: external.c:819
 msgid "Decode-copy to mailbox"
 msgstr "解码复制到信箱"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:825
+#: external.c:826
 msgid "Saving tagged messages..."
 msgstr "正在保存标记的信件..."
 
-#: external.c:829
+#: external.c:830
 msgid "Save tagged to mailbox"
 msgstr "保存已标记的信件到信箱"
 
-#: external.c:829
+#: external.c:830
 msgid "Save to mailbox"
 msgstr "保存到信箱"
 
-#: external.c:832
+#: external.c:833
 msgid "Decrypt-save tagged to mailbox"
 msgstr "解密保存已标记的信件到信箱"
 
-#: external.c:833
+#: external.c:834
 msgid "Decrypt-save to mailbox"
 msgstr "解密保存到信箱"
 
-#: external.c:836
+#: external.c:837
 msgid "Decode-save tagged to mailbox"
 msgstr "解码保存已标记的信件到信箱"
 
-#: external.c:837
+#: external.c:838
 msgid "Decode-save to mailbox"
 msgstr "解码保存到信箱"
 
-#: external.c:880
+#: external.c:881
 #, c-format
 msgid "Copying to %s..."
 msgstr "正在复制到 %s..."
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1034
+#: external.c:1035
 msgid "Error saving tagged messages"
 msgstr "无法保存标记的信件"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1039
+#: external.c:1040
 msgid "Error saving message"
 msgstr "保存信件出错"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1046
+#: external.c:1047
 msgid "Error copying tagged messages"
 msgstr "无法复制标记的信件"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1051
+#: external.c:1052
 msgid "Error copying message"
 msgstr "复制信件出错"
 
-#: external.c:1121
+#: external.c:1122
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "发送时转换为 %s？"
 
-#: external.c:1132
+#: external.c:1133
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "内容类型(Content-Type)改变为 %s"
 
-#: external.c:1137
+#: external.c:1138
 #, c-format
 msgid "Character set changed to %s; not converting"
 msgstr "字符集改变为 %s；不进行转换"
 
-#: external.c:1138
+#: external.c:1139
 #, c-format
 msgid "Character set changed to %s; converting"
 msgstr "字符集改变为 %s；正在转换"
@@ -4909,18 +5001,21 @@ msgstr "查看密钥的用户 id"
 
 #. L10N: Help for List Function: <list-archive>
 #: gui/opcodes.h:653
+#, fuzzy
 msgid "Open the mailing list archive"
-msgstr ""
+msgstr "打开邮件列表存档"
 
 #. L10N: Help for List Function: <list-help>
 #: gui/opcodes.h:655
+#, fuzzy
 msgid "Get mailing list help"
-msgstr ""
+msgstr "获取邮件列表帮助"
 
 #. L10N: Help for List Function: <list-owner>
 #: gui/opcodes.h:657
+#, fuzzy
 msgid "Contact the mailing list owner"
-msgstr ""
+msgstr "联系邮件列表所有者"
 
 #. L10N: Help for List Function: <list-post>
 #: gui/opcodes.h:659
@@ -5026,8 +5121,9 @@ msgstr "移动条目到屏幕顶端"
 
 #. L10N: Help for Sidebar Function: <sidebar-search>
 #: gui/opcodes.h:721
+#, fuzzy
 msgid "Fuzzy search the sidebar"
-msgstr ""
+msgstr "在侧边栏中进行模糊搜索"
 
 #. L10N: Help for Sidebar Function: <sidebar-select-entry-by-number>
 #: gui/opcodes.h:723
@@ -5138,7 +5234,7 @@ msgstr "父信件在此限制视图中不可见"
 #: hcache/config.c:52 hcache/config.c:140
 #, fuzzy, c-format
 msgid "Set option %s before setting %s"
-msgstr "请先设置 %s 之后再设置 %s"
+msgstr "设置 %s 之前必须先设置 %s"
 
 #. L10N: This applies to the "$header_cache_compress_level" config variable.
 #. It shows the minimum and maximum values, e.g. 'between 1 and 22'
@@ -5147,104 +5243,127 @@ msgstr "请先设置 %s 之后再设置 %s"
 #: hcache/config.c:157 mutt_config.c:66 send/config.c:69
 #, fuzzy, c-format
 msgid "Option %s must be between %d and %d inclusive"
-msgstr "选项 %s 的值必须在 %d 和 %d 之间（闭区间）"
+msgstr "选项 %s 必须介于 %d 和 %d 之间（含边界）"
 
 #: help.c:51
+#, fuzzy
 msgid "message is tagged"
-msgstr ""
+msgstr "邮件已标记"
 
 #: help.c:52
+#, fuzzy
 msgid "message is flagged"
-msgstr ""
+msgstr "邮件已加标记"
 
 #: help.c:53
+#, fuzzy
 msgid "message is deleted"
-msgstr ""
+msgstr "邮件已删除"
 
 #: help.c:54
+#, fuzzy
 msgid "attachment is deleted"
-msgstr ""
+msgstr "附件已删除"
 
 #: help.c:55
+#, fuzzy
 msgid "message has been replied to"
-msgstr ""
+msgstr "邮件已回复"
 
 #: help.c:56
+#, fuzzy
 msgid "message has been read"
-msgstr ""
+msgstr "邮件已读"
 
 #: help.c:57
+#, fuzzy
 msgid "message is new"
-msgstr ""
+msgstr "邮件是新邮件"
 
 #: help.c:58
+#, fuzzy
 msgid "thread has been read"
-msgstr ""
+msgstr "会话已读"
 
 #: help.c:59
+#, fuzzy
 msgid "thread has at least one new message"
-msgstr ""
+msgstr "会话至少包含一封新邮件"
 
 #: help.c:60
-#, c-format
+#, fuzzy, c-format
 msgid "message has been read (%S expando)"
-msgstr ""
+msgstr "邮件已读（%S Expando）"
 
 #: help.c:61
+#, fuzzy
 msgid "message has been read (%Z expando)"
-msgstr ""
+msgstr "邮件已读（%Z Expando）"
 
 #: help.c:70
+#, fuzzy
 msgid "message signed with a verified key"
-msgstr ""
+msgstr "邮件使用已验证的密钥签名"
 
 #: help.c:71
+#, fuzzy
 msgid "message is PGP-encrypted"
-msgstr ""
+msgstr "邮件已通过 PGP 加密"
 
 #: help.c:72
+#, fuzzy
 msgid "message is signed"
-msgstr ""
+msgstr "邮件已签名"
 
 #: help.c:73
+#, fuzzy
 msgid "message contains a PGP key"
-msgstr ""
+msgstr "邮件包含 PGP 密钥"
 
 #: help.c:74
+#, fuzzy
 msgid "message has no cryptography information"
-msgstr ""
+msgstr "邮件没有加密信息"
 
 #: help.c:83
+#, fuzzy
 msgid "message is not To: you"
-msgstr ""
+msgstr "邮件的 To: 中没有您的地址"
 
 #: help.c:84
+#, fuzzy
 msgid "message is To: you and only you"
-msgstr ""
+msgstr "邮件的 To: 中只有您的地址"
 
 #: help.c:85
+#, fuzzy
 msgid "message is To: you"
-msgstr ""
+msgstr "邮件的 To: 中包含您的地址"
 
 #: help.c:86
+#, fuzzy
 msgid "message is Cc: to you"
-msgstr ""
+msgstr "邮件的 Cc: 中包含您的地址"
 
 #: help.c:87
+#, fuzzy
 msgid "message is From: you"
-msgstr ""
+msgstr "邮件来自您"
 
 #: help.c:88
+#, fuzzy
 msgid "message is sent to a subscribed mailing list"
-msgstr ""
+msgstr "邮件发送至已订阅的邮件列表"
 
 #: help.c:89
+#, fuzzy
 msgid "you are in the Reply-To: list"
-msgstr ""
+msgstr "您位于 Reply-To: 列表中"
 
 #: help.c:111
+#, fuzzy
 msgid "Message flags:"
-msgstr ""
+msgstr "邮件标志："
 
 #: help.c:263
 #, c-format
@@ -5279,8 +5398,9 @@ msgid "Can't create temporary file"
 msgstr "无法创建临时文件"
 
 #: hooks/commands.c:43
+#, fuzzy
 msgid "Run a command when switching to a matching account"
-msgstr ""
+msgstr "切换到匹配的账户时运行命令"
 
 #: hooks/commands.c:44
 #, fuzzy
@@ -5288,8 +5408,9 @@ msgid "account-hook <regex> <command>"
 msgstr "account-hook <regex> <command>"
 
 #: hooks/commands.c:47
+#, fuzzy
 msgid "Define charset alias for languages"
-msgstr ""
+msgstr "为语言定义字符集别名"
 
 #: hooks/commands.c:48
 #, fuzzy
@@ -5297,8 +5418,9 @@ msgid "charset-hook <alias> <charset>"
 msgstr "charset-hook <alias> <charset>"
 
 #: hooks/commands.c:51
+#, fuzzy
 msgid "Specify which keyid to use for recipients matching regex"
-msgstr ""
+msgstr "指定对符合正则表达式的收件人使用哪个 keyid"
 
 #: hooks/commands.c:52
 #, fuzzy
@@ -5306,8 +5428,9 @@ msgid "crypt-hook <regex> <keyid>"
 msgstr "crypt-hook <regex> <keyid>"
 
 #: hooks/commands.c:55
+#, fuzzy
 msgid "Pattern rule to set the save location for outgoing mail"
-msgstr ""
+msgstr "为外发邮件设置保存位置的模式规则"
 
 #: hooks/commands.c:56
 #, fuzzy
@@ -5315,8 +5438,9 @@ msgid "fcc-hook <pattern> <mailbox>"
 msgstr "fcc-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:59
+#, fuzzy
 msgid "Equivalent to both `fcc-hook` and `save-hook`"
-msgstr ""
+msgstr "等同于同时设置 `fcc-hook` 和 `save-hook`"
 
 #: hooks/commands.c:60
 #, fuzzy
@@ -5324,8 +5448,9 @@ msgid "fcc-save-hook <pattern> <mailbox>"
 msgstr "fcc-save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:63
+#, fuzzy
 msgid "Run a command upon entering a folder matching regex"
-msgstr ""
+msgstr "进入符合正则表达式的文件夹时运行命令"
 
 #: hooks/commands.c:64
 #, fuzzy
@@ -5333,8 +5458,9 @@ msgid "folder-hook [ -noregex ] <regex> <command>"
 msgstr "folder-hook [ -noregex ] <regex> <command>"
 
 #: hooks/commands.c:67
+#, fuzzy
 msgid "Define a system-specific alias for a character set"
-msgstr ""
+msgstr "为字符集定义系统特定的别名"
 
 #: hooks/commands.c:68
 #, fuzzy
@@ -5342,8 +5468,9 @@ msgid "iconv-hook <charset> <local-charset>"
 msgstr "iconv-hook <charset> <local-charset>"
 
 #: hooks/commands.c:71
+#, fuzzy
 msgid "Create dynamic index format strings"
-msgstr ""
+msgstr "创建动态索引格式字符串"
 
 #: hooks/commands.c:72
 #, fuzzy
@@ -5351,8 +5478,9 @@ msgid "index-format-hook <name> [!]<pattern> <format-string>"
 msgstr "index-format-hook <name> [!]<pattern> <format-string>"
 
 #: hooks/commands.c:75
+#, fuzzy
 msgid "On leaving a mailbox, move read messages matching a regex"
-msgstr ""
+msgstr "离开邮箱时，将符合正则表达式的已读邮件移到指定邮箱"
 
 #: hooks/commands.c:76
 #, fuzzy
@@ -5360,8 +5488,9 @@ msgid "mbox-hook [ -noregex ] <regex> <mailbox>"
 msgstr "mbox-hook [ -noregex ] <regex> <mailbox>"
 
 #: hooks/commands.c:79
+#, fuzzy
 msgid "Run a command when viewing a message matching patterns"
-msgstr ""
+msgstr "查看符合模式的邮件时运行命令"
 
 #: hooks/commands.c:80
 #, fuzzy
@@ -5369,8 +5498,9 @@ msgid "message-hook <pattern> <command>"
 msgstr "message-hook <pattern> <command>"
 
 #: hooks/commands.c:83
+#, fuzzy
 msgid "Run a command when replying to messages matching a pattern"
-msgstr ""
+msgstr "回复符合模式的邮件时运行命令"
 
 #: hooks/commands.c:84
 #, fuzzy
@@ -5378,8 +5508,9 @@ msgid "reply-hook <pattern> <command>"
 msgstr "reply-hook <pattern> <command>"
 
 #: hooks/commands.c:87
+#, fuzzy
 msgid "Set default save folder for messages"
-msgstr ""
+msgstr "设置邮件的默认保存文件夹"
 
 #: hooks/commands.c:88
 #, fuzzy
@@ -5387,8 +5518,9 @@ msgid "save-hook <pattern> <mailbox>"
 msgstr "save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:91
+#, fuzzy
 msgid "Run a command when sending a message, new or reply, matching a pattern"
-msgstr ""
+msgstr "发送符合模式的新邮件或回复邮件时运行命令"
 
 #: hooks/commands.c:92
 #, fuzzy
@@ -5396,8 +5528,9 @@ msgid "send-hook <pattern> <command>"
 msgstr "send-hook <pattern> <command>"
 
 #: hooks/commands.c:95
+#, fuzzy
 msgid "Run command whenever a composed message is edited"
-msgstr ""
+msgstr "每次编辑正在撰写的邮件时运行命令"
 
 #: hooks/commands.c:96
 #, fuzzy
@@ -5405,8 +5538,9 @@ msgid "send2-hook <pattern> <command>"
 msgstr "send2-hook <pattern> <command>"
 
 #: hooks/commands.c:99
+#, fuzzy
 msgid "Run a command before NeoMutt exits"
-msgstr ""
+msgstr "NeoMutt 退出前运行命令"
 
 #: hooks/commands.c:100
 #, fuzzy
@@ -5414,8 +5548,9 @@ msgid "shutdown-hook <command>"
 msgstr "shutdown-hook <command>"
 
 #: hooks/commands.c:103
+#, fuzzy
 msgid "Run a command when NeoMutt starts up"
-msgstr ""
+msgstr "NeoMutt 启动时运行命令"
 
 #: hooks/commands.c:104
 #, fuzzy
@@ -5423,8 +5558,9 @@ msgid "startup-hook <command>"
 msgstr "startup-hook <command>"
 
 #: hooks/commands.c:107
+#, fuzzy
 msgid "Run a command after a specified timeout or idle period"
-msgstr ""
+msgstr "指定超时或空闲时间后运行命令"
 
 #: hooks/commands.c:108
 #, fuzzy
@@ -5432,8 +5568,9 @@ msgid "timeout-hook <command>"
 msgstr "timeout-hook <command>"
 
 #: hooks/commands.c:111
+#, fuzzy
 msgid "Remove hooks of a given type"
-msgstr ""
+msgstr "删除指定类型的钩子"
 
 #: hooks/commands.c:112
 #, fuzzy
@@ -5441,8 +5578,9 @@ msgid "unhook { * | <hook-type> }"
 msgstr "unhook { * | <hook-type> }"
 
 #: hooks/commands.c:116
+#, fuzzy
 msgid "Show a list of all the hooks"
-msgstr ""
+msgstr "显示所有钩子的列表"
 
 #: hooks/commands.c:117
 #, fuzzy
@@ -5452,7 +5590,7 @@ msgstr "hooks"
 #: hooks/dump.c:244
 #, fuzzy, c-format
 msgid "%s: No Hooks are configured"
-msgstr "未配置 PGP 后端"
+msgstr "%s：未配置任何钩子"
 
 #: hooks/parse.c:587 hooks/parse.c:825
 msgid "current mailbox shortcut '^' is unset"
@@ -5565,32 +5703,32 @@ msgstr "信箱已重命名"
 #: imap/command.c:218
 #, fuzzy, c-format
 msgid "Connection lost. Retrying in %u seconds..."
-msgstr "到 %s 的连接已关闭。重新连接吗？"
+msgstr "连接已断开，将在 %u 秒后重试……"
 
 #: imap/command.c:227
 #, fuzzy, c-format
 msgid "Reconnected to %s"
-msgstr "已连接到 %s。%s"
+msgstr "已重新连接到 %s"
 
 #: imap/command.c:232
 #, fuzzy, c-format
 msgid "Reopened mailbox on %s"
-msgstr "重命名信箱 %s 为："
+msgstr "已在 %s 上重新打开邮箱"
 
 #: imap/command.c:236
 #, fuzzy, c-format
 msgid "Reconnected to %s but failed to reopen mailbox"
-msgstr "无法重开信箱"
+msgstr "已重新连接到 %s，但重新打开邮箱失败"
 
 #: imap/command.c:248
-#, c-format
+#, fuzzy, c-format
 msgid "Failed to reconnect to %s after %d attempts"
-msgstr ""
+msgstr "重新连接到 %s 失败（已尝试 %d 次）"
 
 #: imap/command.c:254
-#, c-format
+#, fuzzy, c-format
 msgid "Reconnection to %s failed. Will retry automatically."
-msgstr ""
+msgstr "重新连接到 %s 失败，将自动重试。"
 
 #: imap/command.c:1344
 #, c-format
@@ -5600,17 +5738,17 @@ msgstr "IMAP 命令失败：%s"
 #: imap/command.c:1610
 #, fuzzy, c-format
 msgid "Connection to %s timed out waiting for IDLE response"
-msgstr "到 %s 的连接已超时"
+msgstr "等待 %s 的 IDLE 响应时连接超时"
 
 #: imap/command.c:1634
 #, fuzzy, c-format
 msgid "IDLE command failed for %s"
-msgstr "IMAP 命令失败：%s"
+msgstr "%s 的 IDLE 命令失败"
 
 #: imap/config.c:60 pop/config.c:60 send/config.c:92
 #, fuzzy, c-format
 msgid "Option %s: %s is not a valid authenticator"
-msgstr "选项 %s: %s 不是一个合法的认证方式"
+msgstr "选项 %s：%s 不是有效的身份验证机制"
 
 #: imap/imap.c:121
 #, c-format
@@ -5633,8 +5771,9 @@ msgid "Unsubscribed from %s"
 msgstr "已退订 %s"
 
 #: imap/imap.c:189
+#, fuzzy
 msgid "Subscribe to an IMAP mailbox"
-msgstr ""
+msgstr "订阅 IMAP 邮箱"
 
 #: imap/imap.c:190
 #, fuzzy
@@ -5642,8 +5781,9 @@ msgid "subscribe-to <imap-folder-uri>"
 msgstr "subscribe-to <imap-folder-uri>"
 
 #: imap/imap.c:193
+#, fuzzy
 msgid "Unsubscribe from an IMAP mailbox"
-msgstr ""
+msgstr "取消订阅 IMAP 邮箱"
 
 #: imap/imap.c:194
 #, fuzzy
@@ -5667,12 +5807,12 @@ msgstr "正在关闭到 %s 的连接..."
 #: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
-msgstr "搜寻已中断"
+msgstr "下载已中断"
 
 #: imap/imap.c:751
-#, c-format
+#, fuzzy, c-format
 msgid "Download stalled - no data received for %d seconds"
-msgstr ""
+msgstr "下载停滞：%d 秒内未收到数据"
 
 #: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
@@ -5793,11 +5933,11 @@ msgstr "正在上传信件..."
 msgid "Copying message %d to %s..."
 msgstr "正在复制信件 %d 到 %s ..."
 
-#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1071
 msgid "Fetching message..."
 msgstr "正在取回信件..."
 
-#: imap/message.c:2084 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1048
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "信件索引不正确。请尝试重新打开信箱"
 
@@ -5816,8 +5956,9 @@ msgid "Continue?"
 msgstr "继续？"
 
 #: index/commands.c:41
+#, fuzzy
 msgid "Apply regex-based rewriting to message subjects"
-msgstr ""
+msgstr "使用正则表达式重写邮件主题"
 
 #: index/commands.c:42
 #, fuzzy
@@ -5825,8 +5966,9 @@ msgid "subject-regex <regex> <replacement>"
 msgstr "subject-regex <regex> <replacement>"
 
 #: index/commands.c:45
+#, fuzzy
 msgid "Remove subject-rewriting rules"
-msgstr ""
+msgstr "删除主题重写规则"
 
 #: index/commands.c:46
 #, fuzzy
@@ -5835,18 +5977,21 @@ msgstr "unsubject-regex { * | <regex> }"
 
 #. L10N: $status_format default format
 #: index/config.c:123
+#, fuzzy
 msgid "-%r-NeoMutt: %D [Msgs:%<M?%M/>%m%<n? New:%n>%<o? Old:%o>%<d? Del:%d>%<F? Flag:%F>%<t? Tag:%t>%<p? Post:%p>%<b? Inc:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
-msgstr ""
+msgstr "-%r-NeoMutt: %D [邮件:%<M?%M/>%m%<n? 新:%n>%<o? 旧:%o>%<d? 已删:%d>%<F? 标记:%F>%<t? 标签:%t>%<p? 暂存:%p>%<b? 收件箱:%b>%<l? %l>]---(%<T?%T/>%s/%S)-%>-(%P)---"
 
 #. L10N: $ts_icon_format default format
 #: index/config.c:136
+#, fuzzy
 msgid "M%<n?AIL&ail>"
-msgstr ""
+msgstr "M%<n?AIL&ail>"
 
 #. L10N: $ts_status_format default format
 #: index/config.c:140
+#, fuzzy
 msgid "NeoMutt with %<m?%m messages&no messages>%<n? [%n NEW]>"
-msgstr ""
+msgstr "NeoMutt：%<m?%m 封邮件&无邮件>%<n? [%n 封新邮件]>"
 
 #: index/dlg_index.c:103 index/dlg_index.c:118
 msgid "Quit"
@@ -6271,7 +6416,7 @@ msgstr "%s：空的键值序列"
 #: key/commands.c:331
 #, fuzzy, c-format
 msgid "%s: no such function: %s"
-msgstr "%s：没有这样的函数"
+msgstr "%s：没有名为 %s 的函数"
 
 #: key/commands.c:718
 msgid "macro: empty key sequence"
@@ -6308,8 +6453,9 @@ msgid "Macro loop detected"
 msgstr "检测到宏中有回环"
 
 #: key/init.c:52
+#, fuzzy
 msgid "Bind a key to a function"
-msgstr ""
+msgstr "将按键绑定到函数"
 
 #: key/init.c:53
 #, fuzzy
@@ -6317,8 +6463,9 @@ msgid "bind <map>[,<map> ... ] <key> <function>"
 msgstr "bind <map>[,<map> ... ] <key> <function>"
 
 #: key/init.c:56
+#, fuzzy
 msgid "Execute a function"
-msgstr ""
+msgstr "执行函数"
 
 #: key/init.c:57
 #, fuzzy
@@ -6326,8 +6473,9 @@ msgid "exec <function> [ <function> ... ]"
 msgstr "exec <function> [ <function> ... ]"
 
 #: key/init.c:60
+#, fuzzy
 msgid "Define a keyboard macro"
-msgstr ""
+msgstr "定义键盘宏"
 
 #: key/init.c:61
 #, fuzzy
@@ -6335,8 +6483,9 @@ msgid "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 msgstr "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 
 #: key/init.c:64
+#, fuzzy
 msgid "Push a string into NeoMutt's input queue (simulate typing)"
-msgstr ""
+msgstr "将字符串推入 NeoMutt 的输入队列（模拟键入）"
 
 #: key/init.c:65
 #, fuzzy
@@ -6344,8 +6493,9 @@ msgid "push <string>"
 msgstr "push <string>"
 
 #: key/init.c:68
+#, fuzzy
 msgid "Remove a key binding"
-msgstr ""
+msgstr "移除按键绑定"
 
 #: key/init.c:69
 #, fuzzy
@@ -6353,8 +6503,9 @@ msgid "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:72
+#, fuzzy
 msgid "Remove a keyboard `macro`"
-msgstr ""
+msgstr "移除键盘 `macro`"
 
 #: key/init.c:73
 #, fuzzy
@@ -6376,8 +6527,9 @@ msgid "Couldn't source lua source: %s"
 msgstr "无法读取 Lua 源码：%s"
 
 #: lua/commands.c:154
+#, fuzzy
 msgid "Run a Lua expression or call a Lua function"
-msgstr ""
+msgstr "运行 Lua 表达式或调用 Lua 函数"
 
 #: lua/commands.c:155
 #, fuzzy
@@ -6385,8 +6537,9 @@ msgid "lua <lua-command>"
 msgstr "lua <lua-command>"
 
 #: lua/commands.c:158
+#, fuzzy
 msgid "Execute a Lua script file"
-msgstr ""
+msgstr "执行 Lua 脚本文件"
 
 #: lua/commands.c:159
 #, fuzzy
@@ -6399,13 +6552,15 @@ msgstr "错误：无法加载 lua 解释器"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:51
+#, fuzzy
 msgid "maildir_field_delimiter must be exactly one character long"
-msgstr ""
+msgstr "maildir_field_delimiter 必须恰好是一个字符"
 
 #. L10N: maildir_field_delimiter is a config variable and shouldn't be translated
 #: maildir/config.c:58
+#, fuzzy
 msgid "maildir_field_delimiter cannot be alphanumeric or '-.\\/'"
-msgstr ""
+msgstr "maildir_field_delimiter 不能是字母数字字符或 '-.\\/'"
 
 #: maildir/mailbox.c:500 mh/mh.c:683
 #, c-format
@@ -6450,7 +6605,7 @@ msgstr "无法通过 uname() 确定节点名称"
 #: parse/set.c:336 parse/set.c:377 parse/set.c:444
 #, fuzzy, c-format
 msgid "Option %s is deprecated"
-msgstr "配置变量 '%s' 已废弃"
+msgstr "选项 %s 已弃用"
 
 #: main.c:739
 msgid "Error initializing terminal"
@@ -6595,45 +6750,49 @@ msgid "No tagged entries"
 msgstr "没有已标记的条目"
 
 #: mlist/dlg_mlist.c:46
+#, fuzzy
 msgid "Archive"
-msgstr ""
+msgstr "存档"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "所有者"
 
 #: mlist/dlg_mlist.c:138
 #, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "订阅邮件列表"
+msgstr "无法读取邮件列表邮件头"
 
 #: mlist/dlg_mlist.c:152
 #, fuzzy
 msgid "No mailing list actions available"
-msgstr "对于信件没有解密引擎"
+msgstr "没有可用的邮件列表操作"
 
 #: mlist/dlg_mlist.c:169
 #, fuzzy
 msgid "Available mailing list actions"
-msgstr "没有找到邮件列表"
+msgstr "可用的邮件列表操作"
 
 #: mlist/functions.c:51
+#, fuzzy
 msgid "Archives"
-msgstr ""
+msgstr "存档"
 
 #: mlist/functions.c:130
 #, fuzzy
 msgid "No list action available"
-msgstr "对于信件没有解密引擎"
+msgstr "没有可用的列表操作"
 
 #: mlist/functions.c:144
 #, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "无法重开信箱"
+msgstr "无法解析 mailto: URI"
 
 #: mutt/buffer.c:359
+#, fuzzy
 msgid "Out of memory"
-msgstr ""
+msgstr "内存不足"
 
 #: mutt/file.c:657
 #, c-format
@@ -6704,17 +6863,17 @@ msgstr "没有足够的子表达式来对应模板"
 #: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
-msgstr "未知的变量 '%s'"
+msgstr "未知 Expando：%%{%s}"
 
 #: mutt_config.c:235
-#, c-format
+#, fuzzy, c-format
 msgid "index-hook cannot be used as a condition"
-msgstr ""
+msgstr "index-hook 不能用作条件"
 
 #: mutt_logging.c:275
 #, fuzzy, c-format
 msgid "Invalid value for option %s: %ld"
-msgstr "选项 %s 的值无效：“%ld”"
+msgstr "选项 %s 的值无效：%ld"
 
 #: mutt_mailbox.c:254
 msgid "New mail in "
@@ -7114,14 +7273,14 @@ msgstr "创建于："
 #. L10N: Show the algorithm and key ID of the encryption recipients, e.g
 #. Recipient: RSA key, ID 1111111111111111
 #: ncrypt/crypt_gpgme.c:1439
-#, c-format
+#, fuzzy, c-format
 msgid "Recipient: %s key, ID %s\n"
-msgstr ""
+msgstr "收件人：%s 密钥，ID %s\n"
 
 #: ncrypt/crypt_gpgme.c:1452
 #, fuzzy
 msgid "[-- Begin encryption information --]\n"
-msgstr "[-- 签名信息开始 --]\n"
+msgstr "[-- 加密信息开始 --]\n"
 
 #: ncrypt/crypt_gpgme.c:1457
 #, fuzzy
@@ -7129,7 +7288,7 @@ msgid ""
 "[-- End encryption information --]\n"
 "\n"
 msgstr ""
-"[-- 签名信息结束 --]\n"
+"[-- 加密信息结束 --]\n"
 "\n"
 
 #: ncrypt/crypt_gpgme.c:1534
@@ -7829,7 +7988,7 @@ msgstr "PGP 密钥 %s"
 #: ncrypt/pgpkey.c:613
 #, fuzzy
 msgid "A key can't be used: expired/disabled/revoked"
-msgstr "无法使用这个密钥：已过期/已禁用/已吊销"
+msgstr "无法使用此密钥：已过期/禁用/撤销"
 
 #: ncrypt/smime.c:160
 msgid "Enter S/MIME passphrase:"
@@ -7956,7 +8115,7 @@ msgstr "未定义新闻服务器"
 msgid "%s is an invalid news server specification"
 msgstr "%s 是无效的新闻服务器 URL"
 
-#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:706
+#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:707
 msgid "Server closed connection"
 msgstr "服务器关闭了连接"
 
@@ -7977,7 +8136,7 @@ msgstr "到 %s 的连接已关闭。重新连接吗？"
 msgid "Fetching list of articles..."
 msgstr "正在取回帖子列表..."
 
-#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:859
+#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:860
 msgid "Checking for new messages..."
 msgstr "正在检查新信件..."
 
@@ -8133,9 +8292,9 @@ msgid "Help is currently being shown"
 msgstr "现在正显示帮助"
 
 #: pager/functions.c:959
-#, c-format
+#, fuzzy, c-format
 msgid "Saved to: %s"
-msgstr ""
+msgstr "已保存到：%s"
 
 #. L10N: Used for the $crypt_verify_sig prompt
 #: pager/message.c:191
@@ -8208,11 +8367,12 @@ msgstr "变量自增或自减时无法使用前缀"
 #: parse/set.c:589 parse/set.c:619
 #, fuzzy, c-format
 msgid "Can't set option with the '%s' command"
-msgstr "无法使用 '%s' 命令设置变量"
+msgstr "不能使用“%s”命令设置选项"
 
 #: parse/set.c:605
+#, fuzzy
 msgid "'+' and '-' must be followed by '='"
-msgstr ""
+msgstr "'+' 和 '-' 后面必须跟 '='"
 
 #: parse/set.c:613
 msgid "Can't use prefix when setting a variable"
@@ -8221,12 +8381,12 @@ msgstr "设置变量时无法使用前缀"
 #: parse/set.c:631
 #, fuzzy
 msgid "Prefixes 'no' and 'inv' may only be used with bool/quad/number variables"
-msgstr "前缀 'no' 和 'inv' 只能用于布尔值和四项值变量"
+msgstr "前缀 'no' 和 'inv' 只能用于布尔型/四值/数字变量"
 
 #: parse/set.c:635
 #, fuzzy, c-format
 msgid "Command '%s' can only be used with bool/quad/number variables"
-msgstr "命令 '%s' 只能用于布尔值和四项值变量"
+msgstr "命令“%s”只能用于布尔型/四值/数字变量"
 
 #: pattern/compile.c:81 pattern/compile.c:124 pattern/compile.c:156
 #: pattern/compile.c:221 pattern/compile.c:782
@@ -8309,8 +8469,9 @@ msgstr "DATERANGE"
 #. Used by %c, %C, %e, %f, %L.
 #.
 #: pattern/dlg_pattern.c:158
+#, fuzzy
 msgid "GROUP"
-msgstr ""
+msgstr "GROUP"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a message range.
@@ -8319,7 +8480,7 @@ msgstr ""
 #: pattern/dlg_pattern.c:165
 #, fuzzy
 msgid "MSGRANGE"
-msgstr "RANGE"
+msgstr "MSGRANGE"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a query
@@ -8349,8 +8510,9 @@ msgstr "REGEX"
 #. Used by =b, =B, =h, =/.
 #.
 #: pattern/dlg_pattern.c:192
+#, fuzzy
 msgid "STRING"
-msgstr ""
+msgstr "STRING"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a nested pattern.
@@ -8427,8 +8589,9 @@ msgstr "正文匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for =b
 #: pattern/flags.c:57
+#, fuzzy
 msgid "IMAP: messages whose body contains STRING"
-msgstr ""
+msgstr "IMAP：正文包含 STRING 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~B
 #: pattern/flags.c:60
@@ -8437,8 +8600,9 @@ msgstr "正文或头匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for =B
 #: pattern/flags.c:63
+#, fuzzy
 msgid "IMAP: messages whose body or headers contain STRING"
-msgstr ""
+msgstr "IMAP：正文或邮件头包含 STRING 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~c
 #: pattern/flags.c:66
@@ -8447,8 +8611,9 @@ msgstr "CC 头匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for %c
 #: pattern/flags.c:69
+#, fuzzy
 msgid "messages whose Cc: is a member of GROUP"
-msgstr ""
+msgstr "Cc: 属于 GROUP 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~C
 #: pattern/flags.c:72
@@ -8457,8 +8622,9 @@ msgstr "收件人匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for %C
 #: pattern/flags.c:75
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "To:、Cc: 或 Bcc: 属于 GROUP 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~d
 #: pattern/flags.c:78
@@ -8477,8 +8643,9 @@ msgstr "Sender 头匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for %e
 #: pattern/flags.c:87
+#, fuzzy
 msgid "messages whose Sender: is a member of GROUP"
-msgstr ""
+msgstr "Sender: 属于 GROUP 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~E
 #: pattern/flags.c:90
@@ -8492,8 +8659,9 @@ msgstr "From 头匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for %f
 #: pattern/flags.c:96
+#, fuzzy
 msgid "messages whose From: is a member of GROUP"
-msgstr ""
+msgstr "From: 属于 GROUP 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~F
 #: pattern/flags.c:99
@@ -8517,8 +8685,9 @@ msgstr "头匹配 REGEX 的信件"
 
 #. L10N: Pattern Completion Menu description for =h
 #: pattern/flags.c:111
+#, fuzzy
 msgid "IMAP: messages whose header contains STRING"
-msgstr ""
+msgstr "IMAP：邮件头包含 STRING 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~H
 #: pattern/flags.c:114
@@ -8554,13 +8723,13 @@ msgstr "发送至已知邮件列表的信件"
 #: pattern/flags.c:132
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: header matches REGEX"
-msgstr "From/Sender/To/CC 头匹配 REGEX 的信件"
+msgstr "From:、Sender:、To:、Cc: 或 Bcc: 邮件头符合 REGEX 的邮件"
 
 #. L10N: Pattern Completion Menu description for %L
 #: pattern/flags.c:135
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: is a member of GROUP"
-msgstr "From/Sender/To/CC 头匹配 REGEX 的信件"
+msgstr "From:、Sender:、To:、Cc: 或 Bcc: 属于 GROUP 的邮件"
 
 #. L10N: Pattern Completion Menu description for ~m
 #: pattern/flags.c:138
@@ -8795,7 +8964,7 @@ msgstr[0] "%d 封信件已丢失。请尝试重新打开信箱"
 msgid "POP host is not defined"
 msgstr "未定义 POP 主机"
 
-#: pop/pop.c:561 pop/pop.c:740 pop/pop.c:773
+#: pop/pop.c:561 pop/pop.c:741 pop/pop.c:774
 #, c-format
 msgid "%s is an invalid POP path"
 msgstr "%s 是无效的 POP 路径"
@@ -8804,43 +8973,45 @@ msgstr "%s 是无效的 POP 路径"
 msgid "No new mail in POP mailbox"
 msgstr "POP 信箱中没有新信件"
 
-#: pop/pop.c:622
+#. L10N: Ask whether messages should be deleted from the remote POP server
+#: pop/pop.c:623
 msgid "Delete messages from server?"
 msgstr "删除服务器上的信件吗？"
 
-#: pop/pop.c:626
+#: pop/pop.c:627
 #, c-format
 msgid "Reading new messages (%d byte)..."
 msgid_plural "Reading new messages (%d bytes)..."
 msgstr[0] "正在读取新信件 (%d 字节)..."
 
-#: pop/pop.c:674
+#: pop/pop.c:675
 msgid "Error while writing mailbox"
 msgstr "写入信箱时出错"
 
 #. L10N: The plural is picked by the second numerical argument, i.e.
 #. the %d right before 'messages', i.e. the total number of messages.
-#: pop/pop.c:680
+#: pop/pop.c:681
 #, c-format
 msgid "%s [%d of %d message read]"
 msgid_plural "%s [%d of %d messages read]"
 msgstr[0] "%s [已读取 %d 封信件，共 %d 封]"
 
-#: pop/pop.c:824
+#: pop/pop.c:825
 msgid "Fetching list of messages..."
 msgstr "正在取回信件列表..."
 
-#: pop/pop.c:914
+#: pop/pop.c:915
 msgid "Marking messages deleted..."
 msgstr "正在标记信件为已删除..."
 
-#: pop/pop.c:1093
+#: pop/pop.c:1094
 msgid "Can't write message to temporary file"
 msgstr "无法将新建写入临时文件"
 
 #: postpone/dlg_postpone.c:93
+#, fuzzy
 msgid "Tag"
-msgstr ""
+msgstr "标签"
 
 #: postpone/dlg_postpone.c:269
 msgid "Postponed Messages"
@@ -8861,7 +9032,7 @@ msgstr "正在解密信件..."
 #: postpone/postpone.c:548
 #, fuzzy
 msgid "Could not decrypt postponed message"
-msgstr "无法解密 PGP 信件"
+msgstr "无法解密已暂存的邮件"
 
 #: postpone/postpone.c:683 postpone/postpone.c:694
 msgid "No postponed messages"
@@ -8931,8 +9102,9 @@ msgid "%s no longer exists"
 msgstr "%s 已经不存在了"
 
 #: send/commands.c:41
+#, fuzzy
 msgid "Add a custom header to outgoing messages"
-msgstr ""
+msgstr "为外发邮件添加自定义邮件头"
 
 #: send/commands.c:42
 #, fuzzy
@@ -8940,8 +9112,9 @@ msgid "my-header <string>"
 msgstr "my-header <string>"
 
 #: send/commands.c:45
+#, fuzzy
 msgid "Remove a header previously added with `my-header`"
-msgstr ""
+msgstr "删除先前使用 `my-header` 添加的邮件头"
 
 #: send/commands.c:46
 #, fuzzy
@@ -8950,31 +9123,33 @@ msgstr "unmy-header { * | <field> ... }"
 
 #. L10N: This applies to the "$sendmail" and "$inews_command" config variables.
 #: send/config.c:115
-#, c-format
+#, fuzzy, c-format
 msgid "Option %s must not contain shell metacharacters: %c"
-msgstr ""
+msgstr "选项 %s 不能包含 shell 元字符：%c"
 
 #. L10N: $abort_noattach_regex default format
 #: send/config.c:167
+#, fuzzy
 msgid "\\<(attach|attached|attachments?)\\>"
-msgstr ""
+msgstr "\\<(attach|attached|attachments?)\\>"
 
 #. L10N: $attribution_intro default format
 #: send/config.c:195
-#, c-format
+#, fuzzy, c-format
 msgid "On %d, %n wrote:"
-msgstr ""
+msgstr "%d，%n 写道："
 
 #. L10N: $forward_attribution_intro default format
 #: send/config.c:265
-#, c-format
+#, fuzzy, c-format
 msgid "----- Forwarded message from %f -----"
-msgstr ""
+msgstr "----- 转发邮件，发件人：%f -----"
 
 #. L10N: $forward_attribution_trailer default format
 #: send/config.c:269
+#, fuzzy
 msgid "----- End forwarded message -----"
-msgstr ""
+msgstr "----- 转发邮件结束 -----"
 
 #: send/my_header.c:70
 msgid "invalid header field"
@@ -9037,7 +9212,7 @@ msgstr "将附件保存到 Fcc 吗？"
 #: send/send.c:1773
 #, fuzzy, c-format
 msgid "Warning: Fcc to %s failed"
-msgstr "跳过到 %s 的 Fcc"
+msgstr "警告：将副本保存到 %s 失败"
 
 #. L10N: Called when saving to $record or Fcc failed after sending.
 #. (r)etry tries the same mailbox again.
@@ -9123,19 +9298,21 @@ msgstr "没有指定新闻组"
 #: send/send.c:2710
 #, fuzzy
 msgid "No recipients specified in To. Send anyway?"
-msgstr "没有指定接收者"
+msgstr "To 中未指定收件人。仍要发送吗？"
 
 #: send/send.c:2751
+#, fuzzy
 msgid "Missing encryption key; mail not sent"
-msgstr ""
+msgstr "缺少加密密钥；邮件未发送"
 
 #: send/send.c:2775 send/smtp.c:273
 msgid "Sending message..."
 msgstr "正在发送信件..."
 
 #: send/send.c:2786
+#, fuzzy
 msgid "Fcc failed.  Aborting sending."
-msgstr ""
+msgstr "保存副本失败。正在中止发送。"
 
 #: send/send.c:2829
 msgid "Could not send the message"
@@ -9200,7 +9377,7 @@ msgstr "SMTP 会话失败：%s"
 #: send/smtp.c:235
 #, fuzzy, c-format
 msgid "SMTP session failed: cannot add recipient <%s>"
-msgstr "SMTP 会话失败：无法打开 %s"
+msgstr "SMTP 会话失败：无法添加收件人 <%s>"
 
 #: send/smtp.c:262
 #, c-format
@@ -9217,7 +9394,7 @@ msgstr "无效的 SMTP 链接(URL)：%s"
 #: send/smtp.c:810
 #, fuzzy, c-format
 msgid "%s authentication failed: %s"
-msgstr "%s 认证失败"
+msgstr "%s 身份验证失败：%s"
 
 #: send/smtp.c:1140
 msgid "SMTP server does not support authentication"
@@ -9242,11 +9419,12 @@ msgstr "无效的服务器回应"
 #: sidebar/functions_fuzzy.c:218
 #, fuzzy
 msgid "Sidebar search: "
-msgstr "返向搜寻："
+msgstr "侧边栏搜索："
 
 #: sidebar/sidebar.c:50
+#, fuzzy
 msgid "Pin a mailbox in the sidebar (keep visible)"
-msgstr ""
+msgstr "在侧边栏固定邮箱（保持可见）"
 
 #: sidebar/sidebar.c:51
 #, fuzzy
@@ -9254,8 +9432,9 @@ msgid "sidebar-pin <mailbox> [ <mailbox> ... ]"
 msgstr "sidebar-pin <mailbox> [ <mailbox> ... ]"
 
 #: sidebar/sidebar.c:54
+#, fuzzy
 msgid "Unpin a previously pinned mailbox in the sidebar"
-msgstr ""
+msgstr "取消固定侧边栏中已固定的邮箱"
 
 #: sidebar/sidebar.c:55
 #, fuzzy
@@ -9269,290 +9448,290 @@ msgstr "sidebar-unpin { * | <mailbox> ... }"
 #: usage.c:60
 #, fuzzy
 msgid "NeoMutt has four modes of operation:"
-msgstr "NeoMutt has four modes of operation:"
+msgstr "NeoMutt 有四种运行模式："
 
 #: usage.c:66
 #, fuzzy
 msgid "The default mode, if no command line arguments are specified, is tui."
-msgstr "The default mode, if no command line arguments are specified, is tui."
+msgstr "未指定命令行参数时，默认模式为 tui。"
 
 #. L10N: Parameters in <>s may be translated
 #. L10N: Shared Help -- `neomutt --help shared`
 #: usage.c:70 usage.c:131
 #, fuzzy
 msgid "Options that apply to all modes"
-msgstr "Options that apply to all modes"
+msgstr "适用于所有模式的选项"
 
 #: usage.c:71
 #, fuzzy
 msgid "neomutt -n, --no-system-config       Don't read system config file"
-msgstr "neomutt -n, --no-system-config       Don't read system config file"
+msgstr "neomutt -n, --no-system-config       不读取系统配置文件"
 
 #: usage.c:72
 #, fuzzy
 msgid "        -F, --config <file>          Use this user config file"
-msgstr "        -F, --config <file>          Use this user config file"
+msgstr "        -F, --config <file>          使用此用户配置文件"
 
 #: usage.c:73
 #, fuzzy
 msgid "        -e, --command <command>      Run extra commands"
-msgstr "        -e, --command <command>      Run extra commands"
+msgstr "        -e, --command <command>      运行额外命令"
 
 #: usage.c:74
 #, fuzzy
 msgid "        -m, --mbox-type <type>       Set default mailbox type"
-msgstr "        -m, --mbox-type <type>       Set default mailbox type"
+msgstr "        -m, --mbox-type <type>       设置默认邮箱类型"
 
 #: usage.c:75
 #, fuzzy
 msgid "        -d, --debug-level <level>    Set logging level (0..5)"
-msgstr "        -d, --debug-level <level>    Set logging level (0..5)"
+msgstr "        -d, --debug-level <level>    设置日志级别 (0..5)"
 
 #: usage.c:76
 #, fuzzy
 msgid "        -l, --debug-file <file>      Set logging file"
-msgstr "        -l, --debug-file <file>      Set logging file"
+msgstr "        -l, --debug-file <file>      设置日志文件"
 
 #. L10N: Help Help -- `neomutt --help help`
 #: usage.c:79 usage.c:187
 #, fuzzy
 msgid "Get command line help for NeoMutt"
-msgstr "Get command line help for NeoMutt"
+msgstr "获取 NeoMutt 命令行帮助"
 
 #: usage.c:80
 #, fuzzy
 msgid "neomutt -h, --help <mode>            Detailed help for a mode"
-msgstr "neomutt -h, --help <mode>            Detailed help for a mode"
+msgstr "neomutt -h, --help <mode>            查看模式的详细帮助"
 
 #: usage.c:81
 #, fuzzy
 msgid "        -v, --version                Version"
-msgstr "        -v, --version                Version"
+msgstr "        -v, --version                版本"
 
 #: usage.c:82
 #, fuzzy
 msgid "        -vv, --license               License"
-msgstr "        -vv, --license               License"
+msgstr "        -vv, --license               许可证"
 
 #. L10N: Info Help -- `neomutt --help info`
 #: usage.c:85 usage.c:214
 #, fuzzy
 msgid "Ask NeoMutt for config information"
-msgstr "Ask NeoMutt for config information"
+msgstr "查询 NeoMutt 配置信息"
 
 #: usage.c:86
 #, fuzzy
 msgid "neomutt -A, --alias <alias> [...]             Lookup email aliases"
-msgstr "neomutt -A, --alias <alias> [...]             Lookup email aliases"
+msgstr "neomutt -A, --alias <alias> [...]             查询电子邮件别名"
 
 #: usage.c:87
 #, fuzzy
 msgid "        -D, --dump-config [-O] [-S]           Dump the config"
-msgstr "        -D, --dump-config [-O] [-S]           Dump the config"
+msgstr "        -D, --dump-config [-O] [-S]           转储配置"
 
 #: usage.c:88
 #, fuzzy
 msgid "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
-msgstr "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
+msgstr "        -DD, --dump-changed-config [-O] [-S]  转储已更改的配置选项"
 
 #: usage.c:89
 #, fuzzy
 msgid "        -Q, --query <option> [...] [-O] [-S]  Query config options"
-msgstr "        -Q, --query <option> [...] [-O] [-S]  Query config options"
+msgstr "        -Q, --query <option> [...] [-O] [-S]  查询配置选项"
 
 #: usage.c:90
 #, fuzzy
 msgid "        -O, --with-docs                       Add one-liner documentation"
-msgstr "        -O, --with-docs                       Add one-liner documentation"
+msgstr "        -O, --with-docs                       添加单行说明"
 
 #: usage.c:91
 #, fuzzy
 msgid "        -S, --hide-sensitive                  Hide sensitive option values"
-msgstr "        -S, --hide-sensitive                  Hide sensitive option values"
+msgstr "        -S, --hide-sensitive                  隐藏敏感选项的值"
 
 #. L10N: Sending Help -- `neomutt --help send`
 #: usage.c:94 usage.c:253
 #, fuzzy
 msgid "Send an email from the command line"
-msgstr "Send an email from the command line"
+msgstr "从命令行发送邮件"
 
 #: usage.c:95
 #, fuzzy
 msgid "neomutt -a, --attach <file> [...]    Attach files"
-msgstr "neomutt -a, --attach <file> [...]    Attach files"
+msgstr "neomutt -a, --attach <file> [...]    附加文件"
 
 #: usage.c:96
 #, fuzzy
 msgid "        -b, --bcc <address>          Add Bcc: address"
-msgstr "        -b, --bcc <address>          Add Bcc: address"
+msgstr "        -b, --bcc <address>          添加 Bcc: 地址"
 
 #: usage.c:97
 #, fuzzy
 msgid "        -C, --crypto                 Use crypto (signing/encryption)"
-msgstr "        -C, --crypto                 Use crypto (signing/encryption)"
+msgstr "        -C, --crypto                 使用加密功能（签名/加密）"
 
 #: usage.c:98
 #, fuzzy
 msgid "        -c, --cc <address>           Add Cc: address"
-msgstr "        -c, --cc <address>           Add Cc: address"
+msgstr "        -c, --cc <address>           添加 Cc: 地址"
 
 #: usage.c:99
 #, fuzzy
 msgid "        -E, --edit-message           Edit message (draft/include)"
-msgstr "        -E, --edit-message           Edit message (draft/include)"
+msgstr "        -E, --edit-message           编辑邮件（草稿/包含内容）"
 
 #: usage.c:100
 #, fuzzy
 msgid "        -H, --draft <file>           Use draft email file"
-msgstr "        -H, --draft <file>           Use draft email file"
+msgstr "        -H, --draft <file>           使用邮件草稿文件"
 
 #: usage.c:101
 #, fuzzy
 msgid "        -i, --include <file>         Include body file"
-msgstr "        -i, --include <file>         Include body file"
+msgstr "        -i, --include <file>         包含正文文件"
 
 #: usage.c:102
 #, fuzzy
 msgid "        -s, --subject <subject>      Set Subject:"
-msgstr "        -s, --subject <subject>      Set Subject:"
+msgstr "        -s, --subject <subject>      设置 Subject:"
 
 #: usage.c:103
 #, fuzzy
 msgid "        -- <address> [...]           Add To: addresses"
-msgstr "        -- <address> [...]           Add To: addresses"
+msgstr "        -- <address> [...]           添加 To: 地址"
 
 #. L10N: TUI Help -- `neomutt --help tui`
 #: usage.c:106 usage.c:297
 #, fuzzy
 msgid "Start NeoMutt's TUI (Terminal User Interface)"
-msgstr "Start NeoMutt's TUI (Terminal User Interface)"
+msgstr "启动 NeoMutt 的 TUI（终端用户界面）"
 
 #: usage.c:107
 #, fuzzy
 msgid "neomutt                              Start NeoMutt's TUI"
-msgstr "neomutt                              Start NeoMutt's TUI"
+msgstr "neomutt                              启动 NeoMutt 的 TUI"
 
 #: usage.c:108
 #, fuzzy
 msgid "        -f, --folder <mailbox>       Open this mailbox"
-msgstr "        -f, --folder <mailbox>       Open this mailbox"
+msgstr "        -f, --folder <mailbox>       打开此邮箱"
 
 #: usage.c:109
 #, fuzzy
 msgid "        -G, --nntp-browser           Open NNTP browser"
-msgstr "        -G, --nntp-browser           Open NNTP browser"
+msgstr "        -G, --nntp-browser           打开 NNTP 浏览器"
 
 #: usage.c:110
 #, fuzzy
 msgid "        -g, --nntp-server <server>   Use this NNTP server"
-msgstr "        -g, --nntp-server <server>   Use this NNTP server"
+msgstr "        -g, --nntp-server <server>   使用此 NNTP 服务器"
 
 #: usage.c:111
 #, fuzzy
 msgid "        -p, --postponed              Resume postponed email"
-msgstr "        -p, --postponed              Resume postponed email"
+msgstr "        -p, --postponed              恢复已暂存邮件"
 
 #: usage.c:112
 #, fuzzy
 msgid "        -R, --read-only              Open mailbox read-only"
-msgstr "        -R, --read-only              Open mailbox read-only"
+msgstr "        -R, --read-only              以只读方式打开邮箱"
 
 #: usage.c:113
 #, fuzzy
 msgid "        -y, --browser                Open mailbox browser"
-msgstr "        -y, --browser                Open mailbox browser"
+msgstr "        -y, --browser                打开邮箱浏览器"
 
 #: usage.c:114
 #, fuzzy
 msgid "        -Z, --check-new-mail         Check for new mail"
-msgstr "        -Z, --check-new-mail         Check for new mail"
+msgstr "        -Z, --check-new-mail         检查新邮件"
 
 #: usage.c:115
 #, fuzzy
 msgid "        -z, --check-any-mail         Check for any mail"
-msgstr "        -z, --check-any-mail         Check for any mail"
+msgstr "        -z, --check-any-mail         检查是否有邮件"
 
 #: usage.c:119 usage.c:121
 #, fuzzy
 msgid "For detailed help, run:"
-msgstr "For detailed help, run:"
+msgstr "如需详细帮助，请运行："
 
 #: usage.c:134
 #, fuzzy
 msgid "By default NeoMutt loads one system and one user config file,"
-msgstr "By default NeoMutt loads one system and one user config file,"
+msgstr "默认情况下，NeoMutt 会读取一个系统配置文件和一个用户配置文件，"
 
 #: usage.c:135
 #, fuzzy
 msgid "e.g. /etc/neomuttrc and ~/.neomuttrc"
-msgstr "e.g. /etc/neomuttrc and ~/.neomuttrc"
+msgstr "例如 /etc/neomuttrc 和 ~/.neomuttrc"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:138
 #, fuzzy
 msgid "  -n, --no-system-config      Don't read system config file"
-msgstr "  -n, --no-system-config      Don't read system config file"
+msgstr "  -n, --no-system-config      不读取系统配置文件"
 
 #: usage.c:139
 #, fuzzy
 msgid "  -F, --config <file>         Use this user config file"
-msgstr "  -F, --config <file>         Use this user config file"
+msgstr "  -F, --config <file>         使用此用户配置文件"
 
 #: usage.c:140 usage.c:147
 #, fuzzy
 msgid "                              May be used multiple times"
-msgstr "                              May be used multiple times"
+msgstr "                              可以多次使用"
 
 #: usage.c:143
 #, fuzzy
 msgid "These options override the config:"
-msgstr "These options override the config:"
+msgstr "以下选项会覆盖配置："
 
 #: usage.c:144
 #, fuzzy
 msgid "  -m, --mbox-type <type>      Set default mailbox type"
-msgstr "  -m, --mbox-type <type>      Set default mailbox type"
+msgstr "  -m, --mbox-type <type>      设置默认邮箱类型"
 
 #: usage.c:145
 #, fuzzy
 msgid "                              May be: maildir, mbox, mh, mmdf"
-msgstr "                              May be: maildir, mbox, mh, mmdf"
+msgstr "                              可以是：maildir、mbox、mh、mmdf"
 
 #: usage.c:146
 #, fuzzy
 msgid "  -e, --command <command>     Run extra commands"
-msgstr "  -e, --command <command>     Run extra commands"
+msgstr "  -e, --command <command>     运行额外命令"
 
 #: usage.c:150
 #, fuzzy
 msgid "These logging options override the config:"
-msgstr "These logging options override the config:"
+msgstr "以下日志选项会覆盖配置："
 
 #: usage.c:151
 #, fuzzy
 msgid "  -d, --debug-level <level>   Set logging level"
-msgstr "  -d, --debug-level <level>   Set logging level"
+msgstr "  -d, --debug-level <level>   设置日志级别"
 
 #: usage.c:152
 #, fuzzy
 msgid "                              0 (off), 1 (low) .. 5 (high)"
-msgstr "                              0 (off), 1 (low) .. 5 (high)"
+msgstr "                              0（关闭），1（低）.. 5（高）"
 
 #: usage.c:153
 #, fuzzy
 msgid "  -l, --debug-file <file>     Set logging file"
-msgstr "  -l, --debug-file <file>     Set logging file"
+msgstr "  -l, --debug-file <file>     设置日志文件"
 
 #: usage.c:154
 #, fuzzy
 msgid "                              Default file '~/.neomuttdebug0'"
-msgstr "                              Default file '~/.neomuttdebug0'"
+msgstr "                              默认文件 '~/.neomuttdebug0'"
 
 #: usage.c:158 usage.c:160 usage.c:198 usage.c:200 usage.c:235 usage.c:237
 #: usage.c:279 usage.c:281 usage.c:321 usage.c:323
 #, fuzzy
 msgid "Examples:"
-msgstr "Examples:"
+msgstr "示例："
 
 #. L10N: Examples: Filenames may be translated
 #: usage.c:163
@@ -9593,33 +9772,33 @@ msgstr "  neomutt --debug-level 5 --debug-file neolog"
 #: usage.c:176
 #, fuzzy
 msgid "See also:"
-msgstr "See also:"
+msgstr "另请参阅："
 
 #: usage.c:177
 #, fuzzy
 msgid "- Config files: https://neomutt.org/guide/configuration"
-msgstr "- Config files: https://neomutt.org/guide/configuration"
+msgstr "- 配置文件：https://neomutt.org/guide/configuration"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:191
 #, fuzzy
 msgid "  -h, --help           Overview of command line options"
-msgstr "  -h, --help           Overview of command line options"
+msgstr "  -h, --help           命令行选项概览"
 
 #: usage.c:192
 #, fuzzy
 msgid "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
-msgstr "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
+msgstr "  -h, --help <mode>    查看以下模式的详细帮助：shared、help、info、send、tui、all"
 
 #: usage.c:193
 #, fuzzy
 msgid "  -v, --version        NeoMutt version and build parameters"
-msgstr "  -v, --version        NeoMutt version and build parameters"
+msgstr "  -v, --version        NeoMutt 版本和构建参数"
 
 #: usage.c:194
 #, fuzzy
 msgid "  -vv, --license       NeoMutt Copyright and license"
-msgstr "  -vv, --license       NeoMutt Copyright and license"
+msgstr "  -vv, --license       NeoMutt 版权和许可证"
 
 #. L10N: Examples
 #: usage.c:203
@@ -9636,47 +9815,47 @@ msgstr "  neomutt --license"
 #: usage.c:218
 #, fuzzy
 msgid "  -A, --alias <alias> [...]   Lookup email aliases"
-msgstr "  -A, --alias <alias> [...]   Lookup email aliases"
+msgstr "  -A, --alias <alias> [...]   查询电子邮件别名"
 
 #: usage.c:219
 #, fuzzy
 msgid "                              Multiple aliases can be looked up (space-separated)"
-msgstr "                              Multiple aliases can be looked up (space-separated)"
+msgstr "                              可以查询多个别名（以空格分隔）"
 
 #: usage.c:222
 #, fuzzy
 msgid "  -D, --dump-config           Dump all the config options"
-msgstr "  -D, --dump-config           Dump all the config options"
+msgstr "  -D, --dump-config           转储所有配置选项"
 
 #: usage.c:223
 #, fuzzy
 msgid "  -DD, --dump-changed-config  Dump the changed config options"
-msgstr "  -DD, --dump-changed-config  Dump the changed config options"
+msgstr "  -DD, --dump-changed-config  转储已更改的配置选项"
 
 #: usage.c:226
 #, fuzzy
 msgid "  -Q, --query <option> [...]  Query config options"
-msgstr "  -Q, --query <option> [...]  Query config options"
+msgstr "  -Q, --query <option> [...]  查询配置选项"
 
 #: usage.c:227
 #, fuzzy
 msgid "                              Multiple options can be looked up (space-separated)"
-msgstr "                              Multiple options can be looked up (space-separated)"
+msgstr "                              可以查询多个选项（以空格分隔）"
 
 #: usage.c:229
 #, fuzzy
 msgid "Modify the -D and -Q options:"
-msgstr "Modify the -D and -Q options:"
+msgstr "修改 -D 和 -Q 选项："
 
 #: usage.c:230
 #, fuzzy
 msgid "  -O, --with-docs             Add one-liner documentation"
-msgstr "  -O, --with-docs             Add one-liner documentation"
+msgstr "  -O, --with-docs             添加单行说明"
 
 #: usage.c:231
 #, fuzzy
 msgid "  -S, --hide-sensitive        Hide the value of sensitive options"
-msgstr "  -S, --hide-sensitive        Hide the value of sensitive options"
+msgstr "  -S, --hide-sensitive        隐藏敏感选项的值"
 
 #. L10N: Examples
 #: usage.c:240
@@ -9702,88 +9881,88 @@ msgstr "  neomutt --with-docs --query alias_format index_format"
 #: usage.c:256
 #, fuzzy
 msgid "These options can supply everything NeoMutt needs to send an email."
-msgstr "These options can supply everything NeoMutt needs to send an email."
+msgstr "这些选项可以提供 NeoMutt 发送邮件所需的全部信息。"
 
 #: usage.c:257
 #, fuzzy
 msgid "If any parts are missing, NeoMutt will start the TUI to ask for them."
-msgstr "If any parts are missing, NeoMutt will start the TUI to ask for them."
+msgstr "如果缺少任何信息，NeoMutt 会启动 TUI 并向您询问。"
 
 #: usage.c:258
 #, fuzzy
 msgid "Addresses may be used before the options, or after a -- marker."
-msgstr "Addresses may be used before the options, or after a -- marker."
+msgstr "地址可以写在选项之前，也可以写在 -- 标记之后。"
 
 #: usage.c:259
 #, fuzzy
 msgid "Aliases may be used in place of addresses."
-msgstr "Aliases may be used in place of addresses."
+msgstr "可以使用别名代替地址。"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:263
 #, fuzzy
 msgid "  -a, --attach <file> [...]   Attach files"
-msgstr "  -a, --attach <file> [...]   Attach files"
+msgstr "  -a, --attach <file> [...]   附加文件"
 
 #: usage.c:264
 #, fuzzy
 msgid "                              Terminated by -- or another option"
-msgstr "                              Terminated by -- or another option"
+msgstr "                              以 -- 或另一个选项结束"
 
 #: usage.c:265
 #, fuzzy
 msgid "  -b, --bcc <address>         Add Bcc: address"
-msgstr "  -b, --bcc <address>         Add Bcc: address"
+msgstr "  -b, --bcc <address>         添加 Bcc: 地址"
 
 #: usage.c:266
 #, fuzzy
 msgid "  -C, --crypto                Use crypto (signing/encryption)"
-msgstr "  -C, --crypto                Use crypto (signing/encryption)"
+msgstr "  -C, --crypto                使用加密功能（签名/加密）"
 
 #: usage.c:267
 #, fuzzy
 msgid "                              Must be set up in the config file"
-msgstr "                              Must be set up in the config file"
+msgstr "                              必须在配置文件中设置"
 
 #: usage.c:268
 #, fuzzy
 msgid "  -c, --cc <address>          Add Cc: address"
-msgstr "  -c, --cc <address>          Add Cc: address"
+msgstr "  -c, --cc <address>          添加 Cc: 地址"
 
 #: usage.c:269
 #, fuzzy
 msgid "  -E, --edit-message          Edit message (draft/include)"
-msgstr "  -E, --edit-message          Edit message (draft/include)"
+msgstr "  -E, --edit-message          编辑邮件（草稿/包含内容）"
 
 #: usage.c:270
 #, fuzzy
 msgid "                              (supplied by -H or -i)"
-msgstr "                              (supplied by -H or -i)"
+msgstr "                              （由 -H 或 -i 提供）"
 
 #: usage.c:271
 #, fuzzy
 msgid "  -H, --draft <file>          Use draft email file"
-msgstr "  -H, --draft <file>          Use draft email file"
+msgstr "  -H, --draft <file>          使用邮件草稿文件"
 
 #: usage.c:272
 #, fuzzy
 msgid "                              Full email with headers and body"
-msgstr "                              Full email with headers and body"
+msgstr "                              包含邮件头和正文的完整邮件"
 
 #: usage.c:273
 #, fuzzy
 msgid "  -i, --include <file>        Include body file"
-msgstr "  -i, --include <file>        Include body file"
+msgstr "  -i, --include <file>        包含正文文件"
 
 #: usage.c:274
 #, fuzzy
 msgid "  -s, --subject <subject>     Set Subject:"
-msgstr "  -s, --subject <subject>     Set Subject:"
+msgstr "  -s, --subject <subject>     设置 Subject:"
 
 #: usage.c:275
 #, fuzzy
 msgid "  -- <address> [...]          Add To: addresses"
-msgstr "  -- <address> [...]          Add To: addresses"
+msgstr "  -- <address> [...]          添加 To: 地址"
 
 #. L10N: Examples: Filenames and email subjects may be translated
 #: usage.c:284
@@ -9809,68 +9988,68 @@ msgstr "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
 #: usage.c:300
 #, fuzzy
 msgid "Running NeoMutt with no options will read the config and start the TUI."
-msgstr "Running NeoMutt with no options will read the config and start the TUI."
+msgstr "不带选项运行 NeoMutt 将读取配置并启动 TUI。"
 
 #: usage.c:301
 #, fuzzy
 msgid "By default, it will open the Index Dialog with the $spool_file Mailbox."
-msgstr "By default, it will open the Index Dialog with the $spool_file Mailbox."
+msgstr "默认情况下，它会在索引对话框中打开 $spool_file 邮箱。"
 
 #: usage.c:304
 #, fuzzy
 msgid "These options cause NeoMutt to check a mailbox for mail."
-msgstr "These options cause NeoMutt to check a mailbox for mail."
+msgstr "这些选项会让 NeoMutt 检查邮箱中的邮件。"
 
 #: usage.c:305
 #, fuzzy
 msgid "If the condition isn't matched, NeoMutt exits."
-msgstr "If the condition isn't matched, NeoMutt exits."
+msgstr "如果条件不匹配，NeoMutt 将退出。"
 
 #: usage.c:306
 #, fuzzy
 msgid "  -p, --postponed       Resume postponed email"
-msgstr "  -p, --postponed       Resume postponed email"
+msgstr "  -p, --postponed       恢复已暂存邮件"
 
 #: usage.c:307
 #, fuzzy
 msgid "  -Z, --check-new-mail  Check for new mail"
-msgstr "检查信箱是否有新信件"
+msgstr "  -Z, --check-new-mail  检查新邮件"
 
 #: usage.c:308
 #, fuzzy
 msgid "  -z, --check-any-mail  Check for any mail"
-msgstr "检查信箱是否有新信件"
+msgstr "  -z, --check-any-mail  检查是否有邮件"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:312
 #, fuzzy
 msgid "These options change the starting behavior:"
-msgstr "These options change the starting behavior:"
+msgstr "这些选项会更改启动行为："
 
 #: usage.c:313
 #, fuzzy
 msgid "  -f, --folder <mailbox>      Open this mailbox"
-msgstr "  -f, --folder <mailbox>      Open this mailbox"
+msgstr "  -f, --folder <mailbox>      打开此邮箱"
 
 #: usage.c:314
 #, fuzzy
 msgid "  -G, --nntp-browser          Open NNTP browser"
-msgstr "  -G, --nntp-browser          Open NNTP browser"
+msgstr "  -G, --nntp-browser          打开 NNTP 浏览器"
 
 #: usage.c:315
 #, fuzzy
 msgid "  -g, --nntp-server <server>  Use this NNTP server"
-msgstr "  -g, --nntp-server <server>  Use this NNTP server"
+msgstr "  -g, --nntp-server <server>  使用此 NNTP 服务器"
 
 #: usage.c:316
 #, fuzzy
 msgid "  -R, --read-only             Open mailbox read-only"
-msgstr "  -R, --read-only             Open mailbox read-only"
+msgstr "  -R, --read-only             以只读方式打开邮箱"
 
 #: usage.c:317
 #, fuzzy
 msgid "  -y, --browser               Open mailbox browser"
-msgstr "  -y, --browser               Open mailbox browser"
+msgstr "  -y, --browser               打开邮箱浏览器"
 
 #. L10N: Examples: Path may be translated
 #: usage.c:326
@@ -9935,8 +10114,9 @@ msgid "Copyright (C) 2015-2026 Richard Russon and friends"
 msgstr "Copyright (C) 2015-2026 Richard Russon 与其他人"
 
 #: version.c:111
+#, fuzzy
 msgid "NeoMutt is free software, provided without warranty: `neomutt -vv` for details"
-msgstr ""
+msgstr "NeoMutt 是自由软件，不提供任何担保；详情请运行 `neomutt -vv`"
 
 #: version.c:673
 msgid "Compile options:"

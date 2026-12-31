@@ -85,6 +85,7 @@ void alias_set_title(struct MuttWindow *sbar, char *menu_name, char *limit)
   if (len >= (int) sizeof(buf))
     len = sizeof(buf) - 1;
 
+  /* L10N: %s is the current Alias menu filter pattern */
   snprintf(buf + len, sizeof(buf) - len, _("Limit: %s"), limit);
 
   sbar_set_title(sbar, buf);

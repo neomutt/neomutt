@@ -7,11 +7,23 @@
 # Szabolcs Horváth <horvaths@fi.inf.elte.hu>, 2001-2003
 # Róbert Horváth <rob@nyar.eu>, 2022-2023
 #
+# AI-assisted proposals; human review required
+# - mailbox: postafiók for stored mail (evidence: "Mailbox is read-only",
+#   "Mailboxes [%d]")
+# - alias: álnév for a user-defined address shortcut (evidence: "Alias as: ")
+# - limit: szűkítés for restricting displayed items (evidence: "Limit: %s")
+# - message/email: current translations vary by context: "Invalid message
+#   number" uses levél, while "Warning: message contains no From: header" uses
+#   üzenet; review whether a distinction is intended
+# - tag: címke as a listed label ("Tags (comma-separated): "), megjelölés as
+#   the tagging action ("Tag the messages you want to attach"); review the
+#   distinction from a message status flag
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: neomutt-2025-12-11\n"
 "Report-Msgid-Bugs-To: neomutt-devel@neomutt.org\n"
-"POT-Creation-Date: 2026-12-30 14:59+0000\n"
+"POT-Creation-Date: 2026-12-31 01:53+0000\n"
 "PO-Revision-Date: 2023-11-10 21:54+0100\n"
 "Last-Translator: Robert Horvath <rob@nyar.eu>\n"
 "Language-Team: LME Magyaritasok Lista <magyar@lists.linux.hu>\n"
@@ -125,8 +137,9 @@ msgid "Warning: Bad IDN '%s' in alias '%s'"
 msgstr "Figyelem: Hibás IDN '%s' a '%s' álnévben (alias)"
 
 #: alias/commands.c:364
+#, fuzzy
 msgid "Define an alias (name to email address)"
-msgstr ""
+msgstr "E-mail-címhez rendelt álnév meghatározása"
 
 #: alias/commands.c:365
 #, fuzzy
@@ -134,8 +147,9 @@ msgid "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 msgstr "alias [ -group <name> ... ] <key> <address> [,...] [ # <comments> ]"
 
 #: alias/commands.c:368
+#, fuzzy
 msgid "Define a list of alternate email addresses for the user"
-msgstr ""
+msgstr "A felhasználó alternatív e-mail-címeinek listájának meghatározása"
 
 #: alias/commands.c:369
 #, fuzzy
@@ -143,8 +157,9 @@ msgid "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 msgstr "alternates [ -group <name> ... ] <regex> [ <regex> ... ]"
 
 #: alias/commands.c:372
+#, fuzzy
 msgid "Add addresses to an address group"
-msgstr ""
+msgstr "Címek hozzáadása egy címcsoporthoz"
 
 #: alias/commands.c:373
 #, fuzzy
@@ -152,8 +167,9 @@ msgid "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 msgstr "group [ -group <name> ... ] { -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:376
+#, fuzzy
 msgid "Add address to the list of mailing lists"
-msgstr ""
+msgstr "Cím hozzáadása a levelezőlistákhoz"
 
 #: alias/commands.c:377
 #, fuzzy
@@ -161,8 +177,9 @@ msgid "lists [ -group <name> ... ] <regex> [ ... ]"
 msgstr "lists [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:380
+#, fuzzy
 msgid "Add address to the list of subscribed mailing lists"
-msgstr ""
+msgstr "Cím hozzáadása a feliratkozott levelezőlistákhoz"
 
 #: alias/commands.c:381
 #, fuzzy
@@ -170,8 +187,9 @@ msgid "subscribe [ -group <name> ... ] <regex> [ ... ]"
 msgstr "subscribe [ -group <name> ... ] <regex> [ ... ]"
 
 #: alias/commands.c:384
+#, fuzzy
 msgid "Remove an alias definition"
-msgstr ""
+msgstr "Álnév-definíció eltávolítása"
 
 #: alias/commands.c:385
 #, fuzzy
@@ -179,8 +197,9 @@ msgid "unalias { * | <key> ... }"
 msgstr "unalias { * | <key> ... }"
 
 #: alias/commands.c:388
+#, fuzzy
 msgid "Remove addresses from `alternates` list"
-msgstr ""
+msgstr "Címek eltávolítása az `alternates` listáról"
 
 #: alias/commands.c:389
 #, fuzzy
@@ -188,8 +207,9 @@ msgid "unalternates { * | <regex> ... }"
 msgstr "unalternates { * | <regex> ... }"
 
 #: alias/commands.c:392
+#, fuzzy
 msgid "Remove addresses from an address `group`"
-msgstr ""
+msgstr "Címek eltávolítása a `group` címcsoportból"
 
 #: alias/commands.c:393
 #, fuzzy
@@ -197,8 +217,9 @@ msgid "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ...
 msgstr "ungroup [ -group <name> ... ] { * | -rx <regex> ... | -addr <address> ... }"
 
 #: alias/commands.c:396
+#, fuzzy
 msgid "Remove address from the list of mailing lists"
-msgstr ""
+msgstr "Cím eltávolítása a levelezőlistákról"
 
 #: alias/commands.c:397
 #, fuzzy
@@ -206,8 +227,9 @@ msgid "unlists { * | <regex> ... }"
 msgstr "unlists { * | <regex> ... }"
 
 #: alias/commands.c:400
+#, fuzzy
 msgid "Remove address from the list of subscribed mailing lists"
-msgstr ""
+msgstr "Cím eltávolítása a feliratkozott levelezőlistákról"
 
 #: alias/commands.c:401
 #, fuzzy
@@ -295,7 +317,7 @@ msgstr "Lekérdezés"
 msgid "Query command not defined"
 msgstr "A lekérdezés parancs nincs megadva"
 
-#: alias/dlg_query.c:506 alias/functions.c:483 alias/functions.c:502
+#: alias/dlg_query.c:506 alias/functions.c:486 alias/functions.c:505
 msgid "Query: "
 msgstr "Lekérdezés: "
 
@@ -303,30 +325,33 @@ msgstr "Lekérdezés: "
 msgid "Invalid message number"
 msgstr "Érvénytelen levélszám"
 
-#: alias/functions.c:425
+#. L10N: Prompt for an alias pattern used to filter the Alias menu
+#: alias/functions.c:426
 msgid "Limit to addresses matching: "
 msgstr "Szűkítés az illeszkedő címekre: "
 
-#: alias/functions.c:445
+#. L10N: Prompt for an alias pattern used to tag matching addresses
+#: alias/functions.c:447
 msgid "Tag addresses matching: "
 msgstr "Illeszkedő üzenetek megjelölése: "
 
-#: alias/functions.c:462
+#. L10N: Prompt for an alias pattern used to untag matching addresses
+#: alias/functions.c:465
 msgid "Untag addresses matching: "
 msgstr "Illeszkedő üzenetek megjelölésének eltávolítása: "
 
 #. L10N: The highlighted letters must match the "Sort" options
-#: alias/functions.c:583
+#: alias/functions.c:586
 msgid "Rev-Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
 msgstr "Fordítva-rendez á(l)név, né(v), (e)mail, vagy (n)em rendezett?"
 
 #. L10N: The highlighted letters must match the "Rev-Sort" options
-#: alias/functions.c:585
+#: alias/functions.c:588
 msgid "Sort (a)lias, (n)ame, (e)mail or (u)nsorted?"
 msgstr "Rendez á(l)név, né(v), (e)mail, vagy (n)em rendezett?"
 
 #. L10N: These must match the highlighted letters from "Sort" and "Rev-Sort"
-#: alias/functions.c:587
+#: alias/functions.c:590
 msgid "aneu"
 msgstr "lven"
 
@@ -348,8 +373,9 @@ msgstr "%scsoport: hiányzik -rx vagy -addr"
 msgid "%s: warning: bad IDN '%s'"
 msgstr "%s csoport: figyelmeztetés: Hibás IDN '%s'"
 
+#. L10N: %s is the current Alias menu filter pattern
 #. L10N: ask for a limit to apply
-#: alias/gui.c:88 index/functions.c:2555
+#: alias/gui.c:89 index/functions.c:2555
 #, c-format
 msgid "Limit: %s"
 msgstr "Szűkítés: %s"
@@ -367,8 +393,9 @@ msgid "unattachments: invalid disposition"
 msgstr "melléklet-eltávolítások: érvénytelen diszpozíció"
 
 #: attach/commands.c:685
+#, fuzzy
 msgid "Set attachment counting rules"
-msgstr ""
+msgstr "Mellékletszámlálási szabályok beállítása"
 
 #: attach/commands.c:686
 #, fuzzy
@@ -376,8 +403,9 @@ msgid "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 msgstr "attachments { + | - }<disposition> <mime-type> [ <mime-type> ... ] | ?"
 
 #: attach/commands.c:689
+#, fuzzy
 msgid "Map specified MIME types/subtypes to display handlers"
-msgstr ""
+msgstr "Megadott MIME-típusok és altípusok társítása megjelenítőkhöz"
 
 #: attach/commands.c:690
 #, fuzzy
@@ -385,8 +413,9 @@ msgid "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "mime-lookup <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: attach/commands.c:693
+#, fuzzy
 msgid "Remove attachment counting rules"
-msgstr ""
+msgstr "Mellékletszámlálási szabályok eltávolítása"
 
 #: attach/commands.c:694
 #, fuzzy
@@ -394,8 +423,9 @@ msgid "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 msgstr "unattachments { * | { + | - }<disposition> <mime-type> [ ... ] }"
 
 #: attach/commands.c:697
+#, fuzzy
 msgid "Remove custom MIME-type handlers"
-msgstr ""
+msgstr "Egyéni MIME-típus-kezelők eltávolítása"
 
 #: attach/commands.c:698
 #, fuzzy
@@ -453,7 +483,7 @@ msgstr "Többrészes csatolásoknál csak a törlés támogatott"
 #: attach/functions.c:768
 #, fuzzy
 msgid "You may only followup to message/rfc822 parts"
-msgstr "Csak levél/rfc822 részeket lehet visszaküldeni"
+msgstr "Csak message/rfc822 típusú részekre lehet válaszcikket küldeni"
 
 #: attach/functions.c:773 index/functions.c:3707
 msgid "Reply by mail as poster prefers?"
@@ -469,7 +499,7 @@ msgid "Mailcap compose entry requires %%s"
 msgstr "A mailcap-ba \"compose\" bejegyzés szükséges %%s"
 
 #: attach/mutt_attach.c:163 attach/mutt_attach.c:302 compmbox/compress.c:293
-#: compose/functions.c:2532 gui/curs_lib.c:125 index/dlg_index.c:1252
+#: compose/functions.c:2534 gui/curs_lib.c:125 index/dlg_index.c:1252
 #: index/dlg_index.c:1297 pager/dlg_pager.c:445 pager/do_pager.c:166
 #: pager/message.c:326 send/sendlib.c:592
 #, c-format
@@ -540,7 +570,7 @@ msgstr "-- Melléklet: %s"
 #: attach/mutt_attach.c:1009
 #, fuzzy
 msgid "Can't save an attachment onto itself"
-msgstr "Többrészes csatolásokat nem tudom menteni"
+msgstr "A melléklet nem menthető önmagára"
 
 #: attach/mutt_attach.c:1024 attach/mutt_attach.c:1032
 msgid "Write fault"
@@ -589,8 +619,8 @@ msgstr "Nem tudom hogyan kell nyomtatni %s csatolmányokat"
 #, fuzzy, c-format
 msgid "Print attachment?"
 msgid_plural "Print %d attachments?"
-msgstr[0] "Kinyomtassam a mellékletet?"
-msgstr[1] "Kinyomtassam a mellékletet?"
+msgstr[0] "Kinyomtassa a mellékletet?"
+msgstr[1] "Kinyomtassa a(z) %d mellékletet?"
 
 #: attach/recvattach.c:911
 msgid "Structural changes to decrypted attachments are not supported"
@@ -615,7 +645,7 @@ msgstr "Levél visszaküldése. Címzett: "
 #: attach/recvcmd.c:188
 #, fuzzy
 msgid "Bounce messages to: "
-msgstr "Levél visszaküldése. Címzett: "
+msgstr "Levelek visszaküldése ide: "
 
 #: attach/recvcmd.c:200 external.c:124
 msgid "Error parsing address"
@@ -658,7 +688,7 @@ msgstr "Továbbítás mellékletként?"
 #: attach/recvcmd.c:523
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-forward the others?"
-msgstr "Nem lehet kibontani minden kijelölt mellékletet. A többit MIME kódolva küldöd?"
+msgstr "Nem sikerült minden kijelölt melléklet dekódolása.  A többit MIME-mellékletként továbbítsam?"
 
 #: attach/recvcmd.c:645
 msgid "Forward MIME encapsulated?"
@@ -672,7 +702,7 @@ msgstr "Nem tudtam létrehozni: %s"
 #: attach/recvcmd.c:793
 #, fuzzy
 msgid "Can't find any selected messages"
-msgstr "Nem található egyetlen kijelölt levél sem"
+msgstr "Nem található kijelölt üzenet"
 
 #: attach/recvcmd.c:826 send/send.c:1130
 msgid "No mailing lists found"
@@ -681,7 +711,7 @@ msgstr "Nincs levelezőlista"
 #: attach/recvcmd.c:933
 #, fuzzy
 msgid "Can't decode all selected attachments.  MIME-encapsulate the others?"
-msgstr "Nem tudom az összes kijelölt mellékletet visszaalakítani.  A többit MIME-kódolod?"
+msgstr "Nem sikerült minden kijelölt melléklet dekódolása.  A többit MIME-burokba foglaljam?"
 
 #. L10N: You will see this error message if you invoke <compose-to-sender>
 #. when you are on a normal attachment.
@@ -825,8 +855,9 @@ msgstr "Törlés"
 #. It currently has the content:
 #. q:Exit  c:Create  D:Delete  a:Tgl Enabled  p:Prf Encr  ?:Help
 #: autocrypt/dlg_autocrypt.c:103
+#, fuzzy
 msgid "Tgl Enabled"
-msgstr ""
+msgstr "Eng./tilt."
 
 #. L10N: Autocrypt Account Menu Help line:
 #. toggle "prefer-encrypt" on an account
@@ -845,15 +876,16 @@ msgstr "Autocrypt Fiókok"
 #. L10N: Autocrypt Account menu.
 #. flag that an account is enabled
 #: autocrypt/expando.c:61
+#, fuzzy
 msgid "enabled"
-msgstr ""
+msgstr "engedélyezve"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account is disabled
 #: autocrypt/expando.c:67
 #, fuzzy
 msgid "disabled"
-msgstr "[Tiltva]"
+msgstr "letiltva"
 
 #. L10N: Autocrypt Account menu.
 #. flag that an account has prefer-encrypt set
@@ -955,7 +987,7 @@ msgstr "Ugrás"
 #: browser/dlg_browser.c:115 browser/dlg_browser.c:129
 #, fuzzy
 msgid "Limit"
-msgstr "Szűkítés: %s"
+msgstr "Szűkítés"
 
 #: browser/dlg_browser.c:125
 msgid "List"
@@ -996,12 +1028,12 @@ msgstr "Postafiókok [%d]"
 #: browser/dlg_browser.c:605
 #, fuzzy, c-format
 msgid "Subscribed [%s], Limit: %s"
-msgstr "Feliratkozva [%s], Fájlmaszk: %s"
+msgstr "Feliratkozott [%s], szűkítés: %s"
 
 #: browser/dlg_browser.c:610
 #, fuzzy, c-format
 msgid "Directory [%s], Limit: %s"
-msgstr "Könyvtár [%s], Fájlmaszk: %s"
+msgstr "Könyvtár [%s], szűkítés: %s"
 
 #: browser/dlg_browser.c:691
 msgid "Can't attach a directory"
@@ -1014,7 +1046,7 @@ msgstr "Az új fájl neve: "
 #: browser/functions.c:320
 #, fuzzy
 msgid "No newsgroups match the browser limit"
-msgstr "Nincs a fájlmaszknak megfelelő hírcsoport"
+msgstr "Egy hírcsoport sem felel meg a böngészőben érvényes szűkítésnek"
 
 #: browser/functions.c:321 sidebar/functions_fuzzy.c:190
 #: sidebar/functions_sidebar.c:464
@@ -1024,7 +1056,7 @@ msgstr "Nincs egy postafiók sem"
 #: browser/functions.c:432 browser/functions.c:898 browser/functions.c:984
 #, fuzzy
 msgid "No files match the browser limit"
-msgstr "Nincs a fájlmaszknak megfelelő fájl"
+msgstr "Egy fájl sem felel meg a böngészőben érvényes szűkítésnek"
 
 #: browser/functions.c:447
 msgid "Can't view a directory"
@@ -1057,7 +1089,7 @@ msgstr "Nem lehet törölni a jelenleg kijelölt postafiókot"
 #: browser/functions.c:809
 #, fuzzy, c-format
 msgid "Really delete %d tagged mailboxes?"
-msgstr "Valóban törli a \"%s\" postafiókot?"
+msgstr "Biztosan törli a(z) %d megjelölt postafiókot?"
 
 #: browser/functions.c:814
 #, c-format
@@ -1075,7 +1107,7 @@ msgstr "Postafiók törlése sikertelen"
 #: browser/functions.c:831
 #, fuzzy, c-format
 msgid "%d mailboxes deleted"
-msgstr "Postafiók törölve"
+msgstr "%d postafiók törölve"
 
 #: browser/functions.c:833
 msgid "Mailbox deleted"
@@ -1084,7 +1116,7 @@ msgstr "Postafiók törölve"
 #: browser/functions.c:848
 #, fuzzy
 msgid "Limit: "
-msgstr "Szűkítés: %s"
+msgstr "Szűkítés: "
 
 #: browser/functions.c:1203
 msgid "Rename is only supported for IMAP mailboxes"
@@ -1116,40 +1148,40 @@ msgid "Unsubscribe pattern: "
 msgstr "Leiratkozás minta: "
 
 #: browser/functions.c:1421
-#, c-format
+#, fuzzy, c-format
 msgid "$folder directory does not exist: %s"
-msgstr ""
+msgstr "A $folder könyvtár nem létezik: %s"
 
 #. L10N: Neomutt doesn't support `-X=VALUE` or `--OPTION=VALUE`
 #. Use `-X VALUE` or `--OPTION VALUE` instead
 #: cli/parse.c:163
-#, c-format
+#, fuzzy, c-format
 msgid "Invalid option syntax: %s (use space instead of '=')"
-msgstr ""
+msgstr "Érvénytelen kapcsolószintaxis: %s (az '=' helyett szóközt használjon)"
 
 #. L10N: e.g. `neomutt -X`
 #: cli/parse.c:438
 #, fuzzy, c-format
 msgid "Invalid option: -%c"
-msgstr "Érvénytelen nagyszám: %s"
+msgstr "Érvénytelen kapcsoló: -%c"
 
 #. L10N: e.g. `neomutt --foobar`
 #: cli/parse.c:443
 #, fuzzy, c-format
 msgid "Invalid option: %s"
-msgstr "Érvénytelen nagyszám: %s"
+msgstr "Érvénytelen kapcsoló: %s"
 
 #. L10N: e.g. `neomutt -F`
 #: cli/parse.c:451
-#, c-format
+#, fuzzy, c-format
 msgid "Option -%c requires an argument"
-msgstr ""
+msgstr "A -%c kapcsoló argumentumot igényel"
 
 #. L10N: e.g. `neomutt --config`
 #: cli/parse.c:456
 #, fuzzy, c-format
 msgid "Option %s requires an argument"
-msgstr "A '%s' opció elavult"
+msgstr "A(z) %s kapcsoló argumentumot igényel"
 
 #: color/commands.c:180
 #, c-format
@@ -1188,8 +1220,9 @@ msgid "%s: invalid number: %s"
 msgstr "%s: érvénytelen szám: %s"
 
 #: color/commands.c:574
+#, fuzzy
 msgid "Define colors for the user interface"
-msgstr ""
+msgstr "A felhasználói felület színeinek meghatározása"
 
 #: color/commands.c:575
 #, fuzzy
@@ -1197,8 +1230,9 @@ msgid "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 msgstr "color <object> [ <attribute> ... ] <fg> <bg> [ <regex> [ <num> ]]"
 
 #: color/commands.c:578
+#, fuzzy
 msgid "Deprecated: Use `color` instead"
-msgstr ""
+msgstr "Elavult: használja helyette a `color` parancsot"
 
 #: color/commands.c:579
 #, fuzzy
@@ -1206,8 +1240,9 @@ msgid "mono <object> <attribute> [ <pattern> | <regex> ]"
 msgstr "mono <object> <attribute> [ <pattern> | <regex> ]"
 
 #: color/commands.c:582
+#, fuzzy
 msgid "Remove a `color` definition"
-msgstr ""
+msgstr "`color` definíció eltávolítása"
 
 #: color/commands.c:583
 #, fuzzy
@@ -1215,8 +1250,9 @@ msgid "uncolor <object> { * | <pattern> ... }"
 msgstr "uncolor <object> { * | <pattern> ... }"
 
 #: color/commands.c:586
+#, fuzzy
 msgid "Deprecated: Use `uncolor` instead"
-msgstr ""
+msgstr "Elavult: használja helyette az `uncolor` parancsot"
 
 #: color/commands.c:587
 #, fuzzy
@@ -1267,8 +1303,9 @@ msgid "%s: no such attribute"
 msgstr "%s: nincs ilyen attribútum"
 
 #: commands/commands.c:46
+#, fuzzy
 msgid "Change NeoMutt's current working directory"
-msgstr ""
+msgstr "A NeoMutt aktuális munkakönyvtárának módosítása"
 
 #: commands/commands.c:47
 #, fuzzy
@@ -1276,8 +1313,9 @@ msgid "cd [ <directory> ]"
 msgstr "cd [ <directory> ]"
 
 #: commands/commands.c:50
+#, fuzzy
 msgid "Print a message to the status line"
-msgstr ""
+msgstr "Üzenet kiírása az állapotsorra"
 
 #: commands/commands.c:51
 #, fuzzy
@@ -1285,8 +1323,9 @@ msgid "echo <message>"
 msgstr "echo <message>"
 
 #: commands/commands.c:54
+#, fuzzy
 msgid "Stop reading current config file"
-msgstr ""
+msgstr "Az aktuális konfigurációs fájl olvasásának leállítása"
 
 #: commands/commands.c:55
 #, fuzzy
@@ -1294,126 +1333,142 @@ msgid "finish"
 msgstr "finish"
 
 #: commands/commands.c:58
+#, fuzzy
 msgid "List Expando format strings"
-msgstr ""
+msgstr "Expando-formátumsztringek listázása"
 
-#: commands/commands.c:59
+#. L10N: This is the literal command name and must not be translated.
+#: commands/commands.c:60
+#, fuzzy
 msgid "formats"
-msgstr ""
-
-#: commands/commands.c:62
-msgid "Conditionally include config commands if symbol defined"
-msgstr ""
+msgstr "formats"
 
 #: commands/commands.c:63
+#, fuzzy
+msgid "Conditionally include config commands if symbol defined"
+msgstr "Konfigurációs parancsok feltételes beolvasása, ha a szimbólum definiált"
+
+#: commands/commands.c:64
 #, fuzzy
 msgid "ifdef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifdef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:66
-msgid "Conditionally include if symbol is not defined"
-msgstr ""
-
 #: commands/commands.c:67
+#, fuzzy
+msgid "Conditionally include if symbol is not defined"
+msgstr "Feltételes beolvasás, ha a szimbólum nincs definiálva"
+
+#: commands/commands.c:68
 #, fuzzy
 msgid "ifndef <symbol> '<config-command> [ <args> ... ]'"
 msgstr "ifndef <symbol> '<config-command> [ <args> ... ]'"
 
-#: commands/commands.c:70
-msgid "Define a list of mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:71
+#, fuzzy
+msgid "Define a list of mailboxes to watch"
+msgstr "Figyelendő postafiókok listájának meghatározása"
+
+#: commands/commands.c:72
 #, fuzzy
 msgid "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 msgstr "mailboxes [ -label <label> ] [ -notify ] [ -poll ] <mailbox> [ ... ]"
 
-#: commands/commands.c:74
-msgid "Define a list of labelled mailboxes to watch"
-msgstr ""
-
 #: commands/commands.c:75
+#, fuzzy
+msgid "Define a list of labelled mailboxes to watch"
+msgstr "Figyelendő címkézett postafiókok listájának meghatározása"
+
+#: commands/commands.c:76
 #, fuzzy
 msgid "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 msgstr "named-mailboxes [ -notify ] [ -poll ] <label> <mailbox> [ ... ]"
 
-#: commands/commands.c:78
-msgid "Reset a config option to its initial value"
-msgstr ""
-
 #: commands/commands.c:79
+#, fuzzy
+msgid "Reset a config option to its initial value"
+msgstr "Konfigurációs beállítás visszaállítása a kezdeti értékére"
+
+#: commands/commands.c:80
 #, fuzzy
 msgid "reset <variable> [ <variable> ... ]"
 msgstr "reset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:82
-msgid "Set a config variable"
-msgstr ""
-
 #: commands/commands.c:83
+#, fuzzy
+msgid "Set a config variable"
+msgstr "Konfigurációs változó beállítása"
+
+#: commands/commands.c:84
 #, fuzzy
 msgid "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 msgstr "set [ no | inv | & ] <variable> [?] | <variable> [=|+=|-=] <value> [...]"
 
-#: commands/commands.c:86
-msgid "Set an environment variable"
-msgstr ""
-
 #: commands/commands.c:87
+#, fuzzy
+msgid "Set an environment variable"
+msgstr "Környezeti változó beállítása"
+
+#: commands/commands.c:88
 #, fuzzy
 msgid "setenv { <variable>? | <variable>=<value> }"
 msgstr "setenv { <variable>? | <variable>=<value> }"
 
-#: commands/commands.c:90
-msgid "Read and execute commands from a config file"
-msgstr ""
-
 #: commands/commands.c:91
+#, fuzzy
+msgid "Read and execute commands from a config file"
+msgstr "Parancsok beolvasása és végrehajtása konfigurációs fájlból"
+
+#: commands/commands.c:92
 #, fuzzy
 msgid "source <filename> [ <filename> ... ]"
 msgstr "source <filename> [ <filename> ... ]"
 
-#: commands/commands.c:94
-msgid "Toggle the value of a boolean/quad config option"
-msgstr ""
-
 #: commands/commands.c:95
+#, fuzzy
+msgid "Toggle the value of a boolean/quad config option"
+msgstr "Logikai/négyállapotú konfigurációs beállítás értékének átváltása"
+
+#: commands/commands.c:96
 #, fuzzy
 msgid "toggle <variable> [ ... ]"
 msgstr "toggle <variable> [ ... ]"
 
-#: commands/commands.c:98
-msgid "Remove mailboxes from the watch list"
-msgstr ""
-
 #: commands/commands.c:99
+#, fuzzy
+msgid "Remove mailboxes from the watch list"
+msgstr "Postafiókok eltávolítása a figyelési listáról"
+
+#: commands/commands.c:100
 #, fuzzy
 msgid "unmailboxes { * | <mailbox> ... }"
 msgstr "unmailboxes { * | <mailbox> ... }"
 
-#: commands/commands.c:102
-msgid "Reset a config option to false/empty"
-msgstr ""
-
 #: commands/commands.c:103
+#, fuzzy
+msgid "Reset a config option to false/empty"
+msgstr "Konfigurációs beállítás visszaállítása hamis/üres értékre"
+
+#: commands/commands.c:104
 #, fuzzy
 msgid "unset <variable> [ <variable> ... ]"
 msgstr "unset <variable> [ <variable> ... ]"
 
-#: commands/commands.c:106
-msgid "Unset an environment variable"
-msgstr ""
-
 #: commands/commands.c:107
+#, fuzzy
+msgid "Unset an environment variable"
+msgstr "Környezeti változó törlése"
+
+#: commands/commands.c:108
 #, fuzzy
 msgid "unsetenv <variable>"
 msgstr "unsetenv <variable>"
 
-#: commands/commands.c:110
-msgid "Show NeoMutt version and build information"
-msgstr ""
-
 #: commands/commands.c:111
+#, fuzzy
+msgid "Show NeoMutt version and build information"
+msgstr "A NeoMutt verzió- és buildinformációinak megjelenítése"
+
+#: commands/commands.c:112
 #, fuzzy
 msgid "version"
 msgstr "version"
@@ -1431,7 +1486,7 @@ msgstr "Nem tudok opciót keresni a '%s' paranccsal "
 #: commands/setenv.c:152 commands/setenv.c:160
 #, fuzzy, c-format
 msgid "%s: invalid variable name '%s'"
-msgstr "%s: érvénytelen szám: %s"
+msgstr "%s: érvénytelen változónév: '%s'"
 
 #: commands/setenv.c:176 parse/set.c:566
 msgid "Can't use a prefix when querying a variable"
@@ -1453,9 +1508,9 @@ msgid "Error: Cyclic sourcing of configuration file '%s'"
 msgstr "Hiba: Az alábbi konfigurációs fájl ciklikusan lett feldolgozva '%s'"
 
 #: commands/source.c:186
-#, c-format
+#, fuzzy, c-format
 msgid "Command '%s' exited with status %d"
-msgstr ""
+msgstr "A(z) '%s' parancs %d állapotkóddal fejeződött be"
 
 #: commands/source.c:196
 #, c-format
@@ -1485,8 +1540,9 @@ msgid "source: file %s could not be sourced"
 msgstr "feldolgozás: a %s file-t nem sikerült feldolgozni"
 
 #: compmbox/compress.c:65
+#, fuzzy
 msgid "Define command to append to a compressed mailbox"
-msgstr ""
+msgstr "Parancs megadása tömörített postafiókhoz való hozzáfűzéshez"
 
 #: compmbox/compress.c:66
 #, fuzzy
@@ -1494,8 +1550,9 @@ msgid "append-hook <regex> <shell-command>"
 msgstr "append-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:69
+#, fuzzy
 msgid "Define command to close a compressed mailbox"
-msgstr ""
+msgstr "Parancs megadása tömörített postafiók bezárásához"
 
 #: compmbox/compress.c:70
 #, fuzzy
@@ -1503,8 +1560,9 @@ msgid "close-hook <regex> <shell-command>"
 msgstr "close-hook <regex> <shell-command>"
 
 #: compmbox/compress.c:73
+#, fuzzy
 msgid "Define command to open a compressed mailbox"
-msgstr ""
+msgstr "Parancs megadása tömörített postafiók megnyitásához"
 
 #: compmbox/compress.c:74
 #, fuzzy
@@ -1652,13 +1710,13 @@ msgstr "Nem hagyhatja el a csoportot egyetlen csatolmánnyal"
 #: compose/functions.c:764
 #, fuzzy
 msgid "Selected attachments must be siblings"
-msgstr "Aktuális melléklet beállítások:"
+msgstr "A kijelölt mellékleteknek egymás mellett kell lenniük"
 
-#: compose/functions.c:805 compose/functions.c:1901 compose/functions.c:1920
+#: compose/functions.c:805 compose/functions.c:1903 compose/functions.c:1922
 msgid "Attachment is already at bottom"
 msgstr "A melléklet elérte a végét"
 
-#: compose/functions.c:805 compose/functions.c:1960
+#: compose/functions.c:805 compose/functions.c:1962
 msgid "Attachment is already at top"
 msgstr "A melléklet a legelején van"
 
@@ -1677,170 +1735,172 @@ msgstr[1] "A kiválasztott fájlok csatolása..."
 msgid "Unable to attach %s"
 msgstr "%s nem csatolható"
 
-#: compose/functions.c:1153
+#. L10N: Prompt for the mailbox containing the message to attach
+#: compose/functions.c:1154
 msgid "Open mailbox to attach message from"
 msgstr "Postafiók megnyitása levél csatolásához"
 
-#: compose/functions.c:1164
+#. L10N: Prompt for the newsgroup containing the message to attach
+#: compose/functions.c:1166
 msgid "Open newsgroup to attach message from"
 msgstr "Hírcsoport megnyitása a küldő csatolásával"
 
-#: compose/functions.c:1218 main.c:1620
+#: compose/functions.c:1220 main.c:1620
 #, c-format
 msgid "Unable to open mailbox %s"
 msgstr "Nem tudom megnyitni a %s postafiókot"
 
-#: compose/functions.c:1229
+#: compose/functions.c:1231
 msgid "No messages in that folder"
 msgstr "Nincs levél ebben a postafiókban"
 
-#: compose/functions.c:1238
+#: compose/functions.c:1240
 msgid "Tag the messages you want to attach"
 msgstr "Jelöld meg a csatolandó levelet"
 
-#: compose/functions.c:1275
+#: compose/functions.c:1277
 msgid "Unable to attach"
 msgstr "Nem lehet csatolni"
 
-#: compose/functions.c:1452
+#: compose/functions.c:1454
 msgid "Content-ID can only contain the characters: -.0-9@A-Z_a-z"
 msgstr "A 'Content-ID' csak az alábbi karaktereket tartalmazhatja: -.0-9@A-Z_a-z"
 
-#: compose/functions.c:1571
+#: compose/functions.c:1573
 msgid "Invalid encoding"
 msgstr "Érvénytelen kódolás"
 
-#: compose/functions.c:1628
+#: compose/functions.c:1630
 msgid "Empty 'Content-Language'"
 msgstr "Üres 'Tartalom-nyelve' ('Content-language') mező"
 
-#: compose/functions.c:1724
+#: compose/functions.c:1726
 msgid "Can't filter multipart attachments"
 msgstr "Nem tudom szűrni a többrészes csatolmányokat"
 
-#: compose/functions.c:1767
+#: compose/functions.c:1769
 msgid "Can't get multipart attachments"
 msgstr "Nem tudom betölteni a többrészes csatolmányokat"
 
-#: compose/functions.c:1799
+#: compose/functions.c:1801
 #, fuzzy
 msgid "Grouping 'alternatives' requires at least 2 selected attachments"
-msgstr "Legalább 2 üzenet megjelölése szükséges a 'alternatívák' ('alternatives') csoportosításhoz"
+msgstr "Az 'alternatives' csoportosításhoz legalább 2 mellékletet ki kell jelölni"
 
-#: compose/functions.c:1820
+#: compose/functions.c:1822
 #, fuzzy
 msgid "Grouping 'multilingual' requires at least 2 selected attachments"
-msgstr "Legalább 2 üzenet megjelölése szükséges a 'többnyelvű' ('multilingual') csoportosításhoz"
+msgstr "A 'multilingual' csoportosításhoz legalább 2 mellékletet ki kell jelölni"
 
-#: compose/functions.c:1834
+#: compose/functions.c:1836
 msgid "Not all parts have 'Content-Language' set, continue?"
 msgstr "Nem mindegyik részhez lett 'Tartalom-Nyelv' ('Content-Language') beállítva, folytassuk?"
 
-#: compose/functions.c:1838
+#: compose/functions.c:1840
 msgid "Not sending this message"
 msgstr "Nem küldöm el ezt az üzenetet"
 
-#: compose/functions.c:1860
+#: compose/functions.c:1862
 #, fuzzy
 msgid "Grouping 'related' requires at least 2 selected attachments"
-msgstr "Legalább 2 üzenet megjelölése szükséges a 'kapcsolódó' ('related') csoportosításhoz"
+msgstr "A 'related' csoportosításhoz legalább 2 mellékletet ki kell jelölni"
 
-#: compose/functions.c:1907 compose/functions.c:1965
+#: compose/functions.c:1909 compose/functions.c:1967
 msgid "Attachment can't be moved out of group"
 msgstr "A mellékletet nem lehet a csoportból kimozgatni"
 
-#: compose/functions.c:1994
+#: compose/functions.c:1996
 msgid "New file: "
 msgstr "Új fájl: "
 
-#: compose/functions.c:2014
+#: compose/functions.c:2016
 msgid "Content-Type is of the form base/sub"
 msgstr "A tartalom-típus alaptípus/altípus formátumú"
 
-#: compose/functions.c:2021
+#: compose/functions.c:2023
 #, c-format
 msgid "Unknown Content-Type %s"
 msgstr "%s ismeretlen tartalom-típus"
 
-#: compose/functions.c:2029
+#: compose/functions.c:2031
 #, c-format
 msgid "Can't create file %s"
 msgstr "Nem lehet a(z) %s fájlt létrehozni"
 
-#: compose/functions.c:2036
+#: compose/functions.c:2038
 msgid "Error attaching file"
 msgstr "Hiba a file csatolásakor"
 
-#: compose/functions.c:2086
+#: compose/functions.c:2088
 msgid "Can't print multipart attachments"
 msgstr "Nem tudom a többrészes csatolmányokat megjeleníteni"
 
-#: compose/functions.c:2117
+#: compose/functions.c:2119
 msgid "Send attachment with name: "
 msgstr "Melléklet küldése névvel: "
 
-#: compose/functions.c:2150
+#: compose/functions.c:2152
 msgid "Can't save multipart attachments"
 msgstr "Többrészes csatolásokat nem tudom menteni"
 
-#: compose/functions.c:2227
+#: compose/functions.c:2229
 msgid "Recoding only affects text attachments"
 msgstr "Az újrakódolás csak a szöveg mellékleteket érinti"
 
-#: compose/functions.c:2236
+#: compose/functions.c:2238
 msgid "The current attachment won't be converted"
 msgstr "Ez a melléklet nem lesz konvertálva"
 
-#: compose/functions.c:2238
+#: compose/functions.c:2240
 msgid "The current attachment will be converted"
 msgstr "Ez a melléklet konvertálva lesz"
 
-#: compose/functions.c:2296
+#: compose/functions.c:2298
 msgid "Attachment is not 'multipart'"
 msgstr "A melléklet nem többrészes"
 
-#: compose/functions.c:2416 send/send.c:2673
+#: compose/functions.c:2418 send/send.c:2673
 #, c-format
 msgid "Bad IDN in '%s': '%s'"
 msgstr "Hibás IDN '%s': '%s'"
 
-#: compose/functions.c:2450
+#: compose/functions.c:2452
 msgid "Can't edit multipart attachments"
 msgstr "Nem tudom szerkeszteni a többrészes mellékleteket"
 
-#: compose/functions.c:2572
+#: compose/functions.c:2574
 msgid "Can't rename multipart attachments"
 msgstr "Nem tudom átnevezni a többrészes mellékleteket"
 
-#: compose/functions.c:2579
+#: compose/functions.c:2581
 msgid "Rename to: "
 msgstr "Átnevezés: "
 
 #. L10N: "stat" is a system call. Do "man 2 stat" for more information.
-#: compose/functions.c:2587 convert/content_info.c:224 editmsg.c:102
+#: compose/functions.c:2589 convert/content_info.c:224 editmsg.c:102
 #: editmsg.c:135 editmsg.c:154
 #, c-format
 msgid "Can't stat %s: %s"
 msgstr "%s nem olvasható: %s"
 
-#: compose/functions.c:2626
+#: compose/functions.c:2628
 msgid "Save a copy of this message?"
 msgstr "Mented egy másolatát a levélnek?"
 
-#: compose/functions.c:2653
+#: compose/functions.c:2655
 msgid "Write message to mailbox"
 msgstr "Levél mentése postafiókba"
 
-#: compose/functions.c:2657
+#: compose/functions.c:2659
 #, c-format
 msgid "Writing message to %s ..."
 msgstr "Levél mentése %s-ba ..."
 
-#: compose/functions.c:2665
+#: compose/functions.c:2667
 msgid "Message written"
 msgstr "Levél elmentve"
 
-#: compose/functions.c:2743
+#: compose/functions.c:2745
 msgid "Save (postpone) draft message?"
 msgstr "Piszkozat üzenet mentése (későbbre halasztás)"
 
@@ -1877,13 +1937,13 @@ msgstr "Ez az üzenet vége"
 #: hcache/config.c:73 hcache/config.c:108
 #, fuzzy, c-format
 msgid "Invalid value for %s"
-msgstr "A(z) %s opció érvénytelen értéket (%s) tartalmaz"
+msgstr "Érvénytelen érték: %s"
 
 #: config/bool.c:78 config/enum.c:67 config/quad.c:89 config/sort.c:117
 #: hcache/config.c:86 hcache/config.c:121
 #, fuzzy, c-format
 msgid "Choose from: %s"
-msgstr "   kezdete: %s"
+msgstr "Válasszon ezek közül: %s"
 
 #: config/bool.c:135
 #, c-format
@@ -2415,8 +2475,9 @@ msgid "tag transform '%s' already registered as '%s'"
 msgstr "'%s' megjelőléses transzformáció már '%s'-ként regisztrálva van"
 
 #: email/commands.c:224
+#, fuzzy
 msgid "Set preference order for multipart alternatives"
-msgstr ""
+msgstr "Többrészes alternatívák előnyben részesítési sorrendjének beállítása"
 
 #: email/commands.c:225
 #, fuzzy
@@ -2424,8 +2485,9 @@ msgid "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "alternative-order <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:228
+#, fuzzy
 msgid "Automatically display specified MIME types inline"
-msgstr ""
+msgstr "Megadott MIME-típusok automatikus megjelenítése a szövegben"
 
 #: email/commands.c:229
 #, fuzzy
@@ -2433,8 +2495,9 @@ msgid "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 msgstr "auto-view <mime-type>[/<mime-subtype> ] [ ... ]"
 
 #: email/commands.c:232
+#, fuzzy
 msgid "Define custom order of headers displayed"
-msgstr ""
+msgstr "Megjelenített fejlécek egyéni sorrendjének meghatározása"
 
 #: email/commands.c:233
 #, fuzzy
@@ -2442,8 +2505,9 @@ msgid "header-order <header> [ <header> ... ]"
 msgstr "header-order <header> [ <header> ... ]"
 
 #: email/commands.c:236
+#, fuzzy
 msgid "Hide specified headers when displaying messages"
-msgstr ""
+msgstr "Megadott fejlécek elrejtése az üzenetek megjelenítésekor"
 
 #: email/commands.c:237
 #, fuzzy
@@ -2451,8 +2515,9 @@ msgid "ignore <string> [ <string> ...]"
 msgstr "ignore <string> [ <string> ...]"
 
 #: email/commands.c:240
+#, fuzzy
 msgid "Permit specific header-fields in mailto URL processing"
-msgstr ""
+msgstr "Meghatározott fejlécmezők engedélyezése a mailto URL-ek feldolgozásakor"
 
 #: email/commands.c:241
 #, fuzzy
@@ -2460,8 +2525,9 @@ msgid "mailto-allow { * | <header-field> ... }"
 msgstr "mailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:244
+#, fuzzy
 msgid "Remove a spam detection rule"
-msgstr ""
+msgstr "Levélszemét-észlelési szabály eltávolítása"
 
 #: email/commands.c:245
 #, fuzzy
@@ -2469,8 +2535,9 @@ msgid "nospam { * | <regex> }"
 msgstr "nospam { * | <regex> }"
 
 #: email/commands.c:248
+#, fuzzy
 msgid "Set a score value on emails matching a pattern"
-msgstr ""
+msgstr "Pontszám beállítása a mintára illeszkedő levelekhez"
 
 #: email/commands.c:249
 #, fuzzy
@@ -2478,8 +2545,9 @@ msgid "score <pattern> <value>"
 msgstr "score <pattern> <value>"
 
 #: email/commands.c:252
+#, fuzzy
 msgid "Define rules to parse spam detection headers"
-msgstr ""
+msgstr "Levélszemét-észlelési fejlécek feldolgozási szabályainak meghatározása"
 
 #: email/commands.c:253
 #, fuzzy
@@ -2487,8 +2555,9 @@ msgid "spam <regex> [ <format> ]"
 msgstr "spam <regex> [ <format> ]"
 
 #: email/commands.c:256
+#, fuzzy
 msgid "Define expandos tags"
-msgstr ""
+msgstr "Expando-címkék meghatározása"
 
 #: email/commands.c:257
 #, fuzzy
@@ -2496,8 +2565,9 @@ msgid "tag-formats <tag> <format-string> [ ... ] }"
 msgstr "tag-formats <tag> <format-string> [ ... ] }"
 
 #: email/commands.c:260
+#, fuzzy
 msgid "Rules to transform tags into icons"
-msgstr ""
+msgstr "Címkék ikonokká alakításának szabályai"
 
 #: email/commands.c:261
 #, fuzzy
@@ -2505,8 +2575,9 @@ msgid "tag-transforms <tag> <transformed-string> [ ... ]"
 msgstr "tag-transforms <tag> <transformed-string> [ ... ]"
 
 #: email/commands.c:264
+#, fuzzy
 msgid "Remove MIME types from preference order"
-msgstr ""
+msgstr "MIME-típusok eltávolítása az előnyben részesítési sorrendből"
 
 #: email/commands.c:265
 #, fuzzy
@@ -2514,8 +2585,9 @@ msgid "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unalternative-order { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:268
+#, fuzzy
 msgid "Remove MIME types from `auto-view` list"
-msgstr ""
+msgstr "MIME-típusok eltávolítása az `auto-view` listáról"
 
 #: email/commands.c:269
 #, fuzzy
@@ -2523,8 +2595,9 @@ msgid "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 msgstr "unauto-view { * | [ <mime-type>[/<mime-subtype> ] ... ] }"
 
 #: email/commands.c:272
+#, fuzzy
 msgid "Remove header from `header-order` list"
-msgstr ""
+msgstr "Fejléc eltávolítása a `header-order` listáról"
 
 #: email/commands.c:273
 #, fuzzy
@@ -2532,8 +2605,9 @@ msgid "unheader-order { * | <header> ... }"
 msgstr "unheader-order { * | <header> ... }"
 
 #: email/commands.c:276
+#, fuzzy
 msgid "Remove a header from the `header-order` list"
-msgstr ""
+msgstr "Fejléc eltávolítása a `header-order` listáról"
 
 #: email/commands.c:277
 #, fuzzy
@@ -2541,8 +2615,9 @@ msgid "unignore { * | <string> ... }"
 msgstr "unignore { * | <string> ... }"
 
 #: email/commands.c:280
+#, fuzzy
 msgid "Disallow header-fields in mailto processing"
-msgstr ""
+msgstr "Fejlécmezők tiltása a mailto feldolgozásakor"
 
 #: email/commands.c:281
 #, fuzzy
@@ -2550,8 +2625,9 @@ msgid "unmailto-allow { * | <header-field> ... }"
 msgstr "unmailto-allow { * | <header-field> ... }"
 
 #: email/commands.c:284
+#, fuzzy
 msgid "Remove scoring rules for matching patterns"
-msgstr ""
+msgstr "Illeszkedési minták pontozási szabályainak eltávolítása"
 
 #: email/commands.c:285
 #, fuzzy
@@ -2765,7 +2841,7 @@ msgstr "nem lehet újra megnyitni a memória folyamot"
 #: email/handler.c:1461
 #, fuzzy
 msgid "failed to re-open temporary file"
-msgstr "Nem lehet megnyitni átmeneti fájlt"
+msgstr "Az ideiglenes fájlt nem sikerült újra megnyitni"
 
 #: email/handler.c:1759
 msgid "Error: multipart/signed has no protocol"
@@ -2839,7 +2915,7 @@ msgstr "mailcap bejegyzés a(z) %s típushoz nem található"
 #: email/mailcap.c:539
 #, fuzzy, c-format
 msgid "mailcap entry with field '%s' for type %s not found"
-msgstr "mailcap bejegyzés a(z) %s típushoz nem található"
+msgstr "Nem található '%s' mezőjű mailcap-bejegyzés a(z) %s típushoz"
 
 #: email/parse.c:1750
 msgid "multipart message has no boundary parameter"
@@ -3066,13 +3142,13 @@ msgstr "Érvénytelen időszak: '%c', 'ymwdHM'"
 #: expando/node_expando.c:410
 #, fuzzy, c-format
 msgid "Expando is missing closing '}'"
-msgstr "Formátum bővítőhöz hiányzik a(z) '%c'"
+msgstr "Az Expando végéről hiányzik a lezáró '}'"
 
 #. L10N: e.g. "Unknown expando: %{bad}"
 #: expando/node_condition.c:202 expando/node_expando.c:416
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%.*s}"
-msgstr "Ismeretlen formátum bővítő: %%%.1s"
+msgstr "Ismeretlen expando: %%{%.*s}"
 
 #. L10N: Expando is missing a terminator character
 #. e.g. "%[..." is missing the final ']'
@@ -3165,100 +3241,101 @@ msgstr "Shell parancs: "
 msgid "Copying tagged messages..."
 msgstr "Megjelölt üzenetek másolása folyamatban..."
 
-#: external.c:810
+#. L10N: Prompt to choose a mailbox for copying tagged messages
+#: external.c:811
 msgid "Copy tagged to mailbox"
 msgstr "Megjelöltek másolása postafiókba"
 
-#: external.c:810
+#: external.c:811
 msgid "Copy to mailbox"
 msgstr "Másolás postafiókba"
 
-#: external.c:813
+#: external.c:814
 msgid "Decrypt-copy tagged to mailbox"
 msgstr "Visszafejtés-másolásra megjelölt(ek) postafiókba"
 
-#: external.c:814
+#: external.c:815
 msgid "Decrypt-copy to mailbox"
 msgstr "Visszafejtés-másolás postafiókba"
 
-#: external.c:817
+#: external.c:818
 msgid "Decode-copy tagged to mailbox"
 msgstr "Dekódolás-másolásra megjelölt(ek) postafiókba"
 
-#: external.c:818
+#: external.c:819
 msgid "Decode-copy to mailbox"
 msgstr "Dekódolás-másolás postafiókba"
 
 #. L10N: Progress meter message when saving tagged messages
-#: external.c:825
+#: external.c:826
 msgid "Saving tagged messages..."
 msgstr "Megjelölt üzenetek másolása folyamatban..."
 
-#: external.c:829
+#: external.c:830
 msgid "Save tagged to mailbox"
 msgstr "Megjelöltek mentése postafiókba"
 
-#: external.c:829
+#: external.c:830
 msgid "Save to mailbox"
 msgstr "Mentés postafiókba"
 
-#: external.c:832
+#: external.c:833
 msgid "Decrypt-save tagged to mailbox"
 msgstr "Visszafejtés-mentésre megjelöltek postafiókba"
 
-#: external.c:833
+#: external.c:834
 msgid "Decrypt-save to mailbox"
 msgstr "Visszafejtés-mentés postafiókba"
 
-#: external.c:836
+#: external.c:837
 msgid "Decode-save tagged to mailbox"
 msgstr "Dekódolás-mentésre megjelöltek postafiókba"
 
-#: external.c:837
+#: external.c:838
 msgid "Decode-save to mailbox"
 msgstr "Dekódolás-mentés postafiókba"
 
-#: external.c:880
+#: external.c:881
 #, c-format
 msgid "Copying to %s..."
 msgstr "Másolás a(z) %s-ba..."
 
 #. L10N: Message when an index tagged save operation fails for some reason
-#: external.c:1034
+#: external.c:1035
 msgid "Error saving tagged messages"
 msgstr "A megjelölt üzenetek mentése közben hiba lépett fel"
 
 #. L10N: Message when an index/pager save operation fails for some reason
-#: external.c:1039
+#: external.c:1040
 msgid "Error saving message"
 msgstr "A levél mentéseközben hiba lépett fel"
 
 #. L10N: Message when an index tagged copy operation fails for some reason
-#: external.c:1046
+#: external.c:1047
 msgid "Error copying tagged messages"
 msgstr "Megjelölt üzenetek másolása közben hiba lépett fel"
 
 #. L10N: Message when an index/pager copy operation fails for some reason
-#: external.c:1051
+#: external.c:1052
 msgid "Error copying message"
 msgstr "Üzenet másolása közben hiba lépett fel"
 
-#: external.c:1121
+#: external.c:1122
 #, c-format
 msgid "Convert to %s upon sending?"
 msgstr "Átalakítsam %s formátumra küldéskor?"
 
-#: external.c:1132
+#: external.c:1133
 #, c-format
 msgid "Content-Type changed to %s"
 msgstr "Tartalom-típus megváltoztatva %s-ra"
 
-#: external.c:1137
+#: external.c:1138
 #, c-format
 msgid "Character set changed to %s; not converting"
 msgstr "Karakterkészlet megváltozott erre: %s; nem alakítom át"
 
-#: external.c:1138
+#: external.c:1139
 #, c-format
 msgid "Character set changed to %s; converting"
 msgstr "Karakterkészlet megváltozott erre: %s; átalakítom"
@@ -5281,8 +5358,9 @@ msgid "Can't create temporary file"
 msgstr "Nem lehet ideiglenes fájlt létrehozni"
 
 #: hooks/commands.c:43
+#, fuzzy
 msgid "Run a command when switching to a matching account"
-msgstr ""
+msgstr "Parancs futtatása illeszkedő fiókra váltáskor"
 
 #: hooks/commands.c:44
 #, fuzzy
@@ -5290,8 +5368,9 @@ msgid "account-hook <regex> <command>"
 msgstr "account-hook <regex> <command>"
 
 #: hooks/commands.c:47
+#, fuzzy
 msgid "Define charset alias for languages"
-msgstr ""
+msgstr "Karakterkészlet-álnevek meghatározása nyelvekhez"
 
 #: hooks/commands.c:48
 #, fuzzy
@@ -5299,8 +5378,9 @@ msgid "charset-hook <alias> <charset>"
 msgstr "charset-hook <alias> <charset>"
 
 #: hooks/commands.c:51
+#, fuzzy
 msgid "Specify which keyid to use for recipients matching regex"
-msgstr ""
+msgstr "A mintára illeszkedő címzettekhez használandó keyid megadása"
 
 #: hooks/commands.c:52
 #, fuzzy
@@ -5308,8 +5388,9 @@ msgid "crypt-hook <regex> <keyid>"
 msgstr "crypt-hook <regex> <keyid>"
 
 #: hooks/commands.c:55
+#, fuzzy
 msgid "Pattern rule to set the save location for outgoing mail"
-msgstr ""
+msgstr "Mintaalapú szabály az elküldött levelek mentési helyének beállítására"
 
 #: hooks/commands.c:56
 #, fuzzy
@@ -5317,8 +5398,9 @@ msgid "fcc-hook <pattern> <mailbox>"
 msgstr "fcc-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:59
+#, fuzzy
 msgid "Equivalent to both `fcc-hook` and `save-hook`"
-msgstr ""
+msgstr "Az `fcc-hook` és a `save-hook` együttesével egyenértékű"
 
 #: hooks/commands.c:60
 #, fuzzy
@@ -5326,8 +5408,9 @@ msgid "fcc-save-hook <pattern> <mailbox>"
 msgstr "fcc-save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:63
+#, fuzzy
 msgid "Run a command upon entering a folder matching regex"
-msgstr ""
+msgstr "Parancs futtatása mintára illeszkedő postafiókba lépéskor"
 
 #: hooks/commands.c:64
 #, fuzzy
@@ -5335,8 +5418,9 @@ msgid "folder-hook [ -noregex ] <regex> <command>"
 msgstr "folder-hook [ -noregex ] <regex> <command>"
 
 #: hooks/commands.c:67
+#, fuzzy
 msgid "Define a system-specific alias for a character set"
-msgstr ""
+msgstr "Karakterkészlet rendszerfüggő álnevének meghatározása"
 
 #: hooks/commands.c:68
 #, fuzzy
@@ -5344,8 +5428,9 @@ msgid "iconv-hook <charset> <local-charset>"
 msgstr "iconv-hook <charset> <local-charset>"
 
 #: hooks/commands.c:71
+#, fuzzy
 msgid "Create dynamic index format strings"
-msgstr ""
+msgstr "Dinamikus indexformátum-sztringek létrehozása"
 
 #: hooks/commands.c:72
 #, fuzzy
@@ -5353,8 +5438,9 @@ msgid "index-format-hook <name> [!]<pattern> <format-string>"
 msgstr "index-format-hook <name> [!]<pattern> <format-string>"
 
 #: hooks/commands.c:75
+#, fuzzy
 msgid "On leaving a mailbox, move read messages matching a regex"
-msgstr ""
+msgstr "Postafiók elhagyásakor a mintára illeszkedő olvasott üzenetek áthelyezése"
 
 #: hooks/commands.c:76
 #, fuzzy
@@ -5362,8 +5448,9 @@ msgid "mbox-hook [ -noregex ] <regex> <mailbox>"
 msgstr "mbox-hook [ -noregex ] <regex> <mailbox>"
 
 #: hooks/commands.c:79
+#, fuzzy
 msgid "Run a command when viewing a message matching patterns"
-msgstr ""
+msgstr "Parancs futtatása mintára illeszkedő üzenet megtekintésekor"
 
 #: hooks/commands.c:80
 #, fuzzy
@@ -5371,8 +5458,9 @@ msgid "message-hook <pattern> <command>"
 msgstr "message-hook <pattern> <command>"
 
 #: hooks/commands.c:83
+#, fuzzy
 msgid "Run a command when replying to messages matching a pattern"
-msgstr ""
+msgstr "Parancs futtatása mintára illeszkedő üzenetek megválaszolásakor"
 
 #: hooks/commands.c:84
 #, fuzzy
@@ -5380,8 +5468,9 @@ msgid "reply-hook <pattern> <command>"
 msgstr "reply-hook <pattern> <command>"
 
 #: hooks/commands.c:87
+#, fuzzy
 msgid "Set default save folder for messages"
-msgstr ""
+msgstr "Üzenetek alapértelmezett mentési postafiókjának beállítása"
 
 #: hooks/commands.c:88
 #, fuzzy
@@ -5389,8 +5478,9 @@ msgid "save-hook <pattern> <mailbox>"
 msgstr "save-hook <pattern> <mailbox>"
 
 #: hooks/commands.c:91
+#, fuzzy
 msgid "Run a command when sending a message, new or reply, matching a pattern"
-msgstr ""
+msgstr "Parancs futtatása mintára illeszkedő új üzenet küldésekor vagy válaszküldéskor"
 
 #: hooks/commands.c:92
 #, fuzzy
@@ -5398,8 +5488,9 @@ msgid "send-hook <pattern> <command>"
 msgstr "send-hook <pattern> <command>"
 
 #: hooks/commands.c:95
+#, fuzzy
 msgid "Run command whenever a composed message is edited"
-msgstr ""
+msgstr "Parancs futtatása az újonnan írt üzenet minden szerkesztésekor"
 
 #: hooks/commands.c:96
 #, fuzzy
@@ -5407,8 +5498,9 @@ msgid "send2-hook <pattern> <command>"
 msgstr "send2-hook <pattern> <command>"
 
 #: hooks/commands.c:99
+#, fuzzy
 msgid "Run a command before NeoMutt exits"
-msgstr ""
+msgstr "Parancs futtatása a NeoMutt kilépése előtt"
 
 #: hooks/commands.c:100
 #, fuzzy
@@ -5416,8 +5508,9 @@ msgid "shutdown-hook <command>"
 msgstr "shutdown-hook <command>"
 
 #: hooks/commands.c:103
+#, fuzzy
 msgid "Run a command when NeoMutt starts up"
-msgstr ""
+msgstr "Parancs futtatása a NeoMutt indításakor"
 
 #: hooks/commands.c:104
 #, fuzzy
@@ -5425,8 +5518,9 @@ msgid "startup-hook <command>"
 msgstr "startup-hook <command>"
 
 #: hooks/commands.c:107
+#, fuzzy
 msgid "Run a command after a specified timeout or idle period"
-msgstr ""
+msgstr "Parancs futtatása a megadott időkorlát vagy tétlen időszak után"
 
 #: hooks/commands.c:108
 #, fuzzy
@@ -5434,8 +5528,9 @@ msgid "timeout-hook <command>"
 msgstr "timeout-hook <command>"
 
 #: hooks/commands.c:111
+#, fuzzy
 msgid "Remove hooks of a given type"
-msgstr ""
+msgstr "Adott típusú hookok eltávolítása"
 
 #: hooks/commands.c:112
 #, fuzzy
@@ -5443,8 +5538,9 @@ msgid "unhook { * | <hook-type> }"
 msgstr "unhook { * | <hook-type> }"
 
 #: hooks/commands.c:116
+#, fuzzy
 msgid "Show a list of all the hooks"
-msgstr ""
+msgstr "Az összes hook listájának megjelenítése"
 
 #: hooks/commands.c:117
 #, fuzzy
@@ -5454,7 +5550,7 @@ msgstr "hooks"
 #: hooks/dump.c:244
 #, fuzzy, c-format
 msgid "%s: No Hooks are configured"
-msgstr "A PGP-t nem állította be"
+msgstr "%s: Nincsenek beállított hookok"
 
 #: hooks/parse.c:587 hooks/parse.c:825
 msgid "current mailbox shortcut '^' is unset"
@@ -5567,32 +5663,32 @@ msgstr "Postafiók átnevezve"
 #: imap/command.c:218
 #, fuzzy, c-format
 msgid "Connection lost. Retrying in %u seconds..."
-msgstr "%s kapcsolat megszakadt. Újrakapcsólódás?"
+msgstr "A kapcsolat megszakadt. Újrapróbálkozás %u másodperc múlva..."
 
 #: imap/command.c:227
 #, fuzzy, c-format
 msgid "Reconnected to %s"
-msgstr "Kapcsolódva %s-hez. %s"
+msgstr "Újracsatlakozva ehhez: %s"
 
 #: imap/command.c:232
 #, fuzzy, c-format
 msgid "Reopened mailbox on %s"
-msgstr "%s postafiók átnevezése erre: "
+msgstr "A postafiók újból megnyitva itt: %s"
 
 #: imap/command.c:236
 #, fuzzy, c-format
 msgid "Reconnected to %s but failed to reopen mailbox"
-msgstr "Nem lehetett újra megnyitni a postafiókot"
+msgstr "Újracsatlakozva ehhez: %s, de a postafiókot nem sikerült újból megnyitni"
 
 #: imap/command.c:248
-#, c-format
+#, fuzzy, c-format
 msgid "Failed to reconnect to %s after %d attempts"
-msgstr ""
+msgstr "Nem sikerült újracsatlakozni ehhez: %s %d próbálkozás után"
 
 #: imap/command.c:254
-#, c-format
+#, fuzzy, c-format
 msgid "Reconnection to %s failed. Will retry automatically."
-msgstr ""
+msgstr "Nem sikerült újracsatlakozni ehhez: %s. Automatikus újrapróbálkozás."
 
 #: imap/command.c:1344
 #, c-format
@@ -5602,12 +5698,12 @@ msgstr "%s IMAP parancs sikertelen"
 #: imap/command.c:1610
 #, fuzzy, c-format
 msgid "Connection to %s timed out waiting for IDLE response"
-msgstr "%s kapcsolat idő lejárt"
+msgstr "A kapcsolat időkorlátja lejárt az IDLE-válaszra várakozás közben: %s"
 
 #: imap/command.c:1634
 #, fuzzy, c-format
 msgid "IDLE command failed for %s"
-msgstr "%s IMAP parancs sikertelen"
+msgstr "Az IDLE parancs sikertelen ennél: %s"
 
 #: imap/config.c:60 pop/config.c:60 send/config.c:92
 #, c-format
@@ -5635,8 +5731,9 @@ msgid "Unsubscribed from %s"
 msgstr "Leiratkozva erről %s"
 
 #: imap/imap.c:189
+#, fuzzy
 msgid "Subscribe to an IMAP mailbox"
-msgstr ""
+msgstr "Feliratkozás IMAP-postafiókra"
 
 #: imap/imap.c:190
 #, fuzzy
@@ -5644,8 +5741,9 @@ msgid "subscribe-to <imap-folder-uri>"
 msgstr "subscribe-to <imap-folder-uri>"
 
 #: imap/imap.c:193
+#, fuzzy
 msgid "Unsubscribe from an IMAP mailbox"
-msgstr ""
+msgstr "Leiratkozás IMAP-postafiókról"
 
 #: imap/imap.c:194
 #, fuzzy
@@ -5669,12 +5767,12 @@ msgstr "%s kapcsolat lezárása..."
 #: imap/imap.c:738
 #, fuzzy
 msgid "Download interrupted"
-msgstr "Keresés megszakítva"
+msgstr "A letöltés megszakadt"
 
 #: imap/imap.c:751
-#, c-format
+#, fuzzy, c-format
 msgid "Download stalled - no data received for %d seconds"
-msgstr ""
+msgstr "A letöltés megakadt – %d másodperce nem érkezett adat"
 
 #: imap/imap.c:951 nntp/nntp.c:1858 pop/lib.c:340 send/smtp.c:1107
 msgid "Secure connection with TLS?"
@@ -5798,11 +5896,11 @@ msgstr "Levél feltöltése..."
 msgid "Copying message %d to %s..."
 msgstr "%d levél másolása %s-ba ..."
 
-#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1070
+#: imap/message.c:2033 nntp/nntp.c:2692 pop/pop.c:1071
 msgid "Fetching message..."
 msgstr "Levél letöltése..."
 
-#: imap/message.c:2084 pop/pop.c:1047
+#: imap/message.c:2084 pop/pop.c:1048
 msgid "The message index is incorrect. Try reopening the mailbox."
 msgstr "A levelek tartalomjegyzéke hibás. Próbáld megnyitni újra a postafiókot."
 
@@ -5821,8 +5919,9 @@ msgid "Continue?"
 msgstr "Folytatod?"
 
 #: index/commands.c:41
+#, fuzzy
 msgid "Apply regex-based rewriting to message subjects"
-msgstr ""
+msgstr "Szabályos kifejezésen alapuló átírás alkalmazása az üzenetek tárgyára"
 
 #: index/commands.c:42
 #, fuzzy
@@ -5830,8 +5929,9 @@ msgid "subject-regex <regex> <replacement>"
 msgstr "subject-regex <regex> <replacement>"
 
 #: index/commands.c:45
+#, fuzzy
 msgid "Remove subject-rewriting rules"
-msgstr ""
+msgstr "Tárgyátírási szabályok eltávolítása"
 
 #: index/commands.c:46
 #, fuzzy
@@ -6277,7 +6377,7 @@ msgstr "%s: üres billentyűzet-szekvencia"
 #: key/commands.c:331
 #, fuzzy, c-format
 msgid "%s: no such function: %s"
-msgstr "%s: nincs ilyen funkció"
+msgstr "%s: nincs ilyen függvény: %s"
 
 #: key/commands.c:718
 msgid "macro: empty key sequence"
@@ -6314,8 +6414,9 @@ msgid "Macro loop detected"
 msgstr "Végtelen ciklus a makróban"
 
 #: key/init.c:52
+#, fuzzy
 msgid "Bind a key to a function"
-msgstr ""
+msgstr "Billentyű hozzárendelése függvényhez"
 
 #: key/init.c:53
 #, fuzzy
@@ -6323,8 +6424,9 @@ msgid "bind <map>[,<map> ... ] <key> <function>"
 msgstr "bind <map>[,<map> ... ] <key> <function>"
 
 #: key/init.c:56
+#, fuzzy
 msgid "Execute a function"
-msgstr ""
+msgstr "Függvény végrehajtása"
 
 #: key/init.c:57
 #, fuzzy
@@ -6332,8 +6434,9 @@ msgid "exec <function> [ <function> ... ]"
 msgstr "exec <function> [ <function> ... ]"
 
 #: key/init.c:60
+#, fuzzy
 msgid "Define a keyboard macro"
-msgstr ""
+msgstr "Billentyűmakró meghatározása"
 
 #: key/init.c:61
 #, fuzzy
@@ -6341,8 +6444,9 @@ msgid "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 msgstr "macro <map>[,<map> ... ] <key> <sequence> [ <description> ]"
 
 #: key/init.c:64
+#, fuzzy
 msgid "Push a string into NeoMutt's input queue (simulate typing)"
-msgstr ""
+msgstr "Szöveg beillesztése a NeoMutt beviteli sorába (gépelés szimulálása)"
 
 #: key/init.c:65
 #, fuzzy
@@ -6350,8 +6454,9 @@ msgid "push <string>"
 msgstr "push <string>"
 
 #: key/init.c:68
+#, fuzzy
 msgid "Remove a key binding"
-msgstr ""
+msgstr "Billentyű-hozzárendelés eltávolítása"
 
 #: key/init.c:69
 #, fuzzy
@@ -6359,8 +6464,9 @@ msgid "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 msgstr "unbind { * | <map>[,<map> ... ] } [ <key> ]"
 
 #: key/init.c:72
+#, fuzzy
 msgid "Remove a keyboard `macro`"
-msgstr ""
+msgstr "Billentyűmakró eltávolítása"
 
 #: key/init.c:73
 #, fuzzy
@@ -6382,8 +6488,9 @@ msgid "Couldn't source lua source: %s"
 msgstr "%s lua forrást nem lehet feldolgozni"
 
 #: lua/commands.c:154
+#, fuzzy
 msgid "Run a Lua expression or call a Lua function"
-msgstr ""
+msgstr "Lua-kifejezés futtatása vagy Lua-függvény meghívása"
 
 #: lua/commands.c:155
 #, fuzzy
@@ -6391,8 +6498,9 @@ msgid "lua <lua-command>"
 msgstr "lua <lua-command>"
 
 #: lua/commands.c:158
+#, fuzzy
 msgid "Execute a Lua script file"
-msgstr ""
+msgstr "Lua-szkriptfájl végrehajtása"
 
 #: lua/commands.c:159
 #, fuzzy
@@ -6601,41 +6709,44 @@ msgid "No tagged entries"
 msgstr "Nincsenek kijelölt bejegyzések"
 
 #: mlist/dlg_mlist.c:46
+#, fuzzy
 msgid "Archive"
-msgstr ""
+msgstr "Archívum"
 
 #: mlist/dlg_mlist.c:48 mlist/functions.c:52
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Tulajdonos"
 
 #: mlist/dlg_mlist.c:138
 #, fuzzy
 msgid "Unable to read mailing list headers"
-msgstr "Feliratkozás hírcsoportra"
+msgstr "A levelezőlista fejléceit nem sikerült beolvasni"
 
 #: mlist/dlg_mlist.c:152
 #, fuzzy
 msgid "No mailing list actions available"
-msgstr "Nem elérhető dekódoló motor az üzenethez"
+msgstr "Nincsenek elérhető levelezőlista-műveletek"
 
 #: mlist/dlg_mlist.c:169
 #, fuzzy
 msgid "Available mailing list actions"
-msgstr "Nincs levelezőlista"
+msgstr "Elérhető levelezőlista-műveletek"
 
 #: mlist/functions.c:51
+#, fuzzy
 msgid "Archives"
-msgstr ""
+msgstr "Archívumok"
 
 #: mlist/functions.c:130
 #, fuzzy
 msgid "No list action available"
-msgstr "Nem elérhető dekódoló motor az üzenethez"
+msgstr "Nincs elérhető lista-művelet"
 
 #: mlist/functions.c:144
 #, fuzzy
 msgid "Could not parse mailto: URI"
-msgstr "Nem lehetett újra megnyitni a postafiókot"
+msgstr "A mailto: URI feldolgozása nem sikerült"
 
 #: mutt/buffer.c:359
 msgid "Out of memory"
@@ -6710,7 +6821,7 @@ msgstr "Nincs elég alkifejezés a template-het"
 #: mutt_config.c:212
 #, fuzzy, c-format
 msgid "Unknown expando: %%{%s}"
-msgstr "Ismeretlen formátum bővítő: %%%.1s"
+msgstr "Ismeretlen expando: %%{%s}"
 
 #: mutt_config.c:235
 #, c-format
@@ -7963,7 +8074,7 @@ msgstr "Nins hír szerver megadva"
 msgid "%s is an invalid news server specification"
 msgstr "%s érvénytelen hír szerver megadva"
 
-#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:706
+#: nntp/nntp.c:125 nntp/nntp.c:714 pop/lib.c:418 pop/pop.c:707
 msgid "Server closed connection"
 msgstr "A szerver lezárta a kapcsolatot"
 
@@ -7984,7 +8095,7 @@ msgstr "%s kapcsolat megszakadt. Újrakapcsólódás?"
 msgid "Fetching list of articles..."
 msgstr "Cikkek listájának letöltése folyamatban..."
 
-#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:859
+#: nntp/nntp.c:1511 nntp/nntp.c:2128 pop/pop.c:578 pop/pop.c:860
 msgid "Checking for new messages..."
 msgstr "Új levelek letöltése..."
 
@@ -8316,8 +8427,9 @@ msgstr "DÁTUMTARTOMÁNY"
 #. Used by %c, %C, %e, %f, %L.
 #.
 #: pattern/dlg_pattern.c:158
+#, fuzzy
 msgid "GROUP"
-msgstr ""
+msgstr "CSOPORT"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a message range.
@@ -8326,7 +8438,7 @@ msgstr ""
 #: pattern/dlg_pattern.c:165
 #, fuzzy
 msgid "MSGRANGE"
-msgstr "TARTOMÁNY"
+msgstr "LEVÉLTARTOMÁNY"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a query
@@ -8356,8 +8468,9 @@ msgstr "KIFEJEZÉS"
 #. Used by =b, =B, =h, =/.
 #.
 #: pattern/dlg_pattern.c:192
+#, fuzzy
 msgid "STRING"
-msgstr ""
+msgstr "SZÖVEG"
 
 #. L10N:
 #. Pattern Completion Menu argument type: a nested pattern.
@@ -8434,8 +8547,9 @@ msgstr "üzenetek, melyek törzse KIFEJEZÉSRE illeszkedik"
 
 #. L10N: Pattern Completion Menu description for =b
 #: pattern/flags.c:57
+#, fuzzy
 msgid "IMAP: messages whose body contains STRING"
-msgstr ""
+msgstr "IMAP: azok az üzenetek, amelyek törzse tartalmazza a SZÖVEG-et"
 
 #. L10N: Pattern Completion Menu description for ~B
 #: pattern/flags.c:60
@@ -8444,8 +8558,9 @@ msgstr "üzenetek, melyek törzse vagy fejléce KIFEJEZÉSRE illeszkedik"
 
 #. L10N: Pattern Completion Menu description for =B
 #: pattern/flags.c:63
+#, fuzzy
 msgid "IMAP: messages whose body or headers contain STRING"
-msgstr ""
+msgstr "IMAP: azok az üzenetek, amelyek törzse vagy fejléce tartalmazza a SZÖVEG-et"
 
 #. L10N: Pattern Completion Menu description for ~c
 #: pattern/flags.c:66
@@ -8454,8 +8569,9 @@ msgstr "üzenetek, melyek CC fejléce illeszkedik KIFEJEZÉS-re"
 
 #. L10N: Pattern Completion Menu description for %c
 #: pattern/flags.c:69
+#, fuzzy
 msgid "messages whose Cc: is a member of GROUP"
-msgstr ""
+msgstr "Azok az üzenetek, amelyek Cc: mezője a CSOPORT tagja"
 
 #. L10N: Pattern Completion Menu description for ~C
 #: pattern/flags.c:72
@@ -8464,8 +8580,9 @@ msgstr "üzenetek, melyek címzettje illeszkedik KIFEJEZÉS-re"
 
 #. L10N: Pattern Completion Menu description for %C
 #: pattern/flags.c:75
+#, fuzzy
 msgid "messages whose To:, Cc: or Bcc: is a member of GROUP"
-msgstr ""
+msgstr "Azok az üzenetek, amelyek To:, Cc: vagy Bcc: mezője a CSOPORT tagja"
 
 #. L10N: Pattern Completion Menu description for ~d
 #: pattern/flags.c:78
@@ -8484,8 +8601,9 @@ msgstr "üzenetek, melyek Küldő fejléce illeszkedik KIFEJEZÉS-re"
 
 #. L10N: Pattern Completion Menu description for %e
 #: pattern/flags.c:87
+#, fuzzy
 msgid "messages whose Sender: is a member of GROUP"
-msgstr ""
+msgstr "Azok az üzenetek, amelyek Sender: mezője a CSOPORT tagja"
 
 #. L10N: Pattern Completion Menu description for ~E
 #: pattern/flags.c:90
@@ -8499,8 +8617,9 @@ msgstr "üzenetek, melyek Küldő fejléce illeszkedik KIFEJEZÁS-re"
 
 #. L10N: Pattern Completion Menu description for %f
 #: pattern/flags.c:96
+#, fuzzy
 msgid "messages whose From: is a member of GROUP"
-msgstr ""
+msgstr "Azok az üzenetek, amelyek From: mezője a CSOPORT tagja"
 
 #. L10N: Pattern Completion Menu description for ~F
 #: pattern/flags.c:99
@@ -8524,8 +8643,9 @@ msgstr "üzenetek, melyek fejléce illeszkedik KIFEJEZÉS-re"
 
 #. L10N: Pattern Completion Menu description for =h
 #: pattern/flags.c:111
+#, fuzzy
 msgid "IMAP: messages whose header contains STRING"
-msgstr ""
+msgstr "IMAP: azok az üzenetek, amelyek fejléce tartalmazza a SZÖVEG-et"
 
 #. L10N: Pattern Completion Menu description for ~H
 #: pattern/flags.c:114
@@ -8561,13 +8681,13 @@ msgstr "üzenetek, melyeket ismert levelező listákra küldtek"
 #: pattern/flags.c:132
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: header matches REGEX"
-msgstr "üzenetek, melyek Küldő/Címzett/Másolat mezői illeszkednek KIFEJEZÉS-re"
+msgstr "Azok az üzenetek, amelyek From:, Sender:, To:, Cc: vagy Bcc: fejléce megfelel a REGEX-nek"
 
 #. L10N: Pattern Completion Menu description for %L
 #: pattern/flags.c:135
 #, fuzzy
 msgid "messages whose From:, Sender:, To:, Cc: or Bcc: is a member of GROUP"
-msgstr "üzenetek, melyek Küldő/Címzett/Másolat mezői illeszkednek KIFEJEZÉS-re"
+msgstr "Azok az üzenetek, amelyek From:, Sender:, To:, Cc: vagy Bcc: mezője a CSOPORT tagja"
 
 #. L10N: Pattern Completion Menu description for ~m
 #: pattern/flags.c:138
@@ -8803,7 +8923,7 @@ msgstr[1] "%d üzenetek elvesztek. Próbálja újranyitni a postafiókot."
 msgid "POP host is not defined"
 msgstr "POP szerver nincs megadva"
 
-#: pop/pop.c:561 pop/pop.c:740 pop/pop.c:773
+#: pop/pop.c:561 pop/pop.c:741 pop/pop.c:774
 #, c-format
 msgid "%s is an invalid POP path"
 msgstr "%s érvénytelen POP útvonal"
@@ -8812,45 +8932,47 @@ msgstr "%s érvénytelen POP útvonal"
 msgid "No new mail in POP mailbox"
 msgstr "Nincs új levél a POP postafiókban"
 
-#: pop/pop.c:622
+#. L10N: Ask whether messages should be deleted from the remote POP server
+#: pop/pop.c:623
 msgid "Delete messages from server?"
 msgstr "Levelek törlése a szerverről?"
 
-#: pop/pop.c:626
+#: pop/pop.c:627
 #, c-format
 msgid "Reading new messages (%d byte)..."
 msgid_plural "Reading new messages (%d bytes)..."
 msgstr[0] "Új levél olvasása (%d bytes)..."
 msgstr[1] "Új levelek olvasása (%d bytes)..."
 
-#: pop/pop.c:674
+#: pop/pop.c:675
 msgid "Error while writing mailbox"
 msgstr "Hiba a postafiók írásakor"
 
 #. L10N: The plural is picked by the second numerical argument, i.e.
 #. the %d right before 'messages', i.e. the total number of messages.
-#: pop/pop.c:680
+#: pop/pop.c:681
 #, c-format
 msgid "%s [%d of %d message read]"
 msgid_plural "%s [%d of %d messages read]"
 msgstr[0] "%s [%d/%d levél beolvasva]"
 msgstr[1] "%s [%d/%d levél beolvasva]"
 
-#: pop/pop.c:824
+#: pop/pop.c:825
 msgid "Fetching list of messages..."
 msgstr "Üzenetek listájának letöltése..."
 
-#: pop/pop.c:914
+#: pop/pop.c:915
 msgid "Marking messages deleted..."
 msgstr "Levelek megjelölése töröltnek..."
 
-#: pop/pop.c:1093
+#: pop/pop.c:1094
 msgid "Can't write message to temporary file"
 msgstr "Nem lehet a levelet beleírni az ideiglenes fájlba"
 
 #: postpone/dlg_postpone.c:93
+#, fuzzy
 msgid "Tag"
-msgstr ""
+msgstr "Címke"
 
 #: postpone/dlg_postpone.c:269
 msgid "Postponed Messages"
@@ -8938,8 +9060,9 @@ msgid "%s no longer exists"
 msgstr "%s többé nem létezik"
 
 #: send/commands.c:41
+#, fuzzy
 msgid "Add a custom header to outgoing messages"
-msgstr ""
+msgstr "Egyéni fejléc hozzáadása a kimenő üzenetekhez"
 
 #: send/commands.c:42
 #, fuzzy
@@ -8947,8 +9070,9 @@ msgid "my-header <string>"
 msgstr "my-header <string>"
 
 #: send/commands.c:45
+#, fuzzy
 msgid "Remove a header previously added with `my-header`"
-msgstr ""
+msgstr "A korábban a `my-header` paranccsal hozzáadott fejléc eltávolítása"
 
 #: send/commands.c:46
 #, fuzzy
@@ -8963,8 +9087,9 @@ msgstr "A(z) %s opció nem tartalmazhat shell meta-karaktereket: %c"
 
 #. L10N: $abort_noattach_regex default format
 #: send/config.c:167
+#, fuzzy
 msgid "\\<(attach|attached|attachments?)\\>"
-msgstr ""
+msgstr "\\<(attach|attached|attachments?)\\>"
 
 #. L10N: $attribution_intro default format
 #: send/config.c:195
@@ -9044,7 +9169,7 @@ msgstr "Mellékletek mentése Fcc-be?"
 #: send/send.c:1773
 #, fuzzy, c-format
 msgid "Warning: Fcc to %s failed"
-msgstr "Fcc kihagyása erre %s"
+msgstr "Figyelmeztetés: nem sikerült másolatot küldeni ide: %s"
 
 #. L10N: Called when saving to $record or Fcc failed after sending.
 #. (r)etry tries the same mailbox again.
@@ -9130,7 +9255,7 @@ msgstr "Nincs hírcsoport megadva"
 #: send/send.c:2710
 #, fuzzy
 msgid "No recipients specified in To. Send anyway?"
-msgstr "Nincs címzett megadva"
+msgstr "Nincs címzett megadva a To mezőben. Elküldi így is?"
 
 #: send/send.c:2751
 msgid "Missing encryption key; mail not sent"
@@ -9141,8 +9266,9 @@ msgid "Sending message..."
 msgstr "Levél elküldése..."
 
 #: send/send.c:2786
+#, fuzzy
 msgid "Fcc failed.  Aborting sending."
-msgstr ""
+msgstr "Nem sikerült a másolat elküldése.  Küldés megszakítva."
 
 #: send/send.c:2829
 msgid "Could not send the message"
@@ -9207,7 +9333,7 @@ msgstr "SMTP kapcsolat sikertelen: %s"
 #: send/smtp.c:235
 #, fuzzy, c-format
 msgid "SMTP session failed: cannot add recipient <%s>"
-msgstr "SMTP kapcsolat sikertelen: nem megnyitható %s"
+msgstr "Az SMTP-munkamenet sikertelen: nem adható hozzá a(z) <%s> címzett"
 
 #: send/smtp.c:262
 #, c-format
@@ -9224,7 +9350,7 @@ msgstr "Érvénytelen SMTP URL: %s"
 #: send/smtp.c:810
 #, fuzzy, c-format
 msgid "%s authentication failed: %s"
-msgstr "%s azonosítás nem sikerült"
+msgstr "%s hitelesítése sikertelen: %s"
 
 #: send/smtp.c:1140
 msgid "SMTP server does not support authentication"
@@ -9249,11 +9375,12 @@ msgstr "Érvénytelen szerver válasz"
 #: sidebar/functions_fuzzy.c:218
 #, fuzzy
 msgid "Sidebar search: "
-msgstr "Keresés visszafelé: "
+msgstr "Oldalsáv keresése: "
 
 #: sidebar/sidebar.c:50
+#, fuzzy
 msgid "Pin a mailbox in the sidebar (keep visible)"
-msgstr ""
+msgstr "Postafiók rögzítése az oldalsávban (maradjon látható)"
 
 #: sidebar/sidebar.c:51
 #, fuzzy
@@ -9261,8 +9388,9 @@ msgid "sidebar-pin <mailbox> [ <mailbox> ... ]"
 msgstr "sidebar-pin <mailbox> [ <mailbox> ... ]"
 
 #: sidebar/sidebar.c:54
+#, fuzzy
 msgid "Unpin a previously pinned mailbox in the sidebar"
-msgstr ""
+msgstr "Korábban rögzített postafiók rögzítésének feloldása az oldalsávban"
 
 #: sidebar/sidebar.c:55
 #, fuzzy
@@ -9276,29 +9404,29 @@ msgstr "sidebar-unpin { * | <mailbox> ... }"
 #: usage.c:60
 #, fuzzy
 msgid "NeoMutt has four modes of operation:"
-msgstr "NeoMuttnak négy működési módja van:"
+msgstr "A NeoMutt négy módban működik: help, info, send és tui."
 
 #: usage.c:66
 #, fuzzy
 msgid "The default mode, if no command line arguments are specified, is tui."
-msgstr "Az alapértelmezett mód, ha nem adsz meg parancssori argumentumokat, a terminál felhasználói interfész (tfi)."
+msgstr "Parancssori argumentumok nélkül az alapértelmezett mód a tui."
 
 #. L10N: Parameters in <>s may be translated
 #. L10N: Shared Help -- `neomutt --help shared`
 #: usage.c:70 usage.c:131
 #, fuzzy
 msgid "Options that apply to all modes"
-msgstr "Options that apply to all modes"
+msgstr "Minden módra érvényes kapcsolók"
 
 #: usage.c:71
 #, fuzzy
 msgid "neomutt -n, --no-system-config       Don't read system config file"
-msgstr "neomutt -n, --no-system-config       Rendszerkonfigurációs fájl mellőzése"
+msgstr "neomutt -n, --no-system-config       Ne olvassa be a rendszerszintű konfigurációs fájlt"
 
 #: usage.c:72
 #, fuzzy
 msgid "        -F, --config <file>          Use this user config file"
-msgstr "        -F, --config <konfiguráció>  Ez a felhasználói konfigurációs fájl használata"
+msgstr "        -F, --config <fájl>          E felhasználói konfigurációs fájl használata"
 
 #: usage.c:73
 #, fuzzy
@@ -9308,12 +9436,12 @@ msgstr "        -e, --command <parancs>      További parancsok futtatása"
 #: usage.c:74
 #, fuzzy
 msgid "        -m, --mbox-type <type>       Set default mailbox type"
-msgstr "        -m, --mbox-type <típus>      Alapértelmezett postafiók típus beállítása"
+msgstr "        -m, --mbox-type <típus>       Alapértelmezett postafióktípus beállítása"
 
 #: usage.c:75
 #, fuzzy
 msgid "        -d, --debug-level <level>    Set logging level (0..5)"
-msgstr "        -d, --debug-level <level>    Naplózási szint beállítása (0..5)"
+msgstr "        -d, --debug-level <szint>    Naplózási szint beállítása (0..5)"
 
 #: usage.c:76
 #, fuzzy
@@ -9324,231 +9452,231 @@ msgstr "        -l, --debug-file <fájl>      Naplófájl beállítása"
 #: usage.c:79 usage.c:187
 #, fuzzy
 msgid "Get command line help for NeoMutt"
-msgstr "Get command line help for NeoMutt"
+msgstr "Parancssori súgó lekérése a NeoMutthoz"
 
 #: usage.c:80
 #, fuzzy
 msgid "neomutt -h, --help <mode>            Detailed help for a mode"
-msgstr "neomutt -h, --help <mode>            Detailed help for a mode"
+msgstr "neomutt -h, --help <mód>            Részletes súgó egy módhoz"
 
 #: usage.c:81
 #, fuzzy
 msgid "        -v, --version                Version"
-msgstr "        -v, --version                Version or license"
+msgstr "        -v, --version                Verzió"
 
 #: usage.c:82
 #, fuzzy
 msgid "        -vv, --license               License"
-msgstr "        -vv, --license               License"
+msgstr "        -vv, --license               Licenc"
 
 #. L10N: Info Help -- `neomutt --help info`
 #: usage.c:85 usage.c:214
 #, fuzzy
 msgid "Ask NeoMutt for config information"
-msgstr "Ask NeoMutt for config information"
+msgstr "Konfigurációs információk lekérése a NeoMuttól"
 
 #: usage.c:86
 #, fuzzy
 msgid "neomutt -A, --alias <alias> [...]             Lookup email aliases"
-msgstr "neomutt -A <álnév> [...]                      Email álnevek keresése"
+msgstr "neomutt -A, --alias <álnév> [...]             E-mail-álnevek keresése"
 
 #: usage.c:87
 #, fuzzy
 msgid "        -D, --dump-config [-O] [-S]           Dump the config"
-msgstr "        -D, --dump-config [-O] [-S]           Dump the config"
+msgstr "        -D, --dump-config [-O] [-S]           Konfiguráció kiíratása"
 
 #: usage.c:88
 #, fuzzy
 msgid "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
-msgstr "        -DD, --dump-changed-config [-O] [-S]  Dump the changed config options"
+msgstr "        -DD, --dump-changed-config [-O] [-S]  Módosított konfigurációs beállítások kiíratása"
 
 #: usage.c:89
 #, fuzzy
 msgid "        -Q, --query <option> [...] [-O] [-S]  Query config options"
-msgstr "        -Q, --query <beállítás> [...] [-O] [-S]  Konfigurációs opciók lekérdezése"
+msgstr "        -Q, --query <beállítás> [...] [-O] [-S]  Konfigurációs beállítások lekérdezése"
 
 #: usage.c:90
 #, fuzzy
 msgid "        -O, --with-docs                       Add one-liner documentation"
-msgstr "        -O, --with-docs                       Add one-liner documentation"
+msgstr "        -O, --with-docs                       Egysoros dokumentáció hozzáadása"
 
 #: usage.c:91
 #, fuzzy
 msgid "        -S, --hide-sensitive                  Hide sensitive option values"
-msgstr "        -S, --hide-sensitive                  Hide sensitive option values"
+msgstr "        -S, --hide-sensitive                  Bizalmas beállításértékek elrejtése"
 
 #. L10N: Sending Help -- `neomutt --help send`
 #: usage.c:94 usage.c:253
 #, fuzzy
 msgid "Send an email from the command line"
-msgstr "Send an email from the command line"
+msgstr "E-mail küldése a parancssorból"
 
 #: usage.c:95
 #, fuzzy
 msgid "neomutt -a, --attach <file> [...]    Attach files"
-msgstr "neomutt -a, --attach <fájl> [...]    Fájlok csatolása"
+msgstr "neomutt -a, --attach <file> [...]    Fájlok csatolása"
 
 #: usage.c:96
 #, fuzzy
 msgid "        -b, --bcc <address>          Add Bcc: address"
-msgstr "        -b, --bcc <cím>              Bcc hozzáadása: cím"
+msgstr "        -b, --bcc <cím>          Bcc: cím hozzáadása"
 
 #: usage.c:97
 #, fuzzy
 msgid "        -C, --crypto                 Use crypto (signing/encryption)"
-msgstr "        -C, --crypto                 Titkosítás használata (aláírás/titkosítás)"
+msgstr "        -C, --crypto                 Kriptográfia használata (aláírás/titkosítás)"
 
 #: usage.c:98
 #, fuzzy
 msgid "        -c, --cc <address>           Add Cc: address"
-msgstr "        -c, --cc <cím>               Cc hozzáadása: cím"
+msgstr "        -c, --cc <cím>           Cc: cím hozzáadása"
 
 #: usage.c:99
 #, fuzzy
 msgid "        -E, --edit-message           Edit message (draft/include)"
-msgstr "        -E, --edit-message           Üzenet szerkesztése"
+msgstr "        -E, --edit-message           Üzenet szerkesztése (piszkozat/befűzés)"
 
 #: usage.c:100
 #, fuzzy
 msgid "        -H, --draft <file>           Use draft email file"
-msgstr "        -H, --draft <piszkozat>      Piszkozat használata"
+msgstr "        -H, --draft <file>           Piszkozatfájl használata"
 
 #: usage.c:101
 #, fuzzy
 msgid "        -i, --include <file>         Include body file"
-msgstr "        -i, --include <törzsfájl>    Törzsfájl csatolása"
+msgstr "        -i, --include <file>         Törzsfájl befűzése"
 
 #: usage.c:102
 #, fuzzy
 msgid "        -s, --subject <subject>      Set Subject:"
-msgstr "        -s, --subject <tárgy>        Tárgy beállítása:"
+msgstr "        -s, --subject <tárgy>      Subject: beállítása"
 
 #: usage.c:103
 #, fuzzy
 msgid "        -- <address> [...]           Add To: addresses"
-msgstr "        -- <cím> [...]               Címzettek hozzáadása"
+msgstr "        -- <cím> [...]           To: címek hozzáadása"
 
 #. L10N: TUI Help -- `neomutt --help tui`
 #: usage.c:106 usage.c:297
 #, fuzzy
 msgid "Start NeoMutt's TUI (Terminal User Interface)"
-msgstr "NeoMutt TUI indítása (Terminal User Interface)"
+msgstr "A NeoMutt TUI-jának (terminálfelületének) indítása"
 
 #: usage.c:107
 #, fuzzy
 msgid "neomutt                              Start NeoMutt's TUI"
-msgstr "neomutt                              NeoMutt TUI indítása"
+msgstr "neomutt                              A NeoMutt TUI-jának indítása"
 
 #: usage.c:108
 #, fuzzy
 msgid "        -f, --folder <mailbox>       Open this mailbox"
-msgstr "        -f, --folder <postafiók>     Postafiók megnyitása"
+msgstr "        -f, --folder <mailbox>       A postafiók megnyitása"
 
 #: usage.c:109
 #, fuzzy
 msgid "        -G, --nntp-browser           Open NNTP browser"
-msgstr "        -G, --nntp-browser           NNTP böngésző megnyitása"
+msgstr "        -G, --nntp-browser           NNTP-böngésző megnyitása"
 
 #: usage.c:110
 #, fuzzy
 msgid "        -g, --nntp-server <server>   Use this NNTP server"
-msgstr "        -g, --nntp-server <szerver>  Megadott NNTP szerver használata"
+msgstr "        -g, --nntp-server <server>   Ezen az NNTP-kiszolgálónak a használata"
 
 #: usage.c:111
 #, fuzzy
 msgid "        -p, --postponed              Resume postponed email"
-msgstr "        -p, --postponed              Félretett üzenet folytatása"
+msgstr "        -p, --postponed              Elhalasztott levél folytatása"
 
 #: usage.c:112
 #, fuzzy
 msgid "        -R, --read-only              Open mailbox read-only"
-msgstr "        -R, --read-only              Postafiók megnyitása csak olvasásra"
+msgstr "        -R, --read-only              Postafiók megnyitása csak olvasható módban"
 
 #: usage.c:113
 #, fuzzy
 msgid "        -y, --browser                Open mailbox browser"
-msgstr "        -y, --browser                Postafiók böngésző megnyitása"
+msgstr "        -y, --browser                Postafiókböngésző megnyitása"
 
 #: usage.c:114
 #, fuzzy
 msgid "        -Z, --check-new-mail         Check for new mail"
-msgstr "        -Z, --check-new-mail         Új levél ellenőrzése"
+msgstr "        -Z, --check-new-mail         Új levelek keresése"
 
 #: usage.c:115
 #, fuzzy
 msgid "        -z, --check-any-mail         Check for any mail"
-msgstr "        -z, --check-any-mail         Bármilyen levél ellenőrzése"
+msgstr "        -z, --check-any-mail         Levelek keresése"
 
 #: usage.c:119 usage.c:121
 #, fuzzy
 msgid "For detailed help, run:"
-msgstr "Részletes segítségért futtasd:"
+msgstr "Részletes súgóért futtassa ezt:"
 
 #: usage.c:134
 #, fuzzy
 msgid "By default NeoMutt loads one system and one user config file,"
-msgstr "By default NeoMutt loads one system and one user config file,"
+msgstr "Alapértelmezés szerint a NeoMutt egy rendszerszintű és egy felhasználói konfigurációs fájlt tölt be,"
 
 #: usage.c:135
 #, fuzzy
 msgid "e.g. /etc/neomuttrc and ~/.neomuttrc"
-msgstr "pl.: /etc/neomuttrc and ~/.neomuttrc"
+msgstr "például /etc/neomuttrc és ~/.neomuttrc"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:138
 #, fuzzy
 msgid "  -n, --no-system-config      Don't read system config file"
-msgstr "  -n, --no-system-config      Rendszerkonfigurációs fájl mellőzése"
+msgstr "  -n, --no-system-config      Ne olvassa be a rendszerszintű konfigurációs fájlt"
 
 #: usage.c:139
 #, fuzzy
 msgid "  -F, --config <file>         Use this user config file"
-msgstr "  -F, --config <konfiguráció> Ez a felhasználói konfigurációs fájl használata"
+msgstr "  -F, --config <fájl>         E felhasználói konfigurációs fájl használata"
 
 #: usage.c:140 usage.c:147
 #, fuzzy
 msgid "                              May be used multiple times"
-msgstr "                              Többször is használható"
+msgstr "                              Többször is megadható"
 
 #: usage.c:143
 #, fuzzy
 msgid "These options override the config:"
-msgstr "Ezek az opciók felülírják a konfigurációt:"
+msgstr "Ezek a kapcsolók felülírják a konfigurációt:"
 
 #: usage.c:144
 #, fuzzy
 msgid "  -m, --mbox-type <type>      Set default mailbox type"
-msgstr "  -m, --mbox-type <típus>     Alapértelmezett postafiók típus beállítása"
+msgstr "  -m, --mbox-type <type>      Alapértelmezett postafióktípus beállítása"
 
 #: usage.c:145
 #, fuzzy
 msgid "                              May be: maildir, mbox, mh, mmdf"
-msgstr "                              Lehet: maildir, mbox, mh, mmdf"
+msgstr "                              Lehetséges értékek: maildir, mbox, mh, mmdf"
 
 #: usage.c:146
 #, fuzzy
 msgid "  -e, --command <command>     Run extra commands"
-msgstr "  -e, --command <parancs>     További parancsok futtatása"
+msgstr "  -e, --command <command>     További parancsok futtatása"
 
 #: usage.c:150
 #, fuzzy
 msgid "These logging options override the config:"
-msgstr "Ezek a naplózási beállítások felülírják a konfigurációt:"
+msgstr "Ezek a naplózási kapcsolók felülírják a konfigurációt:"
 
 #: usage.c:151
 #, fuzzy
 msgid "  -d, --debug-level <level>   Set logging level"
-msgstr "  -d, --debug-level <szint>   Naplózási szint beállítása"
+msgstr "  -d, --debug-level <level>   Naplózási szint beállítása"
 
 #: usage.c:152
 #, fuzzy
 msgid "                              0 (off), 1 (low) .. 5 (high)"
-msgstr "                              0 (ki), 1 (alacsony) .. 5 (magas)"
+msgstr "                              0 (kikapcsolva), 1 (alacsony) .. 5 (magas)"
 
 #: usage.c:153
 #, fuzzy
 msgid "  -l, --debug-file <file>     Set logging file"
-msgstr "  -l, --debug-file <fájl>     Naplófájl beállítása"
+msgstr "  -l, --debug-file <file>     Naplófájl beállítása"
 
 #: usage.c:154
 #, fuzzy
@@ -9570,12 +9698,12 @@ msgstr "  neomutt --no-system-config"
 #: usage.c:164
 #, fuzzy
 msgid "  neomutt --config work.rc"
-msgstr "  neomutt --config munka.rc"
+msgstr "  neomutt --config work.rc"
 
 #: usage.c:165
 #, fuzzy
 msgid "  neomutt --config work.rc --config colours.rc"
-msgstr "  neomutt --config munka.rc --config szinek.rc"
+msgstr "  neomutt --config work.rc --config colours.rc"
 
 #: usage.c:168
 #, fuzzy
@@ -9605,28 +9733,28 @@ msgstr "Lásd még:"
 #: usage.c:177
 #, fuzzy
 msgid "- Config files: https://neomutt.org/guide/configuration"
-msgstr "- Konfig. fájlok: https://neomutt.org/guide/configuration"
+msgstr "- Konfigurációs fájlok: https://neomutt.org/guide/configuration"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:191
 #, fuzzy
 msgid "  -h, --help           Overview of command line options"
-msgstr "  -h, --help           Parancssori opciók áttekintése"
+msgstr "  -h, --help           Parancssori kapcsolók áttekintése"
 
 #: usage.c:192
 #, fuzzy
 msgid "  -h, --help <mode>    Detailed help for: shared, help, info, send, tui, all"
-msgstr "  -h, --help <mód>     Részletes súgó: shared, help, info, send, tui, all"
+msgstr "  -h, --help <mode>    Részletes súgó ezekhez: shared, help, info, send, tui, all"
 
 #: usage.c:193
 #, fuzzy
 msgid "  -v, --version        NeoMutt version and build parameters"
-msgstr "  -v, --version        NeoMutt verzió és fordítási paraméterek"
+msgstr "  -v, --version        A NeoMutt verziója és buildparaméterei"
 
 #: usage.c:194
 #, fuzzy
 msgid "  -vv, --license       NeoMutt Copyright and license"
-msgstr "  -vv, --license       NeoMutt szerzői jog és licensz"
+msgstr "  -vv, --license       A NeoMutt szerzői jogi és licencadatai"
 
 #. L10N: Examples
 #: usage.c:203
@@ -9643,7 +9771,7 @@ msgstr "  neomutt --license"
 #: usage.c:218
 #, fuzzy
 msgid "  -A, --alias <alias> [...]   Lookup email aliases"
-msgstr "  -A, --alias <álnév> [...]   Email álnevek keresése"
+msgstr "  -A, --alias <alias> [...]   E-mail-álnevek keresése"
 
 #: usage.c:219
 #, fuzzy
@@ -9653,27 +9781,27 @@ msgstr "                              Több álnév is kereshető (szóközzel e
 #: usage.c:222
 #, fuzzy
 msgid "  -D, --dump-config           Dump all the config options"
-msgstr "  -D, --dump-config           Az összes konfigurációs opció listázása"
+msgstr "  -D, --dump-config           Az összes konfigurációs beállítás kiíratása"
 
 #: usage.c:223
 #, fuzzy
 msgid "  -DD, --dump-changed-config  Dump the changed config options"
-msgstr "  -DD, --dump-changed-config  Mint a -D, de csak a módosított beállításokat mutatja"
+msgstr "  -DD, --dump-changed-config  A módosított konfigurációs beállítások kiíratása"
 
 #: usage.c:226
 #, fuzzy
 msgid "  -Q, --query <option> [...]  Query config options"
-msgstr "  -Q, --query <beállítás> [...] Konfigurációs opciók lekérdezése"
+msgstr "  -Q, --query <option> [...]  Konfigurációs beállítások lekérdezése"
 
 #: usage.c:227
 #, fuzzy
 msgid "                              Multiple options can be looked up (space-separated)"
-msgstr "                              Több opció is lekérdezhető (szóközzel elválasztva)"
+msgstr "                              Több beállítás is kereshető (szóközzel elválasztva)"
 
 #: usage.c:229
 #, fuzzy
 msgid "Modify the -D and -Q options:"
-msgstr "Változtassa meg a -D és -Q opciókat:"
+msgstr "A -D és -Q kapcsolók módosítása:"
 
 #: usage.c:230
 #, fuzzy
@@ -9683,7 +9811,7 @@ msgstr "  -O, --with-docs             Egysoros dokumentáció hozzáadása"
 #: usage.c:231
 #, fuzzy
 msgid "  -S, --hide-sensitive        Hide the value of sensitive options"
-msgstr "  -S, --hide-sensitive        Érzékeny beállítások értékének elrejtése"
+msgstr "  -S, --hide-sensitive        Bizalmas beállítások értékének elrejtése"
 
 #. L10N: Examples
 #: usage.c:240
@@ -9709,124 +9837,124 @@ msgstr "  neomutt --with-docs --query alias_format index_format"
 #: usage.c:256
 #, fuzzy
 msgid "These options can supply everything NeoMutt needs to send an email."
-msgstr "Ezekkel az opciókkal minden megadható, amire a NeoMutt-nak szüksége van egy email küldéséhez."
+msgstr "Ezekkel a kapcsolókkal megadható minden, amire a NeoMuttnak egy e-mail elküldéséhez szüksége van."
 
 #: usage.c:257
 #, fuzzy
 msgid "If any parts are missing, NeoMutt will start the TUI to ask for them."
-msgstr "Ha valami hiányzik, a NeoMutt elindítja a TUI-t és bekéri."
+msgstr "Ha valami hiányzik, a NeoMutt elindítja a TUI-t, és bekéri az adatokat."
 
 #: usage.c:258
 #, fuzzy
 msgid "Addresses may be used before the options, or after a -- marker."
-msgstr "Címek megadhatók az opciók előtt vagy a -- után."
+msgstr "A címek a kapcsolók előtt vagy a -- jelölő után adhatók meg."
 
 #: usage.c:259
 #, fuzzy
 msgid "Aliases may be used in place of addresses."
-msgstr "Címek helyett álnevek is használhatók."
+msgstr "A címek helyett álnevek is megadhatók."
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:263
 #, fuzzy
 msgid "  -a, --attach <file> [...]   Attach files"
-msgstr "  -a, --attach <fájl> [...]   Fájlok csatolása"
+msgstr "  -a, --attach <file> [...]   Fájlok csatolása"
 
 #: usage.c:264
 #, fuzzy
 msgid "                              Terminated by -- or another option"
-msgstr "                              Lezárva ezzel: -- vagy egy másik opció"
+msgstr "                              A -- vagy egy másik kapcsoló zárja le"
 
 #: usage.c:265
 #, fuzzy
 msgid "  -b, --bcc <address>         Add Bcc: address"
-msgstr "  -b, --bcc <cím>             Bcc hozzáadása: cím"
+msgstr "  -b, --bcc <cím>         Bcc: cím hozzáadása"
 
 #: usage.c:266
 #, fuzzy
 msgid "  -C, --crypto                Use crypto (signing/encryption)"
-msgstr "  -C, --crypto                Titkosítás használata (aláírás/titkosítás)"
+msgstr "  -C, --crypto                Kriptográfia használata (aláírás/titkosítás)"
 
 #: usage.c:267
 #, fuzzy
 msgid "                              Must be set up in the config file"
-msgstr "                              A konfigurációs fájlban kell beállítani"
+msgstr "                              A konfigurációs fájlban be kell állítani"
 
 #: usage.c:268
 #, fuzzy
 msgid "  -c, --cc <address>          Add Cc: address"
-msgstr "  -c, --cc <cím>              Cc hozzáadása: cím"
+msgstr "  -c, --cc <cím>          Cc: cím hozzáadása"
 
 #: usage.c:269
 #, fuzzy
 msgid "  -E, --edit-message          Edit message (draft/include)"
-msgstr "  -E, --edit-message          Üzenet szerkesztése"
+msgstr "  -E, --edit-message          Üzenet szerkesztése (piszkozat/befűzés)"
 
 #: usage.c:270
 #, fuzzy
 msgid "                              (supplied by -H or -i)"
-msgstr "                              (-H vagy -i által biztosítva)"
+msgstr "                              (a -H vagy -i kapcsolóval megadva)"
 
 #: usage.c:271
 #, fuzzy
 msgid "  -H, --draft <file>          Use draft email file"
-msgstr "  -H, --draft <piszkozat>     Piszkozat használata"
+msgstr "  -H, --draft <file>          Piszkozat-e-mail fájl használata"
 
 #: usage.c:272
 #, fuzzy
 msgid "                              Full email with headers and body"
-msgstr "                              Teljes email fejléccel és törzsszöveggel"
+msgstr "                              Teljes e-mail fejlécekkel és törzzsel"
 
 #: usage.c:273
 #, fuzzy
 msgid "  -i, --include <file>        Include body file"
-msgstr "  -i, --include <törzsfájl>   Törzsfájl csatolása"
+msgstr "  -i, --include <file>        Üzenettörzs-fájl befűzése"
 
 #: usage.c:274
 #, fuzzy
 msgid "  -s, --subject <subject>     Set Subject:"
-msgstr "  -s, --subject <tárgy>       Tárgy beállítása:"
+msgstr "  -s, --subject <tárgy>     Subject: beállítása"
 
 #: usage.c:275
 #, fuzzy
 msgid "  -- <address> [...]          Add To: addresses"
-msgstr "        -- <cím> [...]               Címzettek hozzáadása"
+msgstr "  -- <cím> [...]          To: címek hozzáadása"
 
 #. L10N: Examples: Filenames and email subjects may be translated
 #: usage.c:284
 #, fuzzy
 msgid "  neomutt flatcap --subject 'Meeting' < meeting.txt"
-msgstr "  neomutt flatcap --subject 'Találkozó' < talalkozo.txt"
+msgstr "  neomutt flatcap --subject 'Meeting' < meeting.txt"
 
 #: usage.c:285
 #, fuzzy
 msgid "  neomutt jim@example.com --cc bob@example.com --subject 'Party' --include party.txt"
-msgstr "  neomutt feri@pelda.com -c cecil@pelda.com --subject 'Parti lesz' --include parti.txt"
+msgstr "  neomutt jim@example.com --cc bob@example.com --subject 'Party' --include party.txt"
 
 #: usage.c:286
 #, fuzzy
 msgid "  neomutt --subject 'Receipts' --attach receipt1.pdf receipt2.pdf -- rocco"
-msgstr "  neomutt --subject 'Igazolások' --attach igazolas1.pdf igazolas2.pdf -- rocco"
+msgstr "  neomutt --subject 'Receipts' --attach receipt1.pdf receipt2.pdf -- rocco"
 
 #: usage.c:287
 #, fuzzy
 msgid "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
-msgstr "  cat titkos.txt | neomutt gahr --subject 'Titkos' --crypto"
+msgstr "  cat secret.txt | neomutt gahr --subject 'Secret' --crypto"
 
 #: usage.c:300
 #, fuzzy
 msgid "Running NeoMutt with no options will read the config and start the TUI."
-msgstr "A NeoMutt opciók nélküli futtatása beolvassa a konfigurációt és elindítja a terminál felhasználó interfészt"
+msgstr "Kapcsolók nélkül a NeoMutt beolvassa a konfigurációt és elindítja a TUI-t."
 
 #: usage.c:301
 #, fuzzy
 msgid "By default, it will open the Index Dialog with the $spool_file Mailbox."
-msgstr "Alapértelmezésben, az Index dialógusablakot indítja el a $sool_file Mailboxszal."
+msgstr "Alapértelmezés szerint az Index párbeszédablakot nyitja meg a $spool_file postafiókkal."
 
 #: usage.c:304
 #, fuzzy
 msgid "These options cause NeoMutt to check a mailbox for mail."
-msgstr "Ezek az opciók a NeoMuttal beolvastatják az emaileket."
+msgstr "Ezek a kapcsolók arra utasítják a NeoMuttot, hogy ellenőrizze, érkezett-e levél a postafiókba."
 
 #: usage.c:305
 #, fuzzy
@@ -9836,48 +9964,48 @@ msgstr "Ha a feltétel nem teljesül, a NeoMutt kilép."
 #: usage.c:306
 #, fuzzy
 msgid "  -p, --postponed       Resume postponed email"
-msgstr "  -p, --postponed       Félretett üzenet folytatása"
+msgstr "  -p, --postponed       Elhalasztott levél folytatása"
 
 #: usage.c:307
 #, fuzzy
 msgid "  -Z, --check-new-mail  Check for new mail"
-msgstr "  -Z, --check-new-mail  Új levél ellenőrzése"
+msgstr "  -Z, --check-new-mail  Új levelek keresése"
 
 #: usage.c:308
 #, fuzzy
 msgid "  -z, --check-any-mail  Check for any mail"
-msgstr "  -z, --check-any-mail  Bármilyen levél ellenőrzése"
+msgstr "  -z, --check-any-mail  Levelek keresése"
 
 #. L10N: Parameters in <>s may be translated
 #: usage.c:312
 #, fuzzy
 msgid "These options change the starting behavior:"
-msgstr "Ezek az opciók az indulási viselkedést változtatják meg:"
+msgstr "Ezek a kapcsolók módosítják az indítási viselkedést:"
 
 #: usage.c:313
 #, fuzzy
 msgid "  -f, --folder <mailbox>      Open this mailbox"
-msgstr "  -f, --folder <postafiók>  Postafiók megnyitása"
+msgstr "  -f, --folder <mailbox>      E postafiók megnyitása"
 
 #: usage.c:314
 #, fuzzy
 msgid "  -G, --nntp-browser          Open NNTP browser"
-msgstr "  -G, --nntp-browser          NNTP böngésző megnyitása"
+msgstr "  -G, --nntp-browser          NNTP-böngésző megnyitása"
 
 #: usage.c:315
 #, fuzzy
 msgid "  -g, --nntp-server <server>  Use this NNTP server"
-msgstr "  -g, --nntp-server <szerver> Megadott NNTP szerver használata"
+msgstr "  -g, --nntp-server <server>  Ezen NNTP-kiszolgáló használata"
 
 #: usage.c:316
 #, fuzzy
 msgid "  -R, --read-only             Open mailbox read-only"
-msgstr "  -R, --read-only             Postafiók megnyitása csak olvasásra"
+msgstr "  -R, --read-only             Postafiók megnyitása csak olvasható módban"
 
 #: usage.c:317
 #, fuzzy
 msgid "  -y, --browser               Open mailbox browser"
-msgstr "  -y, --browser               Postafiók böngésző megnyitása"
+msgstr "  -y, --browser               Postafiókböngésző megnyitása"
 
 #. L10N: Examples: Path may be translated
 #: usage.c:326
@@ -9937,8 +10065,9 @@ msgid "Copyright (C) 2015-2026 Richard Russon and friends"
 msgstr "Copyright (C) 2015-2026 Richard Russon és sokan mások"
 
 #: version.c:111
+#, fuzzy
 msgid "NeoMutt is free software, provided without warranty: `neomutt -vv` for details"
-msgstr ""
+msgstr "A NeoMutt szabad szoftver, garanciát nem vállal: részletekért futtassa a `neomutt -vv` parancsot"
 
 #: version.c:673
 msgid "Compile options:"
