@@ -910,7 +910,7 @@ enum MxStatus maildir_mbox_sync(struct Mailbox *m)
    * changes have been written regardless of what the check found.  */
   if (check != MX_STATUS_OK)
   {
-    mailbox_changed(m, NT_MAILBOX_UPDATE);
+    mailbox_changed(m, NT_MAILBOX_COMMIT);
     mailbox_changed(m, NT_MAILBOX_RESORT);
   }
 
