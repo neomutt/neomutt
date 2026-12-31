@@ -62,12 +62,12 @@ static const struct MenuFuncOp OpFuzzy[] = { /* map: fuzzy */
  * FuzzyDefaultBindings - Key bindings for the Fuzzy Window
  */
 const struct MenuOpSeq FuzzyDefaultBindings[] = { /* map: fuzzy */
-  { OP_GSC_SCROLL_PAGE_DOWN,          "<pagedown>" },
-  { OP_GSC_SCROLL_PAGE_UP,            "<pageup>" },
-  { OP_GSL_SELECT_FIRST_ENTRY,        "<home>" },
-  { OP_GSL_SELECT_LAST_ENTRY,         "<end>" },
-  { OP_GSL_SELECT_NEXT_ENTRY,         "<down>" },
-  { OP_GSL_SELECT_PREVIOUS_ENTRY,     "<up>" },
+  { OP_GSC_SCROLL_PAGE_DOWN,          "<PageDown>" },
+  { OP_GSC_SCROLL_PAGE_UP,            "<PageUp>" },
+  { OP_GSL_SELECT_FIRST_ENTRY,        "<Home>" },
+  { OP_GSL_SELECT_LAST_ENTRY,         "<End>" },
+  { OP_GSL_SELECT_NEXT_ENTRY,         "<Down>" },
+  { OP_GSL_SELECT_PREVIOUS_ENTRY,     "<Up>" },
   { 0, NULL },
 };
 // clang-format on

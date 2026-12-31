@@ -39,7 +39,7 @@ static const struct CommandTest Tests[] = {
   // clang-format off
   // macro <map>[,<map> ... ] <key> <sequence> [ <description> ]
   { MUTT_CMD_SUCCESS, "" },
-  { MUTT_CMD_SUCCESS, "index eee '<enter-function>echo<enter>'" },
+  { MUTT_CMD_SUCCESS, "index eee '<enter-function>echo<Enter>'" },
   { MUTT_CMD_SUCCESS, "index nn  '<next-line><next-page>'" },
   { MUTT_CMD_ERROR,   NULL },
   { MUTT_CMD_ERROR,   NULL },

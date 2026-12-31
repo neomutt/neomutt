@@ -223,7 +223,8 @@ allowed). The currently defined \fImap\fPs are:
 \fIkey\fP is the key (or key sequence) you wish to bind, e.g.\&
 \(lq\fB\(rsCa\fP\(rq for control-A. In addition, \fIkey\fP may be specified as
 an octal keycode enclosed in angle brackets, a three-digit octal number
-prefixed with \(lq\fB\(rs\fP\(rq, or a symbolic name. Use
+prefixed with \(lq\fB\(rs\fP\(rq, or a symbolic name. Symbolic key names are
+case-insensitive in configuration files. Use
 \fB<view-keycodes>\fP to inspect the hexadecimal, decimal and octal codes for
 key presses. Multibyte characters have a separate octal code for each byte;
 the displayed sequence can be used as a key binding. NUL is shown as
@@ -234,9 +235,9 @@ Characters that are special to the config parser
 (\fB#\fP, \fB;\fP, \fB"\fP, \fB'\fP, \fB\(rs\fP, \fB`\fP, \fB$\fP,
 \fB<\fP, \fB>\fP)
 can also be referred to by their symbolic names:
-\fB<hash>\fP, \fB<semicolon>\fP, \fB<doublequote>\fP, \fB<quote>\fP,
-\fB<backslash>\fP, \fB<backtick>\fP, \fB<dollar>\fP, \fB<less>\fP,
-\fB<greater>\fP.
+\fB<Hash>\fP, \fB<Semicolon>\fP, \fB<DoubleQuote>\fP, \fB<Quote>\fP,
+\fB<Backslash>\fP, \fB<Backtick>\fP, \fB<Dollar>\fP, \fB<Less>\fP,
+\fB<Greater>\fP.
 .IP
 \fIfunction\fP specifies which action to take when key is pressed. Note that
 the function name is to be specified without angle brackets.

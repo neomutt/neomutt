@@ -330,7 +330,7 @@ static const struct MenuOpSeq IndexDefaultBindings[] = { /* map: index */
   { OP_IND_DELETE_SUBTHREAD,                    "\033d" },     // <Alt-d>
   { OP_IND_DELETE_THREAD,                       "\004" },      // <Ctrl-D>
   { OP_IND_DISPLAY_MESSAGE,                     " " },         // <Space>
-  { OP_IND_DISPLAY_MESSAGE,                     "<keypadenter>" },
+  { OP_IND_DISPLAY_MESSAGE,                     "<KeypadEnter>" },
   { OP_IND_DISPLAY_MESSAGE,                     "\n" },        // <Enter>
   { OP_IND_DISPLAY_MESSAGE,                     "\r" },        // <Return>
   { OP_IND_DISPLAY_MESSAGE_HEADERS,             "h" },
@@ -344,10 +344,10 @@ static const struct MenuOpSeq IndexDefaultBindings[] = { /* map: index */
   { OP_IND_POP_FETCH_MAIL,                      "G" },
   { OP_IND_RECALL_DRAFT_MESSAGE,                "R" },
   { OP_IND_SELECT_NEXT_NEW_OR_UNREAD_ENTRY,     "\t" },        // <Tab>
-  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,         "<down>" },
+  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,         "<Down>" },
   { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,         "j" },
   { OP_IND_SELECT_PREVIOUS_NEW_OR_UNREAD_ENTRY, "\033\t" },    // <Alt-Tab>
-  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY,     "<up>" },
+  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY,     "<Up>" },
   { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY,     "k" },
   { OP_IND_SEND_PGP_KEY,                        "\033k" },     // <Alt-k>
   { OP_IND_SET_FLAG,                            "w" },

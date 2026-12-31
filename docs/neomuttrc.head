@@ -32,7 +32,7 @@ macro generic,pager <F2> "<shell-escape> less @docdir@/manual.txt<Enter>" "show 
 # close-hook  '\.gz$' "gzip --stdout              '%t' >  '%f'"
 # append-hook '\.gz$' "gzip --stdout              '%t' >> '%f'"
 
-bind editor <delete> delete-char
+bind editor <Delete> delete-char
 
 # If NeoMutt is unable to determine your site's domain name correctly, you can
 # set the default here.

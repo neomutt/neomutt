@@ -94,7 +94,7 @@ static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
   { OP_ALI_DELETE_ALIAS,                   "d" },
   { OP_ALI_UNDELETE_ALIAS,                 "u" },
   { OP_GTG_TAG_PATTERN,                    "T" },
-  { OP_GTG_TOGGLE_TAG,                     "<space>" },
+  { OP_GTG_TOGGLE_TAG,                     "<Space>" },
   { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
   { OP_GVW_LIMIT_ENTRIES,                  "l" },
   { OP_GVW_SORT_ENTRIES,                   "o" },
@@ -107,7 +107,7 @@ static const struct MenuOpSeq AliasDefaultBindings[] = { /* map: alias */
  */
 static const struct MenuOpSeq QueryDefaultBindings[] = { /* map: query */
   { OP_GTG_TAG_PATTERN,                    "T" },
-  { OP_GTG_TOGGLE_TAG,                     "<space>" },
+  { OP_GTG_TOGGLE_TAG,                     "<Space>" },
   { OP_GTG_UNTAG_PATTERN,                  "\024" },           // <Ctrl-T>
   { OP_GVW_LIMIT_ENTRIES,                  "l" },
   { OP_GVW_SORT_ENTRIES,                   "o" },

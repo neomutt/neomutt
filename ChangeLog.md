@@ -466,7 +466,7 @@ Confirm when sending an e-mail with an empty To:
 
 - #4336 Allow toggling numeric configs, e.g. `:toggle pager_index_lines`
 - #4427 alias: tag/untag pattern
-- query: tag with `<space>`
+- query: tag with `<Space>`
 
 ### ✨ Contrib
 
@@ -2960,7 +2960,7 @@ Confirm when sending an e-mail with an empty To:
 
 - Only match real mailboxes when looking for new mail
 - Fix the printing of ncurses version in -v output
-- Bind editor `<delete>` to `<delete-char>`
+- Bind editor `<Delete>` to `<delete-char>`
 - Fix overflowing colours
 - Fix empty In-Reply-To generation
 - Trim trailing slash from completed dirs
@@ -4399,7 +4399,7 @@ Confirm when sending an e-mail with an empty To:
 - Keywords: Email Label/Keywords/Tagging
 - Compress: Compressed mailboxes support
 - NNTP: Talk to a usenet news server
-- Separate mappings for `<enter>` and `<return>`
+- Separate mappings for `<Enter>` and `<Return>`
 - New configure option: `--enable-quick-build`
 - Various build fixes
 

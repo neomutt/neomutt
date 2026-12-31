@@ -48,7 +48,7 @@ static struct Mapping KeyNames[] = {
   { "<Right>",       KEY_RIGHT },
   { "<Left>",        KEY_LEFT },
   { "<Delete>",      KEY_DC },
-  { "<BackSpace>",   KEY_BACKSPACE },
+  { "<Backspace>",   KEY_BACKSPACE },
   { "<Insert>",      KEY_IC },
   { "<Home>",        KEY_HOME },
   { "<End>",         KEY_END },
@@ -72,7 +72,7 @@ static struct Mapping KeyNames[] = {
   { "<Less>",        '<' },
   { "<Greater>",     '>' },
 #ifdef KEY_BTAB
-  { "<BackTab>",     KEY_BTAB },
+  { "<Backtab>",     KEY_BTAB },
 #endif
 #ifdef KEY_NEXT
   { "<Next>",        KEY_NEXT },

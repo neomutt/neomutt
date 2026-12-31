@@ -46,37 +46,37 @@ struct Extkey
  * struct ExtKeys - Mapping between NeoMutt and Curses key names
  */
 static const struct Extkey ExtKeys[] = {
-  { "<c-up>", "kUP5" },
-  { "<s-up>", "kUP" },
-  { "<a-up>", "kUP3" },
+  { "<C-Up>", "kUP5" },
+  { "<S-Up>", "kUP" },
+  { "<A-Up>", "kUP3" },
 
-  { "<s-down>", "kDN" },
-  { "<a-down>", "kDN3" },
-  { "<c-down>", "kDN5" },
+  { "<S-Down>", "kDN" },
+  { "<A-Down>", "kDN3" },
+  { "<C-Down>", "kDN5" },
 
-  { "<c-right>", "kRIT5" },
-  { "<s-right>", "kRIT" },
-  { "<a-right>", "kRIT3" },
+  { "<C-Right>", "kRIT5" },
+  { "<S-Right>", "kRIT" },
+  { "<A-Right>", "kRIT3" },
 
-  { "<s-left>", "kLFT" },
-  { "<a-left>", "kLFT3" },
-  { "<c-left>", "kLFT5" },
+  { "<S-Left>", "kLFT" },
+  { "<A-Left>", "kLFT3" },
+  { "<C-Left>", "kLFT5" },
 
-  { "<s-home>", "kHOM" },
-  { "<a-home>", "kHOM3" },
-  { "<c-home>", "kHOM5" },
+  { "<S-Home>", "kHOM" },
+  { "<A-Home>", "kHOM3" },
+  { "<C-Home>", "kHOM5" },
 
-  { "<s-end>", "kEND" },
-  { "<a-end>", "kEND3" },
-  { "<c-end>", "kEND5" },
+  { "<S-End>", "kEND" },
+  { "<A-End>", "kEND3" },
+  { "<C-End>", "kEND5" },
 
-  { "<s-next>", "kNXT" },
-  { "<a-next>", "kNXT3" },
-  { "<c-next>", "kNXT5" },
+  { "<S-Next>", "kNXT" },
+  { "<A-Next>", "kNXT3" },
+  { "<C-Next>", "kNXT5" },
 
-  { "<s-prev>", "kPRV" },
-  { "<a-prev>", "kPRV3" },
-  { "<c-prev>", "kPRV5" },
+  { "<S-Prev>", "kPRV" },
+  { "<A-Prev>", "kPRV3" },
+  { "<C-Prev>", "kPRV5" },
 
   { 0, 0 },
 };

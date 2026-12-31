@@ -1435,7 +1435,7 @@ color sidebar_divider    color8  default     <emphasis role="comment"># Dark gre
                 <entry>use current input to search history</entry>
               </row>
               <row>
-                <entry>&lt;BackSpace&gt;</entry>
+                <entry>&lt;Backspace&gt;</entry>
                 <entry><literal>&lt;backspace&gt;</literal></entry>
                 <entry>kill the char in front of the cursor</entry>
               </row>
@@ -1479,7 +1479,7 @@ color sidebar_divider    color8  default     <emphasis role="comment"># Dark gre
           example, to make the &lt;Delete&gt; key delete the character in front
           of the cursor rather than under, you could use:
         </para>
-        <screen>bind editor &lt;delete&gt; backspace</screen>
+        <screen>bind editor &lt;Delete&gt; backspace</screen>
       </sect2>
 
       <sect2 id="editing-mailbox-cycle">
@@ -4527,8 +4527,8 @@ set alias_file=~/.mail_aliases
           You can also use the form <emphasis>&lt;177&gt;</emphasis>, which
           allows octal numbers with an arbitrary number of digits.  In addition,
           <emphasis>key</emphasis> may be a symbolic name as shown in <xref
-          linkend="tab-key-names"/>.
-
+          linkend="tab-key-names"/>. Symbolic key names are case-insensitive
+          in configuration files.
         </para>
 
         <table id="tab-key-names">
@@ -4546,11 +4546,11 @@ set alias_file=~/.mail_aliases
                 <entry>tab</entry>
               </row>
               <row>
-                <entry>&lt;tab&gt;</entry>
+                <entry>&lt;Tab&gt;</entry>
                 <entry>tab</entry>
               </row>
               <row>
-                <entry>&lt;backtab&gt;</entry>
+                <entry>&lt;Backtab&gt;</entry>
                 <entry>backtab / shift-tab</entry>
               </row>
               <row>
@@ -4566,111 +4566,111 @@ set alias_file=~/.mail_aliases
                 <entry>escape/alt</entry>
               </row>
               <row>
-                <entry>&lt;esc&gt;</entry>
+                <entry>&lt;Esc&gt;</entry>
                 <entry>escape/alt</entry>
               </row>
               <row>
-                <entry>&lt;up&gt;</entry>
+                <entry>&lt;Up&gt;</entry>
                 <entry>up arrow</entry>
               </row>
               <row>
-                <entry>&lt;down&gt;</entry>
+                <entry>&lt;Down&gt;</entry>
                 <entry>down arrow</entry>
               </row>
               <row>
-                <entry>&lt;left&gt;</entry>
+                <entry>&lt;Left&gt;</entry>
                 <entry>left arrow</entry>
               </row>
               <row>
-                <entry>&lt;right&gt;</entry>
+                <entry>&lt;Right&gt;</entry>
                 <entry>right arrow</entry>
               </row>
               <row>
-                <entry>&lt;pageup&gt;</entry>
+                <entry>&lt;PageUp&gt;</entry>
                 <entry>Page Up</entry>
               </row>
               <row>
-                <entry>&lt;pagedown&gt;</entry>
+                <entry>&lt;PageDown&gt;</entry>
                 <entry>Page Down</entry>
               </row>
               <row>
-                <entry>&lt;backspace&gt;</entry>
+                <entry>&lt;Backspace&gt;</entry>
                 <entry>Backspace</entry>
               </row>
               <row>
-                <entry>&lt;delete&gt;</entry>
+                <entry>&lt;Delete&gt;</entry>
                 <entry>Delete</entry>
               </row>
               <row>
-                <entry>&lt;insert&gt;</entry>
+                <entry>&lt;Insert&gt;</entry>
                 <entry>Insert</entry>
               </row>
               <row>
-                <entry>&lt;enter&gt;</entry>
+                <entry>&lt;Enter&gt;</entry>
                 <entry>Enter</entry>
               </row>
               <row>
-                <entry>&lt;return&gt;</entry>
+                <entry>&lt;Return&gt;</entry>
                 <entry>Return</entry>
               </row>
               <row>
-                <entry>&lt;keypadenter&gt;</entry>
+                <entry>&lt;KeypadEnter&gt;</entry>
                 <entry>Enter key on numeric keypad</entry>
               </row>
               <row>
-                <entry>&lt;home&gt;</entry>
+                <entry>&lt;Home&gt;</entry>
                 <entry>Home</entry>
               </row>
               <row>
-                <entry>&lt;end&gt;</entry>
+                <entry>&lt;End&gt;</entry>
                 <entry>End</entry>
               </row>
               <row>
-                <entry>&lt;space&gt;</entry>
+                <entry>&lt;Space&gt;</entry>
                 <entry>Space bar</entry>
               </row>
               <row>
-                <entry>&lt;hash&gt;</entry>
+                <entry>&lt;Hash&gt;</entry>
                 <entry># (hash/comment character)</entry>
               </row>
               <row>
-                <entry>&lt;semicolon&gt;</entry>
+                <entry>&lt;Semicolon&gt;</entry>
                 <entry>; (semicolon/command separator)</entry>
               </row>
               <row>
-                <entry>&lt;doublequote&gt;</entry>
+                <entry>&lt;DoubleQuote&gt;</entry>
                 <entry>" (double quote)</entry>
               </row>
               <row>
-                <entry>&lt;quote&gt;</entry>
+                <entry>&lt;Quote&gt;</entry>
                 <entry>' (single quote/apostrophe)</entry>
               </row>
               <row>
-                <entry>&lt;backslash&gt;</entry>
+                <entry>&lt;Backslash&gt;</entry>
                 <entry>\ (backslash)</entry>
               </row>
               <row>
-                <entry>&lt;backtick&gt;</entry>
+                <entry>&lt;Backtick&gt;</entry>
                 <entry>` (backtick)</entry>
               </row>
               <row>
-                <entry>&lt;dollar&gt;</entry>
+                <entry>&lt;Dollar&gt;</entry>
                 <entry>$ (dollar sign)</entry>
               </row>
               <row>
-                <entry>&lt;less&gt;</entry>
+                <entry>&lt;Less&gt;</entry>
                 <entry>&lt; (less-than)</entry>
               </row>
               <row>
-                <entry>&lt;greater&gt;</entry>
+                <entry>&lt;Greater&gt;</entry>
                 <entry>&gt; (greater-than)</entry>
               </row>
               <row>
-                <entry>&lt;f1&gt;</entry>
+                <entry>&lt;F1&gt;</entry>
                 <entry>function key 1</entry>
               </row>
               <row>
-                <entry>&lt;f10&gt;</entry>
+                <entry>&lt;F10&gt;</entry>
                 <entry>function key 10</entry>
               </row>
             </tbody>
@@ -4718,9 +4718,9 @@ set alias_file=~/.mail_aliases
           <literal>$</literal>, <literal>&lt;</literal>,
           <literal>&gt;</literal>)
           can also be referred to by their symbolic names, e.g.
-          <literal>&lt;hash&gt;</literal>,
-          <literal>&lt;semicolon&gt;</literal>,
-          <literal>&lt;backslash&gt;</literal>, etc.
+          <literal>&lt;Hash&gt;</literal>,
+          <literal>&lt;Semicolon&gt;</literal>,
+          <literal>&lt;Backslash&gt;</literal>, etc.
         </para>
         <para>
           <emphasis>function</emphasis> specifies which action to take when
@@ -4838,12 +4838,12 @@ set alias_file=~/.mail_aliases
             <tbody>
               <row>
                 <entry>generic</entry>
-                <entry>&lt;enter&gt;</entry>
+                <entry>&lt;Enter&gt;</entry>
                 <entry><literal>&lt;select-entry&gt;</literal></entry>
               </row>
               <row>
                 <entry>generic</entry>
-                <entry>&lt;return&gt;</entry>
+                <entry>&lt;Return&gt;</entry>
                 <entry><literal>&lt;select-entry&gt;</literal></entry>
               </row>
               <row>
@@ -4864,7 +4864,7 @@ set alias_file=~/.mail_aliases
               </row>
               <row>
                 <entry>editor</entry>
-                <entry>&lt;backspace&gt;</entry>
+                <entry>&lt;Backspace&gt;</entry>
                 <entry><literal>&lt;backspace&gt;</literal></entry>
               </row>
               <row>
@@ -7159,7 +7159,7 @@ index-format-hook  subj_flags  "~f spouse@example.com"  ":-) "
       </para>
 
 <screen>
-folder-hook . 'push "&lt;enter-command&gt;score ~= 10&lt;enter&gt;"'
+folder-hook . 'push "&lt;enter-command&gt;score ~= 10&lt;Enter&gt;"'
 </screen>
 
     </sect1>
@@ -7660,10 +7660,10 @@ source $my_cfgdir/hooks $my_cfgdir/macros
 
 <screen>
 macro pager ,x '\
-&lt;enter-command&gt;set my_delete=$delete&lt;enter&gt;\
-&lt;enter-command&gt;set delete=yes&lt;enter&gt;\
+&lt;enter-command&gt;set my_delete=$delete&lt;Enter&gt;\
+&lt;enter-command&gt;set delete=yes&lt;Enter&gt;\
 ...\
-&lt;enter-command&gt;set delete=$my_delete&lt;enter&gt;'
+&lt;enter-command&gt;set delete=$my_delete&lt;Enter&gt;'
 </screen>
 
           </example>
@@ -10678,7 +10678,7 @@ macro pager \cb |urlview\n
 <screen>
 echo "Sourcing muttrc file"
 unset confirm_append
-macro index ,a "&lt;save-message&gt;=archive&lt;enter&gt;&lt;enter-command&gt;echo 'Saved to archive'&lt;enter&gt;"
+macro index ,a "&lt;save-message&gt;=archive&lt;Enter&gt;&lt;enter-command&gt;echo 'Saved to archive'&lt;Enter&gt;"
 </screen>
 
     </sect1>
@@ -12182,12 +12182,12 @@ alternative-order text/enriched text/plain text application/postscript image/*
           part to the main body of an email and sends it could be the following:
 
 <screen>
-macro compose Y "&lt;first-entry&gt;&lt;enter-command&gt;set wait_key=no&lt;enter&gt;\
-&lt;pipe-entry&gt;pandoc -o /tmp/neomutt-alternative.html&lt;enter&gt;\
-&lt;attach-file&gt;/tmp/neomutt-alternative.html&lt;enter&gt;\
+macro compose Y "&lt;first-entry&gt;&lt;enter-command&gt;set wait_key=no&lt;Enter&gt;\
+&lt;pipe-entry&gt;pandoc -o /tmp/neomutt-alternative.html&lt;Enter&gt;\
+&lt;attach-file&gt;/tmp/neomutt-alternative.html&lt;Enter&gt;\
 &lt;toggle-unlink&gt;&lt;toggle-disposition&gt;\
 &lt;tag-entry&gt;&lt;first-entry&gt;&lt;tag-entry&gt;&lt;group-alternatives&gt;\
-&lt;enter-command&gt;set wait_key=yes&lt;enter&gt;&lt;send-message&gt;" \
+&lt;enter-command&gt;set wait_key=yes&lt;Enter&gt;&lt;send-message&gt;" \
 "send the message as 'multipart/alternative'"
 </screen>
         </para>
@@ -16271,7 +16271,7 @@ set index_format='%4C %Z %{%b %d} %I (%&lt;l?%4l&amp;%4c&gt;) %s'
 <emphasis role="comment"># Example NeoMutt config file for the limit-current-thread feature.</emphasis>
 
 <emphasis role="comment"># Limit view to current thread</emphasis>
-bind index &lt;esc&gt;L limit-current-thread
+bind index &lt;Esc&gt;L limit-current-thread
 
 <emphasis role="comment"># vim: filetype=neomuttrc</emphasis>
 </screen>
@@ -16405,7 +16405,7 @@ end
 lua-source "sw.lua"
 
 <emphasis role="comment"># Create a binding to run the function in the script</emphasis>
-macro index &lt;F1&gt; "&lt;enter-command&gt;lua 'sw()'&lt;enter&gt;
+macro index &lt;F1&gt; "&lt;enter-command&gt;lua 'sw()'&lt;Enter&gt;
 </screen>
 
       </sect2>

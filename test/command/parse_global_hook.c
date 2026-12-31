@@ -41,7 +41,7 @@ static const struct CommandTest ShutdownTests[] = {
   // clang-format off
   // shutdown-hook <command>
   { MUTT_CMD_WARNING, "" },
-  { MUTT_CMD_SUCCESS, "'<shell-escape>touch ~/test<enter>'" },
+  { MUTT_CMD_SUCCESS, "'<shell-escape>touch ~/test<Enter>'" },
   { MUTT_CMD_ERROR,   NULL },
   // clang-format on
 };

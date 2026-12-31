@@ -37,7 +37,7 @@
  * - The magic "map:" comments define how the map will be called in the manual.
  *   Lines starting with "**" will be included in the manual.
  *
- * - For "enter" bindings, add entries for "\n" and "\r" and "<keypadenter>".
+ * - For "enter" bindings, add entries for "\n" and "\r" and "<KeypadEnter>".
  */
 
 #include "config.h"
@@ -191,25 +191,25 @@ static const struct MenuOpSeq GenericDefaultBindings[] = { /* map: generic */
   { OP_GSC_SCROLL_HALF_UP,                 "[" },
   { OP_GSC_SCROLL_LINE_DOWN,               ">" },
   { OP_GSC_SCROLL_LINE_UP,                 "<" },
-  { OP_GSC_SCROLL_PAGE_DOWN,               "<pagedown>" },
-  { OP_GSC_SCROLL_PAGE_DOWN,               "<right>" },
+  { OP_GSC_SCROLL_PAGE_DOWN,               "<PageDown>" },
+  { OP_GSC_SCROLL_PAGE_DOWN,               "<Right>" },
   { OP_GSC_SCROLL_PAGE_DOWN,               "z" },
-  { OP_GSC_SCROLL_PAGE_UP,                 "<left>" },
-  { OP_GSC_SCROLL_PAGE_UP,                 "<pageup>" },
+  { OP_GSC_SCROLL_PAGE_UP,                 "<Left>" },
+  { OP_GSC_SCROLL_PAGE_UP,                 "<PageUp>" },
   { OP_GSC_SCROLL_PAGE_UP,                 "Z" },
-  { OP_GSL_ACTIVATE_ENTRY,                 "<keypadenter>" },
+  { OP_GSL_ACTIVATE_ENTRY,                 "<KeypadEnter>" },
   { OP_GSL_ACTIVATE_ENTRY,                 "\n" },             // <Enter>
   { OP_GSL_ACTIVATE_ENTRY,                 "\r" },             // <Return>
-  { OP_GSL_SELECT_FIRST_ENTRY,             "<home>" },
+  { OP_GSL_SELECT_FIRST_ENTRY,             "<Home>" },
   { OP_GSL_SELECT_FIRST_ENTRY,             "=" },
   { OP_GSL_SELECT_LAST_ENTRY,              "*" },
-  { OP_GSL_SELECT_LAST_ENTRY,              "<end>" },
-  { OP_GSL_SELECT_NEXT_ENTRY,              "<down>" },
+  { OP_GSL_SELECT_LAST_ENTRY,              "<End>" },
+  { OP_GSL_SELECT_NEXT_ENTRY,              "<Down>" },
   { OP_GSL_SELECT_NEXT_ENTRY,              "j" },
   { OP_GSL_SELECT_PAGE_BOTTOM,             "L" },
   { OP_GSL_SELECT_PAGE_MIDDLE,             "M" },
   { OP_GSL_SELECT_PAGE_TOP,                "H" },
-  { OP_GSL_SELECT_PREVIOUS_ENTRY,          "<up>" },
+  { OP_GSL_SELECT_PREVIOUS_ENTRY,          "<Up>" },
   { OP_GSL_SELECT_PREVIOUS_ENTRY,          "k" },
   { OP_GSR_SEARCH_BACKWARD,                "\033/" },          // <Alt-/>
   { OP_GSR_SEARCH_FORWARD,                 "/" },

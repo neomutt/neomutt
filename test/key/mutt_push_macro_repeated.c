@@ -87,4 +87,15 @@ void test_mutt_push_macro_repeated(void)
     TEST_CHECK_NUM_EQ(ev->ch, (unsigned char) expected[i]);
   }
   TEST_CHECK_NUM_EQ(ARRAY_SIZE(&mod_data->macro_events), 0);
+
+  char named_keys[] = "<Semicolon><semicolon><SEMICOLON><sEmIcOlOn>";
+  mutt_push_macro_repeated(named_keys, 1);
+  TEST_CHECK_NUM_EQ(ARRAY_SIZE(&mod_data->macro_events), 4);
+  for (int i = 0; i < 4; i++)
+  {
+    struct KeyEvent *ev = array_pop(&mod_data->macro_events);
+    if (TEST_CHECK(ev != NULL))
+      TEST_CHECK_NUM_EQ(ev->ch, ';');
+  }
+  mutt_flushinp();
 }

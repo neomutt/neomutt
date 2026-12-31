@@ -117,9 +117,9 @@ static const struct MenuFuncOp OpEditor[] = { /* map: editor */
 static const struct MenuOpSeq EditorDefaultBindings[] = { /* map: editor */
   // Editor Readline
   { OP_EDI_CAPITALIZE_WORD,                "\033c" },         // <Alt-c>
-  { OP_EDI_DELETE_NEXT_CHAR,               "<delete>" },
+  { OP_EDI_DELETE_NEXT_CHAR,               "<Delete>" },
   { OP_EDI_DELETE_NEXT_CHAR,               "\004" },          // <Ctrl-D>
-  { OP_EDI_DELETE_PREV_CHAR,               "<backspace>" },
+  { OP_EDI_DELETE_PREV_CHAR,               "<Backspace>" },
   { OP_EDI_DELETE_PREV_CHAR,               "\010" },          // <Ctrl-H>
   { OP_EDI_DELETE_PREV_CHAR,               "\177" },          // <Backspace>
   { OP_EDI_DELETE_PREV_WORD,               "\027" },          // <Ctrl-W>
@@ -127,13 +127,13 @@ static const struct MenuOpSeq EditorDefaultBindings[] = { /* map: editor */
   { OP_EDI_DELETE_TO_LINE_START,           "\025" },          // <Ctrl-U>
   { OP_EDI_DELETE_TO_WORD_END,             "\033d" },         // <Alt-d>
   { OP_EDI_LOWERCASE_WORD,                 "\033l" },         // <Alt-l>
-  { OP_EDI_MOVE_CHAR_LEFT,                 "<left>" },
+  { OP_EDI_MOVE_CHAR_LEFT,                 "<Left>" },
   { OP_EDI_MOVE_CHAR_LEFT,                 "\002" },          // <Ctrl-B>
-  { OP_EDI_MOVE_CHAR_RIGHT,                "<right>" },
+  { OP_EDI_MOVE_CHAR_RIGHT,                "<Right>" },
   { OP_EDI_MOVE_CHAR_RIGHT,                "\006" },          // <Ctrl-F>
-  { OP_EDI_MOVE_LINE_END,                  "<end>" },
+  { OP_EDI_MOVE_LINE_END,                  "<End>" },
   { OP_EDI_MOVE_LINE_END,                  "\005" },          // <Ctrl-E>
-  { OP_EDI_MOVE_LINE_START,                "<home>" },
+  { OP_EDI_MOVE_LINE_START,                "<Home>" },
   { OP_EDI_MOVE_LINE_START,                "\001" },          // <Ctrl-A>
   { OP_EDI_MOVE_WORD_LEFT,                 "\033b" },         // <Alt-b>
   { OP_EDI_MOVE_WORD_RIGHT,                "\033f" },         // <Alt-f>
@@ -145,9 +145,9 @@ static const struct MenuOpSeq EditorDefaultBindings[] = { /* map: editor */
   { OP_EDI_COMPLETE_MAILBOX,               " " },             // <Space>
   { OP_EDI_COMPLETE_QUERY,                 "\024" },          // <Ctrl-T>
   { OP_EDI_HISTORY_SEARCH,                 "\022" },          // <Ctrl-R>
-  { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,      "<down>" },
+  { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,      "<Down>" },
   { OP_EDI_HISTORY_SELECT_NEXT_ENTRY,      "\016" },          // <Ctrl-N>
-  { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,  "<up>" },
+  { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,  "<Up>" },
   { OP_EDI_HISTORY_SELECT_PREVIOUS_ENTRY,  "\020" },          // <Ctrl-P>
 
   // Generic Global

@@ -185,7 +185,7 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
   { OP_ATT_ATTACH_PGP_KEY,                 "\033k" },          // <Alt-k>
   { OP_ATT_COPY_ATTACHMENT,                "G" },
   { OP_ATT_DETACH_FILE,                    "D" },
-  { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "<keypadenter>" },
+  { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "<KeypadEnter>" },
   { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "\n" },             // <Enter>
   { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "\r" },             // <Return>
   { OP_ATT_EDIT_ATTACHMENT_NAME,           "\017" },           // <Ctrl-O>
@@ -226,8 +226,8 @@ static const struct MenuOpSeq ComposeDefaultBindings[] = { /* map: compose */
 #endif
   { OP_COM_VIEW_PGP_OPTIONS,               "p" },
   { OP_COM_VIEW_SMIME_OPTIONS,             "S" },
-  { OP_COP_PREVIEW_SCROLL_PAGE_DOWN,       "<pagedown>" },
-  { OP_COP_PREVIEW_SCROLL_PAGE_UP,         "<pageup>" },
+  { OP_COP_PREVIEW_SCROLL_PAGE_DOWN,       "<PageDown>" },
+  { OP_COP_PREVIEW_SCROLL_PAGE_UP,         "<PageUp>" },
   { OP_GEN_PIPE_ENTRY,                     "|" },
   { OP_GEN_PRINT_ENTRY,                    "l" },
   { OP_GGL_FORGET_PASSPHRASE,              "\006" },           // <Ctrl-F>

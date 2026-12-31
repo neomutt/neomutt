@@ -109,7 +109,7 @@ static const struct MenuFuncOp OpAttach[] = { /* map: attach */
  */
 static const struct MenuOpSeq AttachDefaultBindings[] = { /* map: attach */
   { OP_ATT_DELETE_ATTACHMENT,              "d" },
-  { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "<keypadenter>" },
+  { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "<KeypadEnter>" },
   { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "\n" },             // <Enter>
   { OP_ATS_DISPLAY_ATTACHMENT_DEFAULT,     "\r" },             // <Return>
   { OP_ATS_DISPLAY_ATTACHMENT_MAILCAP,     "m" },

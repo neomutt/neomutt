@@ -365,8 +365,8 @@ void set_default_bindings(const struct MenuDefinition *md)
   const struct MenuDefinition *md_generic = generic_get_menu_definition();
   if (!md || (md == md_generic))
   {
-    km_bind(md_generic, "<enter>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
-    km_bind(md_generic, "<return>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
+    km_bind(md_generic, "<Enter>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
+    km_bind(md_generic, "<Return>", OP_GSL_ACTIVATE_ENTRY, NULL, NULL, NULL);
     km_bind(md_generic, ":", OP_GGL_RUN_COMMAND, NULL, NULL, NULL);
     km_bind(md_generic, "?", OP_GGL_DISPLAY_HELP, NULL, NULL, NULL);
     km_bind(md_generic, "q", OP_GDL_EXIT, NULL, NULL, NULL);
@@ -376,7 +376,7 @@ void set_default_bindings(const struct MenuDefinition *md)
   const struct MenuDefinition *md_editor = editor_get_menu_definition();
   if (!md || (md == md_editor))
   {
-    km_bind(md_editor, "<backspace>", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
+    km_bind(md_editor, "<Backspace>", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
     km_bind(md_editor, "\177", OP_EDI_DELETE_PREV_CHAR, NULL, NULL, NULL);
     success = true;
   }

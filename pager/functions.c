@@ -88,15 +88,15 @@ static const struct MenuFuncOp OpPager[] = { /* map: pager */
 static const struct MenuOpSeq PagerDefaultBindings[] = { /* map: pager */
   { OP_GDL_EXIT,                            "q" },
   { OP_GDL_QUIT,                            "Q" },
-  { OP_GSC_SCROLL_LINE_DOWN,                "<keypadenter>" },
+  { OP_GSC_SCROLL_LINE_DOWN,                "<KeypadEnter>" },
   { OP_GSC_SCROLL_LINE_DOWN,                "\n" },            // <Enter>
   { OP_GSC_SCROLL_LINE_DOWN,                "\r" },            // <Return>
-  { OP_GSC_SCROLL_LINE_UP,                  "<backspace>" },
+  { OP_GSC_SCROLL_LINE_UP,                  "<Backspace>" },
   { OP_GSC_SCROLL_PAGE_DOWN,                " " },             // <Space>
   { OP_GSC_SCROLL_PAGE_UP,                  "-" },
   { OP_GSL_SELECT_FIRST_ENTRY,              "^" },
-  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,     "<right>" },
-  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY, "<left>" },
+  { OP_IND_SELECT_NEXT_UNDELETED_ENTRY,     "<Right>" },
+  { OP_IND_SELECT_PREVIOUS_UNDELETED_ENTRY, "<Left>" },
   { OP_PAG_SKIP_HEADERS,                    "H" },
   { OP_PAG_SKIP_QUOTED_TEXT,                "S" },
   { OP_PAG_TOGGLE_QUOTED_TEXT,              "T" },
