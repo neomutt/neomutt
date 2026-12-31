@@ -786,7 +786,7 @@ static void append_message(struct HeaderCache *hc, struct Mailbox *m,
   {
     mdata->ignmsgcount++;
     nm_progress_update(m);
-    mutt_debug(LL_DEBUG2, "nm: ignore id=%s, already in the m\n",
+    mutt_debug(LL_DEBUG2, "nm: ignore id=%s, already in the mailbox\n",
                notmuch_message_get_message_id(msg));
     return;
   }
