@@ -135,21 +135,6 @@ const char *myvar_get(const char *var)
   return NULL;
 }
 
-struct Email *mutt_get_virt_email(struct Mailbox *m, int vnum)
-{
-  if (!m || !m->emails || !m->v2r)
-    return NULL;
-
-  if ((vnum < 0) || (vnum >= m->vcount))
-    return NULL;
-
-  int inum = m->v2r[vnum];
-  if ((inum < 0) || (inum >= m->msg_count))
-    return NULL;
-
-  return m->emails[inum];
-}
-
 void mutt_expando_format(char *buf, size_t buflen, size_t col, int cols, const char *src,
                          format_t *callback, intptr_t data, MuttFormatFlags flags)
 {
@@ -184,11 +169,6 @@ int mutt_monitor_poll(void)
 int mutt_system(const char *cmd)
 {
   return 0;
-}
-
-struct Mailbox *mview_mailbox(struct MailboxView *mv)
-{
-  return mv ? mv->mailbox : NULL;
 }
 
 int global_function_dispatcher(struct MuttWindow *win, const struct KeyEvent *event)

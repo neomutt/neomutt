@@ -229,9 +229,11 @@ void mview_update(struct MailboxView *mv)
 
 /**
  * update_tables - Update a MailboxView's internal tables
- * @param mv Mailbox
+ * @param mv         Mailbox
+ * @param committing True when committing a mailbox sync (evict deleted emails
+ *                   and clear dirty flags), false for non-committing updates
  */
-static void update_tables(struct MailboxView *mv)
+static void update_tables(struct MailboxView *mv, bool committing)
 {
   if (!mv || !mv->mailbox)
     return;
@@ -252,13 +254,19 @@ static void update_tables(struct MailboxView *mv)
   m->changed = false;
   m->msg_flagged = 0;
   padding = mx_msg_padding_size(m);
+  struct EmailArray removed = ARRAY_HEAD_INITIALIZER;
   const bool c_maildir_trash = cs_subset_bool(NeoMutt->sub, "maildir_trash");
   for (i = 0, j = 0; i < m->msg_count; i++)
   {
     if (!m->emails[i])
       break;
-    if (!m->emails[i]->quasi_deleted &&
-        (!m->emails[i]->deleted || ((m->type == MUTT_MAILDIR) && c_maildir_trash)))
+    bool keep = !m->emails[i]->quasi_deleted;
+    if (committing)
+      keep = keep && (!m->emails[i]->deleted || ((m->type == MUTT_MAILDIR) && c_maildir_trash));
+    else
+      keep = keep && m->emails[i]->active;
+
+    if (keep)
     {
       if (i != j)
       {
@@ -274,10 +282,17 @@ static void update_tables(struct MailboxView *mv)
         mv->vsize += b->length + b->offset - b->hdr_offset + padding;
       }
 
-      m->emails[j]->changed = false;
-      m->emails[j]->env->changed = false;
+      if (committing)
+      {
+        m->emails[j]->changed = false;
+        m->emails[j]->env->changed = false;
+      }
+      else if (m->emails[j]->changed)
+      {
+        m->changed = true;
+      }
 
-      if ((m->type == MUTT_MAILDIR) && c_maildir_trash)
+      if (!committing || ((m->type == MUTT_MAILDIR) && c_maildir_trash))
       {
         if (m->emails[j]->deleted)
           m->msg_deleted++;
@@ -313,11 +328,33 @@ static void update_tables(struct MailboxView *mv)
       if (m->type == MUTT_IMAP)
         imap_notify_delete_email(m, m->emails[i]);
 
-      mailbox_gc_add(m->emails[i]);
+      ARRAY_ADD(&removed, m->emails[i]);
       m->emails[i] = NULL;
     }
   }
   m->msg_count = j;
+
+  struct Email **ep = NULL;
+  /* Notify observers after compaction so mailbox counts are consistent,
+   * and free e->notify so deferred email_free() does not notify twice. */
+  ARRAY_FOREACH(ep, &removed)
+  {
+    struct Email *e = *ep;
+    if (e->notify)
+    {
+      mutt_debug(LL_NOTIFY, "NT_EMAIL_DELETE: %p\n", (void *) e);
+      struct EventEmail ev_e = { 1, &e };
+      notify_send(e->notify, NT_EMAIL, NT_EMAIL_DELETE, &ev_e);
+      notify_free(&e->notify);
+    }
+  }
+  /* Queue for GC in a separate pass so overflowing the GC buffer cannot free
+   * earlier evicted emails while later observers are still running. */
+  ARRAY_FOREACH(ep, &removed)
+  {
+    mailbox_gc_add(*ep);
+  }
+  ARRAY_FREE(&removed);
 }
 
 /**
@@ -342,7 +379,10 @@ int mview_mailbox_observer(struct NotifyCallback *nc)
       mview_update(mv);
       break;
     case NT_MAILBOX_UPDATE:
-      update_tables(mv);
+      update_tables(mv, false);
+      break;
+    case NT_MAILBOX_COMMIT:
+      update_tables(mv, true);
       break;
     case NT_MAILBOX_RESORT:
       mutt_sort_headers(mv, true);

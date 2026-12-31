@@ -503,6 +503,7 @@ void test_fini(void);
                                                                                \
   /* gui */                                                                    \
   NEOMUTT_TEST_ITEM(test_mutt_str_expand_tabs)                                 \
+  NEOMUTT_TEST_ITEM(test_mview_update_tables)                                  \
   NEOMUTT_TEST_ITEM(test_window_reflow)                                        \
   NEOMUTT_TEST_ITEM(test_window_swap)                                          \
   NEOMUTT_TEST_ITEM(test_window_visible)                                       \
@@ -542,6 +543,7 @@ void test_fini(void);
   NEOMUTT_TEST_ITEM(test_mutt_idna_to_ascii_lz)                                \
                                                                                \
   /* imap */                                                                   \
+  NEOMUTT_TEST_ITEM(test_imap_expunge)                                         \
   NEOMUTT_TEST_ITEM(test_imap_msg_set)                                         \
                                                                                \
   /* key */                                                                    \

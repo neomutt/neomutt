@@ -95,11 +95,6 @@ bool mailcap_lookup(struct Body *b, char *type, size_t typelen,
   return false;
 }
 
-bool message_is_tagged(struct Email *e)
-{
-  return false;
-}
-
 int mutt_body_copy(FILE *fp, struct Body **b_dst, struct Body *b_src)
 {
   return 0;
@@ -143,11 +138,6 @@ void mutt_decode_base64(struct State *state, size_t len, bool istext, iconv_t cd
 bool mutt_edit_content_type(struct Email *e, struct Body *b, FILE *fp)
 {
   return false;
-}
-
-void mutt_edit_headers(const char *editor, const char *body, struct Email *e,
-                       struct Buffer *fcc)
-{
 }
 
 bool mutt_prefer_as_attachment(struct Body *b)

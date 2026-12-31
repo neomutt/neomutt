@@ -23,6 +23,7 @@
 #define TEST_NO_MAIN
 #include "config.h"
 #include "acutest.h"
+#include <stdbool.h>
 #include <stddef.h>
 #include "email/lib.h"
 
@@ -33,6 +34,7 @@ void test_email_new(void)
   {
     struct Email *e = email_new();
     TEST_CHECK(e != NULL);
+    TEST_CHECK(e->active);
     email_free(&e);
     TEST_CHECK(e == NULL);
   }
