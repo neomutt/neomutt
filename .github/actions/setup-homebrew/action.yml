@@ -3,4 +3,4 @@ description: Set up Homebrew on macOS
 runs:
   using: composite
   steps:
-    - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7
+    - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c
