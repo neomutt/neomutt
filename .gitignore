@@ -23,6 +23,15 @@ fuzz/nntp-newsrc-fuzz
 fuzz/pattern-fuzz
 fuzz/rfc2047-fuzz
 fuzz/url-parser-fuzz
+harness/compmbox-harness
+harness/imap-harness
+harness/maildir-harness
+harness/mbox-harness
+harness/mh-harness
+harness/mmdf-harness
+harness/nntp-harness
+harness/notmuch-harness
+harness/pop-harness
 
 # Build products
 *.o
