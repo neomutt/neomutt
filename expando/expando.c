@@ -128,6 +128,7 @@ struct Expando *expando_parse(const char *str, const struct ExpandoDefinition *d
     return NULL;
 
   struct Expando *exp = expando_new(str);
+  exp->defs = defs;
 
   struct ExpandoParseError error = { 0 };
 

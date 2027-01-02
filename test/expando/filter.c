@@ -42,6 +42,12 @@ static void test_a(const struct ExpandoNode *node, void *data,
   buf_addstr(buf, "apple");
 }
 
+static void test_b(const struct ExpandoNode *node, void *data,
+                   MuttFormatFlags flags, struct Buffer *buf)
+{
+  buf_addstr(buf, "it's $(echo 1) `echo 2` \"3\"; echo 4");
+}
+
 void test_expando_filter(void)
 {
   // bool check_for_pipe(struct ExpandoNode *root);
@@ -114,6 +120,7 @@ void test_expando_filter(void)
     const struct ExpandoDefinition TestFormatDef[] = {
       // clang-format off
       { "a", "from", ED_ENVELOPE, ED_ENV_FROM, NULL },
+      { "b", "subject", ED_ENVELOPE, ED_ENV_SUBJECT, NULL },
       { NULL, NULL, 0, -1, NULL }
       // clang-format on
     };
@@ -121,6 +128,7 @@ void test_expando_filter(void)
     const struct ExpandoRenderCallback TestRenderCallback[] = {
       // clang-format off
       { ED_ENVELOPE, ED_ENV_FROM, test_a, NULL },
+      { ED_ENVELOPE, ED_ENV_SUBJECT, test_b, NULL },
       { -1, -1, NULL, NULL },
       // clang-format on
     };
@@ -140,6 +148,22 @@ void test_expando_filter(void)
     TEST_MSG("rc = %d", rc);
     TEST_CHECK_STR_EQ(buf_string(buf), ">apple<");
     expando_free(&exp);
+
+    static const char *cmds[] = {
+      "printf '<%%s>' '%b' end|",
+      "printf '<%%s>' \"%b\" end|",
+      "printf '<%%s>' %b end|",
+    };
+
+    for (size_t i = 0; i < countof(cmds); i++)
+    {
+      buf_reset(buf);
+      exp = expando_parse(cmds[i], TestFormatDef, err);
+      TEST_CHECK(exp != NULL);
+      expando_filter(exp, TestRenderCallback, NULL, MUTT_FORMAT_NONE, -1, EnvList, buf);
+      TEST_CHECK_STR_EQ(buf_string(buf), "<it's $(echo 1) `echo 2` \"3\"; echo 4><end>");
+      expando_free(&exp);
+    }
 
     str = "echo '>%a<'|";
     buf_reset(buf);

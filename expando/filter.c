@@ -34,6 +34,7 @@
 #include <sys/types.h>
 #include "mutt/lib.h"
 #include "gui/lib.h"
+#include "parse/lib.h"
 #include "expando.h"
 #include "node.h"
 #include "render.h"
@@ -126,6 +127,76 @@ void filter_text(struct Buffer *buf, char **env_list)
 }
 
 /**
+ * filter_add_arg - Add a quoted argument to a shell command
+ * @param[in,out] cmd Shell command
+ * @param[in]     arg Argument to add
+ *
+ * A single quote can't be escaped inside single quotes, so leave the quotes,
+ * add an escaped single quote and start new quotes.
+ */
+static void filter_add_arg(struct Buffer *cmd, const char *arg)
+{
+  buf_addch(cmd, '\'');
+  for (; *arg != '\0'; arg++)
+  {
+    if (*arg == '\'')
+      buf_addstr(cmd, "'\\''");
+    else
+      buf_addch(cmd, *arg);
+  }
+  buf_addstr(cmd, "' ");
+}
+
+/**
+ * filter_command - Build the shell command for an external filter
+ * @param[in]  exp   Expando containing the expando tree
+ * @param[in]  erc   Expando Render Callback functions
+ * @param[in]  data  Callback data
+ * @param[in]  flags Callback flags
+ * @param[out] buf   Buffer for the command
+ *
+ * Split the format string into arguments first, then render and quote each of
+ * them. Rendered text can come from an email and must not be able to change
+ * the command.
+ */
+static void filter_command(const struct Expando *exp,
+                           const struct ExpandoRenderCallback *erc, void *data,
+                           MuttFormatFlags flags, struct Buffer *buf)
+{
+  struct Buffer *line = buf_pool_get();
+  struct Buffer *word = buf_pool_get();
+  struct Buffer *arg = buf_pool_get();
+  struct Buffer *err = buf_pool_get();
+
+  size_t len = mutt_str_len(exp->string);
+  if ((len > 0) && (exp->string[len - 1] == '|'))
+    len--;
+  buf_strcpy_n(line, exp->string, len);
+  buf_seek(line, 0);
+  buf_reset(buf);
+
+  while (MoreArgs(line))
+  {
+    if (parse_extract_token(word, line, TOKEN_NONE) != 0)
+      break;
+
+    struct Expando *exp_word = expando_parse(buf_string(word), exp->defs, err);
+    if (!exp_word)
+      continue;
+
+    buf_reset(arg);
+    expando_render(exp_word, erc, data, flags, -1, arg);
+    expando_free(&exp_word);
+    filter_add_arg(buf, buf_string(arg));
+  }
+
+  buf_pool_release(&line);
+  buf_pool_release(&word);
+  buf_pool_release(&arg);
+  buf_pool_release(&err);
+}
+
+/**
  * expando_filter - Render an Expando and run the result through a filter
  * @param[in]  exp      Expando containing the expando tree
  * @param[in]  erc      Expando Render Callback functions
@@ -145,21 +216,15 @@ int expando_filter(const struct Expando *exp, const struct ExpandoRenderCallback
 
   struct ExpandoNode *node = exp->node;
 
-  bool is_pipe = check_for_pipe(node);
-  int old_cols = max_cols;
-  if (is_pipe)
-    max_cols = -1;
+  if (!check_for_pipe(node))
+    return expando_render(exp, erc, data, flags, max_cols, buf);
 
-  int rc = expando_render(exp, erc, data, flags, max_cols, buf);
-
-  if (!is_pipe)
-    return rc;
-
+  filter_command(exp, erc, data, flags, buf);
   filter_text(buf, env_list);
 
   // Strictly truncate to size
   size_t width = 0;
-  size_t bytes = mutt_wstr_trunc(buf_string(buf), buf_len(buf), old_cols, &width);
+  size_t bytes = mutt_wstr_trunc(buf_string(buf), buf_len(buf), max_cols, &width);
   buf->data[bytes] = '\0';
 
   return width;
