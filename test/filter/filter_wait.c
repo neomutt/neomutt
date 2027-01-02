@@ -31,6 +31,7 @@ void test_filter_wait(void)
   // int filter_wait(pid_t pid);
 
   {
-    TEST_CHECK_NUM_EQ(filter_wait(-1), 0);
+    TEST_CHECK_NUM_EQ(filter_wait(-1), -1);
+    TEST_CHECK_NUM_EQ(filter_wait(0), -1);
   }
 }

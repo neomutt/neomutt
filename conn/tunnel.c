@@ -147,12 +147,7 @@ static int tunnel_socket_open(struct Connection *conn)
 static int tunnel_socket_read(struct Connection *conn, char *buf, size_t count)
 {
   struct TunnelSockData *tunnel = conn->sockdata;
-  int rc;
-
-  do
-  {
-    rc = read(tunnel->fd_read, buf, count);
-  } while (rc < 0 && errno == EINTR);
+  int rc = MUTT_RETRY_EINTR(read(tunnel->fd_read, buf, count));
 
   if (rc < 0)
   {
@@ -174,10 +169,7 @@ static int tunnel_socket_write(struct Connection *conn, const char *buf, size_t 
 
   do
   {
-    do
-    {
-      rc = write(tunnel->fd_write, buf + sent, count - sent);
-    } while (rc < 0 && errno == EINTR);
+    rc = MUTT_RETRY_EINTR(write(tunnel->fd_write, buf + sent, count - sent));
 
     if (rc < 0)
     {
