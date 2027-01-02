@@ -475,6 +475,22 @@ uint64_t mutt_date_now_ms(void)
 }
 
 /**
+ * mutt_date_monotonic_ms - Return a monotonic timestamp in milliseconds
+ * @retval num Timestamp in milliseconds
+ *
+ * Uses CLOCK_MONOTONIC when available, falling back to mutt_date_now_ms().
+ */
+uint64_t mutt_date_monotonic_ms(void)
+{
+#if defined(HAVE_CLOCK_GETTIME) && defined(CLOCK_MONOTONIC)
+  struct timespec ts = { 0 };
+  if (clock_gettime(CLOCK_MONOTONIC, &ts) == 0)
+    return ((uint64_t) ts.tv_sec * 1000) + ((uint64_t) ts.tv_nsec / 1000000);
+#endif
+  return mutt_date_now_ms();
+}
+
+/**
  * mutt_time_now - Set the provided time field to the current time
  * @param[out] tp Field to set
  *
