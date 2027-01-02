@@ -545,6 +545,7 @@ void test_fini(void);
                                                                                \
   /* imap */                                                                   \
   NEOMUTT_TEST_ITEM(test_imap_expunge)                                         \
+  NEOMUTT_TEST_ITEM(test_imap_fast_trash)                                      \
   NEOMUTT_TEST_ITEM(test_imap_msg_set)                                         \
                                                                                \
   /* key */                                                                    \
