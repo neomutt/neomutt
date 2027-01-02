@@ -1094,10 +1094,12 @@ coverage: all test
 	  --directory email \
 	  --directory expando \
 	  --directory fuzzy \
+	  --directory hcache \
 	  --directory hooks \
 	  --directory imap \
 	  --directory key \
 	  --directory lua \
+	  --directory maildir \
 	  --directory mutt \
 	  --directory notmuch \
 	  --directory parse \
