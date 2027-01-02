@@ -41,6 +41,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/types.h>
+#include <unistd.h>
 #include "mutt/lib.h"
 #include "config/lib.h"
 #include "core/lib.h"
@@ -60,6 +61,10 @@
  * @param pc          Parse Context
  * @param pe          Parse Errors
  * @retval <0 NeoMutt should pause to let the user know
+ *
+ * Parse:
+ * - `source <filename>`
+ * - `source! <filename>` - quiet if file is missing or unreadable
  */
 int source_rc(const char *rcfile_path, struct ParseContext *pc, struct ParseError *pe)
 {
@@ -237,6 +242,8 @@ enum CommandResult parse_source(const struct Command *cmd, struct Buffer *line,
     return MUTT_CMD_WARNING;
   }
 
+  const bool optional = (cmd->id == CMD_SOURCE_OPT);
+
   struct Buffer *token = buf_pool_get();
   struct Buffer *path = buf_pool_get();
   enum CommandResult rc = MUTT_CMD_ERROR;
@@ -251,8 +258,24 @@ enum CommandResult parse_source(const struct Command *cmd, struct Buffer *line,
     buf_copy(path, token);
     expand_path(path, false);
 
-    // Cheat: Remove the `const` so we can recurse
-    if (source_rc(buf_string(path), (struct ParseContext *) pc, pe) < 0)
+    const char *pathstr = buf_string(path);
+    size_t pathlen = buf_len(path);
+
+    // For source! (optional), check if file exists and is readable
+    // Skip the check for pipe commands (ending with '|')
+    if (optional && (pathlen > 0) && (pathstr[pathlen - 1] != '|'))
+    {
+      buf_printf(err, _("source: file %s could not be sourced"), buf_string(path));
+      if (access(pathstr, R_OK) != 0)
+      {
+        int saved_errno = errno;
+        mutt_debug(LL_DEBUG1, "source!: optional file '%s' not accessible: %s\n",
+                   pathstr, strerror(saved_errno));
+        continue;
+      }
+    }
+
+    if (source_rc(pathstr, (struct ParseContext *) pc, pe) < 0)
     {
       buf_printf(err, _("source: file %s could not be sourced"), buf_string(path));
       goto done;
