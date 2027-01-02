@@ -78,7 +78,7 @@ enum ImapAuthRes imap_auth_plain(struct ImapAccountData *adata, const char *meth
     if (rc_step == IMAP_RES_RESPOND)
     {
       buf_addstr(buf, "\r\n");
-      mutt_socket_send(adata->conn, buf->data + apc_len + 1);
+      mutt_socket_send_redacted(adata->conn, buf->data + apc_len + 1, "*");
       rc_step = IMAP_RES_CONTINUE;
     }
   }

@@ -142,16 +142,17 @@ static struct ImapCommand *cmd_new(struct ImapAccountData *adata)
 }
 
 /**
- * cmd_queue - Add a IMAP command to the queue
+ * cmd_queue - Add an IMAP command to the queue
  * @param adata Imap Account data
  * @param cmdstr Command string
  * @param flags  Server flags, see #ImapCmdFlags
- * @retval  0 Success
- * @retval <0 Failure, e.g. #IMAP_RES_BAD
+ * @retval ptr  Queued ImapCommand
+ * @retval NULL Failure
  *
  * If the queue is full, attempts to drain it.
  */
-static int cmd_queue(struct ImapAccountData *adata, const char *cmdstr, ImapCmdFlags flags)
+static struct ImapCommand *cmd_queue(struct ImapAccountData *adata,
+                                     const char *cmdstr, ImapCmdFlags flags)
 {
   if (cmd_queue_full(adata))
   {
@@ -160,17 +161,17 @@ static int cmd_queue(struct ImapAccountData *adata, const char *cmdstr, ImapCmdF
     const int rc = imap_exec(adata, NULL, IMAP_CMD_POLL);
 
     if (rc == IMAP_EXEC_ERROR)
-      return IMAP_RES_BAD;
+      return NULL;
   }
 
   struct ImapCommand *cmd = cmd_new(adata);
   if (!cmd)
-    return IMAP_RES_BAD;
+    return NULL;
 
   if (buf_add_printf(&adata->cmdbuf, "%s %s\r\n", cmd->seq, cmdstr) < 0)
-    return IMAP_RES_BAD;
+    return NULL;
 
-  return 0;
+  return cmd;
 }
 
 /**
@@ -261,7 +262,7 @@ static void cmd_handle_fatal(struct ImapAccountData *adata)
 
 /**
  * cmd_start - Start a new IMAP command
- * @param adata Imap Account data
+ * @param adata  Imap Account data
  * @param cmdstr Command string
  * @param flags  Command flags, see #ImapCmdFlags
  * @retval  0 Success
@@ -277,8 +278,9 @@ static int cmd_start(struct ImapAccountData *adata, const char *cmdstr, ImapCmdF
     return -1;
   }
 
-  if (cmdstr && ((rc = cmd_queue(adata, cmdstr, flags)) < 0))
-    return rc;
+  struct ImapCommand *cmd = NULL;
+  if (cmdstr && !(cmd = cmd_queue(adata, cmdstr, flags)))
+    return IMAP_RES_BAD;
 
   if (flags & IMAP_CMD_QUEUE)
     return 0;
@@ -286,8 +288,20 @@ static int cmd_start(struct ImapAccountData *adata, const char *cmdstr, ImapCmdF
   if (buf_is_empty(&adata->cmdbuf))
     return IMAP_RES_BAD;
 
-  rc = mutt_socket_send_d(adata->conn, adata->cmdbuf.data,
-                          (flags & IMAP_CMD_PASS) ? IMAP_LOG_PASS : IMAP_LOG_CMD);
+  /* Redact inline initial-response payloads on AUTHENTICATE <mech> <payload> */
+  const size_t auth_len = cmd ? mutt_istr_startswith(cmdstr, "AUTHENTICATE ") : 0;
+  const char *space = auth_len ? strchr(cmdstr + auth_len, ' ') : NULL;
+  if (space)
+  {
+    char log_buf[128] = { 0 };
+    snprintf(log_buf, sizeof(log_buf), "%s %.*s *", cmd->seq, (int) (space - cmdstr), cmdstr);
+    rc = mutt_socket_send_redacted(adata->conn, adata->cmdbuf.data, log_buf);
+  }
+  else
+  {
+    rc = mutt_socket_send_d(adata->conn, adata->cmdbuf.data,
+                            (flags & IMAP_CMD_PASS) ? IMAP_LOG_PASS : IMAP_LOG_CMD);
+  }
   buf_reset(&adata->cmdbuf);
 
   /* unidle when command queue is flushed */

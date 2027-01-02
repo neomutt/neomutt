@@ -215,7 +215,7 @@ enum ImapAuthRes imap_auth_sasl(struct ImapAccountData *adata, const char *metho
     if (irc == IMAP_RES_RESPOND)
     {
       mutt_str_copy(buf + olen, "\r\n", bufsize - olen);
-      mutt_socket_send(adata->conn, buf);
+      mutt_socket_send_redacted(adata->conn, buf, "*");
     }
 
     /* If SASL has errored out, send an abort string to the server */
