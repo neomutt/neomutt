@@ -102,6 +102,7 @@ BUFFER_OBJS	= test/buffer/buf_add_printf.o \
 		  test/buffer/buf_strcpy_n.o \
 		  test/buffer/buf_strdup.o \
 		  test/buffer/buf_substrcpy.o \
+		  test/buffer/buf_tell.o \
 		  test/buffer/buf_vaprintf.o
 
 CHARSET_OBJS	= test/charset/mutt_ch_canonical_charset.o \
