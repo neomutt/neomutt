@@ -122,7 +122,54 @@ void filter_text(struct Buffer *buf, char **env_list)
   char *nl = (char *) buf_find_char(buf, '\n');
   if (nl)
     *nl = '\0';
+  buf_fix_dptr(buf);
   mutt_debug(LL_DEBUG3, "received: %s\n", buf_string(buf));
+}
+
+/**
+ * filter_reparse - Expand a format string created by a filter
+ * @param[in]     exp      Expando that was filtered
+ * @param[in]     erc      Expando Render Callback functions
+ * @param[in]     data     Callback data
+ * @param[in]     flags    Callback flags
+ * @param[in]     max_cols Number of screen columns (-1 means unlimited)
+ * @param[in,out] buf      Output of the filter
+ *
+ * If the output ends in '%', then it's a format string.
+ * Remove the '%', then parse and render the rest.
+ * If the output ends in '%%', then it's text that ends in a literal '%'.
+ *
+ * @note The result isn't filtered again, even if the format string ends in '|'.
+ */
+static void filter_reparse(const struct Expando *exp,
+                           const struct ExpandoRenderCallback *erc, void *data,
+                           MuttFormatFlags flags, int max_cols, struct Buffer *buf)
+{
+  size_t len = buf_len(buf);
+  if ((len == 0) || (buf->data[len - 1] != '%'))
+    return;
+
+  buf->data[len - 1] = '\0';
+  buf_fix_dptr(buf);
+
+  if ((len > 1) && (buf->data[len - 2] == '%'))
+    return;
+
+  struct Buffer *err = buf_pool_get();
+  struct Expando *exp_new = expando_parse(buf_string(buf), exp->defs, err);
+  if (buf_is_empty(err))
+  {
+    buf_reset(buf);
+    expando_render(exp_new, erc, data, flags, max_cols, buf);
+  }
+  else
+  {
+    mutt_debug(LL_DEBUG1, "error parsing filter output: %s\n", buf_string(err));
+    buf_addch(buf, '%');
+  }
+
+  expando_free(&exp_new);
+  buf_pool_release(&err);
 }
 
 /**
@@ -156,6 +203,7 @@ int expando_filter(const struct Expando *exp, const struct ExpandoRenderCallback
     return rc;
 
   filter_text(buf, env_list);
+  filter_reparse(exp, erc, data, flags, old_cols, buf);
 
   // Strictly truncate to size
   size_t width = 0;
