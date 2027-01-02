@@ -27,7 +27,10 @@
  */
 
 #include "config.h"
+#include <errno.h>
+#include <limits.h>
 #include <stddef.h>
+#include <wchar.h>
 #include "mutt/lib.h"
 #include "email/lib.h"
 #include "core/lib.h"
@@ -141,26 +144,64 @@ done:
 }
 
 /**
- * subjectrx_apply_mods - Apply regex modifications to the subject
- * @param env Envelope of Email
+ * subject_sanitizer - Replace characters like new lines into whitespace
+ * @param subject Original (unmodified) subject
+ * @param n Size of the subject
  * @retval true Subject modified
  */
-bool subjectrx_apply_mods(struct Envelope *env)
+char *subject_sanitizer(const char *subject, size_t n)
 {
-  if (!env || !env->subject || (*env->subject == '\0'))
-    return false;
+  struct Buffer *buf = buf_pool_get();
+  wchar_t wc = 0;
+  size_t k = 0;
+  char scratch[MB_LEN_MAX] = { 0 };
+  mbstate_t mbstate1 = { 0 };
+  mbstate_t mbstate2 = { 0 };
 
-  if (env->disp_subj)
-    return true;
+  for (; (n > 0) && (k = mbrtowc(&wc, subject, n, &mbstate1)); subject += k, n -= k)
+  {
+    if ((k == ICONV_ILLEGAL_SEQ) || (k == ICONV_BUF_TOO_SMALL))
+    {
+      if ((k == ICONV_ILLEGAL_SEQ) && (errno == EILSEQ))
+        memset(&mbstate1, 0, sizeof(mbstate1));
+
+      k = (k == ICONV_ILLEGAL_SEQ) ? 1 : n;
+      wc = ReplacementChar;
+    }
+
+    if (iswspace(wc))
+    {
+      wc = ' ';
+    }
+
+    size_t k2 = wcrtomb(scratch, wc, &mbstate2);
+    if (k2 == ICONV_ILLEGAL_SEQ)
+      continue; // LCOV_EXCL_LINE
+
+    buf_addstr_n(buf, scratch, k2);
+  }
+
+  char *result = buf_strdup(buf);
+  buf_pool_release(&buf);
+  return result;
+}
+
+/**
+ * subjectrx_apply_mods - Apply regex modifications to the subject
+ * @param env Envelope of Email
+ */
+void subjectrx_apply_mods(struct Envelope *env)
+{
+  if (!env || !env->subject || (*env->subject == '\0') || env->disp_subj)
+    return;
 
   struct IndexModuleData *mod_data = neomutt_get_module_data(NeoMutt, MODULE_ID_INDEX);
   ASSERT(mod_data);
 
-  if (STAILQ_EMPTY(&mod_data->subject_rx_list))
-    return false;
+  env->disp_subj = subject_sanitizer(env->subject, strlen(env->subject));
 
-  env->disp_subj = mutt_replacelist_apply(&mod_data->subject_rx_list, env->subject);
-  return true;
+  if (!STAILQ_EMPTY(&mod_data->subject_rx_list))
+    env->disp_subj = mutt_replacelist_apply(&mod_data->subject_rx_list, env->disp_subj);
 }
 
 /**
