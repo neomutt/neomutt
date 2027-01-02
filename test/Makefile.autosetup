@@ -482,7 +482,8 @@ IMAP_OBJS	= test/imap/expunge.o \
 		  test/imap/imap_fast_trash.o \
 		  test/imap/msg_set.o
 
-KEY_OBJS	= test/key/mutt_push_macro_repeated.o
+KEY_OBJS	= test/key/km_find_func.o \
+		  test/key/mutt_push_macro_repeated.o
 
 LIST_OBJS	= test/list/common.o \
 		  test/list/mutt_list_clear.o \
